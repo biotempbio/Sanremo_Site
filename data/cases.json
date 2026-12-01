@@ -41,30 +41,9 @@
     ],
     "photos": [
       {
-        "value": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
-        "source": "https://t.me/sibaristica_coffee/1589?single",
-        "alt": "Общий вид московского шоурума Sibaristica с кофемашиной Sanremo",
-        "width": 800,
-        "height": 533
-      },
-      {
-        "value": "/photo/case-projects/sibaristica-moskva/meeting-space.webp",
-        "source": "https://t.me/sibaristica_coffee/1590?single",
-        "alt": "Переговорная зона за стеклянной перегородкой в Sibaristica",
-        "width": 800,
-        "height": 533
-      },
-      {
         "value": "/photo/case-projects/sibaristica-moskva/sanremo-workstation.webp",
         "source": "https://t.me/sibaristica_coffee/1594?single",
         "alt": "Приготовление кофе на машине Sanremo в шоуруме Sibaristica",
-        "width": 533,
-        "height": 800
-      },
-      {
-        "value": "/photo/case-projects/sibaristica-moskva/tasting-table.webp",
-        "source": "https://t.me/sibaristica_coffee/1592?single",
-        "alt": "Стол для дегустаций в московском пространстве Sibaristica",
         "width": 533,
         "height": 800
       },
@@ -83,22 +62,43 @@
         "height": 800
       },
       {
-        "value": "/photo/case-projects/sibaristica-moskva/sibaristica-wall.webp",
-        "source": "https://t.me/sibaristica_coffee/1591?single",
-        "alt": "Фирменная стена Sibaristica в московском шоуруме",
-        "width": 533,
-        "height": 800
-      },
-      {
         "value": "/photo/case-projects/sibaristica-moskva/moscow-team.webp",
         "source": "https://t.me/sibaristica_coffee/1597?single",
         "alt": "Команда Sibaristica в московском пространстве",
         "width": 533,
         "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
+        "source": "https://t.me/sibaristica_coffee/1589?single",
+        "alt": "Общий вид московского шоурума Sibaristica с кофемашиной Sanremo",
+        "width": 800,
+        "height": 533
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/meeting-space.webp",
+        "source": "https://t.me/sibaristica_coffee/1590?single",
+        "alt": "Переговорная зона за стеклянной перегородкой в Sibaristica",
+        "width": 800,
+        "height": 533
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/tasting-table.webp",
+        "source": "https://t.me/sibaristica_coffee/1592?single",
+        "alt": "Стол для дегустаций в московском пространстве Sibaristica",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/sibaristica-wall.webp",
+        "source": "https://t.me/sibaristica_coffee/1591?single",
+        "alt": "Фирменная стена Sibaristica в московском шоуруме",
+        "width": 533,
+        "height": 800
       }
     ],
     "order": 0,
-    "cover": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
+    "cover": "/photo/case-projects/sibaristica-moskva/sanremo-workstation.webp",
     "page": true
   },
   {

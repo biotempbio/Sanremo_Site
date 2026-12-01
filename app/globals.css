@@ -1616,3 +1616,5 @@ a:hover .action-arrow-icon,a:focus-visible .action-arrow-icon{transform:translat
 @media(max-width:620px){.case-gallery-proportional{grid-template-columns:1fr}}
 
 .case-story-hero.case-story-hero-natural{height:auto;max-width:1100px;margin-inline:auto}
+
+.case-story-hero.case-story-hero-portrait{max-width:533px}

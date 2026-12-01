@@ -3,8 +3,10 @@ import { CardAction } from "@/app/components/ActionArrow";
 
 export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; onOpenGallery?: (entry: SanremoCase) => void }) {
   const href = caseHref(entry);
+  const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
+  const portraitCover = Boolean(coverPhoto?.width && coverPhoto?.height && coverPhoto.height > coverPhoto.width);
   const image = /* eslint-disable-next-line @next/next/no-img-element */
-    <img src={entry.cover} alt={entry.photos.find((photo) => photo.value === entry.cover)?.alt ?? `${entry.name.value} — кофейное пространство`} loading="lazy" />;
+    <img src={entry.cover} alt={coverPhoto?.alt ?? `${entry.name.value} — кофейное пространство`} style={portraitCover ? { objectFit: "contain" } : undefined} loading="lazy" />;
   if (onOpenGallery && !compact) {
     return <article className="case-card case-card-index" id={entry.slug}>
       <button type="button" className="case-card-photo case-card-photo-button" onClick={() => onOpenGallery(entry)} aria-label={`Смотреть фотографии ${entry.name.value}, ${entry.photos.length}`}>{image}</button>
