@@ -1,4 +1,5 @@
 import { models, skusOfModel, type Sku } from "./catalog";
+import { xOneVariants } from "./x-one";
 import { pluralize } from "./format";
 
 export type LeasingVariant = {
@@ -28,7 +29,7 @@ function baseLabel(sku: Sku) {
 }
 
 export function leasingModelOptions(): LeasingModelOption[] {
-  return [...models]
+  const machineOptions = [...models]
     .sort((a, b) => (MODEL_ORDER.indexOf(a.slug) < 0 ? 999 : MODEL_ORDER.indexOf(a.slug))
       - (MODEL_ORDER.indexOf(b.slug) < 0 ? 999 : MODEL_ORDER.indexOf(b.slug)))
     .map((model) => {
@@ -62,4 +63,5 @@ export function leasingModelOptions(): LeasingModelOption[] {
       return { slug: model.slug, name: model.name, variants };
     })
     .filter((model) => model.variants.length > 0);
+  return [...machineOptions, { slug: "x-one", name: "X-One", variants: xOneVariants.filter((variant) => variant.codes.length).map((variant) => ({ value: variant.codes[0], label: variant.color, codes: variant.codes })) }];
 }

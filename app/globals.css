@@ -1569,3 +1569,41 @@ a:hover .action-arrow-icon,a:focus-visible .action-arrow-icon{transform:translat
   .solution-table-scroll .solution-table td:first-child{font-weight:600}
 }
 #family-models,#models{scroll-margin-top:100px}
+
+/* Arenza integration retains the existing Sanremo controls and spacing. */
+.arenza-calculator-frame{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:var(--s-6);max-width:100%;min-width:0}
+.arenza-calculator-frame iframe{display:block;width:100%;border:0;min-width:0}
+.leasing-partner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-8);align-items:center;border-top:1px solid var(--line);padding-top:var(--s-8)}
+.leasing-partner h2{font-size:var(--fs-h2);margin:var(--s-3) 0 var(--s-4)}
+.leasing-partner p:not(.eyebrow){max-width:65ch}
+.leasing-partner-logo{padding:var(--s-6);background:var(--paper)}
+.leasing-partner-logo img{display:block;width:170px;max-width:100%;height:auto}
+.shop-total .shop-leasing-action{margin-top:var(--s-3)}
+.arenza-leasing-trigger[aria-disabled="true"]{cursor:wait;opacity:.65}
+@media(max-width:620px){.arenza-calculator-frame{padding:var(--s-4)}.leasing-partner{grid-template-columns:1fr;gap:var(--s-4)}.leasing-partner-logo{justify-self:start}}
+
+/* Leasing copy: readable editorial columns and a compact equipment price list. */
+.leasing-editorial{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,88px);align-items:start}
+.leasing-editorial>.leasing-section-head{margin:0;max-width:430px}
+.leasing-editorial .leasing-section-head h2{max-width:16ch;text-wrap:balance}
+.leasing-editorial-body{min-width:0;border-top:1px solid var(--ink);padding-top:var(--s-6)}
+.leasing-editorial-body p{margin:0 0 var(--s-4);font-size:16px;line-height:1.65;max-width:62ch}
+.leasing-editorial-body .leasing-editorial-lead{font-size:clamp(19px,1.5vw,23px);line-height:1.5;margin:0 0 var(--s-8);max-width:50ch}
+.leasing-editorial-details{display:grid;grid-template-columns:1fr;gap:var(--s-6)}
+.leasing-editorial-body h3{font:500 25px/1.2 var(--sans);margin:0 0 var(--s-3)}
+.leasing-editorial-body a{color:var(--forest);text-underline-offset:4px}
+.leasing-preparation-list{list-style:disc;padding:0 0 0 20px;margin:0 0 var(--s-8);max-width:62ch}
+.leasing-preparation-list li{display:list-item;padding-left:var(--s-1);margin:0 0 var(--s-3);font-size:16px;line-height:1.6}
+.leasing-preparation-list li::marker{color:var(--forest)}
+.leasing-preparation-list strong{font-weight:600}
+.leasing-price-examples{margin:var(--s-8) 0 var(--s-6)}
+.leasing-price-examples dl{margin:var(--s-4) 0 0}
+.leasing-price-examples dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4);align-items:baseline;padding:var(--s-4) 0;border-bottom:1px solid var(--line)}
+.leasing-price-examples dt{font:500 23px/1.25 var(--sans)}
+.leasing-price-examples dt a{text-decoration:none}
+.leasing-price-examples dt a:hover{text-decoration:underline}
+.leasing-price-examples dd{margin:0;font:500 24px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leasing-editorial-body .leasing-editorial-note{font-size:14px;line-height:1.6;color:var(--muted);max-width:66ch}
+.leasing-reading-link{display:inline-block;font-size:14px;line-height:1.5;margin-top:var(--s-2)}
+@media(max-width:900px){.leasing-editorial{grid-template-columns:1fr;gap:var(--s-6)}.leasing-editorial>.leasing-section-head{max-width:650px}.leasing-editorial .leasing-section-head h2{max-width:24ch}.leasing-editorial-body{max-width:760px}}
+@media(max-width:620px){.leasing-editorial-body{padding-top:var(--s-5)}.leasing-editorial-body .leasing-editorial-lead{font-size:20px;margin-bottom:var(--s-6)}.leasing-price-examples dt{font-size:21px}.leasing-price-examples dd{font-size:22px}}

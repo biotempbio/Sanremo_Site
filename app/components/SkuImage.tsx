@@ -16,6 +16,7 @@ export default function SkuImage({
   height = 864,
   fit = "contain",
   eager = false,
+  priority = false,
 }: {
   src: string | null;
   alt: string;
@@ -26,6 +27,7 @@ export default function SkuImage({
   height?: number;
   fit?: "cover" | "contain";
   eager?: boolean;
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -44,7 +46,7 @@ export default function SkuImage({
   return (
     <figure className="sku-photo" style={{ margin: 0 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src.startsWith("/") ? <ResponsiveImage src={src} alt={alt} width={width} height={height} style={{ objectFit: fit }} eager={eager} /> : <img src={src} alt={alt} width={width} height={height} loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} style={{ objectFit: fit }} />}
+      {src.startsWith("/") ? <ResponsiveImage src={src} alt={alt} width={width} height={height} style={{ objectFit: fit }} eager={eager} priority={priority} /> : <img src={src} alt={alt} width={width} height={height} loading={priority || eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" onError={() => setFailed(true)} style={{ objectFit: fit }} />}
       {label ? <figcaption>{label}</figcaption> : null}
     </figure>
   );
