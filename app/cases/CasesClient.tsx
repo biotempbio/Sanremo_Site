@@ -84,7 +84,7 @@ export function CasesClient() {
         <div className="case-lightbox-stage" onTouchStart={(event) => { const point = event.touches[0]; touchStart.current = point ? { x: point.clientX, y: point.clientY } : null; }} onTouchEnd={(event) => endSwipe(event.changedTouches[0]?.clientX ?? 0, event.changedTouches[0]?.clientY ?? 0)}>
           <button className="case-lightbox-side case-lightbox-prev" type="button" onClick={() => changePhoto(-1)} aria-label="Предыдущее фото">←</button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="case-lightbox-image" src={selectedCase.photos[photoIndex].value} alt={`${selectedCase.name.value} — фотография ${photoIndex + 1} из ${selectedCase.photos.length}`} />
+          <img className="case-lightbox-image" src={selectedCase.photos[photoIndex].value} alt={selectedCase.photos[photoIndex].alt ?? `${selectedCase.name.value} — фотография ${photoIndex + 1} из ${selectedCase.photos.length}`} />
           <button className="case-lightbox-side case-lightbox-next" type="button" onClick={() => changePhoto(1)} aria-label="Следующее фото">→</button>
         </div>
         <div className="case-lightbox-caption"><div><b>{selectedCase.name.value}</b><span>{selectedCase.city.value} · {selectedCase.model ? `Sanremo ${selectedCase.model.value}` : "Оборудование Sanremo"}</span></div><div className="case-lightbox-caption-side"><span aria-live="polite">{photoIndex + 1} из {selectedCase.photos.length}</span>{selectedCase.page && <a href={`/cases/${selectedCase.slug}/`}>Подробнее о проекте</a>}{selectedTelegramPost && <a href={`https://t.me/sanremofamily/${selectedTelegramPost}`} target="_blank" rel="noopener noreferrer">Пост в Telegram</a>}</div></div>

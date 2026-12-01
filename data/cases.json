@@ -1,5 +1,107 @@
 [
   {
+    "slug": "sibaristica-moskva",
+    "name": {
+      "value": "Sibaristica",
+      "source": "sergey-2026-12-01"
+    },
+    "format": {
+      "value": "Шоурум",
+      "source": "sergey-2026-12-01"
+    },
+    "city": {
+      "value": "Москва",
+      "source": "https://t.me/sibaristica_coffee/1589"
+    },
+    "address": {
+      "value": "ул. Розанова, 4",
+      "source": "https://t.me/sibaristica_coffee/1589"
+    },
+    "website": {
+      "value": "https://sibaristica.com/",
+      "source": "sergey-2026-12-01"
+    },
+    "summary": {
+      "value": "Московский шоурум Sibaristica на Розанова, 4: кофейная стойка с Sanremo, дегустации и обучение небольших групп.",
+      "source": "https://t.me/sibaristica_coffee/1589"
+    },
+    "story": [
+      {
+        "value": "Sibaristica Coffee Roasters — обжарщик кофе и партнёр кофеен, ресторанов, офисов и розничных проектов. Московский филиал открылся на улице Розанова, 4, рядом с метро «Беговая». В одном пространстве расположились шоурум оборудования, кофейная стойка и место для встреч с партнёрами. Здесь проводят дегустации и обучают небольшие группы.",
+        "source": "https://t.me/sibaristica_coffee/1589"
+      },
+      {
+        "value": "За кофейной стойкой установлена профессиональная кофемашина Sanremo. Рядом находятся кофемолки и всё необходимое для приготовления напитков. Рабочая зона остаётся открытой: за процессом можно наблюдать из переговорной части, отделённой стеклянными перегородками. Светлое дерево, длинный стол и фирменные красные акценты объединяют интерьер. В галерее — общий вид пространства, рабочая стойка и приготовление кофе.",
+        "source": "https://t.me/sibaristica_coffee/1589"
+      },
+      {
+        "value": "Команда Sibaristica помогает партнёрам выбирать кофе и чай, настраивать оборудование и обучать сотрудников. Московское пространство объединяет эти направления: знакомство с зерном, обсуждение проекта и практическую работу за кофейной стойкой. Шоурум на Розанова, 4, пополнил сеть партнёров Sanremo в Москве. Адрес и сайт Sibaristica также доступны в разделе «Где купить».",
+        "source": "https://t.me/sibaristica_coffee/1589"
+      }
+    ],
+    "photos": [
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
+        "source": "https://t.me/sibaristica_coffee/1589?single",
+        "alt": "Общий вид московского шоурума Sibaristica с кофемашиной Sanremo",
+        "width": 800,
+        "height": 533
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/meeting-space.webp",
+        "source": "https://t.me/sibaristica_coffee/1590?single",
+        "alt": "Переговорная зона за стеклянной перегородкой в Sibaristica",
+        "width": 800,
+        "height": 533
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/sanremo-workstation.webp",
+        "source": "https://t.me/sibaristica_coffee/1594?single",
+        "alt": "Приготовление кофе на машине Sanremo в шоуруме Sibaristica",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/tasting-table.webp",
+        "source": "https://t.me/sibaristica_coffee/1592?single",
+        "alt": "Стол для дегустаций в московском пространстве Sibaristica",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/grinder.webp",
+        "source": "https://t.me/sibaristica_coffee/1593?single",
+        "alt": "Подготовка порции кофе на кофемолке в Sibaristica",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/filter-coffee.webp",
+        "source": "https://t.me/sibaristica_coffee/1595?single",
+        "alt": "Приготовление фильтр-кофе в Sibaristica",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/sibaristica-wall.webp",
+        "source": "https://t.me/sibaristica_coffee/1591?single",
+        "alt": "Фирменная стена Sibaristica в московском шоуруме",
+        "width": 533,
+        "height": 800
+      },
+      {
+        "value": "/photo/case-projects/sibaristica-moskva/moscow-team.webp",
+        "source": "https://t.me/sibaristica_coffee/1597?single",
+        "alt": "Команда Sibaristica в московском пространстве",
+        "width": 533,
+        "height": 800
+      }
+    ],
+    "order": 0,
+    "cover": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
+    "page": true
+  },
+  {
     "slug": "bistro-9-18",
     "name": {
       "value": "Бистро 9/18",
@@ -44,7 +146,7 @@
       "source": "old-site",
       "family": "cafe-racer"
     },
-    "order": 3,
+    "order": 4,
     "cover": "/photo/case-projects/bistro/photo-6.webp"
   },
   {
@@ -100,7 +202,7 @@
       "source": "telegram-48",
       "family": "f18"
     },
-    "order": 10,
+    "order": 11,
     "cover": "/photo/case-projects/st-riders/photo_4_2026-08-26_10-06-04.jpg"
   },
   {
@@ -139,7 +241,7 @@
         "source": "old-site"
       }
     ],
-    "order": 16,
+    "order": 17,
     "cover": "/photo/case-projects/cofefest/photo-2.webp"
   },
   {
@@ -190,7 +292,7 @@
       "value": "Большая Конюшенная улица",
       "source": "old-site"
     },
-    "order": 4,
+    "order": 5,
     "cover": "/photo/case-projects/speshl/photo-5.webp"
   },
   {
@@ -226,7 +328,7 @@
       "source": "old-site",
       "family": "cafe-racer"
     },
-    "order": 1,
+    "order": 2,
     "cover": "/photo/case-projects/sedelice/0fa857df39bc5426b9dc92d693867ce0_w1200_h630.webp"
   },
   {
@@ -270,7 +372,7 @@
       "value": "Раньше я уговаривала технику. Теперь она со мной на одной волне",
       "source": "telegram-334"
     },
-    "order": 17,
+    "order": 18,
     "cover": "/photo/case-projects/pravda/photo_2026-08-26_10-54-36.jpg"
   },
   {
@@ -309,7 +411,7 @@
         "source": "old-site"
       }
     ],
-    "order": 15,
+    "order": 16,
     "cover": "/photo/case-projects/vkusvill/photo_2026-08-26_11-16-00.jpg",
     "model": {
       "value": "D8",
@@ -353,7 +455,7 @@
       "value": "Невский проспект",
       "source": "old-site"
     },
-    "order": 19,
+    "order": 20,
     "cover": "/photo/case-projects/vanlav/photo-1.webp"
   },
   {
@@ -389,7 +491,7 @@
       "source": "old-site",
       "family": "d8"
     },
-    "order": 14,
+    "order": 15,
     "cover": "/photo/case-projects/baggins/photo_3_2026-08-26_10-24-10.jpg"
   },
   {
@@ -445,7 +547,7 @@
       "source": "old-site",
       "family": "cafe-racer"
     },
-    "order": 2,
+    "order": 3,
     "cover": "/photo/case-projects/notik/photo-3.webp"
   },
   {
@@ -524,7 +626,7 @@
       }
     ],
     "page": true,
-    "order": 20,
+    "order": 21,
     "cover": "/photo/case-projects/combo/photo_2026-08-19_09-00-34.jpg"
   },
   {
@@ -563,7 +665,7 @@
         "source": "old-site"
       }
     ],
-    "order": 18,
+    "order": 19,
     "cover": "/photo/case-projects/coffee4human/photo_2026-07-03_15-57-22.jpg",
     "model": {
       "value": "D8",
@@ -615,7 +717,7 @@
         "source": "old-site"
       }
     ],
-    "order": 9,
+    "order": 10,
     "cover": "/photo/case-projects/chaika/photo_7_2026-08-26_10-17-02.jpg",
     "model": {
       "value": "F18",
@@ -660,7 +762,7 @@
       "source": "old-site",
       "family": "cafe-racer"
     },
-    "order": 8,
+    "order": 9,
     "cover": "/photo/case-projects/zatsepi-1/01.webp"
   },
   {
@@ -696,7 +798,7 @@
       "source": "old-site",
       "family": "cafe-racer"
     },
-    "order": 13,
+    "order": 14,
     "cover": "/photo/case-projects/zatsepi-2/01.webp"
   },
   {
@@ -740,7 +842,7 @@
       "source": "old-site",
       "family": "f18"
     },
-    "order": 5,
+    "order": 6,
     "cover": "/photo/case-projects/zatsepi-3/03.webp"
   },
   {
@@ -783,7 +885,7 @@
         "source": "telegram-79"
       }
     ],
-    "order": 11,
+    "order": 12,
     "cover": "/photo/case-projects/on-sight-outdoor/04.webp"
   },
   {
@@ -831,7 +933,7 @@
       "source": "telegram-146",
       "family": "zoe"
     },
-    "order": 12,
+    "order": 13,
     "cover": "/photo/case-projects/utk-xsai/01.webp"
   },
   {
@@ -879,7 +981,7 @@
       "source": "telegram-164",
       "family": "cafe-racer"
     },
-    "order": 7,
+    "order": 8,
     "cover": "/photo/case-projects/rustaveli-14/01.webp"
   },
   {
@@ -927,7 +1029,7 @@
       "source": "telegram-367",
       "family": "cafe-racer"
     },
-    "order": 6,
+    "order": 7,
     "cover": "/photo/case-projects/litsey/01.webp"
   },
   {
@@ -976,7 +1078,7 @@
       }
     ],
     "cover": "/photo/case-projects/aeroplan/sanremo-case-967-5.webp",
-    "order": 21
+    "order": 22
   },
   {
     "slug": "espresso-bar-trubnaya",
@@ -1020,7 +1122,7 @@
       }
     ],
     "cover": "/photo/case-projects/espresso-bar-trubnaya/sanremo-case-387-1.webp",
-    "order": 22
+    "order": 23
   },
   {
     "slug": "safe-coffee",
@@ -1051,7 +1153,7 @@
       }
     ],
     "cover": "/photo/case-projects/safe-coffee/video-frame.webp",
-    "order": 23
+    "order": 24
   },
   {
     "slug": "muzey-transporta",
@@ -1098,7 +1200,7 @@
       }
     ],
     "cover": "/photo/case-projects/muzey-transporta/brik-2.webp",
-    "order": 0,
+    "order": 1,
     "model": {
       "value": "D8",
       "source": "sergey-2026-11-16",

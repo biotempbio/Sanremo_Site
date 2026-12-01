@@ -12576,6 +12576,15 @@
    "raw": "Московская школа бариста"
   },
   {
+   "name": "Sibaristica",
+   "city": "Москва",
+   "address": "Москва, ул. Розанова, д. 4",
+   "site": "https://sibaristica.com/",
+   "note": null,
+   "verified": true,
+   "raw": "Шоурум Sibaristica, Москва"
+  },
+  {
    "name": "Рефро",
    "city": "Москва",
    "address": "109202, Москва, ул. 1-я Фрезерная, д. 2/1, корп. 2, помещение 1/3",

@@ -302,7 +302,7 @@ export default async function ModelPage({ params }: Props) {
                         <span className="price-from">Цена от</span>
                         <span className="price num" style={{ fontSize: 19 }}>{money(x.priceFrom)}</span>
                       </div>
-                      <span className="link-arrow">Открыть →</span>
+                      <a className="link-arrow" href={`/products/${x.family}/${x.slug}/`} aria-label={`Открыть Sanremo ${x.name}`}>Открыть →</a>
                     </div>
                   </div>
                 </article>

@@ -1,12 +1,14 @@
 import rawCases from "@/data/cases.json";
 
 export type Sourced<T> = { value: T; source: string };
+export type CasePhoto = Sourced<string> & { alt?: string; width?: number; height?: number };
 export type SanremoCase = {
   slug: string;
   name: Sourced<string>;
   format: Sourced<string>;
   city: Sourced<string>;
   address?: Sourced<string>;
+  website?: Sourced<string>;
   model?: Sourced<string> & { family: string };
   groups?: Sourced<number>;
   traffic?: Sourced<string>;
@@ -17,7 +19,7 @@ export type SanremoCase = {
   networkSize?: Sourced<string>;
   summary: Sourced<string>;
   story?: Sourced<string>[];
-  photos: Sourced<string>[];
+  photos: CasePhoto[];
   order: number;
   cover: string;
   page?: boolean;

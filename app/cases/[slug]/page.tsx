@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
+import { ResponsiveImage } from "../../components/ResponsiveImage";
 import { detailedCases } from "@/lib/cases";
 import { absoluteUrl, articleSchema, jsonLd } from "@/lib/seo";
 
@@ -20,19 +21,22 @@ export default async function CasePage({ params }: Props) {
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) notFound();
   const title = `${entry.name.value} — ${entry.city.value}`;
+  const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
+  const gallery = entry.photos.filter((photo) => photo.value !== entry.cover);
+  const hasPhotoDimensions = gallery.every((photo) => photo.width && photo.height);
   const schema = { ...articleSchema(title, entry.summary.value, `/cases/${slug}/`), image: [entry.cover, ...entry.photos.map((photo) => photo.value).filter((photo) => photo !== entry.cover)].map(absoluteUrl), about: entry.model ? { "@type": "Product", name: `Sanremo ${entry.model.value}` } : undefined };
   return <><Header active="/cases" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/cases/", label: "Кейсы" }, { label: entry.name.value }]} />
     <main>
       <article className="wrap case-story">
         <header className="case-story-head"><div><p className="eyebrow">{entry.format.value} · {entry.city.value}</p><h1>{title}</h1><p className="lead">{entry.summary.value}</p></div>
-          <div className="case-story-facts"><div><span>Адрес</span><b>{entry.address?.value ?? entry.city.value}</b></div>{entry.model && <div><span>Кофемашина</span><b><a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a></b></div>}{entry.groups && <div><span>Группы</span><b>{entry.groups.value}</b></div>}{entry.baristas && <div><span>Бариста за стойкой</span><b>{entry.baristas.value}</b></div>}{entry.networkSize && <div><span>Сеть</span><b>{entry.networkSize.value}</b></div>}</div>
+          <div className="case-story-facts"><div><span>Адрес</span><b>{entry.address?.value ?? entry.city.value}</b></div>{entry.website && <div><span>Партнёр</span><b><a href={entry.website.value} target="_blank" rel="noopener noreferrer">Сайт партнёра</a></b></div>}{entry.model && <div><span>Кофемашина</span><b><a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a></b></div>}{entry.groups && <div><span>Группы</span><b>{entry.groups.value}</b></div>}{entry.baristas && <div><span>Бариста за стойкой</span><b>{entry.baristas.value}</b></div>}{entry.networkSize && <div><span>Сеть</span><b>{entry.networkSize.value}</b></div>}</div>
         </header>
-        <figure className="case-story-hero">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={entry.cover} alt={`${entry.name.value} — общий вид кофейной стойки`} /></figure>
+        <figure className={`case-story-hero${coverPhoto?.width && coverPhoto?.height ? " case-story-hero-natural" : ""}`} style={coverPhoto?.width && coverPhoto?.height ? { aspectRatio: `${coverPhoto.width}/${coverPhoto.height}` } : undefined}><ResponsiveImage src={entry.cover} alt={coverPhoto?.alt ?? `${entry.name.value} — общий вид кофейной стойки`} width={coverPhoto?.width ?? 1536} height={coverPhoto?.height ?? 1024} priority sizes="(max-width: 760px) 100vw, 90vw" /></figure>
         <div className="case-story-body">{entry.story?.map((paragraph, index) => <p key={index}>{paragraph.value}</p>)}
           {entry.quote && <blockquote>«{entry.quote.value}»</blockquote>}
-          {entry.model && <p>Характеристики и доступные версии — на странице <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p>}
+          {entry.model ? <p>Характеристики и доступные версии — на странице <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
         </div>
-        <div className="case-gallery" aria-label="Фотографии проекта">{entry.photos.filter((photo) => photo.value !== entry.cover).map((photo, index) => <figure key={photo.value}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.value} alt={`${entry.name.value} — фото ${index + 2}`} loading="lazy" /></figure>)}</div>
+        <div className={`case-gallery${hasPhotoDimensions ? " case-gallery-proportional" : ""}`} aria-label="Фотографии проекта">{gallery.map((photo, index) => <figure key={photo.value} className={photo.width && photo.height && photo.width > photo.height ? "case-photo-landscape" : undefined}><ResponsiveImage src={photo.value} alt={photo.alt ?? `${entry.name.value} — фото ${index + 2}`} width={photo.width ?? 1536} height={photo.height ?? 1024} sizes={photo.width && photo.height && photo.width > photo.height && hasPhotoDimensions ? "90vw" : hasPhotoDimensions ? "(max-width: 620px) 100vw, (max-width: 980px) 50vw, 33vw" : "(max-width: 620px) 100vw, 50vw"} /></figure>)}</div>
         <p className="case-back"><a className="btn" href="/cases/">Все проекты</a></p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />

@@ -140,7 +140,7 @@ test("case archive has traceable facts, local photos and only substantive detail
     read("cases/index.html"), read("cases/coffee-combo/index.html"), read("index.html"),
     read("products/d8/index.html"), read("sitemap.xml"),
   ]);
-  assert.equal(entries.length, 24);
+  assert.equal(entries.length, 25);
   assert.equal(new Set(entries.map((entry) => entry.slug)).size, entries.length);
   assert.match(listing, /Где варят на Sanremo/);
   assert.match(detail, /Coffee Combo — Москва/);
@@ -149,7 +149,7 @@ test("case archive has traceable facts, local photos and only substantive detail
   assert.match(d8, /Где работает/);
   assert.match(d8, /Музей транспорта Москвы/);
   const detailed = entries.filter((entry) => entry.page);
-  assert.deepEqual(detailed.map((entry) => entry.slug), ["coffee-combo"]);
+  assert.deepEqual(detailed.map((entry) => entry.slug), ["sibaristica-moskva", "coffee-combo"]);
   for (const entry of entries) {
     for (const [field, value] of Object.entries(entry)) {
       if (["slug", "page", "order", "cover"].includes(field)) continue;
