@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { BomberContextLinks } from "@/app/components/BaristaAccessories";
 import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
 import { AddToCart } from "@/app/components/CartControls";
 import SkuImage from "@/app/components/SkuImage";
@@ -109,6 +110,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
         <div className="unified-product-actions"><AddToCart code={current.code} disabled={!(current.rrp > 0)} /><a className="btn" href="#product-request">Задать вопрос</a><a className="btn" href="/compare/">Сравнить</a><ArenzaLeasingButton className="btn" href={leasingHref} items={leasingItems}>Купить в лизинг</ArenzaLeasingButton></div>
       </div>
     </section>
+    <BomberContextLinks placement="product" />
     <nav className="unified-product-nav" aria-label="Разделы карточки"><a href="#product-overview">Обзор</a><a href="#product-benefits">Преимущества</a><a href="#product-specs">Характеристики</a><a href="#product-availability">Наличие</a><a href="#product-service">Сервис</a></nav>
     <section className="unified-product-benefits" id="product-benefits"><p className="eyebrow">Почему {modelName}</p><h2>Что важно в работе</h2><div className="unified-product-benefit-grid"><article><span>01</span><h3>Группы под поток</h3><p>Доступны {groupsAvailable.join(" / ")} группы. Выберите число рабочих мест под пиковую нагрузку.</p></article><article><span>02</span><h3>Система бойлеров</h3><p>{architecture}. Характеристики выбранного исполнения приведены ниже.</p></article><article><span>03</span><h3>Исполнения</h3><p>{labels.length} {pluralize(labels.length, "вариант", "варианта", "вариантов")} для выбранного числа групп.</p></article></div></section>
     {distinctDescription.length > 0 && <section className={`unified-product-overview${descriptionLength < 280 ? " is-compact" : ""}`}><div><p className="eyebrow">Обзор исполнения</p><h2>{modelName}: описание и особенности</h2><div className="unified-product-prose">{distinctDescription.map((block, index) => block.type === "heading" ? <h3 key={index}>{block.text.replace(/:$/, "")}</h3> : block.type === "list" ? <ul key={index} className={block.items.length > 6 ? "unified-product-feature-list" : undefined}>{block.items.map((item, i) => <li key={i}>{benefitText(item)}</li>)}</ul> : <p key={index}>{block.text}</p>)}</div></div>{descriptionLength >= 280 && <aside><SkuImage src={current.image} alt={`Sanremo ${title}`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} /><h3>{title}</h3><strong>{price}</strong><p>{status}</p><AddToCart code={current.code} disabled={!(current.rrp > 0)} /><div><ArenzaLeasingButton href={leasingHref} items={leasingItems}>Лизинг Arenza</ArenzaLeasingButton><a href="/dealers/?filter=showroom">Шоурумы</a></div></aside>}</section>}

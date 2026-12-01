@@ -1,3 +1,4 @@
+import { BaristaAccessories } from "./components/BaristaAccessories";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "./components/Chrome";
@@ -102,6 +103,8 @@ export default function HomePage() {
         <div className="home-cases-grid">{showcase.map((entry) => <CaseCard key={entry.slug} entry={entry} compact />)}</div>
         <p className="home-cases-more"><a className="btn" href="/cases/">Все проекты</a></p>
       </section>
+
+      <BaristaAccessories placement="home" />
 
       <WorldTeasers />
 

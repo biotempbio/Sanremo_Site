@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
-import { BaristaAccessories } from "../../components/BaristaAccessories";
 import { Crumbs } from "../../components/Bits";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
 import { money } from "@/lib/catalog";
@@ -80,7 +79,7 @@ export default function GrindersPage() {
         </tbody></table></div>
       </section>
     </main>
-    <BaristaAccessories />
+
       <Footer />
   </>;
 }

@@ -408,11 +408,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 @media (max-width: 560px) { .footer .cols { grid-template-columns: 1fr; } }
 .footer .fine { margin-top: 34px; padding-top: 20px; border-top: 1px solid #34322f; font-size: 12px; line-height: 1.6; color: #8b8884; }
 
-.barista-accessories { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-block: 26px 44px; }
-.barista-accessories .eyebrow { margin: 0 0 7px; }
-.barista-accessories h2 { font-family: var(--sans); font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin: 0 0 8px; }
-.barista-accessories p:last-child { color: var(--muted); max-width: 58ch; margin: 0; }
-.barista-accessories > a { flex: 0 0 auto; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
 .showroom-visit { display: flex; align-items: baseline; gap: 18px; padding-block: 24px; border-top: 1px solid var(--line); }
 .showroom-visit span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .showroom-visit p { margin: 0; font-weight: 600; }
@@ -421,10 +416,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .dealers .grid.g3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
 @media (max-width:620px) { .dealers .grid.g3 { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .showroom-visit { flex-direction: column; gap: 8px; } .showroom-visit a { margin-left: 0; } }
-.barista-accessories-links { display: flex; gap: 18px; flex-wrap: wrap; }
-.barista-accessories-links a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
 
-@media (max-width: 620px) { .barista-accessories { align-items: flex-start; flex-direction: column; gap: 14px; } }
 
 /* хлебные крошки */
 .crumbs { font-family: var(--sans); font-size: 12px; color: var(--muted); padding-block: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -1618,3 +1610,18 @@ a:hover .action-arrow-icon,a:focus-visible .action-arrow-icon{transform:translat
 .case-story-hero.case-story-hero-natural{height:auto;max-width:1100px;margin-inline:auto}
 
 .case-story-hero.case-story-hero-portrait{max-width:533px}
+
+/* Secondary accessory referrals retain the Sanremo type and palette. */
+.bomber-accessories-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 0;border-block:1px solid var(--line);color:var(--ink);text-decoration:none}
+.bomber-accessories-card h2{font:500 clamp(24px,2.4vw,34px)/1.2 var(--sans);margin:0 0 12px}
+.bomber-accessories-card p{max-width:65ch;margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+.bomber-accessories-card .card-action{flex:none}
+.bomber-accessories-card:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.bomber-accessories-card:focus-visible,.bomber-context a:focus-visible{outline:2px solid var(--forest);outline-offset:5px}
+.bomber-accessories-inset{margin-top:28px}
+.bomber-accessories-inset .bomber-accessories-card{display:block;padding:20px 0}
+.bomber-accessories-inset h2{font-size:24px}
+.bomber-accessories-inset .card-action{margin-top:16px}
+.bomber-context{margin:22px 0;padding:16px 0;border-block:1px solid var(--line);font-size:15px;line-height:1.65;color:var(--muted)}
+.bomber-context a{color:var(--forest);text-underline-offset:3px}
+@media(max-width:760px){.bomber-accessories-card{align-items:flex-start;flex-direction:column;gap:18px}.bomber-accessories-card .card-action{white-space:normal}.bomber-accessories-card h2{overflow-wrap:anywhere}}

@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { pluralize } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "../../../components/Chrome";
-import { BaristaAccessories } from "../../../components/BaristaAccessories";
 import { ShowroomVisit } from "../../../components/ShowroomVisit";
 import { Crumbs, Stock } from "../../../components/Bits";
 import type { PickerSku } from "./ConfigPicker";
@@ -314,7 +313,6 @@ export default async function ModelPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(questions)) }} />
       </main>
       <ShowroomVisit />
-      <BaristaAccessories />
       <Footer />
     </>
   );

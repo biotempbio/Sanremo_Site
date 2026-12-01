@@ -2,7 +2,6 @@ import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "../../components/Chrome";
-import { BaristaAccessories } from "../../components/BaristaAccessories";
 import { ShowroomVisit } from "../../components/ShowroomVisit";
 import { Crumbs, Stock } from "../../components/Bits";
 import SkuImage from "../../components/SkuImage";
@@ -240,7 +239,7 @@ export default async function FamilyPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList(`Модели Sanremo ${f.name}`, fmodels.map((model) => ({ name: `Sanremo ${model.name}`, path: `/products/${family}/${model.slug}/` })))) }} />
       </main>
       <ShowroomVisit />
-      <BaristaAccessories />
+
       <Footer />
     </>
   );

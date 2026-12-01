@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "./Chrome";
-import { BaristaAccessories } from "./BaristaAccessories";
+import { BomberContextLinks } from "./BaristaAccessories";
 import { Crumbs } from "./Bits";
 import { ARCHIVE_MODELS, type ArchiveModelSlug } from "@/lib/archive-models";
 import { money } from "@/lib/catalog";
@@ -61,7 +61,7 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
 
       <section className="wrap section"><div className="sec-head"><div><p className="eyebrow">Актуальная замена</p><h2>Подберём модель под ваш проект</h2></div><p className="lead">{slug === "capri" ? "Как и Verona, Capri осталась в архиве. Для новой кофейни сравните исполнения Zoe и подберите машину по потоку и меню." : "Подберём замену из текущих линеек Sanremo по вашему потоку и меню."}</p></div><a className="btn btn-solid" href="/choose/">Подобрать актуальную модель</a>{slug === "capri" ? <p className="small" style={{ marginTop: 16 }}><a href="/products/verona/">Сравнить с архивной Verona</a> · <a href="/products/zoe/">Посмотреть Zoe</a></p> : null}</section>
     </main>
-    <BaristaAccessories />
+    <div className="wrap"><BomberContextLinks placement="product" /></div>
     <Footer />
   </>;
 }

@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
-import { BaristaAccessories } from "../../components/BaristaAccessories";
 import { Crumbs } from "../../components/Bits";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { X_ONE_META_DESCRIPTION, X_ONE_SEARCH_DESCRIPTION, xOneEntries, xOneVariants, xOneEntryColor, xOneProductPath, xOneProductImage } from "@/lib/x-one";
@@ -29,5 +28,5 @@ export default function XOnePage() {
       },
     })),
   };
-  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} /></main><BaristaAccessories /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
+  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
 }

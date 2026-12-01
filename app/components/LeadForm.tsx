@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, ReactNode, useState } from "react";
+import { BaristaAccessories } from "./BaristaAccessories";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
 
 declare global { interface Window { ym?: (...args: unknown[]) => void } }
@@ -27,7 +28,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       }
     } catch { setState("error"); }
   }
-  if (state === "sent") return <div className="form-result" role="status"><p className="eyebrow">Обращение № {ticket}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p></div>;
+  if (state === "sent") return <div className="form-result" role="status"><p className="eyebrow">Обращение № {ticket}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
   return <form className={className} style={style} onSubmit={submit}
     onInvalid={(event) => {
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Header, Footer } from "../components/Chrome";
-import { BaristaAccessories } from "../components/BaristaAccessories";
 import { Crumbs } from "../components/Bits";
 import { ActionArrow } from "../components/ActionArrow";
 import { architectureForModel, money } from "@/lib/catalog";
@@ -57,5 +56,5 @@ export function CompetitorComparison({ title, lead, sanremoSlugs, rivals, choice
       <div className="competitor-actions"><a className="btn btn-solid" href="/solutions/kofejnya/">Подобрать Sanremo</a><a className="btn" href="/leasing/">Купить в лизинг</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <nav className="competitor-back"><a href="/compare/">← Все сравнения</a></nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(title, lead, path, { published, modified })) }} />
-    </main><BaristaAccessories /><Footer /></>;
+    </main><Footer /></>;
 }
