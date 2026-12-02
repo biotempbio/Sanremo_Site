@@ -12,7 +12,7 @@ test("commercial landings lead with purchasable models and an exact two-group Zo
   for (const slug of ["kofejnya", "professionalnye-kofemashiny"]) {
     const html = read(`solutions/${slug}/index.html`);
     assert.equal([...html.matchAll(/id="models"/g)].length, 1);
-    assert.ok(html.indexOf('id="models"') < html.indexOf("Что проверить"));
+    assert.ok(html.indexOf('id="models"') < html.indexOf('<p class="eyebrow">Что проверить</p>'));
     const zoeLink = html.match(/href="(\/products\/zoe\/zoe-competition\/\?sku=[^"]+)"/);
     assert.ok(zoeLink, slug);
     const url = new URL(zoeLink[1].replaceAll("&amp;", "&"), "https://sanremomachines.ru");
@@ -25,6 +25,32 @@ test("commercial landings lead with purchasable models and an exact two-group Zo
     assert.match(html, /href="\/order-terms\/"/);
     assert.match(html, /href="\/delivery\/"/);
   }
+});
+
+test("cafe decision guide links each displayed price and stock to its own purchasable SKU", () => {
+  const html = read("solutions/kofejnya/index.html");
+  const guide = html.match(/<section\b[^>]*id="cafe-fit"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(guide);
+  assert.ok(html.indexOf('id="cafe-fit"') < html.indexOf('id="models"'));
+  assert.match(html, /href="#cafe-fit">Сравнить модели/);
+  const body = guide.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1];
+  assert.ok(body);
+  assert.equal([...body.matchAll(/<tr>/g)].length, 3);
+  const offers = [...body.matchAll(/<a href="([^"]+)">Смотреть[\s\S]*?<\/a>([\s\S]*?)(?=<div class=|<\/td>)/g)];
+  assert.equal(offers.length, 4);
+  for (const [, href, details] of offers) {
+    const url = new URL(href.replaceAll("&amp;", "&"), "https://sanremomachines.ru");
+    const sku = products().find((item) => item.code === url.searchParams.get("sku"));
+    assert.ok(sku, href);
+    assert.equal(url.searchParams.get("groups"), "2");
+    assert.equal(url.pathname + url.search, sku.url);
+    assert.ok(text(details).includes(String(sku.price)), href);
+    if (sku.free === 0) assert.match(details, /Под заказ/);
+    else if (sku.free >= 3) assert.ok(details.includes(`${sku.free} шт.`), href);
+    else assert.match(details, /В наличии/);
+  }
+  const professional = read("solutions/professionalnye-kofemashiny/index.html");
+  assert.doesNotMatch(professional, /id="cafe-fit"/);
 });
 
 test("family cards show the price and stock of their linked execution", () => {
