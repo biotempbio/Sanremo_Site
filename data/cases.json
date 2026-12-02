@@ -41,32 +41,32 @@
     ],
     "photos": [
       {
-        "value": "/photo/case-projects/sibaristica-moskva/sanremo-workstation.webp",
-        "source": "https://t.me/sibaristica_coffee/1594?single",
-        "alt": "Приготовление кофе на машине Sanremo в шоуруме Sibaristica",
-        "width": 533,
-        "height": 800
+        "value": "/photo/case-projects/sibaristica-moskva/sanremo-bar-overview.webp",
+        "source": "sergey-2026-12-02",
+        "alt": "Кофемашина Sanremo за стойкой шоурума Sibaristica в Москве",
+        "width": 1600,
+        "height": 1067
       },
       {
-        "value": "/photo/case-projects/sibaristica-moskva/grinder.webp",
-        "source": "https://t.me/sibaristica_coffee/1593?single",
-        "alt": "Подготовка порции кофе на кофемолке в Sibaristica",
-        "width": 533,
-        "height": 800
+        "value": "/photo/case-projects/sibaristica-moskva/sanremo-front.webp",
+        "source": "sergey-2026-12-02",
+        "alt": "Двухгруппная кофемашина Sanremo в шоуруме Sibaristica — вид спереди",
+        "width": 1200,
+        "height": 1622
       },
       {
-        "value": "/photo/case-projects/sibaristica-moskva/filter-coffee.webp",
-        "source": "https://t.me/sibaristica_coffee/1595?single",
-        "alt": "Приготовление фильтр-кофе в Sibaristica",
-        "width": 533,
-        "height": 800
+        "value": "/photo/case-projects/sibaristica-moskva/sanremo-controls.webp",
+        "source": "sergey-2026-12-02",
+        "alt": "Бариста настраивает приготовление кофе на Sanremo в Sibaristica",
+        "width": 1200,
+        "height": 1800
       },
       {
-        "value": "/photo/case-projects/sibaristica-moskva/moscow-team.webp",
-        "source": "https://t.me/sibaristica_coffee/1597?single",
-        "alt": "Команда Sibaristica в московском пространстве",
-        "width": 533,
-        "height": 800
+        "value": "/photo/case-projects/sibaristica-moskva/sanremo-espresso.webp",
+        "source": "sergey-2026-12-02",
+        "alt": "Sanremo в работе: группы, портафильтры и чашки в шоуруме Sibaristica",
+        "width": 1200,
+        "height": 1800
       },
       {
         "value": "/photo/case-projects/sibaristica-moskva/showroom-overview.webp",
@@ -74,31 +74,10 @@
         "alt": "Общий вид московского шоурума Sibaristica с кофемашиной Sanremo",
         "width": 800,
         "height": 533
-      },
-      {
-        "value": "/photo/case-projects/sibaristica-moskva/meeting-space.webp",
-        "source": "https://t.me/sibaristica_coffee/1590?single",
-        "alt": "Переговорная зона за стеклянной перегородкой в Sibaristica",
-        "width": 800,
-        "height": 533
-      },
-      {
-        "value": "/photo/case-projects/sibaristica-moskva/tasting-table.webp",
-        "source": "https://t.me/sibaristica_coffee/1592?single",
-        "alt": "Стол для дегустаций в московском пространстве Sibaristica",
-        "width": 533,
-        "height": 800
-      },
-      {
-        "value": "/photo/case-projects/sibaristica-moskva/sibaristica-wall.webp",
-        "source": "https://t.me/sibaristica_coffee/1591?single",
-        "alt": "Фирменная стена Sibaristica в московском шоуруме",
-        "width": 533,
-        "height": 800
       }
     ],
     "order": 0,
-    "cover": "/photo/case-projects/sibaristica-moskva/sanremo-workstation.webp",
+    "cover": "/photo/case-projects/sibaristica-moskva/sanremo-bar-overview.webp",
     "page": true
   },
   {
