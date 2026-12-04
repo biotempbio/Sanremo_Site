@@ -10,6 +10,7 @@ import { CaseCard } from "./cases/CaseCard";
 import { WorldTeasers } from "./components/WorldTeasers";
 import { CardAction } from "./components/ActionArrow";
 import { xOneVariants, xOneStockLabel } from "@/lib/x-one";
+import { SeoUpgradeBlock } from "./components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/", {
   title: "Кофемашины Sanremo (Сан Ремо) — официальный дистрибьютор в России",
@@ -65,6 +66,7 @@ export default function HomePage() {
           <ResponsiveImage src="/photo/home-hero-cafe-racer-v2.jpg" alt="Кофемашина Sanremo в кофейном пространстве" width={1600} height={1067} priority sizes="(max-width: 900px) 100vw, 50vw" />
         </figure>
       </section>
+      
 
       <section className="home-trust" aria-label="Покупка и поддержка Sanremo"><div className="wrap">
         <div><TrustIcon kind="warranty" /><b>Гарантия 12 месяцев</b></div>
@@ -109,7 +111,8 @@ export default function HomePage() {
       <WorldTeasers />
 
       <section className="home-service bg-forest"><div className="wrap section"><div><p className="eyebrow">После выбора машины</p><h2>Поставка, сервис и запчасти у официального дистрибьютора</h2></div><div><p className="lead">Компания BIO — официальный дистрибьютор Sanremo в России. Для покупки и запуска оборудования обратитесь к официальному дилеру.</p><div className="home-actions"><a className="btn" href="/dealers/">Найти дилера</a><a className="btn" href="/service/">Сервис и запчасти</a></div></div></div></section>
-    </main>
+    <SeoUpgradeBlock path="/" />
+      </main>
     <Footer />
   </>;
 }

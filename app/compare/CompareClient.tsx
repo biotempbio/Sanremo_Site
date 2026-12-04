@@ -21,7 +21,6 @@ function flowRange(slug: string) {
 }
 
 function line(slug: string) {
-  const entry = CATALOG_LINEUP.find((item) => item.slug === slug)!;
   const model = modelBySlug(slug)!;
   const family = familyBySlug(model.family)!;
   const groups = model.groupsAvailable.includes(2) ? 2 : 1;
@@ -31,7 +30,7 @@ function line(slug: string) {
   const stock = first?.free ?? 0;
   const flow = flowRange(slug);
   const controls = first?.control ? first.control.charAt(0).toLocaleUpperCase("ru-RU") + first.control.slice(1) : "";
-  return { entry, model, family, stock, first, flow, controls, image: offer?.image, href: offer?.href ?? modelPath(model), versions: skus.length };
+  return { model, family, stock, first, flow, controls, image: offer?.image, href: offer?.href ?? modelPath(model), versions: skus.length };
 
 }
 
@@ -56,12 +55,12 @@ export default function CompareClient() {
 
   return <>
     <div className="chips" style={{ marginTop: 28 }}>
-      {CATALOG_LINEUP.map((item) => <button key={item.slug} type="button" aria-pressed={selected.includes(item.slug)} aria-disabled={selected.length === 3 && !selected.includes(item.slug)} className={selected.includes(item.slug) ? "btn btn-solid" : "btn"} onClick={() => toggle(item.slug)}>{item.label}</button>)}
+      {CATALOG_LINEUP.map((item) => <button key={item.slug} type="button" aria-pressed={selected.includes(item.slug)} aria-disabled={selected.length === 3 && !selected.includes(item.slug)} className={selected.includes(item.slug) ? "btn btn-solid" : "btn"} onClick={() => toggle(item.slug)}>{item.slug === "d8" ? "D8" : item.label}</button>)}
     </div>
     <p className="tiny" style={{ marginTop: 12 }}>{selected.length === 3 ? "Выбрано три линейки — снимите одну, чтобы добавить другую" : "Можно добавить ещё одну линейку"}</p>
     <div className="table-scroll compare-desktop" style={{ marginTop: 30 }}><table className="data" style={{ minWidth: 860 }}>
       <thead><tr><th style={{ width: 190 }} />{cols.map((c) => <th key={c.model.slug} style={{ verticalAlign: "top", minWidth: 250 }}>
-        {c.image && <Image src={c.image} alt={`Sanremo ${c.entry.label}`} width={520} height={340} style={{ width: "100%", height: 170, objectFit: "contain", background: "var(--gray)" }} />}
+        {c.image && <Image src={c.image} alt={`Sanremo ${c.model.name}`} width={520} height={340} style={{ width: "100%", height: 170, objectFit: "contain", background: "var(--gray)" }} />}
         <p className="eyebrow" style={{ margin: "16px 0 7px" }}>{c.family.tagline}</p><h2 style={{ fontSize: 28 }}>{c.model.name}</h2>
         <p style={{ margin: "10px 0 4px" }}><b>{c.first ? money(c.first.rrp) : "Цена по запросу"}</b></p><p className="tiny" style={{ margin: 0 }}>{c.stock > 0 ? `На складе в Москве: ${c.stock}` : "Под заказ · 6–8 недель"}</p>
         <a className="btn btn-solid" href={c.href} style={{ marginTop: 16 }}>Открыть исполнение</a>
@@ -71,17 +70,13 @@ export default function CompareClient() {
     <div className="compare-mobile" aria-label="Сравнение выбранных линеек">
       {cols.map((c) => <article className="compare-mobile-card" key={c.model.slug}>
         <div className="compare-mobile-head">
-          {c.image && <Image src={c.image} alt={`Sanremo ${c.entry.label}`} width={520} height={340} />}
+          {c.image && <Image src={c.image} alt={`Sanremo ${c.model.name}`} width={520} height={340} />}
           <div><p className="eyebrow">{c.family.tagline}</p><h2>{c.model.name}</h2><p className="compare-mobile-price">{c.first ? money(c.first.rrp) : "Цена по запросу"}</p>
             <p className="small">{c.stock > 0 ? "На складе в Москве" : "Под заказ · 6–8 недель"}</p></div>
         </div>
         <dl>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value(c)}</dd></div>)}</dl>
         <a className="btn btn-solid" href={c.href}>Открыть исполнение</a>
       </article>)}
-    </div>
-    <div className="grid g2" style={{ marginTop: 40 }}>
-      <div className="card"><div className="card-body"><p className="eyebrow">Как читать таблицу</p><p className="small" style={{ margin: 0 }}>Поток определяет группы и архитектуру бойлеров, а контроль температуры и профилирование — возможности кофейной программы.</p></div></div>
-      <div className="card"><div className="card-body"><h3>Подбор под ваш формат</h3><p className="small">Ответьте на шесть вопросов — подбор предложит подходящие исполнения с ценами и наличием.</p><a className="btn btn-solid" href="/choose/">Перейти к подбору</a></div></div>
     </div>
   </>;
 }

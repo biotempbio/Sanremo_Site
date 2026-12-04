@@ -4,6 +4,7 @@ import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import { parts, dealerCities, models } from "@/lib/catalog";
 import { LeadForm } from "../components/LeadForm";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/service/", {
   title: "Сервис Sanremo в России — монтаж, обслуживание, гарантия",
@@ -28,7 +29,7 @@ export default function ServicePage() {
             </div>
             <div className="module-copy">
               <p className="eyebrow">Инфраструктура владения</p>
-              <h1>Оборудование должно работать</h1>
+              <h1>Сервис кофемашин Sanremo в России</h1>
               <span className="plaque plaque-lg">Склад, совместимость, города, сроки</span>
               <p className="lead">
                 В каталоге ЗИП — {parts.length} артикулов,
@@ -43,6 +44,7 @@ export default function ServicePage() {
           </div>
         </section>
 
+        
         <section className="section wrap service-parts-entry"><div><p className="eyebrow">Каталог запчастей</p><h2>Найти запчасть</h2><p>Введите артикул или модель, чтобы увидеть совместимые детали и наличие.</p></div><form action="/parts/" method="get" role="search"><label htmlFor="service-parts-search">Артикул или модель</label><div><input id="service-parts-search" name="q" type="search" placeholder="Например, D8 или 10652058B" /><button className="btn btn-solid" type="submit">Найти</button></div><a href="/parts/">Весь каталог запчастей →</a></form></section>
 
         <section className="section wrap">
@@ -176,6 +178,7 @@ export default function ServicePage() {
             </LeadForm>
           </div>
         </section>
+      <SeoUpgradeBlock path="/service/" />
       </main>
       <Footer />
     </>

@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
 import { EditorialGuide, GuideProductCard } from "../GuideEditorial";
 
@@ -23,6 +24,7 @@ export default function GrinderGuide() {
     quick={[{ lead: "Жернова", text: "сопоставьте размер и скорость помола с нагрузкой." }, { lead: "Доза", text: "по времени или по весу — разный способ контроля порции." }, { lead: "Сорта", text: "один постоянный бленд или несколько вариантов зерна на баре." }, { lead: "Уровень", text: "от привычных однобункерных моделей до станции Sanremo X-One." }]}
     sections={sections} aside={{ slug: "x-one", heading: "Три сорта в одной станции", text: "X-One объединяет два основных бункера и фронтальный для третьего зерна. Цена и наличие берутся из каталога." }} faq={faq}
     related={[{ href: "/guide/kupit-lizing-ili-arenda-kofemashiny/", label: "Купить, лизинг или аренда" }, { href: "/guide/oborudovanie-dlya-kofejni/", label: "Оборудование для кофейни" }, { href: "/products/", label: "Каталог кофемашин" }, { href: "/leasing/", label: "Лизинг" }, { href: "/dealers/?filter=showroom", label: "Шоурумы" }]}>
+    <SeoUpgradeBlock path="/guide/kofemolka-dlya-kofejni/" includeFaq={false} />
     <section id="types"><h2>Какие бывают кофемолки для кофейни</h2><ul>
       <li><strong>Помол под порцию.</strong> Зерно мелется непосредственно перед приготовлением эспрессо.</li>
       <li><strong>Дозирование по времени.</strong> Бариста задаёт длительность помола и проверяет полученную массу при смене зерна и настройки.</li>

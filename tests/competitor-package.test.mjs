@@ -27,7 +27,7 @@ test("new brand comparisons have independent metadata, verifiable versions and c
     assert.equal(article.datePublished, "2026-11-24");
     assert.equal(article.dateModified, "2026-11-24");
     assert.ok(sitemap.includes(`https://sanremomachines.ru${path}`), path);
-    for (const route of ["compare", "guide", "solutions/kofejnya", "guide/kofemashina-dlya-kofejni"]) {
+    for (const route of ["guide"]) {
       assert.ok(readFileSync(`out/${route}/index.html`, "utf8").includes(`href="${path}"`), `${route} must link to ${path}`);
     }
     assert.ok(page.includes('href="/leasing/"') && page.includes('href="/dealers/"'), path);
@@ -36,4 +36,12 @@ test("new brand comparisons have independent metadata, verifiable versions and c
   }
   assert.equal(titles.size, 3);
   assert.equal(descriptions.size, 3);
+});
+
+// The approved 3 December package keeps existing comparison URLs while the main hub compares Sanremo models only.
+test("main comparison hub focuses on Sanremo while archived comparisons retain navigation", () => {
+ const html=readFileSync("out/compare/index.html","utf8");
+ const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<[^>]+>/g," ");
+ assert.doesNotMatch(visible,/Carimali|La Cimbali|Fiamma|Nuova Simonelli|La Marzocco|Victoria Arduino/i);
+ for(const path of ["/products/d8/","/products/f18/","/products/you/"])assert.ok(html.includes('href="'+path+'"'));
 });

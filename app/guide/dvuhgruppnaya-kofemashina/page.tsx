@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
@@ -34,6 +35,7 @@ export default function TwoGroupGuide() {
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · рабочие места</p>
       <h1>Двухгруппная кофемашина: кому подходит и как выбрать</h1>
+      <SeoUpgradeBlock path="/guide/dvuhgruppnaya-kofemashina/" includeFaq={false} />
       <p className="lead">Две группы позволяют готовить напитки параллельно. Сравните нагрузку в пиковый час, место для двух бариста, бойлерную систему и требования к подключению.</p>
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать кофемашину для кофейни →</a></p>
       <h2>Что означает «две группы»</h2>

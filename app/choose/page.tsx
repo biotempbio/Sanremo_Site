@@ -4,6 +4,7 @@ import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import ChooserClient, { ChooserModel } from "./ChooserClient";
 import { architectureForModel, models, familyBySlug, skusOfModel, stockUnitsOfModel, VOLUME_BANDS } from "@/lib/catalog";
+import { SeoUpgradeBlock } from "../components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/choose/", {
   title: "Подбор кофемашины по формату бизнеса и потоку",
@@ -56,10 +57,12 @@ export default function ChoosePage() {
             </div>
           </div>
         </section>
+        
         <section className="wrap section-tight">
           <ChooserClient models={rows} />
         </section>
         <section className="wrap section-tight"><div className="callout"><h2 style={{ fontSize: 28 }}>Разобраться перед подбором</h2><p>Что меняют группы, архитектура бойлеров и электропитание? Ответы собраны в гиде.</p><a href="/guide/kofemashina-dlya-kofejni/">Гид для кофейни →</a> · <a href="/guide/linejki-sanremo/">Сравнить линейки →</a></div></section>
+      <SeoUpgradeBlock path="/choose/" />
       </main>
       <Footer />
     </>

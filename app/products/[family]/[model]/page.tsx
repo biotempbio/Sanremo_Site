@@ -1,6 +1,11 @@
+import SeoPackageD8Model from "@/app/components/SeoPackageD8Model";
+import SeoPackageD8ProModel from "@/app/components/SeoPackageD8ProModel";
+import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
+import { seoPackageApprovedCopy } from "@/app/components/SeoPackageApprovedCopy";
 import { modelSearchDescription, modelSearchImage, skuSearchDescription, skuProductPath, skuAvailability } from "@/lib/product-search";
 import { showDescription } from "@/lib/product-card-copy";
 import { pageMetadata } from "@/lib/page-metadata";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
 import { pluralize } from "@/lib/format";
 import { notFound } from "next/navigation";
@@ -45,10 +50,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!m) return {};
   const groups = m.groupsAvailable.length ? `, ${groupsLabel(m.groupsAvailable)}` : "";
   const title = `Sanremo ${m.name}${groups} — цена, характеристики, наличие`;
+  const d8Description = m.slug === "d8"
+    ? "Профессиональная рожковая кофемашина с общей настройкой температуры групп и цифровым таймером пролива."
+    : m.slug === "d8-pro"
+      ? "Профессиональная рожковая кофемашина с отдельной настройкой температуры каждой группы и цветными LCD-дисплеями."
+      : undefined;
   const withDistributor = `${title} — купить у официального дистрибьютора`;
   return pageMetadata(`/products/${m.family}/${m.slug}/`, {
     title: withDistributor.length <= 70 ? withDistributor : title,
-    description: `Sanremo ${m.name}${groups}. ${modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
+    description: `Sanremo ${m.name}${groups}. ${d8Description ?? modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
   }, modelSearchImage(m) ?? undefined);
 }
 
@@ -64,7 +74,8 @@ export default async function ModelPage({ params }: Props) {
   const modelParts = [...new Map(sk.flatMap((s) => partsForSku(s.code)).map((p) => [p.code, p])).values()];
   const cities = dealerCities().slice(0, 8);
   const currentLineSlug = m.family === "d8" ? "d8" : m.family === "zoe" ? "zoe-competition" : m.slug;
-  const questions = modelQuestions(m);
+  const d8Copy = family === "d8" ? seoPackageApprovedCopy[`/products/d8/${m.slug}/`] : undefined;
+  const questions = [...modelQuestions(m), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])];
   const modelDocuments = documentsForModel(m.slug);
 
   // Flight reuses references; repeated specification blocks need only one payload.
@@ -129,9 +140,12 @@ export default async function ModelPage({ params }: Props) {
       />
       <main>
         <section className="wrap unified-product-shell">
-          <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={modelSearchDescription(m)} architecture={architectureForModel(m)} />
+          <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
+        {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
+        {m.slug === "d8" && <SeoPackageD8Model />}
+        {m.slug === "d8-pro" && <SeoPackageD8ProModel />}
         {/* 7.2.6 — сравнение версий в семействе */}
         {siblings.length > 0 && (
           <section className="section bg-cream">
@@ -171,6 +185,7 @@ export default async function ModelPage({ params }: Props) {
                   </tbody>
                 </table>
               </div>
+              {d8Copy && <p><a href="/solutions/kofejnya/">Подобрать кофемашину для кофейни</a></p>}
             </div>
           </section>
         )}

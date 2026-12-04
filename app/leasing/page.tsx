@@ -9,6 +9,7 @@ import { ArenzaCalculator } from "./ArenzaCalculator";
 import { LeasingRequest } from "./LeasingRequest";
 import { leasingModelOptions } from "@/lib/leasing-options";
 import { GuideModelPrice } from "../guide/GuideEditorial";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/leasing/", {
   title: "Кофемашина в лизинг для кофейни | Sanremo",
@@ -37,6 +38,7 @@ export default function LeasingPage() {
   return <><Header active="/solutions/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/solutions/", label: "Решения" }, { label: "Лизинг" }]} />
     <main className="leasing-page">
       <section className="wrap leasing-hero"><div className="leasing-hero-copy"><p className="eyebrow">Для кофейни и ресторана</p><h1>Кофемашина Sanremo в лизинг</h1><p className="lead">Выберите машину, а условия покупки рассчитаем под вашу компанию. Партнёр по лизингу — Аренза.</p><div className="leasing-hero-actions"><a className="btn btn-solid" href="#leasing-request">Оставить заявку</a></div></div><div className="leasing-hero-photo"><img src={officialImageForModel("f18-sb") ?? ""} alt="Профессиональная кофемашина Sanremo F18 Single Boiler" /></div></section>
+      
       <section className="wrap section-tight leasing-section leasing-editorial" aria-labelledby="leasing-project-heading">
         <div className="leasing-section-head"><p className="eyebrow">Покупка оборудования</p><h2 id="leasing-project-heading">Машина для вашего проекта</h2></div>
         <div className="leasing-editorial-body">
@@ -67,5 +69,6 @@ export default function LeasingPage() {
       <section className="wrap section-tight leasing-section" id="leasing-request"><div className="leasing-section-head"><p className="eyebrow">Заявка на лизинг</p><h2>Получить условия для вашей компании</h2><p>Укажите машину и контакты. Менеджер свяжется с вами и подготовит заявку для Арензы.</p></div><LeasingRequest options={leasingModelOptions()} /></section>
       <section className="wrap section-tight leasing-section"><div className="leasing-section-head"><p className="eyebrow">Перед заявкой</p><h2>Частые вопросы</h2></div><FaqBlock questions={questions} title="" schema={false} /></section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(questions)) }} />
-    </main><Footer /></>;
+    <SeoUpgradeBlock path="/leasing/" includeFaq={false} />
+      </main><Footer /></>;
 }

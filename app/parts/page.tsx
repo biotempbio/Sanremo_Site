@@ -6,6 +6,7 @@ import PartsClient, { PartRow } from "./PartsClient";
 import { parts, partNodes, catalogModels, CATALOG_LINEUP, skuByCode } from "@/lib/catalog";
 import { capriParts } from "@/lib/capri-parts";
 import { plainArticle } from "@/lib/format";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/parts/", {
   title: "Запчасти Sanremo — каталог ЗИП с совместимостью и наличием",
@@ -54,6 +55,7 @@ export default function PartsPage() {
           </div>
         </section>
 
+        
         <section className="wrap section-tight">
           <p className="small">Ищете запчасти для архивной Capri? <a href="/products/capri/">Откройте страницу Capri</a> или укажите модель и серийный номер в запросе.</p>
           <PartsClient
@@ -97,6 +99,7 @@ export default function PartsPage() {
             </div>
           </div>
         </section>
+      <SeoUpgradeBlock path="/parts/" />
       </main>
       <Footer />
     </>

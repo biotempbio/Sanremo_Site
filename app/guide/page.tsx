@@ -44,6 +44,7 @@ export default function GuidePage() {
         <div className="guide-index-meta"><span>{a.number} / ГИД</span><span>{a.time} чтения</span></div>
         <h2>{a.name}</h2><p>{a.summary}</p><CardAction>Читать</CardAction>
       </a>)}</div></section>
+      <nav className="guide-index-next" aria-label="Новые материалы по выбору"><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Кофемашина для маленькой кофейни</a><a href="/guide/novaya-ili-bu-kofemashina/">Новая или б/у кофемашина</a><a href="/solutions/ofis/">Кофемашина для офиса</a></nav>
       <div className="guide-index-next"><p>Уже знаете поток и меню?</p><a className="btn btn-solid" href="/choose/">Перейти к подбору</a></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList("Гайды по выбору Sanremo", articles)) }} />
     </main><Footer /></>;

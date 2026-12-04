@@ -7,6 +7,7 @@ import { models, dealerCities } from "@/lib/catalog";
 import { LeadForm } from "../components/LeadForm";
 import ContactPrefillFields, { ContactTaskField } from "./ContactPrefillFields";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/contacts/", {
   title: "Контакты BIO — официального дистрибьютора Sanremo в России",
@@ -51,6 +52,7 @@ export default function ContactsPage() {
           </div>
         </section>
 
+        
         <section className="wrap section-tight">
           <div className="grid g2 contacts-layout" style={{ alignItems: "start" }}>
             <div className="contacts-main">
@@ -140,6 +142,7 @@ export default function ContactsPage() {
             </div>
           </div>
         </section>
+      <SeoUpgradeBlock path="/contacts/" />
       </main>
       <Footer />
     </>

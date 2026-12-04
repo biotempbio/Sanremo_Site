@@ -1,3 +1,6 @@
+import SeoPackageD8Family from "@/app/components/SeoPackageD8Family";
+import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
+import { seoPackageApprovedCopy } from "@/app/components/SeoPackageApprovedCopy";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,6 +18,7 @@ import { CaseCard } from "../../cases/CaseCard";
 import { stockSummary } from "@/lib/format";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { skuProductPath } from "@/lib/product-search";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import {
   families,
   familyBySlug,
@@ -53,7 +57,8 @@ export default async function FamilyPage({ params }: Props) {
   const allSkus = fmodels.flatMap((m) => skusOfModel(m.slug));
   const colors = [...new Map(allSkus.filter((s) => s.color).map((s) => [s.color!, s.colorHex!])).entries()];
   const familyCases = casesForFamily(family);
-  const familyFaq = familyQuestions(f, fmodels, allSkus);
+  const d8Copy = family === "d8" ? seoPackageApprovedCopy["/products/d8/"] : undefined;
+  const familyFaq = [...familyQuestions(f, fmodels, allSkus), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])];
   const searchCopy = familySearchCopy(f);
   const offerCatalog = machineOfferCatalog(`Кофемашины Sanremo ${f.name}: исполнения`, allSkus, f);
 
@@ -79,7 +84,7 @@ export default async function FamilyPage({ params }: Props) {
               <p className="eyebrow">Линейка · {f.architecture}</p>
               <h1>Кофемашины Sanremo {f.name}{family === "d8" ? " и D8 PRO" : ""}</h1>
               <span className="plaque plaque-lg">{f.tagline}</span>
-              <p className="lead">{searchCopy.intro}</p>
+              <p className="lead">{d8Copy?.intro ?? searchCopy.intro}</p>
               <div className="chips" style={{ margin: "6px 0 20px" }}>
                 {f.scenarios.map((s) => <span className="tag tag-solid" key={s}>{s}</span>)}
               </div>
@@ -98,12 +103,13 @@ export default async function FamilyPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="wrap section-tight guide-decision">
+
+        {d8Copy ? <SeoPackageD8Family /> : <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
             <p>{f.scenarios.join(", ")}. Проверьте число групп, архитектуру и условия вашей площадки по выбранной версии.</p></div>
           <div><p className="eyebrow">Выбор исполнения</p><h2>Как выбрать {f.name}</h2>
             <p>{searchCopy.selection}</p><a href="/guide/linejki-sanremo/">Сравнить линейки →</a></div>
-        </section>
+        </section>}
 
         {/* Модели внутри семейства */}
         <section className="section wrap" id="family-models">
@@ -118,7 +124,7 @@ export default async function FamilyPage({ params }: Props) {
             </p>
           </div>
           <div className="grid g3">
-            {fmodels.map((m, index) => {
+            {fmodels.map((m) => {
               const sk = skusOfModel(m.slug);
               const stockUnits = stockUnitsOfModel(m.slug);
               const offer = editorialOffer(m.slug, m.groupsAvailable.includes(2) ? 2 : m.groupsAvailable[0]);
@@ -127,7 +133,7 @@ export default async function FamilyPage({ params }: Props) {
               return (
                 <article className="card catalog-card" key={m.slug}>
                   <a className="card-visual catalog-card-visual" href={href} aria-label={`Открыть ${m.name}`}>
-                    <SkuImage src={offer ? offer.image : modelSearchImage(m)} alt={`Sanremo ${m.name}${offer ? ` · ${offer.sku.groups} гр.` : ""}`} groups={hero?.groups} color={hero?.colorHex} fit="contain" eager={index === 0} />
+                    <SkuImage src={offer ? offer.image : modelSearchImage(m)} alt={`Sanremo ${m.name}${offer ? ` · ${offer.sku.groups} гр.` : ""}`} groups={hero?.groups} color={hero?.colorHex} fit="contain" eager={false} />
                   </a>
                   <div className="card-body">
                     <h3><a href={href}>{m.name}</a></h3>
@@ -230,6 +236,8 @@ export default async function FamilyPage({ params }: Props) {
           <div className="home-cases-grid">{familyCases.slice(0, 3).map((entry) => <CaseCard key={entry.slug} entry={entry} compact />)}</div>
           <p className="home-cases-more"><a href={`/cases/?model=${family}`}>Все проекты с {f.name} →</a></p>
         </section>}
+
+        {family !== "d8" && ["zoe", "f18", "cafe-racer", "you"].includes(family) && <SeoUpgradeBlock path={`/products/${family}/`} includeFaq={false} />}
 
         <section className="wrap section-tight"><FaqBlock questions={familyFaq} title={`Частые вопросы о ${f.name}`} />
           <p><a href="/guide/">Как выбрать кофемашину →</a> · <a href="/faq/">Все вопросы о покупке и сервисе →</a></p>

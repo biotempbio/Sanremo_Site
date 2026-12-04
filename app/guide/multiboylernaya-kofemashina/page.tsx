@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
@@ -31,6 +32,7 @@ export default function MultiboilerGuide() {
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: "Мультибойлер" }]} />
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · бойлерная система</p><h1>Мультибойлерная кофемашина: что это и когда нужна</h1>
+      <SeoUpgradeBlock path="/guide/multiboylernaya-kofemashina/" includeFaq={false} />
       <p className="lead">У каждой группы свой температурный контур, а пар готовится отдельно. Это даёт возможность держать разные настройки эспрессо на одной стойке.</p>
       <h2>Как устроены бойлеры профессиональной машины</h2>
       <p>В теплообменной системе вода для эспрессо идёт через отдельный контур внутри нагретой системы, а пар формируется в бойлере. Такой принцип используется в Zoe. В однобойлерной F18 SB приготовление и пар объединены одной платформой. Мультибойлерная схема выделяет температурный контур для каждой группы и отдельный паровой бойлер. Между ними есть гибридные решения: D8 использует PID, а D8 PRO позволяет отдельно задавать температуру групп.</p>

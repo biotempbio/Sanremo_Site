@@ -7,6 +7,7 @@ import CatalogClient, { CatalogRow } from "./CatalogClient";
 import { pluralize } from "@/lib/format";
 import { xOneVariants, xOneHasPrice, xOnePriceFrom, xOneStockLabel } from "@/lib/x-one";
 import { itemList, jsonLd } from "@/lib/seo";
+import { SeoUpgradeBlock } from "../components/SeoUpgrade";
 import {
   catalogModels,
   CATALOG_LINEUP,
@@ -105,6 +106,7 @@ export default function ProductsPage() {
             <p style={{ margin: 0 }}><a href="/products/napoli/">Napoli</a>, <a href="/products/cube/">Cube</a>, <a href="/products/verona/">Verona</a>, <a href="/products/verona-rs/">Verona RS</a>, <a href="/products/torino/">Torino</a>, <a href="/products/capri/">Capri</a>. На архивных страницах — сервис, поиск запчастей и подбор актуальной замены.</p>
           </div>
         </section>
+        <SeoUpgradeBlock path="/products/" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listSchema) }} />
       </main>
       <Footer />

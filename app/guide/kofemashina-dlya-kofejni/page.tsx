@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
@@ -13,7 +14,7 @@ export const metadata: Metadata = pageMetadata("/guide/kofemashina-dlya-kofejni/
 export default function CafeGuide() {
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: "Для кофейни" }]} />
     <main className="wrap section guide-page guide-long"><article className="prose">
-      <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1>
+      <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1><SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />
       <p className="lead">Опишите пиковую смену, меню, число бариста и технические условия бара. Затем выберите версии Sanremo под ваш формат.</p>
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать модель для кофейни и кафе →</a></p>
 
@@ -51,10 +52,9 @@ export default function CafeGuide() {
       <p>В бюджет проекта включите кофемолку, водоподготовку, подключение, обучение, расходные материалы и обслуживание. Стоимость этих работ зависит от площадки и условий дилера. При ограниченном бюджете сравните версии с необходимыми функциями: внутри одной линейки цены отличаются.</p>
       <p>Наличие выбранного цвета и высоты группы указано у версии. Её можно добавить в корзину и оформить заказ по опубликованной цене с последующим счётом от менеджера либо назвать артикул дилеру. <a href="/order-terms/">Условия заказа</a> и <a href="/delivery/">доставка</a>.</p>
 
-      <h3>Как выбрать между Sanremo и другой маркой?</h3>
-      <p>Если в вашем коротком списке уже есть конкретная машина, сопоставьте одинаковое число групп, управление дозой, питание и комплектацию. Для первой двухгруппной стойки откройте <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравнение Zoe/D8 с Nuova Simonelli Appia Life</a>. Для мультибойлерного проекта — <a href="/compare/sanremo-vs-victoria-arduino-eagle-one/">F18 MB и Café Racer рядом с Victoria Arduino Eagle One</a> или <a href="/compare/sanremo-vs-la-marzocco-linea/">F18 MB/D8 PRO рядом с La Marzocco Linea</a>.</p>
-      <p>Для базовой двухгруппной стойки сравните также <a href="/compare/sanremo-vs-carimali/">Carimali Cento и Bubble с Zoe и D8</a>, <a href="/compare/sanremo-vs-la-cimbali/">La Cimbali M26 в исполнениях BE, SE и Compact</a> и <a href="/compare/sanremo-vs-fiamma/">Fiamma Caravel и Compass</a>. В таблицах Sanremo выбраны конкретные двухгруппные исполнения с приоритетом наличия.</p>
-      <p>Уточните одинаковый состав цены: сама машина, доставка, водоподготовка, запуск и обслуживание. В сравнении должны участвовать реальные исполнения. Название марки без версии не показывает, какую машину вы получите.</p>
+      <h3>Как сравнить модели Sanremo по рабочей задаче?</h3>
+      <p>Для ограниченной стойки сравните <a href="/products/zoe/">Zoe</a> и исполнения <a href="/products/d8/">D8</a>. Если команда использует несколько рецептов, сопоставьте управление температурой D8 и D8 PRO, затем рассмотрите <a href="/products/f18/">F18 SB и F18 MB</a> как разные бойлерные архитектуры. Для одногруппной работы с профилями откройте <a href="/products/you/">YOU</a>.</p>
+      <p>Сравнивайте одинаковый состав предложения: машину, кофемолку, водоподготовку, подключение и запуск. <a href="/compare/">Таблица линеек Sanremo</a> поможет выбрать версии для предметного сравнения.</p>
 
       <h2>7. Как устроены сервис и запчасти?</h2>
       <p>На сайте можно открыть раздел <a href="/service/">сервиса</a>, поискать <a href="/parts/">запчасти</a> по артикулу или модели и найти <a href="/dealers/">дилера</a> в своём регионе. По модели и серийному номеру сервисный партнёр определит совместимую деталь и порядок обращения.</p>

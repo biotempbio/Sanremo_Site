@@ -5,6 +5,7 @@ import { Crumbs } from "../../components/Bits";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { X_ONE_META_DESCRIPTION, X_ONE_SEARCH_DESCRIPTION, xOneEntries, xOneVariants, xOneEntryColor, xOneProductPath, xOneProductImage } from "@/lib/x-one";
 import XOnePicker from "./XOnePicker";
+import { SeoUpgradeBlock } from "../../components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/products/x-one/", {
   title: "Кофемолка Sanremo X-One (X1) — купить у официального дистрибьютора",
@@ -28,5 +29,5 @@ export default function XOnePage() {
       },
     })),
   };
-  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
+  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} /><SeoUpgradeBlock path="/products/x-one/" /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
 }

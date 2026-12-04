@@ -4,6 +4,7 @@ import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
 import { money } from "@/lib/catalog";
+import { SeoUpgradeBlock } from "../../components/SeoUpgrade";
 import { xOneEntries, xOneVariants, xOnePriceFrom, xOneHasPrice, xOneStockLabel } from "@/lib/x-one";
 
 export const metadata: Metadata = pageMetadata("/products/grinders/", {
@@ -39,6 +40,7 @@ export default function GrindersPage() {
           <p className="lead">Три бункера для трёх сортов зерна: два основных по 1,2 кг и фронтальный для разовой порции. X-One взвешивает зерно до помола и сохраняет рецепты.</p>
         </div>
       </section>
+
 
       <section className="bg-gray">
         <div className="wrap section">
@@ -78,6 +80,7 @@ export default function GrindersPage() {
           {entries.map((item) => { const variant = xOneVariants.find((entry) => entry.codes.includes(item.code)); return <tr key={item.code}><td className="sku">{item.code}</td><td>{item.name.replace(/^Кофемолка\s+/i, "")}</td><td className="num">{item.rrp > 0 ? money(item.rrp) : "Цена по запросу"}</td><td>{variant ? xOneStockLabel(variant) : "Под заказ"}</td></tr>; })}
         </tbody></table></div>
       </section>
+      <SeoUpgradeBlock path="/products/grinders/" />
     </main>
 
       <Footer />
