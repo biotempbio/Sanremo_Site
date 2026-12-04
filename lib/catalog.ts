@@ -292,6 +292,7 @@ export const skuHeroMedia = (sku: Pick<Sku, "code" | "model" | "imageLocal" | "i
   return { image: null, exact: false, width: 1536, height: 864, caption: "Фото этого исполнения скоро добавим", source: "unavailable" as const };
 };
 export const officialImageForFamily = (slug: string) => {
+  if (slug === "d8") return optimizedImage("/photo/model-d8-lineup.webp");
   const preferred: Record<string, string> = {
     zoe: "zoe-competition", f18: "f18-mb", "cafe-racer": "cafe-racer",
     opera: "opera", you: "you", d8: "d8",

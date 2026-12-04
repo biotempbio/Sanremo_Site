@@ -77,8 +77,8 @@ export default async function FamilyPage({ params }: Props) {
         {/* Первый экран семейства */}
         <section>
           <div className="module a">
-            <div className="module-photo" style={{ minHeight: 420 }}>
-              <ResponsiveImage src={officialImageForFamily(f.slug) ?? ""} alt={`Sanremo ${f.name}`} width={1536} height={864} priority sizes="(max-width: 900px) 100vw, 50vw" />
+            <div className="module-photo" style={{ minHeight: family === "d8" ? 280 : 420, height: family === "d8" ? "clamp(280px, 30vw, 420px)" : undefined }}>
+              <ResponsiveImage src={officialImageForFamily(f.slug) ?? ""} alt={family === "d8" ? "Семейство Sanremo D8 и D8 PRO" : `Sanremo ${f.name}`} width={family === "d8" ? 1500 : 1536} height={family === "d8" ? 559 : 864} priority sizes={family === "d8" ? "(max-width: 900px) 800px, 1200px" : "(max-width: 900px) 100vw, 50vw"} />
             </div>
             <div className="module-copy">
               <p className="eyebrow">Линейка · {f.architecture}</p>
