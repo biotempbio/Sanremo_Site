@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "domain": "sanremomachines.ru",
+  "baseCommit": "c9db6da44dc59b155dc93fcc4115be19daca40a0",
+  "httpRedirectsBefore": 10,
+  "httpRedirectLimit": 10,
+  "mode": "instant_meta_refresh_http_200",
+  "serverRulesChanged": false,
+  "moves": [
+    {
+      "from": "/products/zoe-competition/",
+      "to": "/products/zoe/zoe-competition/",
+      "title": "Sanremo Zoe Competition",
+      "evidence": "Текущая карточка модели и схема маршрутов products/[family]/[model]."
+    },
+    {
+      "from": "/about/world/raspakovka-d8-v-mire/",
+      "to": "/about/world/",
+      "title": "Sanremo в мире",
+      "evidence": "docs/SANREMO-HANDOFF.md:533: пост174 удалён; целевой раздел /about/world/; пост159 является другой публикацией."
+    }
+  ],
+  "keep404": [
+    {
+      "path": "/upload/iblock/a9b/xjyand0ekckhy63edydq75ncg2ic6f6i.pdf",
+      "reason": "Точное содержимое старого файла и соответствующий действующий документ не установлены."
+    },
+    {
+      "path": "/personal/",
+      "reason": "Старый служебный личный кабинет без действующего аналога."
+    },
+    {
+      "path": "/css/fonts-tildasans",
+      "reason": "Ошибочный адрес старого шрифта Tilda."
+    },
+    {
+      "path": "/static3.tildacdn.com/",
+      "reason": "Ошибочный адрес внешнего CDN внутри домена."
+    }
+  ],
+  "docs": [
+    "https://timeweb.cloud/docs/apps/reverse-proxy",
+    "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+    "https://www.indexnow.org/documentation"
+  ]
+}
