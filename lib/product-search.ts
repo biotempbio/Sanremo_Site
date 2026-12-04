@@ -1,3 +1,4 @@
+import {executionModelName,isD8One,D8_ONE_INTRO} from "./product-execution.mjs";
 import {
   architectureForModel, familyBySlug, modelBySlug, money,
   officialImageForFamily, officialImageForModel, skuHeroMedia, skusOfModel,
@@ -79,7 +80,7 @@ export function skuAvailability(sku: Pick<Sku, "availability" | "free">) {
 export function skuSearchDescription(sku: Sku) {
   const model = modelBySlug(sku.model);
   const facts = [sku.groups ? `Групп: ${sku.groups}` : null, sku.color, sku.edition && sku.edition !== "Base" ? sku.edition : null, isStainlessZoe(sku) ? `бойлер ${sku.boilerTotal} л из нержавеющей стали AISI 316L` : null].filter(Boolean).join("; ");
-  return `Sanremo ${sku.modelName}. ${facts ? `${facts}. ` : ""}${model ? modelSearchDescription(model) : "Профессиональная рожковая кофемашина."}`;
+  return `Sanremo ${executionModelName(sku.model,sku.modelName,sku.groups)}. ${facts ? `${facts}. ` : ""}${isD8One(sku.model,sku.groups) ? D8_ONE_INTRO : model ? modelSearchDescription(model) : "Профессиональная рожковая кофемашина."}`;
 }
 
 /** A family is a catalog of distinct products, not one Product with an aggregated price. */

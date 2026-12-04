@@ -1,5 +1,6 @@
 "use client";
 
+import {executionModelName,isD8One,D8_ONE_INTRO} from "@/lib/product-execution.mjs";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { BomberContextLinks } from "@/app/components/BaristaAccessories";
 import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
@@ -88,7 +89,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   const description = current.descriptionBlocks;
   const distinctDescription = description.filter((block) => block.type !== "paragraph" || block.text.trim() !== territory.trim());
   const descriptionLength = distinctDescription.map((block) => block.type === "list" ? block.items.join(" ") : block.text).join(" ").length;
-  const title = `${modelName} · ${current.groups ?? "?"} ${pluralize(current.groups ?? 0, "группа", "группы", "групп")} · ${label(current)}`;
+  const title = `${executionModelName(modelSlug,modelName,current.groups)} · ${current.groups ?? "?"} ${pluralize(current.groups ?? 0, "группа", "группы", "групп")} · ${label(current)}`;
   const leasingHref = `/leasing/?model=${encodeURIComponent(title)}&sku=${encodeURIComponent(current.vendorCode ?? current.code)}#leasing-request`;
   const leasingItems = [{ id: current.vendorCode ?? current.code, name: `Sanremo ${title}`, quantity: 1, price: current.rrp > 0 ? current.rrp : undefined }];
   const price = current.rrp > 0 ? formatPrice(current.rrp) : "Цена по запросу";
@@ -101,7 +102,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   return <div className="unified-product">
     <section className="unified-product-hero" ref={heroRef} id="product-overview">
       <div className="unified-product-gallery"><SkuImage src={current.image} alt={current.imageExact ? `Sanremo ${modelName}, ${current.groups ?? ""} группы, ${current.color ?? ""}` : `Sanremo ${modelName} — фото модели`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} eager priority label={current.imageCaption ?? (current.imageExact ? title : "Фото этого исполнения скоро добавим")} /></div>
-      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1><p className="unified-product-lead"><strong>{territory}</strong></p>
+      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1><p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>
         <div className="unified-product-facts"><span>{groupsAvailable.join("/")} {pluralize(groupsAvailable.at(-1) ?? 0, "группа", "группы", "групп")}</span><span>{architecture}</span><span>{skus.length} {pluralize(skus.length, "исполнение", "исполнения", "исполнений")}</span></div>
         {groupsAvailable.length > 1 && <div className="unified-product-choice"><h2>Количество групп</h2><div>{groupsAvailable.map((value) => <button type="button" key={value} aria-pressed={group === value} onClick={() => { const next = preferred(skus.filter((item) => item.groups === value), modelSlug); setGroup(value); if (next) change(next); }}>{value} {pluralize(value, "группа", "группы", "групп")}</button>)}</div></div>}
         <div className="unified-product-choice"><h2>Исполнение и цвет</h2><div>{labels.map((item) => <button type="button" key={item.code} aria-pressed={item.code === current.code} onClick={() => change(item)}>{item.colorHex && <i className="swatch" style={{ background: item.colorHex }} aria-hidden="true" />}{label(item)}</button>)}</div></div>

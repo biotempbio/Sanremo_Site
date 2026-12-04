@@ -37,5 +37,18 @@
     "height": 556,
     "reviewedAt": "2026-11-23",
     "review": "Группность, цвет и исполнение сверены визуально; изображение не увеличивалось."
+  },
+  "208483": {
+    "model": "d8",
+    "groups": 1,
+    "color": "Чёрная",
+    "edition": null,
+    "source": "https://www.sanremouk.com/wp-content/uploads/2026/07/D8-One-Black-Inox-scaled.png",
+    "page": "https://www.sanremouk.com/espresso-machines/d8-one/",
+    "image": "/photo/verified/208483.png",
+    "width": 2048,
+    "height": 1285,
+    "reviewedAt": "2026-12-04",
+    "review": "Проверен официальный визуал D8 ONE: одна группа, чёрные панели и нержавеющая фронтальная часть; прежнее двухгрупповое фото не используется как точное фото этого артикула."
   }
 }

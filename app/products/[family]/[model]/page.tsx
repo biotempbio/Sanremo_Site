@@ -1,3 +1,4 @@
+import {executionModelName} from "@/lib/product-execution.mjs";
 import SeoPackageD8Model from "@/app/components/SeoPackageD8Model";
 import SeoPackageD8ProModel from "@/app/components/SeoPackageD8ProModel";
 import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
@@ -111,7 +112,7 @@ export default async function ModelPage({ params }: Props) {
     productGroupID: m.slug,
     variesBy: ["https://schema.org/color", "https://schema.org/size"],
     hasVariant: sk.map((s) => ({
-      "@type": "Product", name: `Sanremo ${m.name} — ${s.title}`,
+      "@type": "Product", name: `Sanremo ${executionModelName(s.model,m.name,s.groups)} — ${s.title}`,
       description: skuSearchDescription(s),
       sku: s.vendorCode ?? s.code,
       brand: { "@type": "Brand", name: "Sanremo" },

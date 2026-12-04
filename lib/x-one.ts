@@ -15,7 +15,7 @@ export const xOneEntries = grinders.filter((item) =>
 );
 export type XOneEntry = (typeof xOneEntries)[number];
 export const xOneEntryColor = (entry: XOneEntry): XOneColor => /white/i.test(entry.name) ? "White" : "Nero";
-export const xOneProductPath = (entry: XOneEntry) => `/products/x-one/?color=${xOneEntryColor(entry).toLowerCase()}`;
+export const xOneProductPath = (entry: XOneEntry) => `/products/x-one/?color=${xOneEntryColor(entry).toLowerCase()}&sku=${encodeURIComponent(entry.code)}`;
 export const xOneProductImage = (entry: XOneEntry) => xOneEntryColor(entry) === "Nero" ? "/photo/official/x-one.webp" : null;
 
 export const xOneVariants: XOneVariant[] = colors.map((color) => {

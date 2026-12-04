@@ -5,7 +5,7 @@ import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
 import { AddToCart } from "@/app/components/CartControls";
 import { LeadForm } from "@/app/components/LeadForm";
 import { formatPrice } from "@/lib/format";
-import { X_ONE_SHORT_DESCRIPTION, X_ONE_SPEC_GROUPS, xOneStockLabel } from "@/lib/x-one";
+import { X_ONE_SHORT_DESCRIPTION, X_ONE_SPEC_GROUPS, xOneStockLabel, xOneEntryColor, xOneProductImage } from "@/lib/x-one";
 import type { XOneColor, XOneEntry, XOneVariant } from "@/lib/x-one";
 
 function Icon({ kind }: { kind: "beans" | "weight" | "burr" | "recipes" }) {
@@ -32,28 +32,33 @@ export default function XOnePicker({ variants, entries }: { variants: XOneVarian
   const heroRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("color")?.toLowerCase() === "white") setColor("White");
+    const params = new URLSearchParams(window.location.search);
+    const selected = entries.find(entry => entry.code === params.get("sku"));
+    setColor(selected ? xOneEntryColor(selected) : params.get("color")?.toLowerCase() === "white" ? "White" : "Nero");
     const hero = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
     const form = new IntersectionObserver(([entry]) => setFormVisible(entry.isIntersecting), { rootMargin: "0px 0px 100px 0px" });
     if (heroRef.current) hero.observe(heroRef.current);
     if (formRef.current) form.observe(formRef.current);
     return () => { hero.disconnect(); form.disconnect(); };
-  }, []);
+  }, [entries]);
   const current = variants.find((item) => item.color === color) ?? variants[0];
   const leasingSku = entries.find((item) => item.code === current.codes[0]);
   const leasingHref = `/leasing/?model=${encodeURIComponent(`X-One ${color}`)}&sku=${encodeURIComponent(current.codes[0] ?? "")}#leasing-request`;
   const leasingItems = [{ id: current.codes[0] ?? "", name: leasingSku?.name ?? `Sanremo X-One ${color}`, quantity: 1, price: leasingSku && leasingSku.rrp > 0 ? leasingSku.rrp : undefined }];
+  const selectedImage = leasingSku ? xOneProductImage(leasingSku) : null;
   const price = current.price ? formatPrice(current.price) : "Цена по запросу";
   const status = xOneStockLabel(current);
   const choose = (next: XOneColor) => {
     setColor(next);
     const params = new URLSearchParams(window.location.search); params.set("color", next.toLowerCase());
+    const selectedCode = variants.find(variant => variant.color === next)?.codes[0];
+    if (selectedCode) params.set("sku", selectedCode); else params.delete("sku");
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
   };
   return <>
     <section className="wrap xone-detail-hero" id="xone-overview" ref={heroRef}>
       <div className="xone-detail-gallery" aria-label={`Кофемолка X-One ${color}`}>
-        {color === "Nero" ? <img src="/photo/official/x-one.webp" alt="Кофемолка Sanremo X-One Nero" /> : <div className="xone-white-photo"><span aria-hidden="true" /><p>White</p><small>Фото белого исполнения уточняем</small></div>}
+        {selectedImage ? <img src={selectedImage} alt={`Кофемолка Sanremo X-One ${color}`} /> : <div className="xone-white-photo" role="img" aria-label={`Sanremo X-One ${color}`}><span aria-hidden="true" /><p>{color}</p></div>}
         <p className="xone-gallery-caption">Sanremo X-One · {color}</p>
       </div>
       <div className="xone-detail-summary">
@@ -67,7 +72,7 @@ export default function XOnePicker({ variants, entries }: { variants: XOneVarian
     </section>
     <nav className="xone-page-nav" aria-label="Разделы карточки X-One"><div className="wrap"><a href="#xone-overview">Обзор</a><a href="#xone-benefits">Преимущества</a><a href="#xone-specs">Характеристики</a><a href="#xone-availability">Наличие</a><a href="#xone-service">Сервис</a></div></nav>
     <section className="wrap section xone-benefits" id="xone-benefits"><p className="eyebrow">Почему X-One</p><h2>Три сорта зерна на одной рабочей станции</h2><div className="xone-benefit-grid">{benefits.map((item) => <article key={item.title}><Icon kind={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
-    <section className="wrap section xone-overview" aria-labelledby="xone-overview-heading"><div className="xone-overview-copy"><p className="eyebrow">Обзор</p><h2 id="xone-overview-heading">Один корпус для разных сортов</h2><p>X-One (X1) — профессиональная кофемолка для работы с разными сортами зерна. {X_ONE_SHORT_DESCRIPTION} Большинство профессиональных кофемолок работают с одним сортом, X-One — с тремя.</p><h3>Ключевое для работы</h3><ul><li><strong>Зерно по задаче.</strong> Два постоянных сорта и фронтальный бункер для разовой порции: декаф, сезонный лот или фильтр.</li><li><strong>Доза до помола.</strong> Встроенная система взвешивает зерно до подачи к жерновам.</li><li><strong>Настройки под рецепт.</strong> Можно сохранить параметры веса, скорости и расстояния между жерновами.</li><li><strong>Один стол вместо трёх.</strong> Три варианта зерна доступны на одной станции.</li></ul><h3>Кому подходит</h3><p>Кофейне с двумя сортами эспрессо в меню, обжарке для дегустаций и точке, где нужен декаф или отдельный сезонный лот.</p></div><aside className="xone-overview-aside" aria-label="Выбранное исполнение"><img src="/photo/official/x-one.webp" alt="Кофемолка Sanremo X-One" /><div><p className="eyebrow">Выбрано</p><h3>X-One {color}</h3><strong>{price}</strong><p>{status}</p><AddToCart code={current.codes[0] || ""} disabled={!current.codes.length || !current.price} /><div className="xone-aside-links"><ArenzaLeasingButton href={leasingHref} items={leasingItems}>Лизинг Arenza</ArenzaLeasingButton><a href="/dealers/?filter=showroom">Шоурумы</a></div></div></aside></section>
+    <section className="wrap section xone-overview" aria-labelledby="xone-overview-heading"><div className="xone-overview-copy"><p className="eyebrow">Обзор</p><h2 id="xone-overview-heading">Один корпус для разных сортов</h2><p>X-One (X1) — профессиональная кофемолка для работы с разными сортами зерна. {X_ONE_SHORT_DESCRIPTION} Большинство профессиональных кофемолок работают с одним сортом, X-One — с тремя.</p><h3>Ключевое для работы</h3><ul><li><strong>Зерно по задаче.</strong> Два постоянных сорта и фронтальный бункер для разовой порции: декаф, сезонный лот или фильтр.</li><li><strong>Доза до помола.</strong> Встроенная система взвешивает зерно до подачи к жерновам.</li><li><strong>Настройки под рецепт.</strong> Можно сохранить параметры веса, скорости и расстояния между жерновами.</li><li><strong>Один стол вместо трёх.</strong> Три варианта зерна доступны на одной станции.</li></ul><h3>Кому подходит</h3><p>Кофейне с двумя сортами эспрессо в меню, обжарке для дегустаций и точке, где нужен декаф или отдельный сезонный лот.</p></div><aside className="xone-overview-aside" aria-label="Выбранное исполнение">{selectedImage ? <img src={selectedImage} alt={`Кофемолка Sanremo X-One ${color}`} /> : <div className="xone-white-photo" role="img" aria-label={`Sanremo X-One ${color}`}><span aria-hidden="true" /><p>{color}</p></div>}<div><p className="eyebrow">Выбрано</p><h3>X-One {color}</h3><strong>{price}</strong><p>{status}</p><AddToCart code={current.codes[0] || ""} disabled={!current.codes.length || !current.price} /><div className="xone-aside-links"><ArenzaLeasingButton href={leasingHref} items={leasingItems}>Лизинг Arenza</ArenzaLeasingButton><a href="/dealers/?filter=showroom">Шоурумы</a></div></div></aside></section>
     <section className="wrap section xone-specifications" id="xone-specs"><div className="sec-head"><div><p className="eyebrow">Технические данные</p><h2>Характеристики X-One</h2></div></div><table className="xone-spec-table">{X_ONE_SPEC_GROUPS.map((group) => <tbody key={group.title}><tr className="xone-spec-group"><th colSpan={2} scope="colgroup">{group.title}</th></tr>{group.rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody>)}</table></section>
     <section className="bg-gray xone-availability" id="xone-availability"><div className="wrap section"><div className="sec-head"><div><p className="eyebrow">Исполнения</p><h2>Цены и наличие</h2></div></div><div className="table-scroll"><table className="data"><thead><tr><th>Артикул</th><th>Исполнение</th><th className="num">Цена</th><th>Статус</th></tr></thead><tbody>{entries.map((item) => { const variant = variants.find((option) => option.codes.includes(item.code)); return <tr key={item.code}><td className="sku">{item.code}</td><td>{item.name.replace(/^Кофемолка\s+/i, "")}</td><td className="num">{item.rrp > 0 ? formatPrice(item.rrp) : "Цена по запросу"}</td><td>{variant ? xOneStockLabel(variant) : "Под заказ"}</td></tr>; })}</tbody></table></div><section className="xone-request" id="xone-request" ref={formRef}><div><p className="eyebrow">Запрос поставки</p><h2>Уточнить наличие X-One {color}</h2><p>Оставьте контакты — менеджер подтвердит цену и наличие выбранного цвета.</p></div><LeadForm form="contacts" className="grid g2"><input type="hidden" name="model" value={`X-One ${color}`} /><label className="field"><span>Имя</span><input name="name" placeholder="Как к вам обращаться" required /></label><label className="field"><span>Телефон или e-mail</span><input name="contact" placeholder="Для ответа" required /></label><label className="field xone-form-wide"><span>Задача</span><textarea key={color} name="task" defaultValue={`Интересует кофемолка Sanremo X-One ${color}`} /></label><label className="small xone-form-wide xone-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label></LeadForm></section></div></section>
     <section className="wrap section-tight xone-guide-reading"><p className="eyebrow">Читайте также</p><h2>Как выбрать кофемолку для кофейни</h2><p>Разобрали жернова, дозирование, число сортов и место кофемолки на рабочей стойке.</p><a href="/guide/kofemolka-dlya-kofejni/">Читать гид →</a></section>
