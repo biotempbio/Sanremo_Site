@@ -85,7 +85,7 @@ export function Footer() {
           <div>
             <h4>Владение</h4>
             <nav>
-              <a href="/cart/">Корзина</a><a href="/order-terms/">Заказ и оплата</a><a href="/delivery/">Доставка и самовывоз</a><a href="/dealers/">Где купить</a><a href="/service/">Сервис</a><a href="/parts/">Запчасти</a><a href="/documents/">Документы</a>
+              <a href="/cart/">Корзина</a><a href="/order-terms/">Заказ и оплата</a><a href="/delivery/">Доставка и самовывоз</a><a href="/returns/">Возврат и обмен</a><a href="/dealers/">Где купить</a><a href="/service/">Сервис</a><a href="/parts/">Запчасти</a><a href="/documents/">Документы</a>
             </nav>
           </div>
           <div>
