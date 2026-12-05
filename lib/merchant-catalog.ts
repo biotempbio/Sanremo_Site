@@ -1,8 +1,7 @@
 import {executionModelName} from "./product-execution.mjs";
 import { liveSkus, models, skuHeroMedia } from './catalog';
 import { skuProductPath, skuSearchDescription } from './product-search';
-import { xOneEntries, xOneEntryColor, xOneProductPath, xOneProductImage, X_ONE_SHORT_DESCRIPTION } from './x-one';
-import { variantsForImage } from './responsive-images';
+import { xOneEntries, xOneEntryColor, xOneProductPath, xOneProductMedia, X_ONE_SHORT_DESCRIPTION } from './x-one';
 import { merchantExclusions, type MerchantFeedProduct } from './merchant-feed-core.mjs';
 
 export type MerchantProduct = MerchantFeedProduct & { categorySlug:string; modelName:string; vendorCode?:string|null; exclusions:string[] };
@@ -18,7 +17,7 @@ export function merchantCatalog():MerchantProduct[] {
    category:'Профессиональное кофейное оборудование > Кофемашины',categorySlug:sku.family==='f18' ? sku.model : sku.family,modelName};
  });
  const grinders = xOneEntries.map(entry => {
-  const image = xOneProductImage(entry), media = image ? variantsForImage(image) : undefined;
+  const media = xOneProductMedia(entry), image = media?.image ?? null;
   return {id:entry.code,groupId:'x-one',title:entry.name,description:X_ONE_SHORT_DESCRIPTION,url:xOneProductPath(entry),image,imageExact:!!image,
    imageWidth:media?.width ?? 0,imageHeight:media?.height ?? 0,price:entry.rrp,free:'inStock' in entry && typeof entry.inStock==='number' ? entry.inStock : 0,
    reserved:entry.availability==='reserved',color:xOneEntryColor(entry),category:'Профессиональное кофейное оборудование > Кофемолки',categorySlug:'grinders',modelName:'X-One'};

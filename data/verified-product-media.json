@@ -50,5 +50,57 @@
     "height": 1285,
     "reviewedAt": "2026-12-04",
     "review": "Проверен официальный визуал D8 ONE: одна группа, чёрные панели и нержавеющая фронтальная часть; прежнее двухгрупповое фото не используется как точное фото этого артикула."
+  },
+  "208791": {
+    "model": "cafe-racer",
+    "groups": 2,
+    "color": "Чёрная",
+    "edition": "Naked",
+    "source": "https://sanremo.forthcoffee.com/machines/cafe-racer-naked-black-black.png",
+    "page": "https://sanremo.forthcoffee.com/machines/cafe-racer",
+    "image": "/photo/verified/208791.webp",
+    "width": 1200,
+    "height": 715,
+    "reviewedAt": "2026-12-05",
+    "review": "Группность, цвет и исполнение сверены визуально по галерее Forth Coffee."
+  },
+  "211503": {
+    "model": "cafe-racer",
+    "groups": 2,
+    "color": "Чёрная",
+    "edition": "Naked",
+    "source": "https://sanremo.forthcoffee.com/machines/cafe-racer-naked-black-black.png",
+    "page": "https://sanremo.forthcoffee.com/machines/cafe-racer",
+    "image": "/photo/verified/208791.webp",
+    "width": 1200,
+    "height": 715,
+    "reviewedAt": "2026-12-05",
+    "review": "Группность, цвет и исполнение сверены визуально по галерее Forth Coffee."
+  },
+  "188438": {
+    "model": "cafe-racer",
+    "groups": 2,
+    "color": "Сталь и голубой",
+    "edition": "Freedom",
+    "source": "https://sanremo.forthcoffee.com/machines/cafe-racer-freedom-steel-black.png",
+    "page": "https://sanremo.forthcoffee.com/machines/cafe-racer",
+    "image": "/photo/verified/188438.webp",
+    "width": 1200,
+    "height": 715,
+    "reviewedAt": "2026-12-05",
+    "review": "Две группы, стальная рама и синяя панель P1 сверены с фирменным каталогом Café Racer. Steel/Black обозначает цвет рамы и ножек; цвет панели определяется отдельно."
+  },
+  "195505": {
+    "model": "x-one",
+    "groups": null,
+    "color": "White",
+    "edition": null,
+    "source": "https://sanremo.forthcoffee.com/grinders/x-one-white-black.jpg",
+    "page": "https://sanremo.forthcoffee.com/grinders/x-one",
+    "image": "/photo/verified/195505.webp",
+    "width": 1200,
+    "height": 1200,
+    "reviewedAt": "2026-12-05",
+    "review": "Белые боковины, чёрная лицевая часть, экран и корпус X-One сверены по фото Forth Coffee и официальному каталогу Sanremo USA."
   }
 }

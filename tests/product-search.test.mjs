@@ -116,12 +116,16 @@ test("archive pages remain service pages and keep their canonical URLs", async (
 test('reviewed originals reach their exact variants without enlargement', async()=>{
  const reviewed=JSON.parse(await readFile(new URL('../data/verified-product-media.json',import.meta.url),'utf8'));
  for(const[code,entry]of Object.entries(reviewed)){
-  const model=catalog.models.find(m=>m.slug===entry.model);
-  const group=schemas(await read(`products/${model.family}/${model.slug}/index.html`)).find(s=>s['@type']==='ProductGroup');
+  const grinder=entry.model==='x-one';
+  const model=grinder?null:catalog.models.find(m=>m.slug===entry.model);
+  assert.ok(grinder||model,'Reviewed image must belong to a real model: '+code);
+  const group=schemas(await read(grinder?'products/x-one/index.html':`products/${model.family}/${model.slug}/index.html`)).find(s=>s['@type']==='ProductGroup');
   const variant=group.hasVariant.find(v=>new URL(v.url).searchParams.get('sku')===code);
   assert.equal(variant.image,origin+entry.image,code);
   const actual=await sharp(new URL(`../public${entry.image}`,import.meta.url).pathname).metadata();
   assert.equal(actual.width,entry.width);assert.equal(actual.height,entry.height);
-  assert.ok(entry.source.startsWith('https://'));assert.ok(entry.groups>0);
+  assert.ok(entry.source.startsWith('https://'));
+  if(grinder){assert.equal(entry.groups,null);assert.equal(variant.color,entry.color);}
+  else assert.ok(entry.groups>0);
  }
 });

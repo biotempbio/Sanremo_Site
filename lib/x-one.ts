@@ -1,4 +1,6 @@
 import { grinders, type Availability } from "@/lib/catalog";
+import reviewedProductMedia from "@/data/verified-product-media.json";
+import { variantsForImage } from "./responsive-images";
 
 export type XOneColor = "Nero" | "White";
 export type XOneVariant = {
@@ -16,7 +18,18 @@ export const xOneEntries = grinders.filter((item) =>
 export type XOneEntry = (typeof xOneEntries)[number];
 export const xOneEntryColor = (entry: XOneEntry): XOneColor => /white/i.test(entry.name) ? "White" : "Nero";
 export const xOneProductPath = (entry: XOneEntry) => `/products/x-one/?color=${xOneEntryColor(entry).toLowerCase()}&sku=${encodeURIComponent(entry.code)}`;
-export const xOneProductImage = (entry: XOneEntry) => xOneEntryColor(entry) === "Nero" ? "/photo/official/x-one.webp" : null;
+export function xOneProductMedia(entry: XOneEntry) {
+  const color = xOneEntryColor(entry);
+  const reviewed = (reviewedProductMedia as Record<string, {
+    model: string; color: string; image: string; width: number; height: number;
+  }>)[entry.code];
+  if (reviewed?.model === "x-one" && reviewed.color === color) return reviewed;
+  if (color !== "Nero") return null;
+  const image = "/photo/official/x-one.webp";
+  const variants = variantsForImage(image);
+  return { image, width: variants?.width ?? 0, height: variants?.height ?? 0 };
+}
+export const xOneProductImage = (entry: XOneEntry) => xOneProductMedia(entry)?.image ?? null;
 
 export const xOneVariants: XOneVariant[] = colors.map((color) => {
   const matches = xOneEntries.filter((item) => item.name.toLocaleLowerCase("en-US").includes(color.toLocaleLowerCase("en-US")));
