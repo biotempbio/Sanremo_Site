@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "domain": "sanremomachines.ru",
-  "run_id": "20261206T110514Z-tech",
-  "generated_at": "2026-12-06T11:06:01.440606+00:00",
+  "run_id": "20261206T114359Z-tech",
+  "generated_at": "2026-12-06T11:44:46.085888+00:00",
   "technical": {
     "available": true,
     "finding_counts": {
