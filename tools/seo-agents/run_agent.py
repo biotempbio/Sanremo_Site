@@ -13,6 +13,7 @@ import tempfile
 
 HERE=Path(__file__).resolve().parent
 DOMAIN='sanremomachines.ru'
+GOOGLE_API_ENABLED=False  # Owner explicitly declined Google Cloud setup on 2026-12-06.
 SAFE_STATES={'ok','needs_credentials','not_enabled','unavailable','incomplete','sampled','error'}
 
 def atomic(path,data):
@@ -29,6 +30,7 @@ def status_only(positions):
     out={}
     for source in ['yandex_webmaster','google_search_console','yandex_metrika']:
         state=positions.get('sources',{}).get(source,{}).get('state','unavailable')
+        if source=='google_search_console' and not GOOGLE_API_ENABLED:state='not_enabled'
         out[source]=state if state in SAFE_STATES else 'error'
     return out
 
@@ -48,7 +50,7 @@ def make_summary(tech,positions,baseline,run_id):
                  'current_check':'public_partial' if tech and r['number'] in {1,2,3,4,5,6,7,8,16} else 'external_confirmation_required'} for r in baseline['rows']],
         'note':'Последняя приёмка, не автоматическое подтверждение всех пунктов на этой неделе.'},
       'schedule_enabled':False,'publication_performed':False,
-      'proposals':(['На двух старых адресах отсутствует noindex. Исправление подготовлено ранее; публикация остаётся отдельным решением.']
+      'proposals':['Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.']+(['Вебмастер: авторизация выполнена, но чтение данных сайта возвращает 403 ACCESS_FORBIDDEN. Права не расширялись; статистика недоступна.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_current_read_access_forbidden' else [])+(['На двух старых адресах отсутствует noindex. Исправление подготовлено ранее; публикация остаётся отдельным решением.']
                     if any(f.get('code')=='legacy_noindex_missing' for f in findings) else [])+
                    ['Рассмотреть остальные технические находки, если они есть. Исправления сайта требуют отдельного согласования.'],
       'limitations':['Полный браузерный замер скорости на сервере недоступен без системных изменений.',
@@ -66,8 +68,9 @@ def markdown(summary):
       'Находки: '+', '.join(f'{label}: {t["finding_counts"].get(k,0)}' for k,label in [('high','важные'),('medium','замечания'),('info','к проверке')])+'.','',
       '## Доступ к статистике',
       'Подробные показатели не публикуются.']
-    labels={'ok':'данные получены; подробности на сервере','needs_credentials':'нужны реквизиты доступа','not_enabled':'источник пока не включён','unavailable':'источник недоступен','incomplete':'период или выгрузка неполные','sampled':'данные с выборкой','error':'проверка не завершена'}
-    for source,state in summary['analytics_sources'].items():text.append(f'- {source}: {labels[state]}.')
+    labels={'ok':'данные получены; подробности на сервере','needs_credentials':'нужны реквизиты доступа','not_enabled':'источник выключен','unavailable':'источник недоступен','incomplete':'период или выгрузка неполные','sampled':'данные с выборкой','error':'проверка не завершена'}
+    names={'yandex_webmaster':'Яндекс Вебмастер','yandex_metrika':'Яндекс Метрика','google_search_console':'Google Search Console (исключён владельцем)'}
+    for source,state in summary['analytics_sources'].items():text.append(f'- {names[source]}: {labels[state]}.')
     text+=['','## Что предлагается']+['- '+v for v in summary['proposals']]
     text+=['','## Ограничения']+['- '+v for v in summary['limitations']]
     text+=['','Расписание выключено. Публикаций на сайт не было. Дополнительные расходы: 0 ₽.','']
@@ -114,6 +117,7 @@ def main():
     else:
         output=outdir/'positions.json'
         command=[sys.executable,str(HERE/'positions.py'),'--env',str(root/'.env'),'--output',str(output)]
+        if not GOOGLE_API_ENABLED:command+=['--disable-google']
         prev=private/'positions-latest.json'
         if prev.exists():command+=['--previous',str(prev)]
         latest=prev

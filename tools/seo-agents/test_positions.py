@@ -42,6 +42,17 @@ class FakeClient:
 
 
 class CalendarAndEnvTests(unittest.TestCase):
+    def test_owner_disabled_google_and_denied_webmaster_make_no_requests(self):
+        client = FakeClient(lambda *args: self.fail("disabled source made an HTTP request"))
+        config = p.settings({**VALID_GOOGLE, "YANDEX_WEBMASTER_TOKEN": "synthetic-token",
+                             "YWM_ACCESS_DENIED": True, "YWM_FREE_ACCESS_CONFIRMED": True,
+                             "YWM_STORAGE_ALLOWED": True})
+        config["google_disabled_by_owner"] = True
+        snapshot = p.build_snapshot(config, AS_OF, None, client, NOW)
+        self.assertEqual(client.calls, [])
+        self.assertEqual(snapshot["sources"][p.GOOGLE]["state"], "not_enabled")
+        self.assertEqual(snapshot["sources"][p.WEBMASTER]["state"], "unavailable")
+
     def test_sunday_is_incomplete_and_monday_uses_newly_completed_week(self):
         for as_of in (date(2026, 11, 30), date(2026, 12, 5), date(2026, 12, 6)):
             self.assertEqual(p.completed_week(as_of), (date(2026, 11, 23), date(2026, 11, 29)))

@@ -19,6 +19,7 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(len(result['baseline']['rows']),16)
         self.assertEqual(result['baseline']['accepted'],12)
         self.assertEqual(result['baseline']['remaining'],[6,9,10,11])
+        self.assertEqual(result['analytics_sources']['google_search_console'],'not_enabled')
     def test_publisher_ignores_private_files_and_refuses_secret_or_extra_summary_fields(self):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work);d=root/'public'/'latest';d.mkdir(parents=True)

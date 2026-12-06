@@ -11,12 +11,12 @@ Manual trials are authorized. Scheduling is OFF and no cron entry is installed. 
 Use the existing deploy SSH account on the server selected by the owner. All runtime code/data live under `~/sanremo-seo-agents/`; no sudo, root, system packages or service/configuration changes. Python standard library only. Secrets are JSON-quoted values in deploy's `.env`, 0600, directory 0700. Only `.env.example` with empty fields is versioned. No token, key or cabinet data belongs in Git.
 
 - `tech_audit.py`: robots/sitemaps, eligible page/link crawl, metadata, canonical/noindex, legacy HTML transitions, internal file HEAD checks, scoped coverage and HTTP timings.
-- `positions.py`: read-only aggregated Search Console, Yandex Webmaster and Metrika. First data are a baseline; missing/incomplete/sampled sources are not zeros. Metrika reads only the existing goals, never CRM/sales/raw visitor logs.
+- `positions.py`: read-only Yandex Webmaster and Metrika. Google API is explicitly disabled by the wrapper; no Google Cloud or Search Console setup. First data are a baseline; missing/incomplete/sampled sources are not zeros. Metrika reads only the existing goals, never CRM/sales/raw visitor logs.
 - `pagespeed.py`: explicitly approved, anonymous PageSpeed API for three fixed public pages and mobile/desktop. No API key, account or billing project. Stop on quota; lab and field data remain separate.
 - `run_agent.py`: bounded one-off execution, private results, public whitelist summaries; no scheduler installation.
 - `publish_reports.py`: dedicated repo-only SSH deploy key and fixed `seo/reports` destination; fast-forward only. No GitHub token. SSH host keys come from GitHub's HTTPS metadata API.
 
-The Yandex Webmaster connector stays disabled until free access and allowed snapshot storage are confirmed from official documentation. Google requires an authorized read-only OAuth or service account. Scopes and credentials are handled outside chat and never printed.
+The separate Yandex OAuth application has only `webmaster:hostinfo` and `metrika:read`. Authorization succeeds, but Sanremo host data return HTTP 403 ACCESS_FORBIDDEN. `YWM_ACCESS_DENIED` records this failure, so weekly runs report unavailable without repeatedly retrying. No broader scope was granted. Before enabling the statistics collector, its access and snapshot-storage guards must be resolved. Google API remains disabled by the owner's decision. Public Googlebot, canonical and sitemap checks continue in the technical auditor. Credentials stay in the server's private `.env`; values are never printed.
 
 ## Outputs
 

@@ -258,6 +258,7 @@ def settings(env):
         "webmaster_free": env_flag(env, "YWM_FREE_ACCESS_CONFIRMED"),
         "webmaster_storage": env_flag(env, "YWM_STORAGE_ALLOWED"),
         "webmaster_token": env_text(env, "YANDEX_WEBMASTER_TOKEN"),
+        "webmaster_access_denied": env_flag(env, "YWM_ACCESS_DENIED"),
         "metrika_token": env_text(env, "YANDEX_METRIKA_TOKEN"),
         "google_service_account_json": env_text(env, "GSC_SERVICE_ACCOUNT_JSON"),
         "google_oauth": {
@@ -368,6 +369,8 @@ def service_account_form(raw_account, now):
 
 
 def collect_google(client, config, week, now, result):
+    if config.get("google_disabled_by_owner"):
+        raise SourceError("not_enabled", "owner_declined_google_cloud")
     if config["google_service_account_json"]:
         form = service_account_form(config["google_service_account_json"], now)
     elif all(config["google_oauth"].values()):
@@ -467,6 +470,8 @@ def yandex_row(row, indicator, dates):
 
 
 def collect_webmaster(client, config, week, now, result):
+    if config.get("webmaster_access_denied"):
+        raise SourceError("unavailable", "webmaster_current_read_access_forbidden")
     if not config["webmaster_free"] or not config["webmaster_storage"]:
         raise SourceError("not_enabled", "webmaster_free_and_storage_confirmation_required")
     token = config["webmaster_token"]
@@ -751,10 +756,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="private snapshot path in a 0700 directory")
     parser.add_argument("--as-of", help="calendar cutoff YYYY-MM-DD, excluding the cutoff day")
     parser.add_argument("--previous", type=Path, help="optional previous private snapshot")
+    parser.add_argument("--disable-google", action="store_true", help="owner excluded Google API setup")
     args = parser.parse_args()
     try:
         text, env_file = read_private(args.env, MAX_ENV_BYTES)
         config = settings(parse_env(text))
+        config["google_disabled_by_owner"] = args.disable_google
         input_files = {env_file}
         previous = None
         if args.previous is not None:
