@@ -1,8 +1,9 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
-import { Crumbs, Price, Stock } from "../components/Bits";
-import { models, modelPath, skusOfModel } from "@/lib/catalog";
+import { Crumbs } from "../components/Bits";
+import { ModelCommercialSummary } from "../components/ModelCommercialSummary";
+import { models, modelPath } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
   title: "Цены и наличие кофемашин Sanremo",
@@ -14,8 +15,18 @@ export default function PricesPage() {
     <main><section className="section wrap">
       <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1 style={{fontSize:"clamp(34px,4vw,62px)"}}>Цены и наличие</h1></div>
         <div><p className="lead">Сравните версии, цены и наличие.</p></div></div>
-      <div className="table-scroll"><table className="data"><thead><tr><th>Модель</th><th>Конфигурации</th><th>Цена от</th><th>Статус</th><th></th></tr></thead>
-        <tbody>{models.map(m => { const rows=skusOfModel(m.slug); const first=rows.find(x=>x.free>0) ?? rows[0]; return <tr key={m.slug}><td><b>{m.name}</b></td><td>{m.skuCount}</td><td><Price value={m.priceFrom} from note={false}/></td><td>{first ? <Stock status={first.availability} free={first.free}/> : "—"}</td><td><a className="link-arrow" href={modelPath(m)}>Карточка модели</a></td></tr>; })}</tbody>
-      </table></div>
+      <div className="table-scroll">
+        <table className="data prices-table">
+          <thead><tr><th>Модель</th><th>Конфигурации</th><th>Цена и наличие</th><th></th></tr></thead>
+          <tbody>{models.map(model => (
+            <tr key={model.slug}>
+              <td><b><a href={modelPath(model)}>{model.name}</a></b><small className="prices-mobile-config">Конфигураций: {model.skuCount}</small></td>
+              <td>{model.skuCount}</td>
+              <td><ModelCommercialSummary slug={model.slug} /></td>
+              <td><a className="link-arrow" href={modelPath(model)}>Карточка модели</a></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
     </section></main><Footer /></>;
 }

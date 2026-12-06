@@ -11,6 +11,18 @@ test("home preserves the approved branded presentation", async () => {
   assert.match(home, /href="\/products\/"/);
 });
 
+test("Zoe Competition uses the same scoped price and stock summary on home and prices", async () => {
+  const [home, prices] = await Promise.all([read("index.html"), read("prices/index.html")]);
+  const homeCard = home.match(/<h3 class="home-product-title">Zoe Competition<\/h3>[\s\S]*?<\/a>/)?.[0];
+  const priceRow = prices.match(/<tr><td><b><a href="\/products\/zoe\/zoe-competition\/">Zoe Competition<\/a><\/b>[\s\S]*?<\/tr>/)?.[0];
+  const summary = /<span class="model-commercial-summary">((?:<span>[\s\S]*?<\/span>)+?)<\/span>/;
+  const fromHome = homeCard?.match(summary)?.[1];
+  const fromPrices = priceRow?.match(summary)?.[1];
+  assert.ok(fromHome, "home card displays a model commercial summary");
+  assert.ok(fromPrices, "prices row displays a model commercial summary");
+  assert.equal(fromHome, fromPrices);
+});
+
 test("favicon links use versioned, self-contained Sanremo assets", async () => {
   const home = await read("index.html");
   const svg = await read("favicon.svg");
