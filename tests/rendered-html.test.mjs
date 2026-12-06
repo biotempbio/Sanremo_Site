@@ -4,6 +4,22 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(`../out/${path}`, import.meta.url), "utf8");
 
+for (const slug of ["vodopodgotovka-dlya-professionalnoy-kofemashiny", "ezhednevnaya-chistka-sanremo-d8"]) {
+  test(`guide ${slug} has one canonical and valid article metadata`, async (t) => {
+    try { await stat(new URL(`../app/guide/${slug}/page.tsx`, import.meta.url)); }
+    catch (error) { if (error.code === "ENOENT") { t.skip("This article is a later release in the approved queue"); return; } throw error; }
+    const body = await read(`guide/${slug}/index.html`);
+    const canonical = [...body.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/gi)];
+    assert.equal(canonical.length, 1, "exactly one canonical is rendered");
+    assert.ok(canonical[0][0].includes(`href="https://sanremomachines.ru/guide/${slug}/"`));
+    assert.equal([...body.matchAll(/<h1\b/gi)].length, 1);
+    assert.doesNotMatch(body, /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/gi);
+    const schemas = [...body.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => JSON.parse(match[1]));
+    assert.ok(schemas.some((schema) => schema["@type"] === "Article"));
+    assert.match(body, /<picture>/);
+  });
+}
+
 test("home preserves the approved branded presentation", async () => {
   const home = await read("index.html");
   assert.doesNotMatch(home, /<iframe/);

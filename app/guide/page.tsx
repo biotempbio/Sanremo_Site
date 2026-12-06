@@ -5,6 +5,7 @@ import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import { CardAction } from "../components/ActionArrow";
 import { itemList, jsonLd } from "@/lib/seo";
+import { optimizedImage } from "@/lib/responsive-images";
 import { officialImageForModel } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/guide/", {
@@ -22,6 +23,7 @@ const articles = [
   { name: "Двухгруппная кофемашина", path: "/guide/dvuhgruppnaya-kofemashina/", summary: "Когда нужны две группы и чем отличаются двухгруппные версии Sanremo.", image: officialImageForModel("d8"), alt: "Двухгруппная кофемашина Sanremo D8", time: "≈ 5 мин", number: "07" },
   { name: "Мультибойлерная кофемашина", path: "/guide/multiboylernaya-kofemashina/", summary: "Раздельная температура групп, пар и выбор между гибридом и мультибойлером.", image: officialImageForModel("f18-mb"), alt: "Мультибойлерная кофемашина Sanremo F18 MB", time: "≈ 4 мин", number: "08" },
   { name: "Рожковая или суперавтомат", path: "/guide/rozhkovaya-kofemashina-ili-superavtomat/", summary: "Когда работа бариста помогает продавать кофе дороже и как проверить экономику точки.", image: officialImageForModel("zoe-competition"), alt: "Рожковая кофемашина Sanremo Zoe Competition", time: "≈ 9 мин", number: "09" },
+  { name: "Водоподготовка для кофемашины", path: "/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/", summary: "Где взять пробу воды, как подготовить подключение и что проверить после монтажа.", image: optimizedImage("/photo/official/you.png"), alt: "Кофемашина Sanremo YOU", time: "≈ 3 мин", number: "10" },
 ];
 const comparisons = [
   { name: "Sanremo и Carimali", path: "/compare/sanremo-vs-carimali/", summary: "Cento и Bubble рядом с Zoe и D8: управление, подключение и полный комплект." },
