@@ -142,7 +142,7 @@
     ],
     "note": "Последняя приёмка, не автоматическое подтверждение всех пунктов на этой неделе."
   },
-  "schedule_enabled": false,
+  "schedule_enabled": true,
   "publication_performed": false,
   "proposals": [
     "Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.",
