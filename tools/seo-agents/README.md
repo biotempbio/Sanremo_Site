@@ -22,7 +22,7 @@ The separate Yandex OAuth application has owner-approved `webmaster:hostinfo`, `
 
 Detailed cabinet results: `~/sanremo-seo-agents/private/`, 0700/0600. Only technical reports and brief status conclusions go to branch `seo/reports`, under `reports/seo/sanremo/latest/` and `reports/seo/sanremo/runs/<run-id>/`. Reports branch has no workflows or site source and must never be merged into main. Grok may read the public summary; no automatic messages are sent.
 
-`baseline-16.json` preserves the previously agreed 16 items and 12/16 acceptance dated 2026-12-06. Weekly public checks do not silently renew external merchant/indexing confirmations or turn a local change into a published one.
+`baseline-16.json` preserves the agreed 16 items and 13/16 acceptance dated 2026-12-06. Weekly public checks do not silently renew external merchant/indexing confirmations or turn a local change into a published one. The public schedule flag is true when the current user's read-only `crontab -l` shows exactly the two prepared Sanremo entries.
 
 ## Manual commands (no scheduling)
 

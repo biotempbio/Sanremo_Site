@@ -15,6 +15,7 @@ HERE=Path(__file__).resolve().parent
 DOMAIN='sanremomachines.ru'
 GOOGLE_API_ENABLED=False  # Owner explicitly declined Google Cloud setup on 2026-12-06.
 SAFE_STATES={'ok','needs_credentials','not_enabled','unavailable','incomplete','sampled','error'}
+SCHEDULE_ROOT=Path('/home/deploy/sanremo-seo-agents')
 
 def atomic(path,data):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
@@ -34,7 +35,35 @@ def status_only(positions):
         out[source]=state if state in SAFE_STATES else 'error'
     return out
 
-def make_summary(tech,positions,baseline,run_id):
+def schedule_matches(crontab,root):
+    if root!=SCHEDULE_ROOT:
+        return False
+    runner=str(root/'current'/'run_agent.py')
+    expected=[
+        [minute,'5','*','*','4','/usr/bin/python3',runner,'--root',str(root),'--agent',agent,
+         '--publish','>>',str(root/'private'/f'cron-{agent}.log'),'2>&1']
+        for minute,agent in [('0','tech'),('45','positions')]
+    ]
+    active=[]
+    for line in crontab.splitlines():
+        fields=line.split()
+        if not fields or fields[0].startswith('#'):
+            continue
+        command=fields[1:] if fields[0].startswith('@') else fields[5:]
+        if command and (command[0]==runner or (Path(command[0]).name=='python3' and runner in command[1:])):
+            active.append(fields)
+    return sorted(active)==sorted(expected)
+
+def read_schedule_state(root):
+    if root!=SCHEDULE_ROOT:
+        return False
+    try:
+        result=subprocess.run(['/usr/bin/crontab','-l'],capture_output=True,encoding='utf-8',errors='replace',timeout=5)
+    except (OSError,subprocess.SubprocessError):
+        return False
+    return result.returncode==0 and schedule_matches(result.stdout,root)
+
+def make_summary(tech,positions,baseline,run_id,*,schedule_enabled=False):
     accepted=sum(r['status']=='готово и проверено на живом сайте' for r in baseline['rows'])
     findings=tech.get('findings',[]) if tech else []
     counts={severity:sum(f.get('severity')==severity for f in findings) for severity in ['high','medium','info']}
@@ -49,7 +78,7 @@ def make_summary(tech,positions,baseline,run_id):
                  'last_acceptance_date':'2026-12-06',
                  'current_check':'public_partial' if tech and r['number'] in {1,2,3,4,5,6,7,8,16} else 'external_confirmation_required'} for r in baseline['rows']],
         'note':'Последняя приёмка, не автоматическое подтверждение всех пунктов на этой неделе.'},
-      'schedule_enabled':False,'publication_performed':False,
+      'schedule_enabled':schedule_enabled,'publication_performed':False,
       'proposals':['Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.']+(['Вебмастер: авторизация выполнена, но чтение данных сайта возвращает 403 ACCESS_FORBIDDEN. Права не расширялись; статистика недоступна.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_current_read_access_forbidden' else [])+(['Яндекс Вебмастер: доступ подтверждён, но статистика сайта ещё не подготовлена (NOT_LOADED). Это отсутствие данных, не нулевые показатели.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_host_data_unavailable' else [])+(['На двух старых адресах отсутствует noindex. Исправление подготовлено ранее; публикация остаётся отдельным решением.']
                     if any(f.get('code')=='legacy_noindex_missing' for f in findings) else [])+
                    ['Рассмотреть остальные технические находки, если они есть. Исправления сайта требуют отдельного согласования.'],
@@ -73,7 +102,8 @@ def markdown(summary):
     for source,state in summary['analytics_sources'].items():text.append(f'- {names[source]}: {labels[state]}.')
     text+=['','## Что предлагается']+['- '+v for v in summary['proposals']]
     text+=['','## Ограничения']+['- '+v for v in summary['limitations']]
-    text+=['','Расписание выключено. Публикаций на сайт не было. Дополнительные расходы: 0 ₽.','']
+    schedule='Расписание включено.' if summary['schedule_enabled'] else 'Расписание не подтверждено.'
+    text+=['',schedule+' Публикаций на сайт не было. Дополнительные расходы: 0 ₽.','']
     return '\n'.join(text)
 
 def make_public(root,baseline,run_id):
@@ -82,7 +112,7 @@ def make_public(root,baseline,run_id):
         marker=private/(name+'-latest.json')
         return json.loads(marker.read_text()) if marker.exists() else None
     tech=latest('technical');positions=latest('positions')
-    result=make_summary(tech,positions,baseline,run_id)
+    result=make_summary(tech,positions,baseline,run_id,schedule_enabled=read_schedule_state(root))
     target=root/'public'/'latest'
     atomic(target/'summary.json',json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     atomic(target/'summary.md',markdown(result))
@@ -157,7 +187,7 @@ def main():
             failed_data={} if args.agent=='tech' else {'sources':{name:{'state':'error'} for name in ['yandex_webmaster','yandex_metrika']}}
             atomic(latest,json.dumps(failed_data)+'\n')
         summary=make_public(root,baseline,run_id)
-        public_status={'agent':args.agent,'state':outcome,'run_id':run_id,'technical_available':summary['technical']['available'],'analytics_sources':summary['analytics_sources'],'schedule_enabled':False}
+        public_status={'agent':args.agent,'state':outcome,'run_id':run_id,'technical_available':summary['technical']['available'],'analytics_sources':summary['analytics_sources'],'schedule_enabled':summary['schedule_enabled']}
         published=False
         if args.publish:
             try:
