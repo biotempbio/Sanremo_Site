@@ -1,0 +1,7 @@
+# PREPARED ONLY. NOT INSTALLED. All entries deliberately commented.
+# Owner must separately approve activation after accepting the trial.
+# Verified server timezone 2026-12-06: MSK, UTC+03:00 (same as Moscow).
+# Thursday 05:00 Moscow — technical audit.
+# 0 5 * * 4 /usr/bin/python3 /home/deploy/sanremo-seo-agents/current/run_agent.py --root /home/deploy/sanremo-seo-agents --agent tech --publish >> /home/deploy/sanremo-seo-agents/private/cron-tech.log 2>&1
+# Thursday 05:45 Moscow — private Yandex statistics.
+# 45 5 * * 4 /usr/bin/python3 /home/deploy/sanremo-seo-agents/current/run_agent.py --root /home/deploy/sanremo-seo-agents --agent positions --publish >> /home/deploy/sanremo-seo-agents/private/cron-positions.log 2>&1

@@ -628,6 +628,7 @@ def source_configs(config):
     return {
         WEBMASTER: {
             "host_id": config["host"], "country": COUNTRY, "region_id": YANDEX_REGION,
+            "position_definition": "Средняя позиция кабинета Яндекс Вебмастера, не съём выдачи.",
             "device": "ALL", "search_location": "WEB_LOCATION", "dimensions": ["QUERY", "URL"],
             "timezone": "provider_defined_undocumented", "page_size": YWM_PAGE_SIZE, "max_pages": MAX_PAGES,
         },

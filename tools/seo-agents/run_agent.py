@@ -50,7 +50,7 @@ def make_summary(tech,positions,baseline,run_id):
                  'current_check':'public_partial' if tech and r['number'] in {1,2,3,4,5,6,7,8,16} else 'external_confirmation_required'} for r in baseline['rows']],
         'note':'Последняя приёмка, не автоматическое подтверждение всех пунктов на этой неделе.'},
       'schedule_enabled':False,'publication_performed':False,
-      'proposals':['Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.']+(['Вебмастер: авторизация выполнена, но чтение данных сайта возвращает 403 ACCESS_FORBIDDEN. Права не расширялись; статистика недоступна.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_current_read_access_forbidden' else [])+(['На двух старых адресах отсутствует noindex. Исправление подготовлено ранее; публикация остаётся отдельным решением.']
+      'proposals':['Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.']+(['Вебмастер: авторизация выполнена, но чтение данных сайта возвращает 403 ACCESS_FORBIDDEN. Права не расширялись; статистика недоступна.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_current_read_access_forbidden' else [])+(['Яндекс Вебмастер: доступ подтверждён, но статистика сайта ещё не подготовлена (NOT_LOADED). Это отсутствие данных, не нулевые показатели.'] if positions and positions.get('sources',{}).get('yandex_webmaster',{}).get('reason')=='webmaster_host_data_unavailable' else [])+(['На двух старых адресах отсутствует noindex. Исправление подготовлено ранее; публикация остаётся отдельным решением.']
                     if any(f.get('code')=='legacy_noindex_missing' for f in findings) else [])+
                    ['Рассмотреть остальные технические находки, если они есть. Исправления сайта требуют отдельного согласования.'],
       'limitations':['Полный браузерный замер скорости на сервере недоступен без системных изменений.',
@@ -93,6 +93,16 @@ def make_public(root,baseline,run_id):
             atomic(root/'public'/'runs'/stamp/path.name,path.read_text())
     return result
 
+def emit_event(root,summary,agent,outcome,report_published):
+    # Cabinet payloads are never an input. Only the already-public technical file.
+    path=root/'public'/'latest'/'technical.json'
+    technical=json.loads(path.read_text()) if summary['technical']['available'] and path.exists() else None
+    event_id=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+agent
+    event={'schema_version':1,'event_id':event_id,'agent':agent,'outcome':outcome,
+           'report_published':bool(report_published),'summary':summary,'technical':technical}
+    atomic(root/'events'/(event_id+'.json'),json.dumps(event,ensure_ascii=False,separators=(',',':'))+'\n')
+    return event_id
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root',type=Path,required=True)
@@ -121,27 +131,43 @@ def main():
         prev=private/'positions-latest.json'
         if prev.exists():command+=['--previous',str(prev)]
         latest=prev
+    outcome='completed'
     try:
         # Child output cannot disclose private data; still keep it on server only.
         result=subprocess.run(command,capture_output=True,text=True,timeout=900)
+        if result.returncode!=0:outcome='failed'
         atomic(outdir/'execution.json',json.dumps({'returncode':result.returncode,'agent':args.agent,'run_id':run_id}))
         if output.exists():
             data=json.loads(output.read_text())
             atomic(latest,json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         else:
             atomic(outdir/'failed.json',json.dumps({'agent':args.agent,'reason':'no_report','exit_code':result.returncode}))
-            print(json.dumps({'agent':args.agent,'state':'failed','run_id':run_id}))
-            return 2
+            outcome='failed'
     except subprocess.TimeoutExpired:
         atomic(outdir/'failed.json',json.dumps({'agent':args.agent,'reason':'time_limit'}))
-        print(json.dumps({'agent':args.agent,'state':'time_limit','run_id':run_id}));return 2
+        outcome='failed'
+    except (OSError,ValueError):
+        atomic(outdir/'failed.json',json.dumps({'agent':args.agent,'reason':'execution_or_report_error'}))
+        outcome='failed'
     finally:lock.close()
-    summary=make_public(root,baseline,run_id)
-    public_status={'agent':args.agent,'run_id':run_id,'technical_available':summary['technical']['available'],'analytics_sources':summary['analytics_sources'],'schedule_enabled':False}
-    if args.publish:
-        result=subprocess.run([sys.executable,str(HERE/'publish_reports.py'),'--root',str(root)],capture_output=True,text=True,timeout=180)
-        public_status['github_published']=result.returncode==0
+    publication_lock=open(private/'publication.lock','a')
+    with publication_lock:
+        fcntl.flock(publication_lock,fcntl.LOCK_EX)
+        if outcome=='failed':
+            failed_data={} if args.agent=='tech' else {'sources':{name:{'state':'error'} for name in ['yandex_webmaster','yandex_metrika']}}
+            atomic(latest,json.dumps(failed_data)+'\n')
+        summary=make_public(root,baseline,run_id)
+        public_status={'agent':args.agent,'state':outcome,'run_id':run_id,'technical_available':summary['technical']['available'],'analytics_sources':summary['analytics_sources'],'schedule_enabled':False}
+        published=False
+        if args.publish:
+            try:
+                result=subprocess.run([sys.executable,str(HERE/'publish_reports.py'),'--root',str(root)],capture_output=True,text=True,timeout=180)
+                published=result.returncode==0
+            except (subprocess.TimeoutExpired,OSError):
+                published=False
+            public_status['github_published']=published
+        public_status['event_id']=emit_event(root,summary,args.agent,outcome,published)
     print(json.dumps(public_status,ensure_ascii=False))
-    return 0
+    return 0 if outcome=='completed' and (not args.publish or published) else 2
 
 if __name__=='__main__':raise SystemExit(main())
