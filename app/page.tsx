@@ -85,7 +85,7 @@ export default function HomePage() {
       <section className="bg-gray"><div className="wrap section">
         <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Каждая карточка ведёт к точным характеристикам, исполнениям и актуальным данным по модели.</p></div>
         <div className="home-products">{lineup.map(({ label, image, model, family }) => <a className="card home-product-card" href={modelPath(model)} key={model.slug}>
-          <span className="home-product-image"><ResponsiveImage src={image} alt={`Sanremo ${label}`} width={960} height={640} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" eager /></span>
+          <span className="home-product-image"><ResponsiveImage src={image} alt={`Sanremo ${label}`} width={960} height={640} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" /></span>
           <span className="card-body"><span className="eyebrow">{family?.tagline ?? "Профессиональная кофемашина"}</span><h3 className="home-product-title">{label}</h3><span className="small">{lineupDescriptions[model.slug]}</span><span className="card-foot"><ModelCommercialSummary slug={model.slug} /><CardAction>Открыть модель</CardAction></span></span>
         </a>)}</div>
       </div></section>

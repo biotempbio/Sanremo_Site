@@ -17,7 +17,8 @@ test('both old addresses have instant HTML moves to existing exact targets, with
     assert.ok(body.includes(`content="0;url=${move.to}"`));
     assert.ok(body.includes(`rel="canonical" href="https://sanremomachines.ru${move.to}"`));
     assert.ok(body.includes(`href="${move.to}"`));
-    assert.doesNotMatch(body, /<script|noindex|window\.|location\./i);
+    assert.match(body, /<meta name="robots" content="noindex, follow">/);
+    assert.doesNotMatch(body, /<script|window\.|location\./i);
     await access(new URL(`out${move.to}index.html`, root));
     assert.ok(!sitemap.includes(`https://sanremomachines.ru${move.from}</loc>`));
   }

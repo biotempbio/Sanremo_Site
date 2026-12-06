@@ -9,6 +9,11 @@ test("home preserves the approved branded presentation", async () => {
   assert.doesNotMatch(home, /<iframe/);
   assert.match(home, /Профессиональные кофемашины Sanremo в России/);
   assert.match(home, /href="\/products\/"/);
+  const lowerCards = [...home.matchAll(/class="home-product-image"[^>]*>([\s\S]*?)<\/span>/g)];
+  assert.ok(lowerCards.length > 0);
+  for (const [, card] of lowerCards) assert.match(card, /<img[^>]*loading="lazy"/);
+  const hero = home.match(/class="home-hero-image"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+  assert.match(hero ?? '', /<img[^>]*loading="eager"[^>]*fetchPriority="high"/i);
 });
 
 test("Zoe Competition uses the same scoped price and stock summary on home and prices", async () => {
