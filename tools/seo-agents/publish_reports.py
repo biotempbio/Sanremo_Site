@@ -61,7 +61,8 @@ def publish(root):
     if not repo.exists():git('init','--bare',str(repo))
     prefix=('--git-dir='+str(repo),)
     remote='git@github.com:'+REPO+'.git'
-    git(*prefix,'fetch','--depth=1',remote,'refs/heads/'+BRANCH+':refs/remotes/origin/'+BRANCH)
+    # Keep report ancestry: depth=1 breaks the next fast-forward ref update.
+    git(*prefix,'fetch',remote,'refs/heads/'+BRANCH+':refs/remotes/origin/'+BRANCH)
     old=git(*prefix,'rev-parse','refs/remotes/origin/'+BRANCH)
     old_tree=git(*prefix,'rev-parse',old+'^{tree}')
     fd,index=tempfile.mkstemp(prefix='.report-index-',dir=root/'private');os.close(fd);os.unlink(index)

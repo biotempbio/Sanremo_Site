@@ -3,11 +3,41 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import subprocess
+from unittest.mock import patch
 from run_agent import make_summary,atomic
-from publish_reports import selected_files
+from publish_reports import selected_files,publish,REPO
 from pagespeed import extract
 
 class ReportingTests(unittest.TestCase):
+    def test_two_successive_publications_preserve_remote_ancestry(self):
+        # Real local Git repositories; remote transport is redirected to a fixture.
+        with tempfile.TemporaryDirectory() as work:
+            home=Path(work);root=home/'sanremo-seo-agents';root.mkdir()
+            (root/'private').mkdir();(home/'.ssh').mkdir()
+            key=home/'.ssh/sanremo_seo_reports_ed25519';key.write_text('fixture');key.chmod(0o600)
+            (root/'github_known_hosts').write_text('fixture')
+            remote=home/'remote.git';seed=home/'seed'
+            actual=subprocess.run
+            def git(*args,cwd=None):
+                return actual(['git',*args],cwd=cwd,check=True,capture_output=True,text=True).stdout.strip()
+            git('init','--bare',str(remote));git('init',str(seed))
+            git('config','user.name','Fixture',cwd=seed);git('config','user.email','fixture@example.test',cwd=seed)
+            (seed/'README.md').write_text('Fixture report branch')
+            git('add','README.md',cwd=seed);git('commit','-m','Initial report branch',cwd=seed)
+            git('push',str(remote),'HEAD:refs/heads/seo/reports',cwd=seed)
+            def local_transport(cmd,*args,**kwargs):
+                cmd=[str(remote) if x=='git@github.com:'+REPO+'.git' else x for x in cmd]
+                return actual(cmd,*args,**kwargs)
+            target=root/'public/latest';target.mkdir(parents=True)
+            with patch('pathlib.Path.home',return_value=home),patch('subprocess.run',side_effect=local_transport):
+                for run in ['first','second']:
+                    atomic(target/'summary.json',json.dumps(make_summary(None,None,self.baseline(),run)))
+                    result=publish(root)
+                    self.assertEqual(result['state'],'published')
+            self.assertEqual(git('--git-dir='+str(remote),'rev-parse','refs/heads/seo/reports'),result['commit'])
+            self.assertEqual(git('--git-dir='+str(remote),'rev-list','--count','refs/heads/seo/reports'),'3')
+
     def baseline(self):
         return {'rows':[{'number':n,'item':f'Пункт {n}','status':'готово и проверено на живом сайте' if n not in [6,9,10,11] else 'не сделано'} for n in range(1,17)]}
     def test_public_summary_never_contains_cabinet_payloads_or_numbers(self):
