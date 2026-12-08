@@ -111,7 +111,14 @@ export interface Analog {
   note: string | null;
 }
 
+export interface DealerContact {
+  name?: string;
+  phone?: string;
+  email?: string;
+}
+
 export interface Dealer {
+  contacts?: DealerContact[];
   name: string;
   contactName?: string;
   phone?: string;

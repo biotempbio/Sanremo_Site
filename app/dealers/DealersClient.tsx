@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { DealerContact } from "@/lib/catalog";
 
 export interface DealerRow {
+  contacts?: DealerContact[];
   name: string;
   contactName?: string;
   phone?: string;
@@ -110,9 +112,13 @@ export default function DealersClient({
                   {d.address ? (
                     <p className="small" style={{ margin: 0 }}>{d.address}</p>
                   ) : null}
-                  {d.contactName ? <p className="small" style={{ margin: 0 }}>{d.contactName}</p> : null}
-                  {d.phone ? <p className="small" style={{ margin: 0 }}><a href={`tel:${d.phone.replace(/[^+\d]/g, "")}`}>{d.phone}</a></p> : null}
-                  {d.email ? <p className="small" style={{ margin: 0 }}><a href={`mailto:${d.email}`}>{d.email}</a></p> : null}
+                  {(d.contacts?.length ? d.contacts : [{ name: d.contactName, phone: d.phone, email: d.email }]).map((contact, index) => (
+                    <div key={`${contact.phone ?? contact.email ?? contact.name}-${index}`} style={{ marginTop: index ? 12 : 0 }}>
+                      {contact.name ? <p className="small" style={{ margin: 0 }}>{contact.name}</p> : null}
+                      {contact.phone ? <p className="small" style={{ margin: 0 }}><a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a></p> : null}
+                      {contact.email ? <p className="small" style={{ margin: 0 }}><a href={`mailto:${contact.email}`}>{contact.email}</a></p> : null}
+                    </div>
+                  ))}
                   <div className="chips">
                     <span className="tag">Продажа</span>
                     <span className="tag">Консультация</span>
@@ -123,6 +129,8 @@ export default function DealersClient({
                       <a className="link-arrow" href={d.site} target="_blank" rel="noopener noreferrer" data-dealer-link>
                         Сайт дилера →
                       </a>
+                    ) : d.contacts?.[0]?.phone ? (
+                      <a className="link-arrow" href={`tel:${d.contacts[0].phone.replace(/[^+\d]/g, "")}`}>Позвонить дилеру →</a>
                     ) : (
                       <a className="link-arrow" href="/contacts/">Запросить контакт →</a>
                     )}
