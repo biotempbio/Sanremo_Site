@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "domain": "sanremomachines.ru",
-  "run_id": "20261210T181830Z-positions",
-  "generated_at": "2026-12-10T18:18:30.712792+00:00",
+  "run_id": "20261210T185611Z-positions",
+  "generated_at": "2026-12-10T18:56:11.972641+00:00",
   "technical": {
     "available": true,
     "finding_counts": {
@@ -18,13 +18,11 @@
     "yandex_metrika": "ok"
   },
   "baseline": {
-    "accepted": 13,
+    "accepted": 15,
     "total": 16,
-    "accepted_at": "2026-12-06",
+    "accepted_at": "2026-12-10",
     "remaining": [
-      9,
-      10,
-      11
+      10
     ],
     "rows": [
       {
@@ -86,8 +84,8 @@
       {
         "number": 9,
         "item": "Мобильная версия и скорость: PageSpeed",
-        "last_acceptance_status": "не сделано",
-        "last_acceptance_date": "2026-12-06",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-10",
         "current_check": "external_confirmation_required"
       },
       {
@@ -100,8 +98,8 @@
       {
         "number": 11,
         "item": "Google Search Console: подтверждение, sitemap, ошибки",
-        "last_acceptance_status": "не сделано",
-        "last_acceptance_date": "2026-12-06",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-10",
         "current_check": "external_confirmation_required"
       },
       {
