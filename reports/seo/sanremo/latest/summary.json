@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "domain": "sanremomachines.ru",
-  "run_id": "20261210T175934Z-positions",
-  "generated_at": "2026-12-10T17:59:34.156743+00:00",
+  "run_id": "20261210T181830Z-positions",
+  "generated_at": "2026-12-10T18:18:30.712792+00:00",
   "technical": {
     "available": true,
     "finding_counts": {
@@ -156,11 +156,11 @@
   ],
   "trigger": "blog_status_refresh",
   "blog_publication": {
-    "status": "held",
-    "reason": "insufficient_build_memory",
-    "failed_at": "2026-12-09T07:05:16Z",
-    "checked_at": "2026-12-10T17:59:34.137721+00:00",
-    "phase": "preflight",
+    "status": "waiting",
+    "reason": null,
+    "failed_at": null,
+    "checked_at": "2026-12-10T18:17:24Z",
+    "phase": "recovery",
     "article_path": null
   }
 }
