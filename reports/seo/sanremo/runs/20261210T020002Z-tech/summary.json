@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "domain": "sanremomachines.ru",
+  "run_id": "20261210T020002Z-tech",
+  "generated_at": "2026-12-10T02:00:49.482661+00:00",
+  "technical": {
+    "available": true,
+    "finding_counts": {
+      "high": 0,
+      "medium": 0,
+      "info": 0
+    },
+    "report": "technical.json"
+  },
+  "analytics_sources": {
+    "yandex_webmaster": "unavailable",
+    "google_search_console": "not_enabled",
+    "yandex_metrika": "ok"
+  },
+  "baseline": {
+    "accepted": 13,
+    "total": 16,
+    "accepted_at": "2026-12-06",
+    "remaining": [
+      9,
+      10,
+      11
+    ],
+    "rows": [
+      {
+        "number": 1,
+        "item": "HTTPS и одна основная версия адреса",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 2,
+        "item": "robots.txt",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 3,
+        "item": "sitemap.xml",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 4,
+        "item": "Уникальные title, description и H1 на ключевых страницах",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 5,
+        "item": "canonical",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 6,
+        "item": "Страница 404 и редиректы со старых адресов",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 7,
+        "item": "Schema.org: организация, товары, хлебные крошки, контакты",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 8,
+        "item": "Open Graph: превью ссылок",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      },
+      {
+        "number": 9,
+        "item": "Мобильная версия и скорость: PageSpeed",
+        "last_acceptance_status": "не сделано",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 10,
+        "item": "Яндекс Вебмастер: подтверждение, sitemap, ошибки",
+        "last_acceptance_status": "не сделано",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 11,
+        "item": "Google Search Console: подтверждение, sitemap, ошибки",
+        "last_acceptance_status": "не сделано",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 12,
+        "item": "Товарный фид Яндекса: YML",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 13,
+        "item": "Фид Google Merchant",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 14,
+        "item": "IndexNow",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 15,
+        "item": "Метрика и цели",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "external_confirmation_required"
+      },
+      {
+        "number": 16,
+        "item": "llms.txt и доступ ИИ-поисковикам",
+        "last_acceptance_status": "готово и проверено на живом сайте",
+        "last_acceptance_date": "2026-12-06",
+        "current_check": "public_partial"
+      }
+    ],
+    "note": "Последняя приёмка, не автоматическое подтверждение всех пунктов на этой неделе."
+  },
+  "schedule_enabled": true,
+  "publication_performed": false,
+  "proposals": [
+    "Google Cloud исключён по решению владельца; автоматический импорт Search Console выключен.",
+    "Яндекс Вебмастер: доступ подтверждён, но статистика сайта ещё не подготовлена (NOT_LOADED). Это отсутствие данных, не нулевые показатели.",
+    "Рассмотреть остальные технические находки, если они есть. Исправления сайта требуют отдельного согласования."
+  ],
+  "limitations": [
+    "Полный браузерный замер скорости на сервере недоступен без системных изменений.",
+    "Подробные данные кабинетов хранятся только на сервере.",
+    "Товарный допуск и внешние подтверждения не обновляются по одному публичному обходу."
+  ]
+}
