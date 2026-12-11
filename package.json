@@ -6,20 +6,22 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "prebuild": "node scripts/sync-bio-catalog.mjs && node scripts/optimize-images.mjs && node scripts/generate-legacy-news-pages.mjs",
+    "prebuild": "node scripts/build-image-manifest.mjs public/photo --check data/photo-integrity.expected.json && node scripts/sync-bio-catalog.mjs && node scripts/optimize-images.mjs && node scripts/build-image-manifest.mjs public/photo --check data/photo-integrity.expected.json && node scripts/generate-legacy-news-pages.mjs",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "build": "next build",
-    "postbuild": "node scripts/check-robots.mjs",
+    "postbuild": "node scripts/check-robots.mjs && node scripts/validate-images.mjs out/photo && node scripts/build-image-manifest.mjs out/photo out/photo-integrity.manifest.json data/photo-integrity.expected.json",
     "build:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs tests/image-validity.test.mjs tests/image-optimization.test.mjs tests/deployed-image-integrity.test.mjs",
     "check:predeploy": "npm run test",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "lead-server": "node server/lead-server.mjs",
     "check:seo": "node scripts/check-seo-audit.mjs",
     "sync:commercial": "node scripts/sync-bio-catalog.mjs",
-    "import:content": "BIO_IMPORT_CONTENT=1 node scripts/import-bio-content.mjs"
+    "import:content": "BIO_IMPORT_CONTENT=1 node scripts/import-bio-content.mjs",
+    "check:images": "node scripts/validate-images.mjs public/photo",
+    "check:images:deployed": "node scripts/verify-deployed-images.mjs --manifest out/photo-integrity.manifest.json --base-url https://sanremomachines.ru/ --report work/deployed-image-verification.json"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
