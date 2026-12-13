@@ -4,6 +4,7 @@ import {executionModelName,isD8One,D8_ONE_INTRO} from "@/lib/product-execution.m
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { BomberContextLinks } from "@/app/components/BaristaAccessories";
 import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
+import { ProductPurchase } from "@/app/components/ProductPurchase";
 import { AddToCart } from "@/app/components/CartControls";
 import SkuImage from "@/app/components/SkuImage";
 import { LeadForm } from "@/app/components/LeadForm";
@@ -102,13 +103,14 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   return <div className="unified-product">
     <section className="unified-product-hero" ref={heroRef} id="product-overview">
       <div className="unified-product-gallery"><SkuImage src={current.image} alt={current.imageExact ? `Sanremo ${modelName}, ${current.groups ?? ""} группы, ${current.color ?? ""}` : `Sanremo ${modelName} — фото модели`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} eager priority label={current.imageCaption ?? (current.imageExact ? title : "Фото этого исполнения скоро добавим")} /></div>
-      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1><p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>
-        <div className="unified-product-facts"><span>{groupsAvailable.join("/")} {pluralize(groupsAvailable.at(-1) ?? 0, "группа", "группы", "групп")}</span><span>{architecture}</span><span>{skus.length} {pluralize(skus.length, "исполнение", "исполнения", "исполнений")}</span></div>
+      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1>
+        <ProductPurchase code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
         {groupsAvailable.length > 1 && <div className="unified-product-choice"><h2>Количество групп</h2><div>{groupsAvailable.map((value) => <button type="button" key={value} aria-pressed={group === value} onClick={() => { const next = preferred(skus.filter((item) => item.groups === value), modelSlug); setGroup(value); if (next) change(next); }}>{value} {pluralize(value, "группа", "группы", "групп")}</button>)}</div></div>}
         <div className="unified-product-choice"><h2>Исполнение и цвет</h2><div>{labels.map((item) => <button type="button" key={item.code} aria-pressed={item.code === current.code} onClick={() => change(item)}>{item.colorHex && <i className="swatch" style={{ background: item.colorHex }} aria-hidden="true" />}{label(item)}</button>)}</div></div>
         {pool.length > labels.length && <label className="shop-sku-choice"><span>Точное исполнение по артикулу</span><select value={current.code} onChange={event => {const item = pool.find(entry => entry.code === event.target.value); if (item) change(item);}}>{pool.map(item => <option key={item.code} value={item.code}>{label(item)} · {item.vendorCode || item.code} · {formatPrice(item.rrp)}</option>)}</select></label>}
-        <div className="unified-product-price"><strong>{price}</strong><span>{status}</span><small>Артикул {current.vendorCode ?? current.code}</small></div>
-        <div className="unified-product-actions"><AddToCart code={current.code} disabled={!(current.rrp > 0)} /><a className="btn" href="#product-request">Задать вопрос</a><a className="btn" href="/compare/">Сравнить</a><ArenzaLeasingButton className="btn" href={leasingHref} items={leasingItems}>Купить в лизинг</ArenzaLeasingButton></div>
+        <p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>
+        <div className="unified-product-facts"><span>{groupsAvailable.join("/")} {pluralize(groupsAvailable.at(-1) ?? 0, "группа", "группы", "групп")}</span><span>{architecture}</span><span>{skus.length} {pluralize(skus.length, "исполнение", "исполнения", "исполнений")}</span></div>
+        <div className="unified-product-actions"><a className="btn" href="/compare/">Сравнить</a><ArenzaLeasingButton className="btn" href={leasingHref} items={leasingItems}>Купить в лизинг</ArenzaLeasingButton></div>
       </div>
     </section>
     <BomberContextLinks placement="product" />

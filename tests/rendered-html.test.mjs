@@ -201,3 +201,34 @@ test("case archive has traceable facts, local photos and only substantive detail
   }
   assert.deepEqual(entries.map((entry) => entry.order).sort((a, b) => a - b), Array.from({ length: entries.length }, (_, index) => index));
 });
+
+test('City dealer cards track the website link, not the map', async () => {
+  for (const city of ['moskva', 'sankt-peterburg']) {
+    const html = await read('dealers/' + city + '/index.html');
+    const cards = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+      .map(match => match[1]).filter(card => card.includes('Сайт дилера'));
+    assert.ok(cards.length > 0);
+    for (const card of cards) {
+      assert.match(card, /<a [^>]*data-dealer-link[^>]*>Сайт дилера<\/a>/);
+      assert.doesNotMatch(card, /<a [^>]*data-dealer-link[^>]*>На карте<\/a>/);
+    }
+  }
+});
+
+test("product purchase, dealer and inquiry routes precede detailed copy", async () => {
+  for (const [path, request, lead] of [
+    ["products/d8/d8-pro", "product-request", "unified-product-lead"],
+    ["products/x-one", "xone-request", "xone-detail-lead"],
+  ]) {
+    const html = await read(path + "/index.html");
+    const start = html.indexOf('class="product-purchase"');
+    const end = html.indexOf('class="' + lead + '"');
+    assert.ok(start > html.indexOf("<h1") && end > start, path);
+    const purchase = html.slice(start, end);
+    assert.match(purchase, /class="product-offer"/);
+    assert.match(purchase, /В корзину|Узнать цену/);
+    assert.match(purchase, /href="\/dealers\/" data-analytics-action="dealer-buy"/);
+    assert.ok(purchase.includes('href="#' + request + '"'));
+    assert.ok(html.includes('id="' + request + '"'));
+  }
+});
