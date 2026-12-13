@@ -238,7 +238,7 @@ export const parts: Part[] = (apiReady
         fits: base?.fits ?? [], fitsCount: base?.fitsCount ?? 0, tier: item.tier };
     })
   : catalog.parts.filter((p) => p.stock > 0 && p.availability !== "on_order"))
-  .map((p) => ({ ...p, node: p.node === "Стекла и стеклопакеты" ? "Стёкла и стеклопакеты" : p.node }))
+  .map((p) => ({ ...p, node: /^Ст[её]кла и стеклопакеты$/i.test(p.node) ? "Запчасти и комплектующие" : p.node }))
   .sort((a, b) => (a.tier ?? 3) - (b.tier ?? 3) || Number(b.rrp > 0 && !!b.image) - Number(a.rrp > 0 && !!a.image) || b.stock - a.stock);
 export const models: Model[] = apiReady ? catalog.models.map((model) => {
   const entries = skus.filter((sku) => sku.model === model.slug);

@@ -12,7 +12,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const element = event.currentTarget;
-    if (!element.reportValidity()) return;
+    if (state === "sending" || !element.reportValidity()) return;
     const data = Object.fromEntries(new FormData(element).entries());
     setState("sending");
     try {
@@ -20,15 +20,20 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, form, page: location.href }) });
       if (!response.ok) throw new Error("request failed");
       const result = await response.json();
-      setTicket(result.requestId ?? "принято"); setState("sent");
-      const id = process.env.NEXT_PUBLIC_METRIKA_ID;
-      if (id && location.hostname === "sanremomachines.ru" && window.ym) {
-        window.ym(Number(id), "reachGoal", "lead_sent");
-        if (location.pathname === "/leasing/" || data.task === "Лизинг кофемашины Sanremo") window.ym(Number(id), "reachGoal", "leasing_sent");
+      if (!result || result.ok === false || result.error || !(result.requestId || result.id || result.ok === true)) {
+        throw new Error("request rejected");
       }
+      setTicket(result.requestId || result.id || ""); setState("sent");
+      const id = process.env.NEXT_PUBLIC_METRIKA_ID;
+      try {
+        if (id && location.hostname === "sanremomachines.ru" && window.ym) {
+          window.ym(Number(id), "reachGoal", "lead_sent");
+          if (location.pathname === "/leasing/" || data.task === "Лизинг кофемашины Sanremo") window.ym(Number(id), "reachGoal", "leasing_sent");
+        }
+      } catch { /* A tracking failure must not prompt a duplicate submission. */ }
     } catch { setState("error"); }
   }
-  if (state === "sent") return <div className="form-result" role="status"><p className="eyebrow">Обращение № {ticket}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
+  if (state === "sent") return <div className="form-result" role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
   return <form className={className} style={style} onSubmit={submit}
     onInvalid={(event) => {
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

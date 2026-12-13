@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import PartsClient, { PartRow } from "./PartsClient";
-import { parts, partNodes, catalogModels, CATALOG_LINEUP, skuByCode } from "@/lib/catalog";
+import { parts, models, skuByCode } from "@/lib/catalog";
 import { capriParts } from "@/lib/capri-parts";
 import { plainArticle } from "@/lib/format";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
@@ -35,6 +35,9 @@ export default function PartsPage() {
     };
   });
 
+  const counts = new Map<string, number>();
+  for (const part of rows) counts.set(part.node, (counts.get(part.node) ?? 0) + 1);
+
   return (
     <>
       <Header active="/service" />
@@ -44,12 +47,11 @@ export default function PartsPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Каталог ЗИП · {rows.length} артикулов</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Запчасти Sanremo</h1>
+              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Запчасти для кофемашин Sanremo</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>
-                Поиск по артикулу, названию, модели и узлу. Оборудование — в каталоге кофемашин;
-                аксессуары и запчасти собраны здесь.
+                Найдите деталь по артикулу, названию или модели. Номер детали можно уточнить в <a href="/documents/">схемах и каталогах запчастей</a>.
               </p>
             </div>
           </div>
@@ -60,10 +62,10 @@ export default function PartsPage() {
           <p className="small">Ищете запчасти для архивной Capri? <a href="/products/capri/">Откройте страницу Capri</a> или укажите модель и серийный номер в запросе.</p>
           <PartsClient
             parts={rows}
-            nodes={partNodes()}
-            models={catalogModels.map((m) => ({
+            nodes={Array.from(counts, ([node, count]) => ({ node, count }))}
+            models={models.map((m) => ({
               slug: m.slug,
-              name: CATALOG_LINEUP.find((line) => line.slug === m.slug)?.label ?? m.name,
+              name: m.name,
             }))}
           />
         </section>
@@ -91,10 +93,9 @@ export default function PartsPage() {
                 <p className="eyebrow">Не нашли деталь</p>
                 <h3>Подберём по серийному номеру</h3>
                 <p className="small">
-                  Пришлите модель, серийный номер, город и фото узла — специалист подберёт артикул
-                  или актуальную замену.
+                  Укажите модель, серийный номер и город, опишите нужный узел. Специалист поможет подобрать деталь.
                 </p>
-                <a className="btn btn-sm" href="/service/" style={{ marginTop: 8 }}>Сервисное обращение</a>
+                <a className="btn btn-sm" href="/service/#request" style={{ marginTop: 8 }}>Сервисное обращение</a>
               </div>
             </div>
           </div>

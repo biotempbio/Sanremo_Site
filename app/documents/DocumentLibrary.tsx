@@ -80,6 +80,10 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
       </label>
       {(model || type) && <button className="btn" type="button" onClick={() => select("", "")}>Сбросить фильтры</button>}
     </div>
+    <p className="small" style={{ marginBlock: 16 }}>
+      Нашли артикул на схеме? <a className="link-arrow" href={model && models.some(m => m.slug === model) ? `/parts/?model=${encodeURIComponent(model)}` : "/parts/"}>Подобрать запчасть</a>
+      {" · "}<a href="/service/#request">Обратиться в сервис</a>
+    </p>
     <p className="small document-count" role="status">Найдено документов: {filtered.length}</p>
     {visibleGroups.length ? <div className="document-groups">
       {visibleGroups.map((group) => <section className="document-group" id={`docs-${group.id}`} key={group.id} data-open={expanded.includes(group.id)}>

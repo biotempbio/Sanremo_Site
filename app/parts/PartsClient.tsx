@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
@@ -56,6 +56,21 @@ export default function PartsClient({
   const [q, setQ] = useState("");
   const [node, setNode] = useState("");
   const [model, setModel] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [request, setRequest] = useState<{ detail: string; machine: string } | null>(null);
+  const [sort, setSort] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  function ask(part?: PartRow) {
+    const machine = models.find(m => m.slug === model)?.name || archive?.name || "";
+    const id = part && (part.article || part.code);
+    const detail = part && id
+      ? (part.name.includes(id) ? part.name : `${id} — ${part.name}`)
+      : q.trim() || node;
+    setRequest({ machine, detail });
+  }
+  useEffect(() => {
+    if (request) dialog.current?.showModal();
+  }, [request]);
   const [limit, setLimit] = useState(PAGE);
 
   useEffect(() => {
@@ -76,62 +91,63 @@ export default function PartsClient({
     });
   }, [parts, q, node, model]);
 
-  const shown = filtered.slice(0, limit);
+  const shown = useMemo(() => {
+    const rows = [...filtered];
+    if (sort) rows.sort((a,b) => !a.rrp || !b.rrp
+      ? Number(Boolean(b.rrp)) - Number(Boolean(a.rrp))
+      : sort === "asc" ? a.rrp - b.rrp : b.rrp - a.rrp);
+    return rows.slice(0, limit);
+  }, [filtered, sort, limit]);
   const archive = Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
 
   return (
     <div className="parts">
-      <aside className="filters">
-        <label className="field">
-          <span>Артикул, название или модель</span>
-          <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
-                 placeholder="10402082, прокладка, Café Racer…" />
-        </label>
-
-        <div className="filter-group">
-          <h4>Модель</h4>
-          <div className="chips">
-            {models.map((m) => (
-              <button key={m.slug} className="chip" aria-pressed={model === m.slug}
-                      onClick={() => { setModel(model === m.slug ? "" : m.slug); setLimit(PAGE); }}>
-                {m.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="filter-group">
-          <h4>Узел</h4>
-          <div className="chips">
-            {nodes.map((n) => (
-              <button key={n.node} className="chip" aria-pressed={node === n.node}
-                      onClick={() => { setNode(node === n.node ? "" : n.node); setLimit(PAGE); }}>
-                {n.node} · {n.count}
-              </button>
-            ))}
-          </div>
-        </div>
-
-      </aside>
-
+      <div className="part-toolbar">
+        <label className="field"><span>Поиск детали</span>
+          <input value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE); }}
+            placeholder="Артикул или название" /></label>
+        <label className="field"><span>Модель</span>
+          <select aria-label="Модель кофемашины" value={model} onChange={e => { setModel(e.target.value); setLimit(PAGE); }}>
+            <option value="">Все модели</option>
+            {models.map(m => <option key={m.slug} value={m.slug}>{m.name}</option>)}
+          </select></label>
+        <label className="field"><span>Сортировка</span>
+          <select value={sort} onChange={e => { setSort(e.target.value); setLimit(PAGE); }}>
+            <option value="">По каталогу</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option>
+          </select></label>
+        <button type="button" className="btn" aria-expanded={expanded} aria-controls="part-options" onClick={() => setExpanded(!expanded)}>Фильтры{node ? " (1)" : ""}</button>
+      </div>
+      <div id="part-options" hidden={!expanded}>
+        <label className="field"><span>Узел</span>
+          <select onKeyDown={e => { if (e.key === "Escape") { setExpanded(false); document.querySelector<HTMLButtonElement>('[aria-controls="part-options"]')?.focus(); } }} value={node} onChange={e => { setNode(e.target.value); setLimit(PAGE); }}>
+            <option value="">Все узлы</option>
+            {nodes.map(n => <option key={n.node} value={n.node}>{n.node}</option>)}
+          </select></label>
+      </div>
       <div>
-        <p className="small" style={{ marginBottom: 16 }}>
-          Найдено артикулов: <b>{filtered.length}</b> из {parts.length}
-        </p>
+        <div className="part-summary">
+          <span role="status">Найдено артикулов: <b>{filtered.length}</b> из {parts.length}{node && ` · ${node}`}</span>
+          {(q || node || model || sort) && <button type="button" className="link-arrow" onClick={() => {
+            setQ(""); setNode(""); setModel(""); setSort(""); setLimit(PAGE);
+            const url = new URL(location.href);
+            url.searchParams.delete("model"); url.searchParams.delete("q");
+            history.replaceState(history.state, "", url);
+          }}>Сбросить</button>}
+        </div>
 
         {filtered.length === 0 && !archive ? (
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
             <p className="small" style={{ maxWidth: "48ch", margin: "10px auto 18px" }}>
               Попробуйте часть артикула или название узла. Если детали нет в каталоге — пришлите
-              модель, серийный номер и фото узла, специалист подберёт замену.
+              модель и описание нужной детали.
             </p>
-            <a className="btn btn-solid" href="/service/">Запросить деталь</a>
+            <button className="btn btn-solid" type="button" onClick={() => ask()}>Запросить деталь</button>
           </div>
         ) : filtered.length > 0 ? (
           <>
             <div className="table-scroll">
-              <table className="data">
+              <table className="data part-list">
                 <thead>
                   <tr>
                     <th>Артикул</th>
@@ -146,25 +162,25 @@ export default function PartsClient({
                 <tbody>
                   {shown.map((p) => (
                     <tr key={p.code}>
-                      <td className="sku" style={{ fontWeight: 700 }}>
+                      <td data-label="Артикул" className="sku" style={{ fontWeight: 700 }}>
                         {p.article ?? p.code}
                       </td>
-                      <td>{p.name}</td>
-                      <td className="tiny">{p.node}</td>
-                      <td className="tiny">
+                      <td data-label="Деталь">{p.name}</td>
+                      <td data-label="Узел" className="tiny">{p.node}</td>
+                      <td data-label="Модели" className="tiny">
                         {p.models.length ? p.models.slice(0, 4).join(", ") : "уточняется"}
                         {p.models.length > 4 ? ` +${p.models.length - 4}` : ""}
                       </td>
-                      <td className="num">
+                      <td data-label="Цена" className="num">
                         {p.rrp ? formatPrice(p.rrp) : "по запросу"}
                       </td>
-                      <td>
+                      <td data-label="Статус">
                         <span className="stock-label">
                           <i className={`dot st-${p.availability}`} />
                           {LABEL[p.availability]}
                         </span>
                       </td>
-                      <td><a className="link-arrow" href="/service/">Запросить →</a></td>
+                      <td><button className="link-arrow" type="button" aria-label={`Запросить деталь ${p.article || p.code}`} onClick={() => ask(p)}>Запросить →</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -196,8 +212,38 @@ export default function PartsClient({
         </div>}
       </div>
 
+      <dialog ref={dialog} className="part-request" aria-labelledby="request-title" onClose={() => setRequest(null)}>
+        <button type="button" className="link-arrow" onClick={() => dialog.current?.close()}>Закрыть ×</button>
+        <h2 id="request-title">Запрос запчасти</h2>
+        {request && <LeadForm form="service" className="archive-part-form" submitLabel="Отправить запрос">
+          <input type="hidden" name="task" value="Запрос запчасти" />
+          <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required /></label>
+          <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
+          <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
+          <label className="field archive-part-wide"><span>Телефон или e-mail</span><input name="contact" required /></label>
+          <label className="small archive-part-wide archive-part-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+        </LeadForm>}
+      </dialog>
       <style>{`
-        .parts { display: grid; grid-template-columns: minmax(0,300px) minmax(0,1fr); gap: clamp(20px,3vw,52px); align-items: start; }
+        .part-toolbar { display:grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap:14px; align-items:end; margin:24px 0 16px }
+        .part-toolbar .field, .parts select { min-width:0; width:100% }
+        .part-summary { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; font-size:14px }
+        .part-request { width:min(600px,94vw); margin:auto; padding:clamp(18px,3vw,34px); border:0; max-height:90dvh; overscroll-behavior:contain }
+        .part-request::backdrop { background:#091e1aca }
+        .part-request h2 { font-size:clamp(25px,4vw,36px); margin-top:14px }
+        .part-request textarea { min-height:82px }
+        .parts button.link-arrow { min-height:42px; cursor:pointer }
+        @media(max-width:980px) {
+          .part-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)) }
+          .parts table.part-list { display:block; min-width:0 }
+          .part-list thead { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
+          .part-list tbody,.part-list tr { display:block }
+          .part-list tr { padding:12px; border-bottom:2px solid var(--line) }
+          .parts table.part-list td { display:block; padding:6px; border:0; white-space:normal; overflow-wrap:anywhere; text-align:left }
+          .parts table.part-list td[data-label] { display:grid; grid-template-columns:84px minmax(0,1fr); gap:8px }
+          .part-list td[data-label]::before { content:attr(data-label); font:400 12px/1.5 var(--sans); color:var(--muted) }
+        }
+        @media(max-width:580px) { .part-toolbar label:nth-child(-n+2) { grid-column:1/-1 } }
         .archive-part-request { padding: clamp(22px,3vw,38px); background: var(--gray-bg); border-top: 3px solid var(--ink); }
         .archive-part-request h2 { margin: 8px 0 10px; }
         .archive-part-request>p:not(.eyebrow) { max-width: 56ch; }
@@ -205,7 +251,7 @@ export default function PartsClient({
         .archive-part-form .archive-part-wide { grid-column: 1/-1; }
         .archive-part-consent { display: flex; align-items: flex-start; gap: 10px; }
         .archive-part-consent input { width: 18px; min-height: 18px; margin-top: 3px; }
-        @media (max-width: 980px) { .parts { grid-template-columns: 1fr; } }
+
         @media (max-width: 580px) { .archive-part-form { grid-template-columns: minmax(0,1fr); } }
       `}</style>
     </div>
