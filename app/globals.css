@@ -1798,3 +1798,10 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
     align-items: flex-start;
   }
 }
+@supports (grid-template-rows: subgrid) {
+  /* У дилера может отсутствовать отметка шоурума. */
+  .dealer-city-list > article { grid-row: span 4; }
+  .dealer-city-list > article > .dealer-showroom-badge { grid-row: 2; justify-self: start; }
+  .dealer-city-list > article > p { grid-row: 3; }
+  .dealer-city-list > article > div { grid-row: 4; }
+}
