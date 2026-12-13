@@ -39,7 +39,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const seoUpgrade = seoUpgradeContent[seoUpgradePath];
   const usesSeoUpgrade = ["kofejnya", "restoran", "otel", "ofis"].includes(entry.slug) && Boolean(seoUpgrade);
   const photo = officialImageForModel(entry.photoModel);
-  const selected = entry.models.map((item) => ({ ...item, model: modelBySlug(item.slug) })).filter((item): item is { slug: string; reason: string; model: Model } => item.model !== undefined);
+  const selected = entry.models.map((item) => ({ ...item, model: modelBySlug(item.slug) })).filter((item): item is { slug: string; groups?: 1 | 2; reason: string; model: Model } => item.model !== undefined);
   const cases = sanremoCases.filter((item) => entry.caseFormats.some((format) => item.format.value.includes(format))).slice(0, 3);
   const commercial = ["kofejnya", "professionalnye-kofemashiny"].includes(entry.slug);
   const entryOffer = editorialOffer("zoe-competition");
@@ -58,15 +58,16 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
     });
     return offers.length ? [{ id: scenario.id, scenario: scenario.scenario, check: scenario.check, offers }] : [];
   }) : [];
-  const modelSection = (<section className="wrap section-tight solution-section" id="models"><div className="solution-heading"><p className="eyebrow">Линейки Sanremo</p><h2>{entry.slug === "professionalnye-kofemashiny" ? "Двухгруппные модели: цены и наличие" : entry.slug === "kofejnya" ? "Кофемашины для кофейни: цены и наличие" : "Модели для этой задачи"}</h2></div>
-      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{catalogModels.filter((model) => model.groupsAvailable.includes(2)).map((model) => { const offer = editorialOffer(model.slug); if (!offer) return null; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason }) => { const offer = editorialOffer(model.slug, model.groupsAvailable.includes(2) ? 2 : 1); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
+  const showModelsFirst = commercial || ["restoran", "pekarnya", "set-kofeen", "odnogruppnye-kofemashiny"].includes(entry.slug);
+  const modelSection = (<section className="wrap section-tight solution-section" id="models"><div className="solution-heading"><p className="eyebrow">Линейки Sanremo</p><h2>{entry.slug === "professionalnye-kofemashiny" ? "Двухгруппные модели: цены и наличие" : entry.slug === "kofejnya" ? "Кофемашины для кофейни: цены и наличие" : entry.slug === "odnogruppnye-kofemashiny" ? "D8 и YOU с одной группой — цены и наличие" : "Модели для этой задачи"}</h2></div>
+      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{catalogModels.filter((model) => model.groupsAvailable.includes(2)).map((model) => { const offer = editorialOffer(model.slug); if (!offer) return null; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason, groups }) => { const offer = editorialOffer(model.slug, groups ?? (model.groupsAvailable.includes(2) ? 2 : 1)); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
           src={offer.image}
           alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`}
           width={900}
           height={900}
           style={{ width: "auto", height: "auto" }}
           sizes="(max-width: 310px) calc(100vw - 64px), (max-width: 620px) 270px, (max-width: 900px) 30vw, 270px"
-        />}</a><div><h3><a href={offer.href}>{model.name}</a></h3><p>{offer.sku.groups === 1 ? "Отдельная задача · 1 группа" : "2 группы"}</p><p>{reason}</p><p className="solution-model-price">{money(offer.sku.rrp)}</p><p className="small">РРЦ · {[offer.sku.color, offer.sku.edition !== "Base" ? offer.sku.edition : null].filter(Boolean).join(" · ")}</p><Stock status={offer.sku.availability} free={offer.sku.free} /><p><a href={offer.href}>Выбрать исполнение</a></p></div></article>; })}</div>}
+        />}</a><div><h3><a href={offer.href}>{model.name}</a></h3><p>{offer.sku.groups === 1 ? "1 группа" : "2 группы"}</p><p>{reason}</p><p className="solution-model-price">{money(offer.sku.rrp)}</p><p className="small">РРЦ · {[offer.sku.color, offer.sku.edition !== "Base" ? offer.sku.edition : null].filter(Boolean).join(" · ")}</p><Stock status={offer.sku.availability} free={offer.sku.free} /><p><a href={offer.href}>Выбрать исполнение</a></p></div></article>; })}</div>}
       </section>);
   return <><Header active="/solutions/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/solutions/", label: "Решения" }, { label: entry.label }]} />
     <main className="solution-landing">
@@ -84,6 +85,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
         <a className="btn" href="/guide/kofemashina-dlya-kofejni/">Оценить поток по чекам</a>
         <a className="btn" href="/guide/oborudovanie-dlya-kofejni/">Составить список оборудования</a>
+        <a className="btn" href="/solutions/set-kofeen/">Подобрать для сети кофеен</a>
       </nav>}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section">
         <div className="solution-heading"><h2>Как организована подача кофе в ресторане?</h2></div>
@@ -93,14 +95,36 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           <article><h3>Бар и кофе за одной стойкой</h3><p>Оставьте отдельное место для чистой посуды. <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитайте длину кофейной зоны</a>.</p></article>
         </div>
       </section>}
-      {(commercial || entry.slug === "restoran") && modelSection}
+      {showModelsFirst && modelSection}
+      {entry.slug === "kofe-s-soboj" && <section className="wrap section-tight solution-section">
+        <div className="solution-heading"><h2>Что нужно для открытия точки кофе с собой</h2></div>
+        <div className="solution-priorities">
+          <article><h3>Приготовление</h3><p>Поставьте рядом кофемолку, весы, темпер и ёмкость для кофейного жмыха. Для одного рабочего места сравните <a href="/solutions/odnogruppnye-kofemashiny/">одногруппные машины</a>.</p></article>
+          <article><h3>Молоко и вода</h3><p>Оставьте место под холодильник, питчеры, мойку и фильтр. До заказа проверьте, где пройдут подвод воды и слив, как менять картридж и открывать дверцу холодильника.</p></article>
+          <article><h3>Выдача</h3><p>Разложите стаканы, крышки и держатели по размерам. Проверьте высоту самого большого стакана под рожком и выделите отдельное место для готовых заказов.</p></article>
+        </div>
+        <p><a href="/guide/oborudovanie-dlya-kofejni/#budget">Сравнить стоимость оборудования</a> · <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a></p>
+      </section>}
+      {entry.slug === "pekarnya" && <div className="wrap solution-actions">
+        <a className="btn" href="/guide/rozhkovaya-kofemashina-ili-superavtomat/">Рожковая или автоматическая?</a>
+        <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Проверить место у витрины</a>
+      </div>}
+      {entry.slug === "set-kofeen" && <section className="wrap section-tight solution-section">
+        <div className="solution-heading"><h2>Что включить в заявку на несколько адресов</h2></div>
+        <p>Для каждого филиала укажите город, дату открытия, число рабочих мест и заказы за пиковые 15 минут. Приложите к внутренней спецификации схему стойки и согласуйте, кто принимает оборудование и обучает новую смену.</p>
+        <p><a href="/guide/kofemashina-dlya-kofejni/">Как оценить поток по чекам</a> · <a href="/service/">Сервис и обслуживание</a> · <a href="#project-request">Отправить описание точек</a></p>
+      </section>}
+      {entry.slug === "odnogruppnye-kofemashiny" && <div className="wrap solution-actions">
+        <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/">Когда нужны две группы</a>
+        <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
+      </div>}
       {!professional && entry.slug !== "ofis" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Что проверить</p><h2>{entry.focus}</h2></div><div className="solution-priorities">{entry.priorities.map((point, index) => <article key={point.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{point.title}</h3><p>{point.text}</p></article>)}</div></section>}
 
 
       {entry.slug === "kofejnya" && grinder && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Машина и кофемолка</p><h2>Три комплекта для сравнения</h2><p>В каждом комплекте — двухгруппная машина и кофемолка X-One из текущего каталога. Варианты исполнения и наличие смотрите в карточках.</p></div><div className="solution-sets">{coffeeSets.map((set) => { const offer = editorialOffer(set.slug); if (!offer) return null; const { model } = offer; return <article key={set.slug}><p className="eyebrow">{set.title}</p><h3>{model.name} · 2 группы + X-One</h3><p>{set.text}</p><strong>от {money(offer.sku.rrp + grinder.rrp)}</strong><div><a href={offer.href}>Кофемашина</a><a href="/products/x-one/">Кофемолка</a></div></article>; })}</div></section>}
       {entry.slug === "kofejnya" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Выбор модели</p><h2>Сопоставьте исполнения Sanremo</h2></div><p>Для базовой кофейной стойки сравните цены, наличие и рабочую архитектуру в карточках <a href="/products/d8/">D8 и D8 PRO</a>. Если важно рассмотреть другую схему бойлеров, откройте семейство <a href="/products/f18/">F18</a>.</p><p>Перед выбором сверьте число групп, управление, габариты, питание и подключение с планом стойки. Общее <a href="/compare/">сравнение линеек Sanremo</a> поможет собрать различия в одном месте, а <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a> — учесть помол, воду и запуск.</p></section>}
       {professional && <SeoPackageProfessional />}
-      {!commercial && entry.slug !== "restoran" && modelSection}
+      {!showModelsFirst && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {cases.length > 0 && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">На практике</p><h2>Где работают Sanremo</h2></div><div className="solution-cases">{cases.map((item) => <a href={caseHref(item)} key={item.slug}><img src={item.cover} alt={`${item.name.value}, ${item.city.value}`} loading="lazy" decoding="async" /><strong>{item.name.value}</strong><span>{item.city.value}{item.model ? ` · ${item.model.value}` : ""}</span></a>)}</div><a href="/cases/">Все проекты</a></section>}
@@ -112,7 +136,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           </details>)}
         </div>
       ) : <FaqBlock questions={questions} title="" schema={false} />}</section>
-      <section className="wrap section-tight solution-section solution-request"><div><p className="eyebrow">Ваш проект</p><h2>Задать вопрос о модели</h2><p>Укажите город, формат и способ связи. Компания BIO подберёт исполнение и ближайшего дилера.</p></div><LeadForm form="contacts" className="solution-form" submitLabel="Отправить запрос"><input type="hidden" name="task" value={`Вопрос о кофемашине: ${entry.label}`} /><label className="field"><span>Имя</span><input name="name" required /></label><label className="field"><span>Телефон или e-mail</span><input name="contact" required /></label><label className="field"><span>Город</span><input name="city" /></label><label className="field"><span>Вопрос</span><textarea name="message" rows={4} /></label><label className="leasing-consent"><input type="checkbox" name="consent" value="yes" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label></LeadForm></section>
+      <section id="project-request" style={{ scrollMarginTop: 100 }} className="wrap section-tight solution-section solution-request"><div><p className="eyebrow">Ваш проект</p><h2>Задать вопрос о модели</h2><p>Укажите город, формат и способ связи. Компания BIO подберёт исполнение и ближайшего дилера.</p></div><LeadForm form="contacts" className="solution-form" submitLabel="Отправить запрос"><input type="hidden" name="task" value={`Вопрос о кофемашине: ${entry.label}`} /><label className="field"><span>Имя</span><input name="name" required /></label><label className="field"><span>Телефон или e-mail</span><input name="contact" required /></label><label className="field"><span>Город</span><input name="city" /></label><label className="field"><span>Вопрос</span><textarea name="message" rows={4} placeholder={entry.slug === "set-kofeen" ? "Города, число точек, сроки запуска и нагрузка по адресам" : undefined} /></label><label className="leasing-consent"><input type="checkbox" name="consent" value="yes" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label></LeadForm></section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema([...questions, ...packageQuestions.map(({ question, answer }) => ({ question, answer: answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") }))])) }} />
     </main><Footer /></>;
 }
