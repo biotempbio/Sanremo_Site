@@ -45,7 +45,7 @@ export default function ChoosePage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Подбор по задаче</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>
+              <h1>
                 Какая кофемашина нужна вашему заведению
               </h1>
             </div>

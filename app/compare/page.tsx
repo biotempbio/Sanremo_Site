@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata("/compare/", {
 export default function ComparePage() {
   return <><Header active="/compare" /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Сравнение линеек" }]} />
     <main className="section wrap">
-      <h1 style={{ fontSize: "clamp(36px,4vw,62px)" }}>Сравнение линеек</h1>
+      <h1>Сравнение линеек</h1>
       <p className="lead" style={{ maxWidth: "74ch", marginTop: 14 }}>{renderInline(seoPackageApprovedCopy["/compare/"].intro, "compare-intro")}</p>
       <CompareClient />
       <SeoPackageComparison />

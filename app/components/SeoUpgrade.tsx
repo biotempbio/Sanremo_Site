@@ -41,11 +41,11 @@ export function SeoUpgradeBlock({ path, includeIntro = true, includeFaq = true }
         {section.list?.length ? <ul>
           {section.list.map((item, index) => <li key={`${section.id}-item-${index}`}>{item}</li>)}
         </ul> : null}
-        {section.table ? <div className={styles.tableScroll} role="region" aria-label={`Таблица: ${section.title}`} tabIndex={0}>
+        {section.table ? <div className={`${styles.tableScroll} reference-table`} role="region" aria-label={`Таблица: ${section.title}`} tabIndex={0}>
           <table>
             <thead><tr>{section.table.headers.map((header, index) => <th scope="col" key={`${section.id}-head-${index}`}>{header}</th>)}</tr></thead>
             <tbody>{section.table.rows.map((row, rowIndex) => <tr key={`${section.id}-row-${rowIndex}`}>
-              {row.map((cell, cellIndex) => <td key={`${section.id}-${rowIndex}-${cellIndex}`}>{cell}</td>)}
+              {row.map((cell, cellIndex) => <td key={`${section.id}-${rowIndex}-${cellIndex}`}><span className="reference-label" aria-hidden="true">{section.table?.headers[cellIndex]}</span>{cell}</td>)}
             </tr>)}</tbody>
           </table>
         </div> : null}

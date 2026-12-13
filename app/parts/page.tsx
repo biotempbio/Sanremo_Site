@@ -47,7 +47,7 @@ export default function PartsPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Каталог ЗИП · {rows.length} артикулов</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Запчасти для кофемашин Sanremo</h1>
+              <h1>Запчасти для кофемашин Sanremo</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>

@@ -1633,3 +1633,168 @@ a:hover .action-arrow-icon,a:focus-visible .action-arrow-icon{transform:translat
 .bomber-context{margin:22px 0;padding:16px 0;border-block:1px solid var(--line);font-size:15px;line-height:1.65;color:var(--muted)}
 .bomber-context a{color:var(--forest);text-underline-offset:3px}
 @media(max-width:760px){.bomber-accessories-card{align-items:flex-start;flex-direction:column;gap:18px}.bomber-accessories-card .card-action{white-space:normal}.bomber-accessories-card h2{overflow-wrap:anywhere}}
+
+/* Общий ритм внутренних страниц. Сохраняем крупный фирменный титул главной. */
+:root {
+  --page-title: clamp(34px, 3.65vw, 56px);
+  --section-title: clamp(27px, 2.8vw, 42px);
+  --card-title: clamp(22px, 1.8vw, 28px);
+  --block-gap: clamp(24px, 3vw, 44px);
+  --copy-gap: clamp(14px, 1.4vw, 20px);
+}
+main h1:not(.home-hero-copy-native h1) {
+  font: 500 var(--page-title)/1.14 var(--serif);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+main .solution-hero h1 { max-width: 100%; }
+main :is(.sec-head, .guide-intro, .solution-hero, .guide-long .prose, .news-article-head, .unified-product-summary, .archive-hero-copy) h1 {
+  margin-block: 0 var(--copy-gap);
+}
+main .sec-head h1:last-child { margin-bottom: 0; }
+main .sec-head { gap: var(--block-gap); margin-bottom: var(--block-gap); }
+main .sec-head h2, main .solution-landing-section h2, main .prose h2,
+main .unified-product-overview h2, main .service-parts-entry h2 {
+  font: 500 var(--section-title)/1.18 var(--serif);
+  letter-spacing: -.005em;
+  overflow-wrap: anywhere;
+}
+main .sec-head .eyebrow, main .card .eyebrow, main .solution-hero .eyebrow {
+  font: 600 12px/1.45 var(--sans);
+  letter-spacing: .12em;
+  margin-bottom: 12px;
+}
+main .lead, main .unified-product-lead, main .xone-detail-lead {
+  font: 400 clamp(16px,1.2vw,18px)/1.6 var(--text);
+  letter-spacing: normal;
+}
+main :is(.home-product-card,.catalog-card,.lineup-related-card) h3,
+main .guide-index-card h2 {
+  font: 500 var(--card-title)/1.22 var(--sans);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+main .card-body > .small, main .guide-index-card p {
+  font: 400 15px/1.55 var(--text);
+}
+main .card-foot, main .prices-table, main .price { font-variant-numeric: tabular-nums; }
+main .card-action { line-height: 1.4; }
+main .btn { line-height: 1.35; text-align: center; padding-block: 10px; }
+main .service-parts-entry > *, main .home-hero-copy-native, main .solution-hero > * { min-width: 0; }
+main .service-parts-entry form { grid-template-columns: minmax(0,1fr); }
+main .service-parts-entry form > div { min-width: 0; }
+.about-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: clamp(24px,4vw,64px);
+  align-items: center;
+}
+.about-contact-grid a { overflow-wrap: anywhere; }
+
+/* Общие строки для соседних карточек, включая длинные подписи наличия. */
+@supports (grid-template-rows: subgrid) {
+  .home-products > .home-product-card,
+  .guide-index-grid > .guide-index-card,
+  .grid > .catalog-card,
+  .lineup-related-grid > .lineup-related-card {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0;
+  }
+  .grid > .catalog-card, .home-products > .home-product-card { grid-row: span 6; }
+  .home-products .home-product-card > .card-body,
+  .grid .catalog-card > .card-body,
+  .lineup-related-grid .lineup-related-card > .card-body {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 12px;
+  }
+  .lineup-related-grid .lineup-related-card > .card-body { grid-row: span 4; }
+  .home-products .home-product-card .card-foot {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 16px;
+    align-items: start;
+    margin-top: 0;
+  }
+  .home-products .home-product-card :is(.card-action,.model-commercial-summary,.eyebrow),
+  .grid .catalog-card .card-foot { margin: 0; }
+  .grid .catalog-card .card-body :is(h3,.catalog-card-description) { min-height: 0; }
+  .grid .catalog-card .catalog-card-foot { grid-row: 5; }
+  .home-product-card .model-commercial-summary { align-content: start; }
+  .guide-index-grid .guide-index-card > .card-action { align-self: end; }
+}
+@media (max-width: 860px) {
+  main .sec-head { gap: 16px; }
+  .about-contact-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  :root { --page-title: clamp(30px,8.7vw,36px); }
+  main .home-hero-copy-native h1 { font-size: clamp(32px,10.6vw,44px); line-height: 1.12; }
+  main .home-hero-native, main .solution-hero, main .service-parts-entry { grid-template-columns: minmax(0,1fr); }
+  main .module-copy { padding-inline: var(--pad); }
+  main .card-body { padding: 16px; }
+  main .btn { max-width: 100%; white-space: normal; }
+  main input:not([type=checkbox],[type=radio]), main select, main textarea { font-size: 16px; }
+  main .service-parts-entry form > div { flex-wrap: wrap; }
+  main .service-parts-entry input { flex-basis: 150px; }
+}
+main .service-parts-entry h2 { margin-bottom: 12px; }
+.reference-label { display: none; }
+main .reference-table { container: reference / inline-size; margin-inline: 0; padding-inline: 0; }
+@container reference (max-width: 680px) {
+  main .reference-table table, main .reference-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  main .reference-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  main .reference-table tbody tr {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0,1fr);
+    padding: 18px 14px;
+    border-top: 1px solid var(--line);
+  }
+  main .reference-table tbody tr td {
+    display: block;
+    padding: 0;
+    border: 0;
+    font: 400 15px/1.5 var(--text);
+    overflow-wrap: anywhere;
+  }
+  main .reference-table .reference-label {
+    display: block;
+    margin-bottom: 4px;
+    font: 500 14px/1.4 var(--sans);
+    color: var(--forest);
+  }
+}
+@supports (grid-template-rows: subgrid) {
+  .dealer-city-list > article, .xone-benefit-grid > article {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    align-items: start;
+  }
+}
+@media (min-width: 621px) and (max-width: 960px) {
+  .grid > .card:has(> .card-visual .skeleton-visual) .card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

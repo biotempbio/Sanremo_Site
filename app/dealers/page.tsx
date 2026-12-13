@@ -46,7 +46,7 @@ export default function DealersPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Дилерская сеть · {dealers.length} партнёров в {cities.length} городах</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Где купить Sanremo</h1>
+              <h1>Где купить Sanremo</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>

@@ -22,7 +22,7 @@ export default function SolutionsPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Выбор по задаче</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Решения для реальной смены</h1>
+              <h1>Решения для реальной смены</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>

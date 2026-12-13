@@ -35,7 +35,7 @@ export default function GrindersPage() {
         <div className="sec-head">
           <div>
             <p className="eyebrow">Профессиональное оборудование Sanremo</p>
-            <h1 style={{ fontSize: "clamp(38px,4.6vw,68px)" }}>Кофемолки Sanremo</h1>
+            <h1>Кофемолки Sanremo</h1>
           </div>
           <p className="lead">Три бункера для трёх сортов зерна: два основных по 1,2 кг и фронтальный для разовой порции. X-One взвешивает зерно до помола и сохраняет рецепты.</p>
         </div>

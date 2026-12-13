@@ -41,7 +41,7 @@ export default function ContactsPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Официальная поддержка Sanremo в России</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>Обсудим ваш проект</h1>
+              <h1>Обсудим ваш проект</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>

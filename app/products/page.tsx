@@ -80,7 +80,7 @@ export default function ProductsPage() {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Официальная линейка Sanremo в России</p>
-              <h1 style={{ fontSize: "clamp(32px,3.6vw,56px)" }}>
+              <h1>
                 Кофемашины Sanremo: все модели
               </h1>
             </div>

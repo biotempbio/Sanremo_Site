@@ -114,7 +114,7 @@ export default function AboutPage() {
         <section className="wrap section-tight"><a className="about-world-link" href="/about/world/"><span><small>География бренда</small><strong>Sanremo в мире</strong><em>Проекты, события и шоурумы из разных стран</em></span><CardAction className="about-world-action">Открыть</CardAction></a></section>
 
         <section className="section bg-petrol">
-          <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: "clamp(24px,4vw,64px)", alignItems: "center" }}>
+          <div className="wrap about-contact-grid">
             <div>
               <p className="eyebrow">Контакты</p>
               <h2>Отдел продаж и поддержка BIO</h2>

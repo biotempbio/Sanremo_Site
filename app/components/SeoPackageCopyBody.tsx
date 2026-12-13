@@ -73,7 +73,7 @@ export default function SeoPackageCopyBody({ path, includeIntro = true, includeF
         }
         if (node.kind === "table") {
           return (
-            <div key={key} className="seo-package-table" role="region" aria-label={node.headers[0]} tabIndex={0}>
+            <div key={key} className="seo-package-table reference-table" role="region" aria-label={node.headers[0]} tabIndex={0}>
               <table>
                 <thead>
                   <tr>
@@ -86,7 +86,7 @@ export default function SeoPackageCopyBody({ path, includeIntro = true, includeF
                   {node.rows.map((row, rowIndex) => (
                     <tr key={`${key}-r-${rowIndex}`}>
                       {row.map((cell, cellIndex) => (
-                        <td key={`${key}-r-${rowIndex}-c-${cellIndex}`}>{renderInline(cell, `${key}-r-${rowIndex}-c-${cellIndex}`)}</td>
+                        <td key={`${key}-r-${rowIndex}-c-${cellIndex}`}><span className="reference-label" aria-hidden="true">{node.headers[cellIndex]}</span>{renderInline(cell, `${key}-r-${rowIndex}-c-${cellIndex}`)}</td>
                       ))}
                     </tr>
                   ))}
