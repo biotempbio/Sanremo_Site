@@ -214,3 +214,21 @@ test('City dealer cards track the website link, not the map', async () => {
     }
   }
 });
+
+test("product purchase, dealer and inquiry routes precede detailed copy", async () => {
+  for (const [path, request, lead] of [
+    ["products/d8/d8-pro", "product-request", "unified-product-lead"],
+    ["products/x-one", "xone-request", "xone-detail-lead"],
+  ]) {
+    const html = await read(path + "/index.html");
+    const start = html.indexOf('class="product-purchase"');
+    const end = html.indexOf('class="' + lead + '"');
+    assert.ok(start > html.indexOf("<h1") && end > start, path);
+    const purchase = html.slice(start, end);
+    assert.match(purchase, /class="product-offer"/);
+    assert.match(purchase, /В корзину|Узнать цену/);
+    assert.match(purchase, /href="\/dealers\/" data-analytics-action="dealer-buy"/);
+    assert.ok(purchase.includes('href="#' + request + '"'));
+    assert.ok(html.includes('id="' + request + '"'));
+  }
+});
