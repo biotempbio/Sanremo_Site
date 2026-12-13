@@ -1,3 +1,4 @@
+import CounterSpace from "./CounterSpace";
 import type { Metadata } from "next";
 import { Header, Footer } from "@/app/components/Chrome";
 import { Crumbs } from "@/app/components/Bits";
@@ -38,6 +39,7 @@ export default function SmallCoffeeShopGuide() {
       </header>
       <div className="editorial-guide-layout">
         <div className="editorial-guide-body seo-package-copy">
+          <CounterSpace />
           <SeoPackageCopyBody path={entry.path} includeIntro={false} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(faqSchema(approvedQuestions(entry.path)))}}/>
         </div>

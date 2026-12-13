@@ -41,7 +41,14 @@ export default function TwoGroupGuide() {
       <h2>Что означает «две группы»</h2>
       <p>Группа — узел, в который бариста устанавливает рожок для приготовления эспрессо. Две группы дают два рабочих места у машины. Это удобно, когда на стойке одновременно работают два сотрудника или один бариста чередует несколько заказов. На скорость выдачи влияют и соседние процессы: помол, работа с молоком, выдача и очистка. Если второй сотрудник не помещается у стойки, сама по себе вторая группа не уберёт очередь.</p>
       <p>Для небольшого кафе с одним сотрудником сравните также <a href="/products/?groups=1">одногруппные исполнения</a>. При большой команде и постоянном пике откройте <a href="/products/?groups=3">трёхгруппные версии</a>. Выбирайте число групп вместе с планом бара и количеством кофемолок.</p>
-      <h2>Сколько чашек в день готовить</h2>
+      <h2>Одна, две или три группы для кофейни?</h2>
+      <ul>
+        <li><strong>Одна группа.</strong> Если бариста готовит заказы по очереди, проверьте на практике время выдачи двух следующих друг за другом напитков.</li>
+        <li><strong>Две группы.</strong> Пока идёт пролив на одной группе, бариста может начать второй заказ. Для работы вдвоём проверьте, могут ли оба сотрудника одновременно взять рожок и подойти к кофемолке.</li>
+        <li><strong>Три группы.</strong> Рассмотрите этот вариант, если в пиковые минуты обе группы заняты и следующий рожок уже подготовлен. Проверьте запас места на стойке и требования к питанию.</li>
+      </ul>
+      <p>Для узкого бара <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">рассчитайте место под машину и кофемолку</a>. У моделей с одинаковым числом групп ширина корпуса может отличаться.</p>
+      <h2>Как оценить поток за день и в час пик</h2>
       <p>Начните с фактических заказов за день и самого загруженного часа. В подборщике используются диапазоны: {VOLUME_BANDS.map((band) => band.label).join(", ")}. Это помогает сократить список моделей, а окончательный выбор определяется пиком, молочным меню и числом бариста. Для двухгруппных машин в каталоге представлены Zoe, D8, D8 PRO, F18 SB, F18 MB, Café Racer и Opera; их рабочие сценарии различаются.</p>
       <p>Если утром напитки идут один за другим, заранее определите, сколько заказов нужно готовить одновременно. Отдельно посчитайте капучино и латте: паровая система работает в тот же момент, что и группы. Для смены с несколькими сотрудниками важны доступ к кранам и место перед машиной, а не только её паспортная ширина.</p>
       <h2>Как сравнить бойлеры и температуру</h2>
@@ -52,11 +59,11 @@ export default function TwoGroupGuide() {
       <p>Высокая группа оставляет место под стакан; проверьте высоту именно у нужной версии. До заказа сопоставьте мощность, напряжение и габариты с проектом стойки. Подготовьте линию питания, водоподвод, слив и место для фильтрации. На одной стойке рядом с кофемашиной должны разместиться кофемолка, питчеры и зона выдачи.</p>
       <h2>Двухгруппные модели Sanremo</h2>
       <p>Сравните двухгруппные исполнения: их комплектацию, цену и доступное количество.</p>
-      <div className="table-scroll" role="region" aria-label="Двухгруппные модели Sanremo" tabIndex={0}><table className="data guide-model-table"><thead><tr><th>Модель</th><th>Система</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stocked, offer }) => <tr key={model.slug}><th><a href={offer.href}>{model.name}</a></th><td>{architectureForModel(model)}</td><td>{money(price)}</td><td>{stockSummary(stocked)}</td></tr>)}</tbody></table></div>
+      <div className="table-scroll solution-table-scroll"><table aria-label="Двухгруппные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Система</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stocked, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Система">{architectureForModel(model)}</td><td data-label="РРЦ">{money(price)}</td><td data-label="Москва">{stockSummary(stocked)}</td></tr>)}</tbody></table></div>
       <p className="guide-note">Питание и высоту группы смотрите в карточке выбранного исполнения.</p>
       <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} alt={`Sanremo ${model.name} · 2 группы`} loading="lazy" />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <FaqBlock questions={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-11-23" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-13" })) }} />
     </article></main><Footer /></>;
 }

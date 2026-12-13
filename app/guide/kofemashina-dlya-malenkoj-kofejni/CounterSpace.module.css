@@ -1,0 +1,8 @@
+.box { background:var(--gray-bg); border-top:3px solid var(--forest); padding:clamp(16px,3vw,30px); margin-bottom:36px; scroll-margin-top:110px }
+.box h2 { margin-top:0; overflow-wrap:anywhere }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:20px 0 }
+.grid label { display:flex; flex-direction:column; justify-content:space-between; gap:7px; font:500 15px/1.35 var(--sans) }
+.grid input { box-sizing:border-box; width:100%; min-width:0; background:white; padding:12px; border:1px solid #798983; font-size:17px }
+.box output { display:block; font-size:18px; font-weight:600; color:var(--forest); margin-bottom:8px }
+.box button { min-height:44px; cursor:pointer }
+@media(max-width:600px){.grid{grid-template-columns:1fr}}

@@ -80,14 +80,27 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         priority
       />}</div></section>
       {entry.slug === "kofejnya" && <CafeDecisionGuide rows={cafeRows} />}
-      {commercial && modelSection}
+      {entry.slug === "kofejnya" && <nav className="wrap solution-actions" aria-label="Расчёты для кофейни">
+        <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
+        <a className="btn" href="/guide/kofemashina-dlya-kofejni/">Оценить поток по чекам</a>
+        <a className="btn" href="/guide/oborudovanie-dlya-kofejni/">Составить список оборудования</a>
+      </nav>}
+      {entry.slug === "restoran" && <section className="wrap section-tight solution-section">
+        <div className="solution-heading"><h2>Как организована подача кофе в ресторане?</h2></div>
+        <div className="solution-priorities">
+          <article><h3>Завтраки</h3><p>Если заказы на капучино приходят вместе с горячими блюдами, проверьте, удобно ли взбивать молоко и одновременно отдавать готовые чашки.</p></article>
+          <article><h3>Кофе к десертам</h3><p>Проверьте, сможет ли бариста приготовить заказ на весь стол к одной подаче. <a href="/guide/kofemashina-dlya-restorana/">Посмотреть пример на шесть чашек</a>.</p></article>
+          <article><h3>Бар и кофе за одной стойкой</h3><p>Оставьте отдельное место для чистой посуды. <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитайте длину кофейной зоны</a>.</p></article>
+        </div>
+      </section>}
+      {(commercial || entry.slug === "restoran") && modelSection}
       {!professional && entry.slug !== "ofis" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Что проверить</p><h2>{entry.focus}</h2></div><div className="solution-priorities">{entry.priorities.map((point, index) => <article key={point.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{point.title}</h3><p>{point.text}</p></article>)}</div></section>}
 
 
       {entry.slug === "kofejnya" && grinder && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Машина и кофемолка</p><h2>Три комплекта для сравнения</h2><p>В каждом комплекте — двухгруппная машина и кофемолка X-One из текущего каталога. Варианты исполнения и наличие смотрите в карточках.</p></div><div className="solution-sets">{coffeeSets.map((set) => { const offer = editorialOffer(set.slug); if (!offer) return null; const { model } = offer; return <article key={set.slug}><p className="eyebrow">{set.title}</p><h3>{model.name} · 2 группы + X-One</h3><p>{set.text}</p><strong>от {money(offer.sku.rrp + grinder.rrp)}</strong><div><a href={offer.href}>Кофемашина</a><a href="/products/x-one/">Кофемолка</a></div></article>; })}</div></section>}
       {entry.slug === "kofejnya" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Выбор модели</p><h2>Сопоставьте исполнения Sanremo</h2></div><p>Для базовой кофейной стойки сравните цены, наличие и рабочую архитектуру в карточках <a href="/products/d8/">D8 и D8 PRO</a>. Если важно рассмотреть другую схему бойлеров, откройте семейство <a href="/products/f18/">F18</a>.</p><p>Перед выбором сверьте число групп, управление, габариты, питание и подключение с планом стойки. Общее <a href="/compare/">сравнение линеек Sanremo</a> поможет собрать различия в одном месте, а <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a> — учесть помол, воду и запуск.</p></section>}
       {professional && <SeoPackageProfessional />}
-      {!commercial && modelSection}
+      {!commercial && entry.slug !== "restoran" && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {cases.length > 0 && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">На практике</p><h2>Где работают Sanremo</h2></div><div className="solution-cases">{cases.map((item) => <a href={caseHref(item)} key={item.slug}><img src={item.cover} alt={`${item.name.value}, ${item.city.value}`} loading="lazy" decoding="async" /><strong>{item.name.value}</strong><span>{item.city.value}{item.model ? ` · ${item.model.value}` : ""}</span></a>)}</div><a href="/cases/">Все проекты</a></section>}
