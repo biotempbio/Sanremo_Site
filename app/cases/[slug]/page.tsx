@@ -33,6 +33,12 @@ export default async function CasePage({ params }: Props) {
         </header>
         <figure className={`case-story-hero${coverPhoto?.width && coverPhoto?.height ? " case-story-hero-natural" : ""}${coverPhoto?.width && coverPhoto?.height && coverPhoto.height > coverPhoto.width ? " case-story-hero-portrait" : ""}`} style={coverPhoto?.width && coverPhoto?.height ? { aspectRatio: `${coverPhoto.width}/${coverPhoto.height}` } : undefined}><ResponsiveImage src={entry.cover} alt={coverPhoto?.alt ?? `${entry.name.value} — общий вид кофейной стойки`} width={coverPhoto?.width ?? 1536} height={coverPhoto?.height ?? 1024} priority sizes="(max-width: 760px) 100vw, 90vw" /></figure>
         <div className="case-story-body">{entry.story?.map((paragraph, index) => <p key={index}>{paragraph.value}</p>)}
+          {slug === "coffee-combo" && <section><h2>Как проверить, нужна ли третья группа</h2>
+            <p>В Coffee Combo за стойкой работают три бариста. Чтобы оценить свою точку, отметьте в часы пик каждый случай, когда две группы заняты, а третий холдер уже готов к проливу. Отдельно запишите ожидание у кофемолки и на выдаче.</p>
+            <p><a href="/products/#group-choice">Сравнить две версии D8</a> · <a href="/solutions/kofe-s-soboj/">Подобрать оборудование для кофе с собой</a></p></section>}
+          {slug === "sibaristica-moskva" && <section><h2>Что проверить на дегустации перед покупкой</h2>
+            <p>Возьмите зерно из своего меню. Приготовьте эспрессо и молочный напиток с одинаковой закладкой. Попросите второго бариста повторить рецепт и запишите, какие настройки пришлось менять. Так можно оценить, насколько легко передать рецепт следующей смене.</p>
+            <p><a href="/guide/kofemolka-dlya-kofejni/#standards">Проверить темп помола</a> · <a href="/solutions/kofejnya/">Выбрать машину для кофейни</a></p></section>}
           {entry.quote && <blockquote>«{entry.quote.value}»</blockquote>}
           {entry.model ? <p>Характеристики и доступные версии — на странице <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
         </div>

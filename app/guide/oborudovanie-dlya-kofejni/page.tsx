@@ -1,3 +1,6 @@
+import { OpeningBudget } from "../CafePlanning";
+import { editorialOffer } from "@/lib/editorial-offers";
+import { xOneHasPrice, xOnePriceFrom } from "@/lib/x-one";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { EditorialGuide, GuideModelPrice, GuidePairPrice, GuideProductCard } from "../GuideEditorial";
@@ -10,7 +13,7 @@ const description = "Какое оборудование нужно для ко�
 export const metadata: Metadata = pageMetadata("/guide/oborudovanie-dlya-kofejni/", { title, description });
 const sections = [
   { id: "essentials", label: "Что нужно для открытия" }, { id: "later", label: "Что добавить позже" },
-  { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "budget", label: "Бюджет оборудования" }, { id: "priorities", label: "Где экономить" },
+  { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "budget", label: "Бюджет оборудования" }, { id: "opening-budget", label: "Рассчитать смету" }, { id: "priorities", label: "Где экономить" },
   { id: "visit", label: "Где посмотреть и купить" },
 ];
 const faq = [
@@ -21,7 +24,11 @@ const faq = [
 ];
 
 export default function EquipmentGuide() {
-  return <EditorialGuide path={path} title={title} crumb="Оборудование" description={description} modified="2026-12-13" eyebrow="Гид по открытию кофейни" lead={<>Список оборудования зависит от меню и числа рабочих мест. <strong>Начните с кофемашины, кофемолки и воды</strong>, а затем проверьте холодильник, инвентарь и место на стойке.</>}
+  const machines = ["d8", "zoe-competition", "d8-pro", "cafe-racer"].flatMap(slug => {
+    const offer = editorialOffer(slug, 2);
+    return offer ? [{ label: [offer.model.name, offer.sku.color].filter(Boolean).join(" · "), href: offer.href, price: offer.sku.rrp }] : [];
+  });
+  return <EditorialGuide path={path} title={title} crumb="Оборудование" description={description} modified="2026-12-14" eyebrow="Гид по открытию кофейни" lead={<>Список оборудования зависит от меню и числа рабочих мест. <strong>Начните с кофемашины, кофемолки и воды</strong>, а затем проверьте холодильник, инвентарь и место на стойке.</>}
     quick={[{ lead: "Основа", text: "машина, кофемолка, водоподготовка, холодильник и рабочий инвентарь." }, { lead: "План стойки", text: "место для приготовления, молока, выдачи и обслуживания." }, { lead: "Рост", text: "второй сорт, фильтр и витрину можно добавить позже." }, { lead: "Бюджет", text: "цены машин Sanremo показаны из каталога; остальное считайте отдельно." }]}
     sections={sections} aside={{ slug: "zoe-competition", heading: "Начните с машины", text: "Выберите число групп и исполнение, затем сравните цену с бюджетом на помол, воду и монтаж." }} faq={faq}
     related={[{ href: "/guide/kofemolka-dlya-kofejni/", label: "Как выбрать кофемолку" }, { href: "/guide/kupit-lizing-ili-arenda-kofemashiny/", label: "Покупка, лизинг или аренда" }, { href: "/products/", label: "Каталог Sanremo" }, { href: "/products/x-one/", label: "Кофемолка X-One" }, { href: "/leasing/", label: "Лизинг" }, { href: "/dealers/?filter=showroom", label: "Шоурумы" }]}>
@@ -52,6 +59,7 @@ export default function EquipmentGuide() {
         <tr><th>Открытая стойка</th><td><a href="/products/cafe-racer/">Café Racer</a></td><td><GuideModelPrice slug="cafe-racer" /></td></tr>
       </tbody></table></div>
       <p>Для нескольких сортов можно сравнить цену комплекта двухгруппной Sanremo D8 и X-One: <strong><GuidePairPrice machineSlug="d8" /></strong>. Сумма рассчитывается из начальных цен двух товаров; она не включает водоподготовку, монтаж и другие расходы.</p>
+      <OpeningBudget machines={machines} grinder={xOneHasPrice ? xOnePriceFrom : 0} />
       <h3>Как составить смету на открытие кофейни</h3>
       <p>Разделите смету на оборудование, подготовку помещения и запуск. Для каждой позиции запишите количество, цену за единицу и сумму. Проверьте, какие услуги поставщик уже включил в предложение.</p>
       <ul>

@@ -1560,7 +1560,7 @@ a:hover .action-arrow-icon,a:focus-visible .action-arrow-icon{transform:translat
 
 /* Keep the commercial price and stock readable without side-scrolling on phones. */
 @media(max-width:620px){
-  .solution-table-scroll .solution-table{min-width:0;width:100%;display:block}
+  .solution-table-scroll .solution-table,.solution-table-scroll table.data.solution-table{min-width:0;width:100%;display:block}
   .solution-table-scroll .solution-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .solution-table-scroll .solution-table tbody{display:block}
   .solution-table-scroll .solution-table tbody tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}

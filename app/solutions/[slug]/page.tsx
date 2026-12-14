@@ -83,8 +83,8 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {entry.slug === "kofejnya" && <CafeDecisionGuide rows={cafeRows} />}
       {entry.slug === "kofejnya" && <nav className="wrap solution-actions" aria-label="Расчёты для кофейни">
         <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
-        <a className="btn" href="/guide/kofemashina-dlya-kofejni/">Оценить поток по чекам</a>
-        <a className="btn" href="/guide/oborudovanie-dlya-kofejni/">Составить список оборудования</a>
+        <a className="btn" href="/guide/kofemashina-dlya-kofejni/#peak-load">Оценить поток по чекам</a>
+        <a className="btn" href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Рассчитать бюджет открытия</a>
         <a className="btn" href="/solutions/set-kofeen/">Подобрать для сети кофеен</a>
       </nav>}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section">
@@ -96,6 +96,16 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         </div>
       </section>}
       {showModelsFirst && modelSection}
+      {entry.slug === "restoran" && <section className="wrap section-tight solution-section" id="bar">
+        <div className="solution-heading"><h2>Кофемашина для бара с общей стойкой</h2></div>
+        <p>Проверьте два заказа одновременно. Пока бармен готовит коктейль со льдом, второй сотрудник должен успеть смолоть кофе, взбить молоко и поставить чашки на выдачу. Отметьте, где их руки и посуда пересекаются. Если оба тянутся к одному месту, сначала перенесите выдачу или кофемолку.</p>
+        <p>Если для перекрёстного движения мало места, сравните <a href="/products/zoe/zoe-compact/">Zoe Compact</a> и <a href="/products/d8/d8/">D8</a> по габаритам и положению паровых кранов. Для одновременной подачи нескольких эспрессо <a href="/products/#group-choice">сопоставьте число групп и ширину машины</a>.</p>
+      </section>}
+      {entry.slug === "pekarnya" && <section className="wrap section-tight solution-section" id="dessert">
+        <div className="solution-heading"><h2>Кофемашина для кондитерской с витриной</h2></div>
+        <p>Проверьте на стойке один заказ в зал и один навынос. Разложите блюдца, коробку для торта и стаканы с крышками. Измерьте оставшуюся ширину для кофемашины и кофемолки. Оставьте свободный проход от витрины к выдаче.</p>
+        <p>Когда один сотрудник и упаковывает десерт, и готовит кофе, отдельно замерьте время упаковки. Если очередь растёт именно там, дополнительная группа не ускорит выдачу. <a href="/guide/kofemashina-dlya-kofejni/#peak-load">Рассчитайте темп по чекам</a> и <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">оцените стоимость комплекта</a>.</p>
+      </section>}
       {entry.slug === "kofe-s-soboj" && <section className="wrap section-tight solution-section">
         <div className="solution-heading"><h2>Что нужно для открытия точки кофе с собой</h2></div>
         <div className="solution-priorities">
@@ -112,10 +122,11 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {entry.slug === "set-kofeen" && <section className="wrap section-tight solution-section">
         <div className="solution-heading"><h2>Что включить в заявку на несколько адресов</h2></div>
         <p>Для каждого филиала укажите город, дату открытия, число рабочих мест и заказы за пиковые 15 минут. Приложите к внутренней спецификации схему стойки и согласуйте, кто принимает оборудование и обучает новую смену.</p>
-        <p><a href="/guide/kofemashina-dlya-kofejni/">Как оценить поток по чекам</a> · <a href="/service/">Сервис и обслуживание</a> · <a href="#project-request">Отправить описание точек</a></p>
+        <p><a href="/guide/kofemashina-dlya-kofejni/#peak-load">Как оценить поток по чекам</a> · <a href="/service/">Сервис и обслуживание</a> · <a href="#project-request">Отправить описание точек</a></p>
       </section>}
       {entry.slug === "odnogruppnye-kofemashiny" && <div className="wrap solution-actions">
         <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/">Когда нужны две группы</a>
+        <a className="btn" href="/products/#group-choice">Сравнить размеры машин с одной, двумя и тремя группами</a>
         <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
       </div>}
       {!professional && entry.slug !== "ofis" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Что проверить</p><h2>{entry.focus}</h2></div><div className="solution-priorities">{entry.priorities.map((point, index) => <article key={point.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{point.title}</h3><p>{point.text}</p></article>)}</div></section>}
@@ -123,7 +134,11 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
 
       {entry.slug === "kofejnya" && grinder && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Машина и кофемолка</p><h2>Три комплекта для сравнения</h2><p>В каждом комплекте — двухгруппная машина и кофемолка X-One из текущего каталога. Варианты исполнения и наличие смотрите в карточках.</p></div><div className="solution-sets">{coffeeSets.map((set) => { const offer = editorialOffer(set.slug); if (!offer) return null; const { model } = offer; return <article key={set.slug}><p className="eyebrow">{set.title}</p><h3>{model.name} · 2 группы + X-One</h3><p>{set.text}</p><strong>от {money(offer.sku.rrp + grinder.rrp)}</strong><div><a href={offer.href}>Кофемашина</a><a href="/products/x-one/">Кофемолка</a></div></article>; })}</div></section>}
       {entry.slug === "kofejnya" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Выбор модели</p><h2>Сопоставьте исполнения Sanremo</h2></div><p>Для базовой кофейной стойки сравните цены, наличие и рабочую архитектуру в карточках <a href="/products/d8/">D8 и D8 PRO</a>. Если важно рассмотреть другую схему бойлеров, откройте семейство <a href="/products/f18/">F18</a>.</p><p>Перед выбором сверьте число групп, управление, габариты, питание и подключение с планом стойки. Общее <a href="/compare/">сравнение линеек Sanremo</a> поможет собрать различия в одном месте, а <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a> — учесть помол, воду и запуск.</p></section>}
-      {professional && <SeoPackageProfessional />}
+      {professional && <><nav className="wrap solution-actions" aria-label="Выбор по числу групп">
+        <a className="btn" href="/products/#group-choice">Сравнить габариты</a>
+        <a className="btn" href="/products/?groups=2#catalog">Двухгруппные машины</a>
+        <a className="btn" href="/products/?groups=3#catalog">Трёхгруппные машины</a>
+      </nav><SeoPackageProfessional /></>}
       {!showModelsFirst && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}

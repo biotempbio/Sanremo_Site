@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { matchingExecutions, type Execution } from "./catalogSelection.mjs";
 import SkuImage from "../components/SkuImage";
 import { formatPrice, pluralize, stockSummary } from "@/lib/format";
 
 export interface CatalogRow {
   href?: string;
+  executions: Execution[];
+  lineup: boolean;
+  modelName: string;
   kind?: "grinder";
   stockText?: string;
   stockStatus?: "in_stock" | "limited" | "on_order" | "reserved";
@@ -70,7 +74,7 @@ export default function CatalogClient({
     const read = (key: string) => params.getAll(key).flatMap((value) => value.split(",")).filter(Boolean);
     setFamilies(read("family")); setGroups(read("groups")); setArch(read("architecture"));
     setScen(read("scenario")); setOpts(read("option")); setVol(read("flow"));
-    setPrice(read("price")); setStockOnly(params.get("stock") === "1");
+    setPrice(read("price").filter((id) => PRICE_BANDS.some((b) => b.id === id))); setStockOnly(params.get("stock") === "1");
     const requestedSort = params.get("sort") || "lineup";
     setSort(["lineup", "price-asc", "price-desc", "stock", "name"].includes(requestedSort) ? requestedSort : "lineup");
     setUrlReady(true);
@@ -84,7 +88,7 @@ export default function CatalogClient({
     write("scenario", scen); write("option", opts); write("flow", vol); write("price", price);
     if (stockOnly) params.set("stock", "1");
     if (sort !== "lineup") params.set("sort", sort);
-    window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}`);
+    window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`);
   }, [urlReady, families, groups, arch, scen, opts, vol, price, stockOnly, sort]);
 
   const allFamilies = useMemo(
@@ -99,23 +103,32 @@ export default function CatalogClient({
     [rows]
   );
 
+  const expanded = Boolean(groups.length || opts.length || stockOnly || price.length || families.length || arch.length || scen.length || vol.length);
   const filtered = useMemo(() => {
-    const out = rows.filter((r) => {
-      if (families.length && !families.includes(r.family)) return false;
-      if (groups.length && !r.groups.some((g) => groups.includes(String(g)))) return false;
-      if (arch.length && !arch.includes(r.architecture)) return false;
-      if (scen.length && !r.scenarios.some((s) => scen.includes(s))) return false;
-      if (opts.length && !opts.every((o) => r.options.includes(o))) return false;
-      if (vol.length && !r.volumeBands.some((v) => vol.includes(v))) return false;
-      if (stockOnly && r.stockUnits === 0 && r.stockStatus !== "limited" && r.stockStatus !== "in_stock") return false;
-      if (price.length) {
-        const ok = price.some((id) => {
-          const b = PRICE_BANDS.find((x) => x.id === id)!;
-          return r.priceFrom !== null && r.priceFrom >= b.min && r.priceFrom < b.max;
-        });
-        if (!ok) return false;
-      }
-      return true;
+    const bands = PRICE_BANDS.filter((band) => price.includes(band.id));
+    const out = rows.filter((r) =>
+      (!families.length || families.includes(r.family)) &&
+      (!arch.length || arch.includes(r.architecture)) &&
+      (!scen.length || r.scenarios.some((s) => scen.includes(s))) &&
+      (!vol.length || r.volumeBands.some((v) => vol.includes(v)))
+    ).flatMap((r): CatalogRow[] => {
+      if (!expanded) return r.lineup ? [r] : [];
+      const matches = matchingExecutions(r.executions, { groups, options: opts, stockOnly, bands });
+      const sku = matches[0];
+      if (!sku) return [];
+      // A filtered card offers one exact execution, including its stock and colour.
+      return [{
+        ...r,
+        href: `/products/${r.family}/${r.slug}/?sku=${encodeURIComponent(sku.code)}${sku.groups ? "&groups=" + sku.groups : ""}`,
+        name: r.slug === "d8" && sku.groups === 1 ? "D8 ONE" : r.modelName,
+        heroImage: sku.image,
+        groups: sku.groups ? [sku.groups] : [],
+        options: sku.options,
+        priceFrom: sku.rrp || null,
+        stockUnits: sku.free,
+        stockExecutions: 0,
+        colors: sku.free && sku.color && sku.colorHex ? [{ name: sku.color, hex: sku.colorHex }] : [],
+      }];
     });
     const cmp: Record<string, (a: CatalogRow, b: CatalogRow) => number> = {
       lineup: () => 0,
@@ -125,7 +138,7 @@ export default function CatalogClient({
       name: (a, b) => a.name.localeCompare(b.name, "ru"),
     };
     return [...out].sort(cmp[sort]);
-  }, [rows, families, groups, arch, scen, opts, vol, price, stockOnly, sort]);
+  }, [rows, families, groups, arch, scen, opts, vol, price, stockOnly, sort, expanded]);
 
   const active =
     families.length + groups.length + arch.length + scen.length + opts.length + vol.length +
@@ -209,7 +222,8 @@ export default function CatalogClient({
       <div>
         <div className="catalog-results-toolbar">
           <p className="small" style={{ margin: 0 }}>
-            Найдено товаров: <b>{filtered.length}</b> из {rows.length}
+            {expanded ? <>Найдено моделей: <b>{filtered.length}</b> из {rows.length}</> : <>Линейки: <b>{filtered.length}</b></>}
+            {groups.length > 0 && <span> · Группы: {groups.join(", ")}</span>}
           </p>
           <label className="field catalog-desktop-sort" style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ margin: 0 }}>Сортировка</span>
@@ -251,7 +265,7 @@ export default function CatalogClient({
                     </div>
                   )}
                   <div className="card-foot catalog-card-foot">
-                    <p className="catalog-card-price"><span className="price-from">от</span> <span className="price num">{formatPrice(r.priceFrom)}</span></p>
+                    <p className="catalog-card-price">{!r.href && <span className="price-from">от </span>}<span className="price num">{r.priceFrom ? formatPrice(r.priceFrom) : "Цена по запросу"}</span></p>
                     <div className="catalog-card-availability">
                       <i className={`dot ${r.stockStatus ? `st-${r.stockStatus}` : r.stockUnits >= 3 ? "st-in_stock" : r.stockUnits ? "st-limited" : "st-on_order"}`} aria-hidden="true" />
                       <div><span>{r.stockText ?? stockSummary(r.stockUnits)}</span>
