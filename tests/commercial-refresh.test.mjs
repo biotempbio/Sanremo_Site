@@ -43,3 +43,45 @@ test('persisted commercial cache cannot replace text, photos or specifications',
  assert.equal(out.products[0].description,'Editorial text');assert.equal(out.products[0].imageLocal,'/photo/catalog/A.webp');
  assert.equal(out.priceSyncedAt,prior.priceSyncedAt);
 });
+
+const sample = Array.from({length:10},(_,i)=>({...row,code:String(i),priceRUB:'620,55'}));
+const catalog = {...prior,products:sample.map(({code})=>({
+  ...prior.products[0],code,stockDataAsOf:prior.dataAsOf,priceDataAsOf:prior.priceDataAsOf
+}))};
+const options={stock:true,prices:true,dataAsOf:date,now};
+
+test('exactly 70% is enough, unknown and foreign rows do not inflate coverage',()=>{
+ const partial=sample.slice(0,7);
+ const out=mergeCommercial(catalog,[...partial,{...row,code:'7',brand:'other'},row],options);
+ assert.deepEqual(out.coverage,{matched:7,total:10,missing:['7','8','9']});
+ assert.deepEqual(out.products.slice(7),catalog.products.slice(7));
+ assert.equal(out.products[0].price,621);
+ assert.equal(out.products[0].inStock,8);
+ assert.throws(()=>mergeCommercial(catalog,[...partial.slice(1),row,{...row,code:'7',brand:'other'}],options),/below 70%/);
+ assert.throws(()=>mergeCommercial(catalog,[...partial,partial[0]],options),/Duplicate/);
+ assert.deepEqual(mergeCommercial(out,sample,options).coverage.missing,[]);
+});
+
+test('missing SKUs keep source dates through the next build and API failure',async()=>{
+ const out=mergeCommercial(catalog,sample.slice(0,8),options);
+ const restored=applyCommercialCache(catalog,out);
+ assert.deepEqual(restored.products,out.products);
+ assert.deepEqual(restored.coverage,out.coverage);
+ await assert.rejects(fetchCommercial({key:'test',fetcher:async()=>({ok:true,json:async()=>{throw Error('private payload')}})}),/^Error: Invalid BIO JSON response$/);
+ assert.throws(()=>mergeCommercial(restored,sample.map(x=>({...x,inStock:0})),options),/zero stock/);
+ assert.equal(restored.products[0].inStock,8);
+ assert.equal(restored.products[9].inStock,4);
+});
+
+test('reject mass stock drops, large price swings and invalid rows atomically',()=>{
+ const original=structuredClone(catalog);
+ const change=(n,fields)=>sample.map((p,i)=>i<n?{...p,...fields}:p);
+ assert.equal(mergeCommercial(catalog,change(1,{inStock:0}),options).products[0].inStock,0);
+ assert.throws(()=>mergeCommercial(catalog,change(2,{inStock:0}),options),/dropped to zero/);
+ assert.throws(()=>mergeCommercial(catalog,change(2,{priceRUB:651}),options),/above 30%/);
+ assert.equal(mergeCommercial(catalog,change(2,{priceRUB:650}),options).products[0].price,650);
+ for(const invalid of [{inStock:' '},{inStock:[]},{inStock:0.1},{priceRUB:0},{priceRUB:10},{priceRUB:null}]){
+  assert.throws(()=>mergeCommercial(catalog,change(1,invalid),options));
+ }
+ assert.deepEqual(catalog,original);
+});

@@ -6,7 +6,12 @@ import { normalizeExport } from './import-bio-content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async name => JSON.parse(await readFile(path.join(root,name),'utf8'));
-const number = value => value === null || value === undefined || value === '' ? null : Number(String(value).replace(/\s/g,'').replace(',','.'));
+const number = value => {
+  if(typeof value==='number')return value;
+  if(typeof value!=='string'||!value.trim())return null;
+  const text=value.trim().replace(/[ \u00a0\u202f]/g,'').replace(',','.');
+  return /^\d+(?:\.\d+)?$/.test(text)?Number(text):null;
+};
 const day = value => new Date(new Date(value).getTime()+3*3600_000).toISOString().slice(0,10);
 const week = value => { const d=new Date(`${day(value)}T00:00:00Z`);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10); };
 
@@ -27,38 +32,57 @@ export function mergeCommercial(snapshot, rawItems, {stock=true,prices=false,dat
   if (!dataAsOf || !Number.isFinite(Date.parse(dataAsOf))) throw new Error('BIO export has no valid X-Data-As-Of');
   if (Date.parse(dataAsOf)>new Date(now).getTime()+3600_000) throw new Error('BIO export timestamp is in the future');
   if (new Date(now).getTime()-Date.parse(dataAsOf)>48*3600_000) throw new Error('BIO export is older than 48 hours');
+  if((stock && Date.parse(dataAsOf)<Date.parse(snapshot.stockDataAsOf??snapshot.dataAsOf)) ||
+     (prices && Date.parse(dataAsOf)<Date.parse(snapshot.priceDataAsOf??snapshot.dataAsOf))) {
+    throw new Error('BIO export predates the last successful data');
+  }
+  const known=new Set(snapshot.products.map(p=>p.code));
+  if(known.size!==snapshot.products.length)throw new Error('Duplicate code in frozen catalog');
   const byCode=new Map();
   for(const raw of rawItems) {
     if(String(raw.brand ?? raw['Бренд'] ?? '').toLowerCase()!=='sanremo')continue;
     const code=String(raw.code ?? raw['Код'] ?? '').trim();
+    if(!known.has(code))continue;
     if(byCode.has(code))throw new Error(`Duplicate BIO code: ${code}`);
-    if(code)byCode.set(code,raw);
+    byCode.set(code,raw);
   }
   const missing=snapshot.products.filter(p=>!byCode.has(p.code)).map(p=>p.code);
-  if(missing.length)throw new Error(`BIO export is incomplete: ${missing.length} known SKUs missing`);
-  let totalStock=0;
+  const coverage={matched:byCode.size,total:known.size,missing};
+  if(byCode.size*10<known.size*7) {
+    throw new Error(`BIO coverage below 70%: ${byCode.size}/${known.size} known SKUs`);
+  }
+  let totalStock=0, zeroed=0, largePriceChanges=0;
   const updatedAt=new Date(now).toISOString();
   const products=snapshot.products.map(item=>{
     const raw=byCode.get(item.code), next={...item};
+    if(!raw)return item; // Keep values and both original source dates.
     if(stock) {
       const n=number(raw.inStock ?? raw['Остаток']);
-      if(!Number.isFinite(n)||n<0)throw new Error(`Missing or invalid stock: ${item.code}`);
-      next.inStock=Math.trunc(n); next.stockDataAsOf=dataAsOf;totalStock+=next.inStock;
+      if(!Number.isSafeInteger(n)||n<0)throw new Error(`Missing or invalid stock: ${item.code}`);
+      if(item.inStock>0 && n===0)zeroed++;
+      next.inStock=n; next.stockDataAsOf=dataAsOf;totalStock+=next.inStock;
     }
     if(prices) {
       const retail=number(raw.priceRUB ?? raw['РРЦРуб']);
       const dealer=number(raw.dilerPriceRUB ?? raw.dealerPriceRUB ?? raw['ДилерскаяЦенаРуб']);
       if(!Number.isFinite(retail)||retail<0||!Number.isFinite(dealer)||dealer<0)throw new Error(`Missing or invalid price: ${item.code}`);
-      next.price=retail>0&&retail>=dealer ? Math.round(retail) : null;
+      const rounded=Math.round(retail);
+      if((retail>0 && (retail<dealer || !Number.isSafeInteger(rounded) || rounded<1)) || (item.price>0 && retail===0))
+        throw new Error(`Unsafe retail price: ${item.code}`);
+      next.price=rounded||null;
+      if(item.price>0 && Math.abs(next.price-item.price)*10>item.price*3)largePriceChanges++;
       next.priceDataAsOf=dataAsOf;
     }
     return next;
   });
   if(stock&&totalStock===0)throw new Error('BIO export has zero stock across the catalog; previous data retained');
+  if(zeroed*10>known.size)throw new Error(`Stock dropped to zero on ${zeroed}/${known.size} SKUs`);
+  if(largePriceChanges>=2 && largePriceChanges*10>known.size)
+    throw new Error(`Price changes above 30% on ${largePriceChanges}/${known.size} SKUs`);
   const retained={...snapshot};
   delete retained.lastSyncError; delete retained.lastSyncAttempt;
   return {
-    ...retained, products,
+    ...retained, products, coverage,
     ...(stock?{dataAsOf,syncedAt:updatedAt,stockDataAsOf:dataAsOf,stockSyncedAt:updatedAt}:{}),
     ...(prices?{priceDataAsOf:dataAsOf,priceSyncedAt:updatedAt}:{}),
   };
@@ -77,7 +101,9 @@ export async function fetchCommercial({key,fetcher=fetch}) {
     headers:{'X-API-Key':key,Accept:'application/json','Accept-Encoding':'gzip'},signal:AbortSignal.timeout(60_000),
   });
   if(!r.ok)throw new Error(`BIO API returned HTTP ${r.status}`);
-  return {items:normalizeExport(await r.json()),dataAsOf:r.headers.get('X-Data-As-Of')};
+  let payload;
+  try { payload=await r.json(); } catch { throw new Error('Invalid BIO JSON response'); }
+  return {items:normalizeExport(payload),dataAsOf:r.headers.get('X-Data-As-Of')};
 }
 
 export function applyCommercialCache(local,cached) {
@@ -91,18 +117,30 @@ export function applyCommercialCache(local,cached) {
   if(map.size!==cached.products.length||map.size!==local.products.length)throw new Error('Commercial cache SKU coverage changed');
   if(stock&&!Number.isFinite(Date.parse(cached.stockDataAsOf)))throw new Error('Invalid cached stock date');
   if(prices&&!Number.isFinite(Date.parse(cached.priceDataAsOf)))throw new Error('Invalid cached price date');
+  const sourceDate=(specific,overall)=>{
+    if(specific===undefined)return overall;
+    if(!Number.isFinite(Date.parse(specific))||Date.parse(specific)>Date.parse(overall))
+      throw new Error('Invalid cached SKU date');
+    return specific;
+  };
   const products=local.products.map(item=>{
     const row=map.get(item.code);if(!row)throw new Error('Commercial cache is incomplete');
     const next={...item};
-    if(stock){if(!Number.isFinite(row.inStock)||row.inStock<0)throw new Error('Invalid cached stock');next.inStock=row.inStock;next.stockDataAsOf=cached.stockDataAsOf;}
-    if(prices){if(row.price!==null&&(!Number.isFinite(row.price)||row.price<=0))throw new Error('Invalid cached price');next.price=row.price;next.priceDataAsOf=cached.priceDataAsOf;}
+    if(stock){if(!Number.isFinite(row.inStock)||row.inStock<0)throw new Error('Invalid cached stock');next.inStock=row.inStock;next.stockDataAsOf=sourceDate(row.stockDataAsOf,cached.stockDataAsOf);}
+    if(prices){if(row.price!==null&&(!Number.isFinite(row.price)||row.price<=0))throw new Error('Invalid cached price');next.price=row.price;next.priceDataAsOf=sourceDate(row.priceDataAsOf,cached.priceDataAsOf);}
     return next;
   });
   if(stock&&products.every(p=>p.inStock===0))throw new Error("All-zero commercial cache");
   return {...local,products,
+    coverage:coverageFromStock(products,stock?cached.stockDataAsOf:local.stockDataAsOf),
     ...(stock?{dataAsOf:cached.stockDataAsOf,syncedAt:cached.stockSyncedAt,stockDataAsOf:cached.stockDataAsOf,stockSyncedAt:cached.stockSyncedAt}:{}),
     ...(prices?{priceDataAsOf:cached.priceDataAsOf,priceSyncedAt:cached.priceSyncedAt}:{}),
   };
+}
+
+function coverageFromStock(products,asOf) {
+  const missing=products.filter(p=>p.stockDataAsOf && p.stockDataAsOf!==asOf).map(p=>p.code);
+  return {matched:products.length-missing.length,total:products.length,missing};
 }
 
 async function restoreSnapshot(local,fetcher=fetch) {
@@ -121,8 +159,8 @@ async function main() {
   if(snapshot.products?.length && key && (due.stock||due.prices)) {
     try {
       const incoming=await fetchCommercial({key});
-      if(due.stock)snapshot=mergeCommercial(snapshot,incoming.items,{stock:true,prices:false,dataAsOf:incoming.dataAsOf,now:new Date()});
-      if(due.prices)snapshot=mergeCommercial(snapshot,incoming.items,{stock:false,prices:true,dataAsOf:incoming.dataAsOf,now:new Date()});
+      // Validate both requested fields before replacing any local values.
+      snapshot=mergeCommercial(snapshot,incoming.items,{...due,dataAsOf:incoming.dataAsOf});
       console.log(`BIO commercial refresh: stock=${due.stock}, prices=${due.prices}, SKUs=${snapshot.products.length}`);
     } catch(error) {
       console.warn(`BIO commercial refresh failed; last successful data retained: ${error.message}`);
@@ -130,11 +168,19 @@ async function main() {
     }
   } else console.log(`BIO commercial refresh: ${!snapshot.products?.length?'frozen snapshot not initialized':!key?'no API key; retained data':'already current for the Moscow refresh window'}`);
   if(snapshot.products?.length) {
+    snapshot.coverage??=coverageFromStock(snapshot.products,snapshot.stockDataAsOf);
+    if(snapshot.coverage.missing.length) {
+      console.warn(`BIO retained previous values for ${snapshot.coverage.missing.length} missing SKUs: ${snapshot.coverage.missing.join(', ')}`);
+    }
     await atomicJson('data/bio-catalog.snapshot.json',snapshot);
     await atomicJson('public/catalog-commercial.json',{
       stockDataAsOf:snapshot.stockDataAsOf??snapshot.dataAsOf,stockSyncedAt:snapshot.stockSyncedAt??snapshot.syncedAt,
       priceDataAsOf:snapshot.priceDataAsOf??snapshot.dataAsOf,priceSyncedAt:snapshot.priceSyncedAt??snapshot.syncedAt,
-      products:snapshot.products.map(({code,price,inStock})=>({code,price,inStock})),
+      products:snapshot.products.map(({code,price,inStock,stockDataAsOf,priceDataAsOf})=>({
+        code,price,inStock,
+        ...(stockDataAsOf!==snapshot.stockDataAsOf?{stockDataAsOf}:{}),
+        ...(priceDataAsOf!==snapshot.priceDataAsOf?{priceDataAsOf}:{}),
+      })),
     });
     await atomicJson('public/catalog-sync-state.json',{
       dataAsOf:snapshot.stockDataAsOf??snapshot.dataAsOf,syncedAt:snapshot.stockSyncedAt??snapshot.syncedAt,
@@ -142,6 +188,7 @@ async function main() {
       priceDataAsOf:snapshot.priceDataAsOf??snapshot.dataAsOf,priceSyncedAt:snapshot.priceSyncedAt??snapshot.syncedAt,
       contentImportedAt:snapshot.contentImportedAt??null,received:snapshot.received,published:snapshot.products.length,
       stockedProducts:snapshot.products.filter(p=>p.inStock>0).length,hidden:snapshot.hidden??{},warnings:snapshot.warnings??[],
+      coverage:snapshot.coverage,
       ...(snapshot.lastSyncError?{lastSyncError:snapshot.lastSyncError,lastSyncAttempt:snapshot.lastSyncAttempt}:{}),
     });
     // A deployment must retain every frozen local product image; never silently lose them.
