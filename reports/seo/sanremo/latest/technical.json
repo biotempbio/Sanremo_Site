@@ -2,8 +2,8 @@
   "metadata": {
     "tool": "technical_seo_audit",
     "version": "1.1.0",
-    "started_at": "2026-12-10T02:00:02.246716+00:00",
-    "finished_at": "2026-12-10T02:00:49.383713+00:00",
+    "started_at": "2026-12-17T02:00:01.648736+00:00",
+    "finished_at": "2026-12-17T02:00:50.410183+00:00",
     "config": {
       "base_url": "https://sanremomachines.ru/",
       "max_pages": 500,
@@ -23,24 +23,24 @@
     "status": "exhaustive",
     "scope": "Discoverable eligible sitemap URLs, HTML links, and same-origin linked files.",
     "partial_reasons": [],
-    "page_attempts": 105,
-    "page_http_requests": 105,
-    "html_pages": 105,
+    "page_attempts": 110,
+    "page_http_requests": 110,
+    "html_pages": 110,
     "robots_exclusions": 0,
-    "sitemap_url_count": 103,
+    "sitemap_url_count": 108,
     "sitemap_unchecked_count": 0,
-    "request_count": 158,
+    "request_count": 163,
     "eligible_urls_not_crawled": 0,
     "link_observations": {
-      "internal_pages": 4984,
+      "internal_pages": 5233,
       "internal_assets": 160,
-      "external_http": 311,
-      "excluded_action": 310,
-      "excluded_query": 759,
+      "external_http": 331,
+      "excluded_action": 325,
+      "excluded_query": 811,
       "excluded_other_origin_assets": 0,
-      "ignored_non_http": 431,
+      "ignored_non_http": 457,
       "ignored_invalid": 0,
-      "ignored_self": 182
+      "ignored_self": 192
     },
     "assets": {
       "status": "exhaustive",
@@ -62,7 +62,7 @@
     {
       "url": "https://sanremomachines.ru/sitemap.xml",
       "status": 200,
-      "loc_count": 103,
+      "loc_count": 108,
       "kind": "urlset"
     }
   ],
@@ -182,7 +182,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 42,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/about/",
@@ -221,7 +221,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/about/world/",
@@ -258,9 +258,9 @@
         "title": 1
       },
       "json_ld_count": 2,
-      "internal_link_target_count": 42,
+      "internal_link_target_count": 43,
       "asset_link_target_count": 0,
-      "inbound_page_count": 103
+      "inbound_page_count": 108
     },
     {
       "url": "https://sanremomachines.ru/about/world/cafe-racer-australia-roots/",
@@ -768,6 +768,45 @@
       "inbound_page_count": 1
     },
     {
+      "url": "https://sanremomachines.ru/about/world/sanremo-1059/",
+      "final_url": "https://sanremomachines.ru/about/world/sanremo-1059/",
+      "status": 200,
+      "error": null,
+      "chain": [
+        {
+          "url": "https://sanremomachines.ru/about/world/sanremo-1059/",
+          "status": 200,
+          "noindex_agents": []
+        }
+      ],
+      "html": true,
+      "noindex_agents": [],
+      "canonicals": [
+        "https://sanremomachines.ru/about/world/sanremo-1059/"
+      ],
+      "canonical_count": 1,
+      "canonical_url": "https://sanremomachines.ru/about/world/sanremo-1059/",
+      "meta_refresh_targets": [],
+      "tag_counts": {
+        "canonical": 1,
+        "description": 1,
+        "h1": 1,
+        "og:description": 1,
+        "og:image": 1,
+        "og:locale": 1,
+        "og:site_name": 1,
+        "og:title": 1,
+        "og:type": 1,
+        "og:url": 1,
+        "refresh": 0,
+        "title": 1
+      },
+      "json_ld_count": 3,
+      "internal_link_target_count": 27,
+      "asset_link_target_count": 0,
+      "inbound_page_count": 2
+    },
+    {
       "url": "https://sanremomachines.ru/about/world/sanremo-d8-obzor/",
       "final_url": "https://sanremomachines.ru/about/world/sanremo-d8-obzor/",
       "status": 200,
@@ -960,7 +999,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 26,
       "asset_link_target_count": 0,
-      "inbound_page_count": 2
+      "inbound_page_count": 1
     },
     {
       "url": "https://sanremomachines.ru/bio/",
@@ -999,7 +1038,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/cases/",
@@ -1038,7 +1077,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 31,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/cases/coffee-combo/",
@@ -1075,7 +1114,7 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 27,
+      "internal_link_target_count": 28,
       "asset_link_target_count": 0,
       "inbound_page_count": 1
     },
@@ -1114,7 +1153,7 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 26,
+      "internal_link_target_count": 27,
       "asset_link_target_count": 0,
       "inbound_page_count": 3
     },
@@ -1155,7 +1194,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 38,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/compare/",
@@ -1194,7 +1233,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 31,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/compare/sanremo-vs-carimali/",
@@ -1467,7 +1506,7 @@
       "json_ld_count": 4,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/dealers/",
@@ -1506,7 +1545,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 27,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/dealers/moskva/",
@@ -1623,7 +1662,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/documents/",
@@ -1662,7 +1701,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 32,
       "asset_link_target_count": 44,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/faq/",
@@ -1701,7 +1740,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/guide/",
@@ -1738,9 +1777,9 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 44,
+      "internal_link_target_count": 45,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/guide/dvuhgruppnaya-kofemashina/",
@@ -1777,9 +1816,48 @@
         "title": 1
       },
       "json_ld_count": 4,
-      "internal_link_target_count": 28,
+      "internal_link_target_count": 30,
       "asset_link_target_count": 0,
-      "inbound_page_count": 4
+      "inbound_page_count": 7
+    },
+    {
+      "url": "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/",
+      "final_url": "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/",
+      "status": 200,
+      "error": null,
+      "chain": [
+        {
+          "url": "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/",
+          "status": 200,
+          "noindex_agents": []
+        }
+      ],
+      "html": true,
+      "noindex_agents": [],
+      "canonicals": [
+        "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/"
+      ],
+      "canonical_count": 1,
+      "canonical_url": "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/",
+      "meta_refresh_targets": [],
+      "tag_counts": {
+        "canonical": 1,
+        "description": 1,
+        "h1": 1,
+        "og:description": 1,
+        "og:image": 1,
+        "og:locale": 1,
+        "og:site_name": 1,
+        "og:title": 1,
+        "og:type": 1,
+        "og:url": 1,
+        "refresh": 0,
+        "title": 1
+      },
+      "json_ld_count": 3,
+      "internal_link_target_count": 27,
+      "asset_link_target_count": 0,
+      "inbound_page_count": 1
     },
     {
       "url": "https://sanremomachines.ru/guide/kofemashina-dlya-kofejni/",
@@ -1816,9 +1894,9 @@
         "title": 1
       },
       "json_ld_count": 4,
-      "internal_link_target_count": 44,
+      "internal_link_target_count": 45,
       "asset_link_target_count": 0,
-      "inbound_page_count": 7
+      "inbound_page_count": 11
     },
     {
       "url": "https://sanremomachines.ru/guide/kofemashina-dlya-malenkoj-kofejni/",
@@ -1857,7 +1935,7 @@
       "json_ld_count": 4,
       "internal_link_target_count": 32,
       "asset_link_target_count": 0,
-      "inbound_page_count": 3
+      "inbound_page_count": 10
     },
     {
       "url": "https://sanremomachines.ru/guide/kofemashina-dlya-restorana/",
@@ -1894,9 +1972,9 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 31,
+      "internal_link_target_count": 32,
       "asset_link_target_count": 0,
-      "inbound_page_count": 2
+      "inbound_page_count": 3
     },
     {
       "url": "https://sanremomachines.ru/guide/kofemolka-dlya-kofejni/",
@@ -1933,9 +2011,9 @@
         "title": 1
       },
       "json_ld_count": 4,
-      "internal_link_target_count": 29,
+      "internal_link_target_count": 30,
       "asset_link_target_count": 0,
-      "inbound_page_count": 7
+      "inbound_page_count": 8
     },
     {
       "url": "https://sanremomachines.ru/guide/kupit-lizing-ili-arenda-kofemashiny/",
@@ -2128,9 +2206,9 @@
         "title": 1
       },
       "json_ld_count": 4,
-      "internal_link_target_count": 34,
+      "internal_link_target_count": 38,
       "asset_link_target_count": 0,
-      "inbound_page_count": 13
+      "inbound_page_count": 15
     },
     {
       "url": "https://sanremomachines.ru/guide/rozhkovaya-kofemashina-ili-superavtomat/",
@@ -2169,7 +2247,7 @@
       "json_ld_count": 4,
       "internal_link_target_count": 34,
       "asset_link_target_count": 0,
-      "inbound_page_count": 4
+      "inbound_page_count": 5
     },
     {
       "url": "https://sanremomachines.ru/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/",
@@ -2247,7 +2325,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 32,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/news/",
@@ -2286,7 +2364,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 35,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/news/360-sanremo-2/",
@@ -2715,7 +2793,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/parts/",
@@ -2754,7 +2832,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 26,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/prices/",
@@ -2793,7 +2871,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 36,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/privacy/",
@@ -2832,7 +2910,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/products/",
@@ -2869,9 +2947,9 @@
         "title": 1
       },
       "json_ld_count": 4,
-      "internal_link_target_count": 44,
+      "internal_link_target_count": 46,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/products/cafe-racer/",
@@ -3066,7 +3144,7 @@
       "json_ld_count": 5,
       "internal_link_target_count": 28,
       "asset_link_target_count": 0,
-      "inbound_page_count": 23
+      "inbound_page_count": 24
     },
     {
       "url": "https://sanremomachines.ru/products/d8/d8-pro/",
@@ -3144,7 +3222,7 @@
       "json_ld_count": 4,
       "internal_link_target_count": 35,
       "asset_link_target_count": 4,
-      "inbound_page_count": 19
+      "inbound_page_count": 20
     },
     {
       "url": "https://sanremomachines.ru/products/f18/",
@@ -3300,7 +3378,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 28,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/products/napoli/",
@@ -3612,7 +3690,7 @@
       "json_ld_count": 5,
       "internal_link_target_count": 29,
       "asset_link_target_count": 0,
-      "inbound_page_count": 4
+      "inbound_page_count": 5
     },
     {
       "url": "https://sanremomachines.ru/products/you/you/",
@@ -3766,7 +3844,7 @@
       "json_ld_count": 4,
       "internal_link_target_count": 37,
       "asset_link_target_count": 3,
-      "inbound_page_count": 10
+      "inbound_page_count": 11
     },
     {
       "url": "https://sanremomachines.ru/products/zoe/zoe-competition/",
@@ -3922,7 +4000,7 @@
       "json_ld_count": 2,
       "internal_link_target_count": 25,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/service/",
@@ -3961,7 +4039,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 27,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/solutions/",
@@ -3998,9 +4076,9 @@
         "title": 1
       },
       "json_ld_count": 2,
-      "internal_link_target_count": 35,
+      "internal_link_target_count": 38,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/solutions/kofe-s-soboj/",
@@ -4037,9 +4115,9 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 26,
+      "internal_link_target_count": 29,
       "asset_link_target_count": 0,
-      "inbound_page_count": 2
+      "inbound_page_count": 4
     },
     {
       "url": "https://sanremomachines.ru/solutions/kofejnya/",
@@ -4076,9 +4154,48 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 30,
+      "internal_link_target_count": 33,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
+    },
+    {
+      "url": "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/",
+      "final_url": "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/",
+      "status": 200,
+      "error": null,
+      "chain": [
+        {
+          "url": "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/",
+          "status": 200,
+          "noindex_agents": []
+        }
+      ],
+      "html": true,
+      "noindex_agents": [],
+      "canonicals": [
+        "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/"
+      ],
+      "canonical_count": 1,
+      "canonical_url": "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/",
+      "meta_refresh_targets": [],
+      "tag_counts": {
+        "canonical": 1,
+        "description": 1,
+        "h1": 1,
+        "og:description": 1,
+        "og:image": 1,
+        "og:locale": 1,
+        "og:site_name": 1,
+        "og:title": 1,
+        "og:type": 1,
+        "og:url": 1,
+        "refresh": 0,
+        "title": 1
+      },
+      "json_ld_count": 3,
+      "internal_link_target_count": 28,
+      "asset_link_target_count": 0,
+      "inbound_page_count": 4
     },
     {
       "url": "https://sanremomachines.ru/solutions/ofis/",
@@ -4159,6 +4276,45 @@
       "inbound_page_count": 2
     },
     {
+      "url": "https://sanremomachines.ru/solutions/pekarnya/",
+      "final_url": "https://sanremomachines.ru/solutions/pekarnya/",
+      "status": 200,
+      "error": null,
+      "chain": [
+        {
+          "url": "https://sanremomachines.ru/solutions/pekarnya/",
+          "status": 200,
+          "noindex_agents": []
+        }
+      ],
+      "html": true,
+      "noindex_agents": [],
+      "canonicals": [
+        "https://sanremomachines.ru/solutions/pekarnya/"
+      ],
+      "canonical_count": 1,
+      "canonical_url": "https://sanremomachines.ru/solutions/pekarnya/",
+      "meta_refresh_targets": [],
+      "tag_counts": {
+        "canonical": 1,
+        "description": 1,
+        "h1": 1,
+        "og:description": 1,
+        "og:image": 1,
+        "og:locale": 1,
+        "og:site_name": 1,
+        "og:title": 1,
+        "og:type": 1,
+        "og:url": 1,
+        "refresh": 0,
+        "title": 1
+      },
+      "json_ld_count": 3,
+      "internal_link_target_count": 30,
+      "asset_link_target_count": 0,
+      "inbound_page_count": 3
+    },
+    {
       "url": "https://sanremomachines.ru/solutions/professionalnye-kofemashiny/",
       "final_url": "https://sanremomachines.ru/solutions/professionalnye-kofemashiny/",
       "status": 200,
@@ -4195,7 +4351,7 @@
       "json_ld_count": 3,
       "internal_link_target_count": 39,
       "asset_link_target_count": 0,
-      "inbound_page_count": 102
+      "inbound_page_count": 107
     },
     {
       "url": "https://sanremomachines.ru/solutions/restoran/",
@@ -4232,9 +4388,48 @@
         "title": 1
       },
       "json_ld_count": 3,
-      "internal_link_target_count": 26,
+      "internal_link_target_count": 30,
       "asset_link_target_count": 0,
       "inbound_page_count": 4
+    },
+    {
+      "url": "https://sanremomachines.ru/solutions/set-kofeen/",
+      "final_url": "https://sanremomachines.ru/solutions/set-kofeen/",
+      "status": 200,
+      "error": null,
+      "chain": [
+        {
+          "url": "https://sanremomachines.ru/solutions/set-kofeen/",
+          "status": 200,
+          "noindex_agents": []
+        }
+      ],
+      "html": true,
+      "noindex_agents": [],
+      "canonicals": [
+        "https://sanremomachines.ru/solutions/set-kofeen/"
+      ],
+      "canonical_count": 1,
+      "canonical_url": "https://sanremomachines.ru/solutions/set-kofeen/",
+      "meta_refresh_targets": [],
+      "tag_counts": {
+        "canonical": 1,
+        "description": 1,
+        "h1": 1,
+        "og:description": 1,
+        "og:image": 1,
+        "og:locale": 1,
+        "og:site_name": 1,
+        "og:title": 1,
+        "og:type": 1,
+        "og:url": 1,
+        "refresh": 0,
+        "title": 1
+      },
+      "json_ld_count": 3,
+      "internal_link_target_count": 27,
+      "asset_link_target_count": 0,
+      "inbound_page_count": 3
     }
   ],
   "assets": [
@@ -5466,7 +5661,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 96.8
+        "duration_ms": 30.3
       },
       {
         "url": "https://sanremomachines.ru/sitemap.xml",
@@ -5475,7 +5670,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 19.3
+        "duration_ms": 22.4
       },
       {
         "url": "https://sanremomachines.ru/",
@@ -5484,7 +5679,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 19.4
+        "duration_ms": 24.9
       },
       {
         "url": "https://sanremomachines.ru/about/world/raspakovka-d8-v-mire/",
@@ -5493,7 +5688,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 27.0
+        "duration_ms": 34.2
       },
       {
         "url": "https://sanremomachines.ru/products/zoe-competition/",
@@ -5502,7 +5697,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 53.8
+        "duration_ms": 119.1
       },
       {
         "url": "https://sanremomachines.ru/about/",
@@ -5511,7 +5706,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 16.4
+        "duration_ms": 16.5
       },
       {
         "url": "https://sanremomachines.ru/about/world/",
@@ -5520,7 +5715,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 92.8
+        "duration_ms": 16.1
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-australia-roots/",
@@ -5529,7 +5724,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 29.9
+        "duration_ms": 74.4
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-bensheim/",
@@ -5538,7 +5733,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 19.7
+        "duration_ms": 21.7
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-cairo-ratio/",
@@ -5547,7 +5742,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.1
+        "duration_ms": 12.7
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-cornwall/",
@@ -5556,7 +5751,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 43.5
+        "duration_ms": 14.2
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-indonesia-ombak/",
@@ -5565,7 +5760,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 18.6
+        "duration_ms": 56.7
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-jester-juice/",
@@ -5574,7 +5769,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 59.9
+        "duration_ms": 14.7
       },
       {
         "url": "https://sanremomachines.ru/about/world/cafe-racer-polsha-nad-piekarnia/",
@@ -5583,7 +5778,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 16.6
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/about/world/d8-australia-mummas-deli/",
@@ -5592,7 +5787,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 22.4
+        "duration_ms": 18.1
       },
       {
         "url": "https://sanremomachines.ru/about/world/opera-2-australia/",
@@ -5601,7 +5796,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.8
+        "duration_ms": 12.6
       },
       {
         "url": "https://sanremomachines.ru/about/world/opera-ecuador-fankor/",
@@ -5610,7 +5805,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.5
+        "duration_ms": 13.0
       },
       {
         "url": "https://sanremomachines.ru/about/world/opera-v-yuzhnoj-koree/",
@@ -5619,7 +5814,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 16.7
+        "duration_ms": 13.2
       },
       {
         "url": "https://sanremomachines.ru/about/world/raspakovka-sanremo-v-mire/",
@@ -5628,7 +5823,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.6
+        "duration_ms": 15.0
       },
       {
         "url": "https://sanremomachines.ru/about/world/sanremo-d8-obzor/",
@@ -5637,7 +5832,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 18.0
+        "duration_ms": 14.5
       },
       {
         "url": "https://sanremomachines.ru/about/world/sanremo-julius-meinl/",
@@ -5646,7 +5841,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.4
+        "duration_ms": 13.2
       },
       {
         "url": "https://sanremomachines.ru/about/world/sanremo-na-zira-fest/",
@@ -5655,7 +5850,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.8
+        "duration_ms": 11.5
       },
       {
         "url": "https://sanremomachines.ru/about/world/shourum-sanremo-mexico/",
@@ -5664,7 +5859,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.5
+        "duration_ms": 14.0
       },
       {
         "url": "https://sanremomachines.ru/about/world/shourum-sanremo-uzbekistan/",
@@ -5673,7 +5868,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.6
+        "duration_ms": 14.0
       },
       {
         "url": "https://sanremomachines.ru/bio/",
@@ -5682,7 +5877,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 44.1
+        "duration_ms": 44.6
       },
       {
         "url": "https://sanremomachines.ru/cases/",
@@ -5691,7 +5886,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.2
+        "duration_ms": 14.9
       },
       {
         "url": "https://sanremomachines.ru/cases/coffee-combo/",
@@ -5700,7 +5895,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 28.6
+        "duration_ms": 65.5
       },
       {
         "url": "https://sanremomachines.ru/cases/sibaristica-moskva/",
@@ -5709,7 +5904,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 18.1
       },
       {
         "url": "https://sanremomachines.ru/choose/",
@@ -5718,7 +5913,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.9
+        "duration_ms": 15.3
       },
       {
         "url": "https://sanremomachines.ru/compare/",
@@ -5727,7 +5922,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 26.7
+        "duration_ms": 13.9
       },
       {
         "url": "https://sanremomachines.ru/compare/sanremo-vs-carimali/",
@@ -5736,7 +5931,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 69.0
+        "duration_ms": 13.1
       },
       {
         "url": "https://sanremomachines.ru/compare/sanremo-vs-fiamma/",
@@ -5754,7 +5949,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 53.9
+        "duration_ms": 13.1
       },
       {
         "url": "https://sanremomachines.ru/compare/sanremo-vs-la-marzocco-linea/",
@@ -5763,7 +5958,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 19.1
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/compare/sanremo-vs-nuova-simonelli-appia/",
@@ -5772,7 +5967,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 45.4
+        "duration_ms": 13.1
       },
       {
         "url": "https://sanremomachines.ru/compare/sanremo-vs-victoria-arduino-eagle-one/",
@@ -5790,7 +5985,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.1
+        "duration_ms": 14.0
       },
       {
         "url": "https://sanremomachines.ru/dealers/",
@@ -5799,7 +5994,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.0
+        "duration_ms": 11.7
       },
       {
         "url": "https://sanremomachines.ru/dealers/moskva/",
@@ -5808,7 +6003,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 35.3
+        "duration_ms": 29.3
       },
       {
         "url": "https://sanremomachines.ru/dealers/sankt-peterburg/",
@@ -5817,7 +6012,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 21.2
+        "duration_ms": 12.5
       },
       {
         "url": "https://sanremomachines.ru/delivery/",
@@ -5826,7 +6021,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.4
+        "duration_ms": 12.2
       },
       {
         "url": "https://sanremomachines.ru/documents/",
@@ -5835,7 +6030,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.8
+        "duration_ms": 13.2
       },
       {
         "url": "https://sanremomachines.ru/faq/",
@@ -5844,7 +6039,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.4
+        "duration_ms": 49.3
       },
       {
         "url": "https://sanremomachines.ru/guide/",
@@ -5853,7 +6048,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.3
+        "duration_ms": 17.1
       },
       {
         "url": "https://sanremomachines.ru/guide/dvuhgruppnaya-kofemashina/",
@@ -5862,7 +6057,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 176.5
+        "duration_ms": 14.3
       },
       {
         "url": "https://sanremomachines.ru/guide/kofemashina-dlya-kofejni/",
@@ -5871,7 +6066,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.7
+        "duration_ms": 90.6
       },
       {
         "url": "https://sanremomachines.ru/guide/kofemashina-dlya-malenkoj-kofejni/",
@@ -5880,7 +6075,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.7
+        "duration_ms": 12.8
       },
       {
         "url": "https://sanremomachines.ru/guide/kofemashina-dlya-restorana/",
@@ -5889,7 +6084,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 21.9
+        "duration_ms": 162.2
       },
       {
         "url": "https://sanremomachines.ru/guide/kofemolka-dlya-kofejni/",
@@ -5898,7 +6093,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 173.9
+        "duration_ms": 11.8
       },
       {
         "url": "https://sanremomachines.ru/guide/kupit-lizing-ili-arenda-kofemashiny/",
@@ -5907,7 +6102,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 49.7
+        "duration_ms": 158.1
       },
       {
         "url": "https://sanremomachines.ru/guide/linejki-sanremo/",
@@ -5916,7 +6111,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 51.6
+        "duration_ms": 420.8
       },
       {
         "url": "https://sanremomachines.ru/guide/multiboylernaya-kofemashina/",
@@ -5925,7 +6120,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 88.0
+        "duration_ms": 30.2
       },
       {
         "url": "https://sanremomachines.ru/guide/novaya-ili-bu-kofemashina/",
@@ -5934,7 +6129,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 19.3
+        "duration_ms": 15.5
       },
       {
         "url": "https://sanremomachines.ru/guide/oborudovanie-dlya-kofejni/",
@@ -5943,7 +6138,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 229.8
+        "duration_ms": 14.1
       },
       {
         "url": "https://sanremomachines.ru/guide/rozhkovaya-kofemashina-ili-superavtomat/",
@@ -5952,7 +6147,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.7
+        "duration_ms": 30.3
       },
       {
         "url": "https://sanremomachines.ru/leasing/",
@@ -5961,7 +6156,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.0
+        "duration_ms": 11.9
       },
       {
         "url": "https://sanremomachines.ru/news/",
@@ -5970,7 +6165,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 86.9
+        "duration_ms": 11.6
       },
       {
         "url": "https://sanremomachines.ru/news/360-sanremo-2/",
@@ -5979,7 +6174,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.2
+        "duration_ms": 10.8
       },
       {
         "url": "https://sanremomachines.ru/news/360-sanremo-3/",
@@ -5988,7 +6183,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 65.0
+        "duration_ms": 33.9
       },
       {
         "url": "https://sanremomachines.ru/news/coffee-pairing-dalnii-vostok/",
@@ -5997,7 +6192,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 59.2
+        "duration_ms": 11.5
       },
       {
         "url": "https://sanremomachines.ru/news/d8-host-2023/",
@@ -6006,7 +6201,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.0
+        "duration_ms": 21.0
       },
       {
         "url": "https://sanremomachines.ru/news/d8-pro-julius-meinl-barista-skills/",
@@ -6015,7 +6210,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 16.3
+        "duration_ms": 208.8
       },
       {
         "url": "https://sanremomachines.ru/news/komandnaya-rabota/",
@@ -6024,7 +6219,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 18.6
+        "duration_ms": 52.8
       },
       {
         "url": "https://sanremomachines.ru/news/martin-shabaya/",
@@ -6033,7 +6228,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.9
+        "duration_ms": 19.2
       },
       {
         "url": "https://sanremomachines.ru/news/sanremo-pir-coffee-2025/",
@@ -6042,7 +6237,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.1
+        "duration_ms": 11.9
       },
       {
         "url": "https://sanremomachines.ru/news/vo-ves-opor/",
@@ -6051,7 +6246,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.2
+        "duration_ms": 40.6
       },
       {
         "url": "https://sanremomachines.ru/news/zoe-2026/",
@@ -6060,7 +6255,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.9
+        "duration_ms": 11.8
       },
       {
         "url": "https://sanremomachines.ru/order-terms/",
@@ -6069,7 +6264,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.6
+        "duration_ms": 11.8
       },
       {
         "url": "https://sanremomachines.ru/parts/",
@@ -6078,7 +6273,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.4
+        "duration_ms": 13.5
       },
       {
         "url": "https://sanremomachines.ru/prices/",
@@ -6087,7 +6282,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 35.4
+        "duration_ms": 11.3
       },
       {
         "url": "https://sanremomachines.ru/privacy/",
@@ -6096,7 +6291,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.1
+        "duration_ms": 12.8
       },
       {
         "url": "https://sanremomachines.ru/products/",
@@ -6105,7 +6300,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.1
+        "duration_ms": 13.2
       },
       {
         "url": "https://sanremomachines.ru/products/cafe-racer/",
@@ -6114,7 +6309,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 38.5
+        "duration_ms": 27.4
       },
       {
         "url": "https://sanremomachines.ru/products/cafe-racer/cafe-racer/",
@@ -6123,7 +6318,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.8
+        "duration_ms": 13.5
       },
       {
         "url": "https://sanremomachines.ru/products/capri/",
@@ -6132,7 +6327,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.8
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/products/cube/",
@@ -6141,7 +6336,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 74.7
+        "duration_ms": 17.4
       },
       {
         "url": "https://sanremomachines.ru/products/d8/",
@@ -6150,7 +6345,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 35.6
+        "duration_ms": 13.2
       },
       {
         "url": "https://sanremomachines.ru/products/d8/d8-pro/",
@@ -6159,7 +6354,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 60.1
+        "duration_ms": 14.5
       },
       {
         "url": "https://sanremomachines.ru/products/d8/d8/",
@@ -6168,7 +6363,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.0
+        "duration_ms": 11.3
       },
       {
         "url": "https://sanremomachines.ru/products/f18/",
@@ -6177,7 +6372,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 56.6
+        "duration_ms": 257.2
       },
       {
         "url": "https://sanremomachines.ru/products/f18/f18-mb/",
@@ -6186,7 +6381,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.0
+        "duration_ms": 14.9
       },
       {
         "url": "https://sanremomachines.ru/products/f18/f18-sb/",
@@ -6195,7 +6390,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.1
+        "duration_ms": 19.8
       },
       {
         "url": "https://sanremomachines.ru/products/grinders/",
@@ -6204,7 +6399,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 25.5
+        "duration_ms": 12.0
       },
       {
         "url": "https://sanremomachines.ru/products/napoli/",
@@ -6213,7 +6408,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.0
+        "duration_ms": 43.1
       },
       {
         "url": "https://sanremomachines.ru/products/opera/",
@@ -6222,7 +6417,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 26.2
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/products/opera/opera/",
@@ -6231,7 +6426,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.4
+        "duration_ms": 11.7
       },
       {
         "url": "https://sanremomachines.ru/products/torino/",
@@ -6240,7 +6435,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 44.3
+        "duration_ms": 213.6
       },
       {
         "url": "https://sanremomachines.ru/products/verona-rs/",
@@ -6249,7 +6444,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 17.6
+        "duration_ms": 133.8
       },
       {
         "url": "https://sanremomachines.ru/products/verona/",
@@ -6258,7 +6453,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.3
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/products/x-one/",
@@ -6267,7 +6462,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 24.5
+        "duration_ms": 11.7
       },
       {
         "url": "https://sanremomachines.ru/products/you/",
@@ -6276,7 +6471,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.9
+        "duration_ms": 15.0
       },
       {
         "url": "https://sanremomachines.ru/products/you/you/",
@@ -6285,7 +6480,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.4
+        "duration_ms": 12.0
       },
       {
         "url": "https://sanremomachines.ru/products/zoe/",
@@ -6294,7 +6489,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 33.2
+        "duration_ms": 11.5
       },
       {
         "url": "https://sanremomachines.ru/products/zoe/zoe-compact/",
@@ -6303,7 +6498,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 191.0
+        "duration_ms": 13.1
       },
       {
         "url": "https://sanremomachines.ru/products/zoe/zoe-competition/",
@@ -6312,7 +6507,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.4
+        "duration_ms": 11.8
       },
       {
         "url": "https://sanremomachines.ru/products/zoe/zoe-sap/",
@@ -6321,7 +6516,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 18.3
+        "duration_ms": 10.7
       },
       {
         "url": "https://sanremomachines.ru/products/zoe/zoe-sed/",
@@ -6330,7 +6525,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 238.9
+        "duration_ms": 118.5
       },
       {
         "url": "https://sanremomachines.ru/returns/",
@@ -6339,7 +6534,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 10.5
       },
       {
         "url": "https://sanremomachines.ru/service/",
@@ -6348,7 +6543,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 27.9
+        "duration_ms": 11.8
       },
       {
         "url": "https://sanremomachines.ru/solutions/",
@@ -6357,7 +6552,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.1
+        "duration_ms": 11.9
       },
       {
         "url": "https://sanremomachines.ru/solutions/kofe-s-soboj/",
@@ -6366,7 +6561,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 167.7
+        "duration_ms": 12.9
       },
       {
         "url": "https://sanremomachines.ru/solutions/kofejnya/",
@@ -6375,7 +6570,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.5
+        "duration_ms": 207.0
       },
       {
         "url": "https://sanremomachines.ru/solutions/ofis/",
@@ -6384,7 +6579,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 174.4
+        "duration_ms": 86.7
       },
       {
         "url": "https://sanremomachines.ru/solutions/otel/",
@@ -6393,7 +6588,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 14.1
+        "duration_ms": 13.8
       },
       {
         "url": "https://sanremomachines.ru/solutions/professionalnye-kofemashiny/",
@@ -6402,7 +6597,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.4
+        "duration_ms": 12.0
       },
       {
         "url": "https://sanremomachines.ru/solutions/restoran/",
@@ -6411,7 +6606,25 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 111.7
+        "duration_ms": 13.3
+      },
+      {
+        "url": "https://sanremomachines.ru/about/world/sanremo-1059/",
+        "method": "GET",
+        "kind": "page",
+        "attempt": 1,
+        "status": 200,
+        "error": null,
+        "duration_ms": 11.4
+      },
+      {
+        "url": "https://sanremomachines.ru/guide/ezhednevnaya-chistka-sanremo-d8/",
+        "method": "GET",
+        "kind": "page",
+        "attempt": 1,
+        "status": 200,
+        "error": null,
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/",
@@ -6420,7 +6633,34 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 27.1
+        "duration_ms": 16.7
+      },
+      {
+        "url": "https://sanremomachines.ru/solutions/odnogruppnye-kofemashiny/",
+        "method": "GET",
+        "kind": "page",
+        "attempt": 1,
+        "status": 200,
+        "error": null,
+        "duration_ms": 11.0
+      },
+      {
+        "url": "https://sanremomachines.ru/solutions/pekarnya/",
+        "method": "GET",
+        "kind": "page",
+        "attempt": 1,
+        "status": 200,
+        "error": null,
+        "duration_ms": 12.0
+      },
+      {
+        "url": "https://sanremomachines.ru/solutions/set-kofeen/",
+        "method": "GET",
+        "kind": "page",
+        "attempt": 1,
+        "status": 200,
+        "error": null,
+        "duration_ms": 20.0
       },
       {
         "url": "http://sanremomachines.ru/",
@@ -6429,7 +6669,7 @@
         "attempt": 1,
         "status": 308,
         "error": null,
-        "duration_ms": 13.3
+        "duration_ms": 3.8
       },
       {
         "url": "https://sanremomachines.ru/",
@@ -6438,7 +6678,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 15.8
       },
       {
         "url": "https://www.sanremomachines.ru/",
@@ -6447,7 +6687,7 @@
         "attempt": 1,
         "status": 301,
         "error": null,
-        "duration_ms": 32.7
+        "duration_ms": 14.6
       },
       {
         "url": "https://sanremomachines.ru/",
@@ -6456,7 +6696,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 11.5
       },
       {
         "url": "http://www.sanremomachines.ru/",
@@ -6465,7 +6705,7 @@
         "attempt": 1,
         "status": 308,
         "error": null,
-        "duration_ms": 12.6
+        "duration_ms": 3.3
       },
       {
         "url": "https://www.sanremomachines.ru/",
@@ -6474,7 +6714,7 @@
         "attempt": 1,
         "status": 301,
         "error": null,
-        "duration_ms": 18.7
+        "duration_ms": 10.8
       },
       {
         "url": "https://sanremomachines.ru/",
@@ -6483,7 +6723,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.6
+        "duration_ms": 10.9
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/cafe-racer.pdf",
@@ -6492,7 +6732,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.5
+        "duration_ms": 23.9
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/f18-single-boiler.pdf",
@@ -6501,7 +6741,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 11.3
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/f18.pdf",
@@ -6510,7 +6750,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 10.7
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/opera.pdf",
@@ -6519,7 +6759,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/you.pdf",
@@ -6528,7 +6768,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.9
+        "duration_ms": 11.5
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/zoe-2026-ru.pdf",
@@ -6537,7 +6777,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.9
+        "duration_ms": 11.5
       },
       {
         "url": "https://sanremomachines.ru/documents/brochures/zoe-stainless-en.pdf",
@@ -6546,7 +6786,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.4
+        "duration_ms": 12.8
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/83012001c-libretto-ricambi-cafe-racer-12-2021.pdf",
@@ -6555,7 +6795,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.7
+        "duration_ms": 10.8
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/arhivnaya-deklaratsiya-o-sootvetstvii-deistvovala-do-03-06-2026.pdf",
@@ -6564,7 +6804,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 16.9
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/cafe-racer-dlya-tehnicheskih-spetsialistov.pdf",
@@ -6573,7 +6813,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.1
+        "duration_ms": 10.8
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/cafe-racer-elektroshema.pdf",
@@ -6582,7 +6822,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 10.6
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/instruktsiya-cafe-racer.pdf",
@@ -6591,7 +6831,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.8
+        "duration_ms": 12.1
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/katalog-zapchastei-cafe-racer.pdf",
@@ -6600,7 +6840,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.6
+        "duration_ms": 11.7
       },
       {
         "url": "https://sanremomachines.ru/documents/cafe-racer/shema-cr-2025.pdf",
@@ -6609,7 +6849,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 10.2
       },
       {
         "url": "https://sanremomachines.ru/documents/d8-pro/d8-pro-manual-eng-ru.pdf",
@@ -6618,7 +6858,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.4
+        "duration_ms": 14.4
       },
       {
         "url": "https://sanremomachines.ru/documents/d8-pro/shema-d8-d8-pro-2025.pdf",
@@ -6627,7 +6867,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.3
+        "duration_ms": 11.9
       },
       {
         "url": "https://sanremomachines.ru/documents/d8/81017010-en-ru-r0.pdf",
@@ -6636,7 +6876,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/documents/d8/83011300-esplosi-d8.pdf",
@@ -6645,7 +6885,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.4
+        "duration_ms": 11.7
       },
       {
         "url": "https://sanremomachines.ru/documents/d8/d8-i-d8-pro-elektroshema.pdf",
@@ -6654,7 +6894,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.4
+        "duration_ms": 10.7
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-mb/81014003a-libro-utente-f18-rus.pdf",
@@ -6663,7 +6903,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.0
+        "duration_ms": 14.5
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-mb/f18-elektroshema.pdf",
@@ -6672,7 +6912,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.9
+        "duration_ms": 11.6
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-mb/vzryv-shema-f18-mb.pdf",
@@ -6681,7 +6921,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.2
+        "duration_ms": 12.8
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-sb/f18sb-elektroshema.pdf",
@@ -6690,7 +6930,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.4
+        "duration_ms": 131.4
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-sb/f18sb-elettronica-ru-12-2021.pdf",
@@ -6699,7 +6939,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 9.3
       },
       {
         "url": "https://sanremomachines.ru/documents/f18-sb/vzryv-shema-f18-sb.pdf",
@@ -6708,7 +6948,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.3
+        "duration_ms": 12.7
       },
       {
         "url": "https://sanremomachines.ru/documents/opera/83010001b-libretto-ricambi-opera-12-21.pdf",
@@ -6717,7 +6957,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.6
+        "duration_ms": 12.3
       },
       {
         "url": "https://sanremomachines.ru/documents/opera/opera-vzryv-shema.pdf",
@@ -6726,7 +6966,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.5
+        "duration_ms": 13.5
       },
       {
         "url": "https://sanremomachines.ru/documents/opera/opera.pdf",
@@ -6735,7 +6975,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.9
+        "duration_ms": 11.4
       },
       {
         "url": "https://sanremomachines.ru/documents/sanremo/deklaratsiya-o-sootvetstvii-deistvuet-do-03-08-2030.pdf",
@@ -6744,7 +6984,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 15.5
+        "duration_ms": 13.3
       },
       {
         "url": "https://sanremomachines.ru/documents/sanremo/deklaratsiya-o-sootvetstvii-deistvuet-do-23-01-2029.pdf",
@@ -6753,7 +6993,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/documents/you/schema-elettrico-you-26-07-2022.pdf",
@@ -6762,7 +7002,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.6
+        "duration_ms": 12.8
       },
       {
         "url": "https://sanremomachines.ru/documents/you/you-eng.pdf",
@@ -6771,7 +7011,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.9
+        "duration_ms": 11.2
       },
       {
         "url": "https://sanremomachines.ru/documents/you/you.pdf",
@@ -6780,7 +7020,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.8
+        "duration_ms": 10.7
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-compact/82006001-zoe-compact-impaginato.pdf",
@@ -6789,7 +7029,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.8
+        "duration_ms": 11.6
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-compact/zoe-compact.pdf",
@@ -6798,7 +7038,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.3
+        "duration_ms": 10.5
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-competition/81003003-libr-utente-zoe-competition-tall-russo.pdf",
@@ -6807,7 +7047,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 11.5
+        "duration_ms": 12.9
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-competition/81003016-zoe-ru.pdf",
@@ -6816,7 +7056,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.5
+        "duration_ms": 9.8
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-competition/83003000a-zoe-competition-ricambi-12-2021.pdf",
@@ -6825,7 +7065,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 12.4
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-competition/sanremo-zoe.pdf",
@@ -6834,7 +7074,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 13.0
+        "duration_ms": 10.3
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-competition/zoe-5.pdf",
@@ -6843,7 +7083,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.8
+        "duration_ms": 11.9
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe-sed/plant-tehnicheskogo-obsluzhivaniya-zoe.pdf",
@@ -6852,7 +7092,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.2
+        "duration_ms": 14.5
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe/81002005-utente-zoe-tall-russo-en.pdf",
@@ -6861,7 +7101,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 10.9
+        "duration_ms": 15.3
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe/libretto-ricambi-zoe-83002001-old.pdf",
@@ -6870,7 +7110,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.8
+        "duration_ms": 12.5
       },
       {
         "url": "https://sanremomachines.ru/documents/zoe/shema-zoe-compet-komp-2025.pdf",
@@ -6879,7 +7119,7 @@
         "attempt": 1,
         "status": 200,
         "error": null,
-        "duration_ms": 12.5
+        "duration_ms": 10.8
       }
     ]
   },
