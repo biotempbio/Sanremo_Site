@@ -37,6 +37,7 @@ function sanremoColumn(slug: string) {
     : null;
   return {
     name: model.name,
+    code: sku.code,
     href: offer.href,
     source: isStainlessZoe(sku) ? zoeBrochure : verified?.source,
     rows: ["2", slug === "d8-pro" ? "Гибридная платформа" : architectureForModel(model), verified?.temperature ?? temperature, verified?.boiler ?? (sku.boilerTotal ? `${sku.boilerTotal} л суммарно` : null), control ? control.charAt(0).toLocaleUpperCase("ru-RU") + control.slice(1) : null, sku.groupHeight ?? null, verified?.electrical ?? ([sku.power ? `${String(sku.power).replace(".", ",")} кВт` : null, sku.voltage ? `${sku.voltage} В` : null].filter(Boolean).join(" · ") || null), verified?.dimensions ?? "Монтажные размеры — по чертежу исполнения", money(sku.rrp), stockSummary(sku.free)],
@@ -51,10 +52,26 @@ export function CompetitorComparison({ title, lead, sanremoSlugs, rivals, choice
   const columns = [...ours.map((item) => ({ name: item.name, href: item.href, rows: item.rows })), ...rivals.map((item) => ({ name: item.name, href: item.specUrl, rows: rivalRows(item) }))];
   return <><Header active="/compare" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/compare/", label: "Сравнение" }, { label: title }]} />
     <main className="wrap section guide-page competitor-page"><header className="competitor-intro"><p className="eyebrow">Сравнение для кофейни</p><h1>{title}</h1><p className="lead">{lead}</p><p>Сравниваем двухгруппные исполнения. Откройте карточку, чтобы выбрать комплектацию.</p></header>
-      <section className="competitor-wide"><div className="competitor-scroll" role="region" aria-label="Таблица сравнения моделей" tabIndex={0}><table className="data competitor-table"><thead><tr><th>Параметр</th>{columns.map((item) => <th key={item.name}><a href={item.href}>{item.name} <ActionArrow /></a></th>)}</tr></thead><tbody>{labels.map((label, index) => <tr key={label}><th>{label}</th>{columns.map((item) => <td key={item.name}>{item.rows[index] ?? "Нет данных"}</td>)}</tr>)}</tbody></table></div><div className="competitor-mobile">{columns.map((item) => <article key={item.name}><h2><a href={item.href}>{item.name} <ActionArrow /></a></h2><dl>{labels.map((label, index) => item.rows[index] ? <div key={label}><dt>{label}</dt><dd>{item.rows[index]}</dd></div> : null)}</dl></article>)}</div></section>
-      <section className="competitor-reading"><h2>Как выбрать по задаче</h2><p>{choice}</p><p>Для проекта с несколькими сортами сравните управление температурой, для молочного меню — пар и работу бариста в пиковый час. До заказа проверьте питание, место на стойке и сервис в вашем городе. Для планировки используйте <a href="/documents/">монтажный чертёж нужной версии</a>; суммарный объём бойлеров не равен объёму парового бойлера.</p>{children}<h2>Источники характеристик и цен</h2><ul>{ours.filter((item) => item.source).map((item) => <li key={item.name}><a href={item.source}>Sanremo {item.name}: документация</a></li>)}{rivals.map((rival) => <li key={rival.name}><a href={rival.specUrl} rel="noopener noreferrer" target="_blank">{rival.name}: документ производителя <ActionArrow /></a>{rival.priceSources.map((source) => <span key={source.url}> · <a href={source.url} rel="noopener noreferrer" target="_blank">{source.name}: {source.price} <ActionArrow /></a></span>)}</li>)}</ul><p>Данные Sanremo и цены — из действующего каталога сайта. Итоговую комплектацию, стоимость поставки и запуска согласуйте до заказа.</p></section>
-      <div className="competitor-actions"><a className="btn btn-solid" href="/solutions/kofejnya/">Подобрать Sanremo</a><a className="btn" href="/leasing/">Купить в лизинг</a><a className="btn" href="/dealers/">Найти дилера</a></div>
-      <nav className="competitor-back"><a href="/compare/">← Все сравнения</a></nav>
+      <section className="competitor-wide">
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Let keyboard users scroll the wide comparison table horizontally. */}
+        <div className="competitor-scroll" role="region" aria-label="Таблица сравнения моделей" tabIndex={0}><table className="data competitor-table"><thead><tr><th>Параметр</th>{columns.map((item) => <th key={item.name}><a href={item.href}>{item.name} <ActionArrow /></a></th>)}</tr></thead><tbody>{labels.map((label, index) => <tr key={label}><th>{label}</th>{columns.map((item) => <td key={item.name}>{item.rows[index] ?? "Нет данных"}</td>)}</tr>)}</tbody></table></div><div className="competitor-mobile">{columns.map((item) => <article key={item.name}><h2><a href={item.href}>{item.name} <ActionArrow /></a></h2><dl>{labels.map((label, index) => item.rows[index] ? <div key={label}><dt>{label}</dt><dd>{item.rows[index]}</dd></div> : null)}</dl></article>)}</div></section>
+      <section className="competitor-reading"><h2>Как выбрать по задаче</h2><p>{choice}</p><p>Для проекта с несколькими сортами сравните управление температурой, для молочного меню — пар и работу бариста в пиковый час. До заказа проверьте питание, место на стойке и сервис в вашем городе. Для планировки используйте <a href="/documents/">монтажный чертёж нужной версии</a>; суммарный объём бойлеров не равен объёму парового бойлера.</p>{children}<h2>Документы для подготовки стойки</h2>
+        <ul>{ours.filter(item => item.source).map(item =>
+          <li key={item.name}><a href={item.source}>Sanremo {item.name} · документация</a></li>
+        )}</ul>
+      </section>
+      <section className="competitor-reading">
+        <h2>Запросить предложение на две группы</h2>
+        <p>Выберите машину из таблицы. В заявке уже будут модель и артикул. Укажите город и дату запуска, чтобы обсудить доставку и монтаж.</p>
+        <div className="competitor-actions">
+          {ours.map(item => <a className="btn btn-solid" key={item.code}
+            href={`/contacts/?model=${encodeURIComponent(item.name)}&sku=${encodeURIComponent(item.code)}#request`}>
+            {item.name} · {item.code} <ActionArrow />
+          </a>)}
+        </div>
+      </section>
+      <div className="competitor-actions"><a className="btn" href="/choose/">Подобрать другую модель</a><a className="btn" href="/leasing/">Купить в лизинг</a><a className="btn" href="/dealers/">Найти дилера</a></div>
+      <nav className="competitor-back"><a href="/guide/#comparisons">Все сравнения марок <ActionArrow /></a></nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(title, lead, path, { published, modified })) }} />
     </main><Footer /></>;
 }

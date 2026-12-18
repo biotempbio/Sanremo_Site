@@ -3,7 +3,8 @@ import { organizationSchema, absoluteUrl, jsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
-import { models, dealerCities } from "@/lib/catalog";
+import { regionalDealerPath } from "@/lib/dealer-regions";
+import { models, dealers } from "@/lib/catalog";
 import { LeadForm } from "../components/LeadForm";
 import ContactPrefillFields, { ContactTaskField } from "./ContactPrefillFields";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
@@ -100,16 +101,16 @@ export default function ContactsPage() {
                     ул. Обручева, 23с1<br />
                     БЦ «Геолог», 4 этаж
                   </p>
-                  <p className="tiny" style={{ margin: 0 }}>
-                    Москва
-                  </p>
-                  <div className="chips">
-                    {dealerCities().slice(0, 5).map((c) => (
-                      <a className="tag" key={c.city} href={`/dealers/?city=${encodeURIComponent(c.city)}`} style={{ textDecoration: "none" }}>
-                        {c.city}
-                      </a>
-                    ))}
-                  </div>
+                  <h3 style={{ margin: "10px 0 0" }}>Дилеры по городам</h3>
+                  <nav className="chips" aria-label="Дилеры по городам">
+                    {["Москва", "Санкт-Петербург", "Екатеринбург", "Казань", "Новосибирск", "Самара", "Челябинск"]
+                      .filter(city => dealers.some(entry => entry.city === city && entry.verified && entry.site && entry.address))
+                      .map(city => <a className="chip" key={city} href={regionalDealerPath(city)}
+                        style={{ display: "inline-flex", alignItems: "center", minHeight: 44, textDecoration: "none" }}>
+                        {city}
+                      </a>)}
+                    <a className="link-arrow" href="/dealers/">Все города →</a>
+                  </nav>
                 </div>
               </div>
 

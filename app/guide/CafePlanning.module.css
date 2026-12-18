@@ -23,3 +23,5 @@
 .actions button { background: transparent; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: inherit }
 .panel :is(button,input,select,a):focus-visible { outline: 2px solid var(--forest); outline-offset: 3px }
 @media (max-width: 680px) { .fields { grid-template-columns: minmax(0, 1fr); gap: 12px } }
+.panel .actions + a { margin-top: 18px; white-space: normal; text-align: center }
+.panel select { text-overflow: ellipsis }

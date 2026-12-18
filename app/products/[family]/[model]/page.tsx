@@ -1,3 +1,5 @@
+import { regionalDealerPath } from "@/lib/dealer-regions";
+import { SelectionLinks } from "@/app/components/ModelCare";
 import {executionModelName} from "@/lib/product-execution.mjs";
 import SeoPackageD8Model from "@/app/components/SeoPackageD8Model";
 import SeoPackageD8ProModel from "@/app/components/SeoPackageD8ProModel";
@@ -71,7 +73,6 @@ export default async function ModelPage({ params }: Props) {
 
   const sk = skusOfModel(m.slug);
   const siblings = modelsOfFamily(family).filter((x) => x.slug !== m.slug);
-  const partCodes = [...new Set(sk.flatMap((s) => s.spareParts))];
   const modelParts = [...new Map(sk.flatMap((s) => partsForSku(s.code)).map((p) => [p.code, p])).values()];
   const cities = dealerCities().slice(0, 8);
   const currentLineSlug = m.family === "d8" ? "d8" : m.family === "zoe" ? "zoe-competition" : m.slug;
@@ -147,6 +148,8 @@ export default async function ModelPage({ params }: Props) {
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}
         {m.slug === "d8-pro" && <SeoPackageD8ProModel />}
+        <div className="wrap"><SelectionLinks slug={m.slug} /></div>
+
         {/* 7.2.6 — сравнение версий в семействе */}
         {siblings.length > 0 && (
           <section className="section bg-cream">
@@ -192,18 +195,18 @@ export default async function ModelPage({ params }: Props) {
         )}
 
         {/* 7.2.8 — сервис и запчасти */}
-        <section className="section bg-gray">
+        <section className="section bg-gray" id="model-care" style={{ scrollMarginTop: 120 }}>
           <div className="wrap">
             <div className="sec-head">
               <div>
                 <p className="eyebrow">Владение</p>
                 <h2>Сервис, расходники и запчасти для {m.name}</h2>
               </div>
-              <p className="small" style={{ maxWidth: "54ch" }}>Запчастей для модели: <b>{Math.max(modelParts.length, partCodes.length)}</b>.</p>
+              <p className="small" style={{ maxWidth: "54ch" }}>Запчастей для модели: <b>{modelParts.length}</b>.</p>
             </div>
             {modelParts.length > 0 ? (
-              <div className="table-scroll">
-                <table className="data">
+              <div className="table-scroll solution-table-scroll">
+                <table className="data solution-table">
                   <thead>
                     <tr>
                       <th>Артикул</th>
@@ -216,11 +219,15 @@ export default async function ModelPage({ params }: Props) {
                   <tbody>
                     {modelParts.slice(0, 10).map((p) => (
                       <tr key={p.code}>
-                        <td className="tiny sku">{p.article ?? p.code}</td>
-                        <td>{p.name}</td>
-                        <td className="tiny">{p.node}</td>
-                        <td className="num">{moneyPrecise(p.rrp)}</td>
-                        <td><Stock status={p.availability} free={p.stock} /></td>
+                        <td data-label="Артикул" className="tiny sku">
+                          <a className="link-arrow" href={`/parts/?model=${m.slug}&q=${encodeURIComponent(p.article || p.code)}`}>
+                            {p.article || p.code}
+                          </a>
+                        </td>
+                        <td data-label="Деталь">{p.name}</td>
+                        <td data-label="Узел" className="tiny">{p.node}</td>
+                        <td data-label="Цена" className="num">{moneyPrecise(p.rrp)}</td>
+                        <td data-label="Статус"><Stock status={p.availability} free={p.stock} /></td>
                       </tr>
                     ))}
                   </tbody>
@@ -229,14 +236,14 @@ export default async function ModelPage({ params }: Props) {
             ) : (
               <div className="empty">
                 <p className="small" style={{ margin: 0 }}>
-                  Связи запчастей для этой конфигурации ещё импортируются. Поиск по артикулу и узлу
-                  доступен в общем каталоге ЗИП.
+                  Для подбора детали укажите узел и серийный номер кофемашины в заявке.
                 </p>
               </div>
             )}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-              <a className="btn" href={`/parts/?model=${m.slug}`}>Все запчасти модели</a>
-              <a className="btn" href="/service/">Сервисное обращение</a>
+              <a className="btn" href={`/parts/?model=${m.slug}`}>{modelParts.length ? "Все запчасти модели" : "Подобрать деталь"}</a>
+              <a className="btn" href={`/service/?model=${m.slug}#request`}>Сервисное обращение</a>
+              {family === "d8" && <a className="btn" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка {m.name}</a>}
             </div>
           </div>
         </section>
@@ -275,10 +282,10 @@ export default async function ModelPage({ params }: Props) {
             </div>
             <div>
               <p className="eyebrow">Где купить</p>
-              <h3 style={{ marginBottom: 16 }}>Дилеры и сервис в вашем регионе</h3>
+              <h3 style={{ marginBottom: 16 }}>Дилеры в вашем регионе</h3>
               <div className="chips">
                 {cities.map((c) => (
-                  <a className="tag" key={c.city} href={`/dealers/?city=${encodeURIComponent(c.city)}`} style={{ textDecoration: "none" }}>
+                  <a className="tag" key={c.city} href={regionalDealerPath(c.city)} style={{ textDecoration: "none" }}>
                     {c.city} · {c.count}
                   </a>
                 ))}

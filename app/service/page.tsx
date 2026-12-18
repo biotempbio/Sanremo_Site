@@ -113,6 +113,7 @@ export default function ServicePage() {
                 </div>
               ))}
             </div>
+            <p><a className="link-arrow" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Как чистить Sanremo D8 и D8 PRO в конце смены →</a></p>
             <p><a className="link-arrow" href="/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/">Что проверить перед выбором водоподготовки →</a></p>
           </div>
         </section>

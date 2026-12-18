@@ -1,0 +1,22 @@
+.row, .choices {
+  display: grid;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+  column-gap: 18px;
+}
+.row { grid-template-columns: minmax(0, 1fr) 25% 35%; }
+.choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.choices a, .row a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.row a:hover, .choices a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 650px) {
+  .row { grid-template-columns: auto 1fr; }
+  .row strong { grid-column: 1 / -1; }
+  .row a { font-size: 15px; }
+}

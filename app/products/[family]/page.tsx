@@ -1,3 +1,4 @@
+import { FamilyCare } from "@/app/components/ModelCare";
 import FamilyChoice from "@/app/components/FamilyChoice";
 import SeoPackageD8Family from "@/app/components/SeoPackageD8Family";
 import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
@@ -232,6 +233,8 @@ export default async function FamilyPage({ params }: Props) {
             )}
           </div>
         </section>
+
+        <FamilyCare name={f.name} models={fmodels} />
 
         {familyCases.length > 0 && <section className="wrap section family-cases">
           <div className="sec-head"><div><p className="eyebrow">Реальные проекты</p><h2>Где работает {f.name}</h2></div><p className="small">Фотографии кофеен, где модель указана в опубликованном проекте.</p></div>

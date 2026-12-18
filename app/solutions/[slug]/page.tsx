@@ -103,11 +103,13 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       </section>}
       {entry.slug === "pekarnya" && <section className="wrap section-tight solution-section" id="dessert">
         <div className="solution-heading"><h2>Кофемашина для кондитерской с витриной</h2></div>
+        <p>Если за столом одновременно ждут четыре десерта и четыре капучино, проверьте время между первой и последней чашкой. Сравните выдачу на <a href="/products/zoe/zoe-compact/">Zoe Compact</a> и <a href="/products/d8/d8/">D8</a> с той посудой, в которой будете подавать кофе.</p>
         <p>Проверьте на стойке один заказ в зал и один навынос. Разложите блюдца, коробку для торта и стаканы с крышками. Измерьте оставшуюся ширину для кофемашины и кофемолки. Оставьте свободный проход от витрины к выдаче.</p>
         <p>Когда один сотрудник и упаковывает десерт, и готовит кофе, отдельно замерьте время упаковки. Если очередь растёт именно там, дополнительная группа не ускорит выдачу. <a href="/guide/kofemashina-dlya-kofejni/#peak-load">Рассчитайте темп по чекам</a> и <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">оцените стоимость комплекта</a>.</p>
       </section>}
       {entry.slug === "kofe-s-soboj" && <section className="wrap section-tight solution-section">
         <div className="solution-heading"><h2>Что нужно для открытия точки кофе с собой</h2></div>
+        <p>На АЗС и в магазине сначала решите, кто готовит напиток. <a href="/guide/rozhkovaya-kofemashina-ili-superavtomat/#azs">Сравнить работу с бариста и самообслуживание</a>.</p>
         <div className="solution-priorities">
           <article><h3>Приготовление</h3><p>Поставьте рядом кофемолку, весы, темпер и ёмкость для кофейного жмыха. Для одного рабочего места сравните <a href="/solutions/odnogruppnye-kofemashiny/">одногруппные машины</a>.</p></article>
           <article><h3>Молоко и вода</h3><p>Оставьте место под холодильник, питчеры, мойку и фильтр. До заказа проверьте, где пройдут подвод воды и слив, как менять картридж и открывать дверцу холодильника.</p></article>

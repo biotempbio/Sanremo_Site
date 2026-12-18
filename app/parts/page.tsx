@@ -99,6 +99,10 @@ export default function PartsPage() {
             </div>
           </div>
         </section>
+      <nav className="wrap section-tight solution-actions" aria-label="Уход и замена оборудования">
+        <a className="btn" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка D8</a>
+        <a className="btn" href="/guide/novaya-ili-bu-kofemashina/#replacement">Ремонт или замена машины</a>
+      </nav>
       <SeoUpgradeBlock path="/parts/" />
       </main>
       <Footer />

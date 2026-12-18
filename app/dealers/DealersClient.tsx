@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { RequestLink } from "../components/RequestLink";
 import type { DealerContact } from "@/lib/catalog";
 
 export interface DealerRow {
@@ -24,6 +25,8 @@ const aliases: Record<string, string> = {
   "питер": "санкт петербург",
   "мск": "москва",
   "екб": "екатеринбург",
+  "нск": "новосибирск",
+  "крд": "краснодар",
 };
 
 export default function DealersClient({
@@ -62,7 +65,7 @@ export default function DealersClient({
   }, [dealers, q, city, showroomOnly]);
 
   return (
-    <div className="dealers">
+    <div className="dealers" id="partners" style={{ scrollMarginTop: 140 }}>
       <aside className="filters">
         <label className="field">
           <span>Поиск по городу, дилеру или улице</span>
@@ -93,7 +96,10 @@ export default function DealersClient({
             <p className="small" style={{ maxWidth: "46ch", margin: "10px auto 18px" }}>
               Сбросьте фильтры или укажите свой город и модель кофемашины в заявке. Менеджер поможет найти партнёра.
             </p>
-            <a className="btn btn-solid" href="/contacts/">Запросить подбор дилера</a>
+            <RequestLink className="btn btn-solid" task={[
+              showroomOnly ? "Помогите найти шоурум Sanremo" : "Помогите выбрать дилера Sanremo",
+              city && city !== "Уточняется" ? city : "",
+            ].filter(Boolean).join(" · ")}>Запросить подбор дилера</RequestLink>
           </div>
         ) : (
           <div className="grid g3">
@@ -126,7 +132,7 @@ export default function DealersClient({
                     ) : d.contacts?.[0]?.phone ? (
                       <a className="link-arrow" href={`tel:${d.contacts[0].phone.replace(/[^+\d]/g, "")}`}>Позвонить дилеру →</a>
                     ) : (
-                      <a className="link-arrow" href="/contacts/">Запросить контакт →</a>
+                      <RequestLink className="link-arrow" task={`Прошу сообщить контакты дилера ${[d.name, d.city].filter(Boolean).join(" · ")}.`}>Запросить контакт →</RequestLink>
                     )}
                   </div>
                 </div>

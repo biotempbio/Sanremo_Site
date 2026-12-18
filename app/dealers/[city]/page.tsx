@@ -27,12 +27,18 @@ export default async function DealerCityPage({ params }: { params: Promise<{ cit
   if (!config) notFound();
   const local = dealers.filter((item) => item.city === config.city && item.verified && item.address && item.site);
   if (!local.length) notFound();
+  const showrooms = local.filter(isOfficialShowroom);
   const cases = sanremoCases.filter((item) => item.city.value === config.city).slice(0, 3);
   const featuredCase = config.slug === "moskva"
     ? sanremoCases.find((item) => item.slug === "st-riders")
     : cases[0];
   const questions: Question[] = [
     { question: `Где купить Sanremo в ${config.name}?`, answer: `Обратитесь к одному из дилеров, перечисленных на этой странице. Назовите модель, число групп и желаемую дату запуска. Уточните наличие выбранного исполнения и стоимость монтажа.` },
+    ...(showrooms.length ? [{
+      question: `Где посмотреть кофемашины Sanremo в ${config.name}?`,
+      answer: showrooms.map(item => `${item.name} — ${item.address}`).join(". ") +
+        ". Перед визитом уточните, какая модель подключена и можно ли провести пробное приготовление.",
+    }] : []),
     { question: "Можно увидеть цены до обращения к дилеру?", answer: "Да. На страницах моделей указаны цены и наличие для доступных исполнений." },
     { question: "Кто выполняет монтаж?", answer: "Монтаж и запуск выполняют дилеры и сервисные партнёры. Уточните условия у выбранного дилера." },
     { question: "Какой срок для машины под заказ?", answer: "Поставка из Италии обычно занимает 6–8 недель. Складские машины отгружаются со склада в Москве." },
@@ -41,13 +47,15 @@ export default async function DealerCityPage({ params }: { params: Promise<{ cit
   return <><Header active="/dealers/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/dealers/", label: "Где купить" }, { label: config.city }]} />
     <main className="dealer-city-page wrap section-tight"><div className="dealer-city-hero"><header className="dealer-city-intro"><p className="eyebrow">Где купить / {config.city}</p><h1>Sanremo в {config.name}</h1><p className="lead">{config.intro}</p><div className="solution-actions"><a className="btn btn-solid" href="#dealer-list">Смотреть дилеров</a><a className="btn" href="/products/">Открыть каталог</a><a className="btn" href="#dealer-request">Задать вопрос</a></div></header>{featuredCase && <a className="dealer-city-feature" href={caseHref(featuredCase)}><img src={featuredCase.cover} alt={`${featuredCase.name.value}, ${featuredCase.city.value}`} /><span>{featuredCase.name.value} · {featuredCase.city.value}</span></a>}</div>
       <section className="section-tight" id="dealer-list"><div className="solution-heading"><p className="eyebrow">Дилерская сеть</p><h2>Контакты дилеров в {config.name}</h2><p>Свяжитесь с дилером для заказа выбранной версии, согласования поставки и монтажа.</p></div><div className="dealer-city-list">
-        {local.map((item) => (
+        {[...showrooms, ...local.filter(item => !isOfficialShowroom(item))].map((item) => (
           <article key={`${item.name}-${item.address}`}>
             <h3>{item.name}</h3>
             {isOfficialShowroom(item) && <span className="dealer-showroom-badge">Официальный шоурум Sanremo</span>}
             <p>{item.address}</p>
             <div style={{ alignItems: "center", rowGap: 0 }}>
-              {item.phone && <a className="city-contact" href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}>{item.phone}</a>}
+              {[...new Set([item.phone, ...(item.contacts ?? []).map(contact => contact.phone)])].map(phone =>
+                phone && <a className="city-contact" key={phone} href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+              )}
               <a className="city-contact" data-dealer-link href={item.site!} target="_blank" rel="noopener noreferrer">Сайт дилера</a>
               {item.address?.match(/\d/) && <a className="city-contact" href={`https://yandex.ru/maps/?text=${encodeURIComponent(item.address)}`} target="_blank" rel="noopener noreferrer">На карте</a>}
             </div>

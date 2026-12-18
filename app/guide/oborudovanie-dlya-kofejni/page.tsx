@@ -13,7 +13,7 @@ const description = "Какое оборудование нужно для ко�
 export const metadata: Metadata = pageMetadata("/guide/oborudovanie-dlya-kofejni/", { title, description });
 const sections = [
   { id: "essentials", label: "Что нужно для открытия" }, { id: "later", label: "Что добавить позже" },
-  { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "budget", label: "Бюджет оборудования" }, { id: "opening-budget", label: "Рассчитать смету" }, { id: "priorities", label: "Где экономить" },
+  { id: "turnkey", label: "Комплект под ключ" }, { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "budget", label: "Бюджет оборудования" }, { id: "opening-budget", label: "Рассчитать смету" }, { id: "priorities", label: "Где экономить" },
   { id: "visit", label: "Где посмотреть и купить" },
 ];
 const faq = [
@@ -28,7 +28,7 @@ export default function EquipmentGuide() {
     const offer = editorialOffer(slug, 2);
     return offer ? [{ model: offer.model.name, code: offer.sku.code, label: [offer.model.name, offer.sku.color].filter(Boolean).join(" · "), href: offer.href, price: offer.sku.rrp }] : [];
   });
-  return <EditorialGuide path={path} title={title} crumb="Оборудование" description={description} modified="2026-12-14" eyebrow="Гид по открытию кофейни" lead={<>Список оборудования зависит от меню и числа рабочих мест. <strong>Начните с кофемашины, кофемолки и воды</strong>, а затем проверьте холодильник, инвентарь и место на стойке.</>}
+  return <EditorialGuide path={path} title={title} crumb="Оборудование" description={description} modified="2026-12-18" eyebrow="Гид по открытию кофейни" lead={<>Список оборудования зависит от меню и числа рабочих мест. <strong>Начните с кофемашины, кофемолки и воды</strong>, а затем проверьте холодильник, инвентарь и место на стойке.</>}
     quick={[{ lead: "Основа", text: "машина, кофемолка, водоподготовка, холодильник и рабочий инвентарь." }, { lead: "План стойки", text: "место для приготовления, молока, выдачи и обслуживания." }, { lead: "Рост", text: "второй сорт, фильтр и витрину можно добавить позже." }, { lead: "Бюджет", text: "цены машин Sanremo показаны из каталога; остальное считайте отдельно." }]}
     sections={sections} aside={{ slug: "zoe-competition", heading: "Начните с машины", text: "Выберите число групп и исполнение, затем сравните цену с бюджетом на помол, воду и монтаж." }} faq={faq}
     related={[{ href: "/guide/kofemolka-dlya-kofejni/", label: "Как выбрать кофемолку" }, { href: "/guide/kupit-lizing-ili-arenda-kofemashiny/", label: "Покупка, лизинг или аренда" }, { href: "/products/", label: "Каталог Sanremo" }, { href: "/products/x-one/", label: "Кофемолка X-One" }, { href: "/leasing/", label: "Лизинг" }, { href: "/dealers/?filter=showroom", label: "Шоурумы" }]}>
@@ -43,10 +43,21 @@ export default function EquipmentGuide() {
       <li><strong>Касса и мебель.</strong> Это отдельные статьи бюджета, которые нельзя подменять ценой одной кофемашины.</li>
     </ol><p>Аксессуары для работы с эспрессо — темперы, питчеры и весы — собраны также на <BomberLink placement="equipment-guide">MHW-3BOMBER</BomberLink>.</p></section>
     <section id="later"><h2>Что добавить, когда вырастет поток</h2><ul><li><strong>Второй помол.</strong> Отдельная кофемолка под другой сорт или <a href="/products/x-one/">Sanremo X-One</a> для трёх видов зерна.</li><li><strong>Фильтр-кофе.</strong> Оборудование и место под новый способ приготовления.</li><li><strong>Витрина.</strong> Холодильная витрина, если десерты станут постоянной частью меню.</li></ul><p>Проверяйте рост по фактическому меню и пиковому часу, а не только по среднему числу чашек за день.</p></section>
+    <section id="turnkey">
+      <h2>Как сравнить комплекты оборудования для кофейни под ключ</h2>
+      <p>Дайте поставщикам один план стойки и одинаковый список напитков. Попросите указать артикул каждой позиции и разделить стоимость техники, работ и первой партии расходников.</p>
+      <ul>
+        <li><strong>До монтажа.</strong> Кто готовит розетки, слив и воду? Потребуется ли переделать столешницу? Если работы оплачиваются отдельно, внесите их в смету.</li>
+        <li><strong>При запуске.</strong> Кто установит фильтр, настроит кофемолку на вашем зерне и покажет сотрудникам ежедневную чистку?</li>
+        <li><strong>После открытия.</strong> К кому обращаться при остановке машины? Запишите контакты сервиса и сроки замены картриджей.</li>
+      </ul>
+      <p>В <a href="#opening-budget">расчёте комплекта</a> укажите только те дополнительные расходы, которые ещё не вошли в цену оборудования. Смету можно передать менеджеру.</p>
+    </section>
     <section id="formats">
       <h2>Какое оборудование нужно для мини-кофейни и пекарни</h2>
       <p><strong>Мини-кофейня.</strong> Отметьте на стойке место для помола, приготовления и выдачи. Если машина встаёт вплотную к стене, проверьте доступ к поддону и паровому крану. <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитайте свободное место</a>.</p>
       <p><strong>Островок на вынос.</strong> До заказа проверьте точки подключения, место для стаканов и холодильника. Сверьте <a href="/solutions/kofe-s-soboj/">список оборудования для кофе с собой</a> с планом островка.</p>
+      <p><strong>Кондитерская.</strong> Сравните высоту чашек и стаканов, проверьте, остаётся ли место на выдаче для подноса с десертами. <a href="/solutions/pekarnya/#dessert">План стойки с витриной</a>.</p>
       <p><strong>Пекарня.</strong> Разнесите упаковку выпечки и приготовление кофе. Оцените, сколько времени заказы на напитки занимают у кассира. <a href="/solutions/pekarnya/">Сравните кофемашины для пекарни</a>.</p>
       <p><strong>Несколько адресов.</strong> Соберите отдельную смету для каждой точки и отметьте, какие позиции повторяются. <a href="/solutions/set-kofeen/">Проверьте комплектацию для сети кофеен</a> на пробной смене.</p>
     </section>
@@ -70,7 +81,7 @@ export default function EquipmentGuide() {
       <div className="editorial-product-grid"><GuideProductCard slug="d8" /><GuideProductCard slug="x-one" /></div>
       <p>Кофемолку к Sanremo подбирают по потоку заказов, количеству сортов и способу дозирования. Стоимость открытия кофейни в целом зависит также от помещения, ремонта и города.</p></section>
     <section id="priorities"><h2>Где экономить, а где проверить дважды</h2><ul><li><strong>Кофемашина и кофемолка.</strong> Сравните нужный поток, рецепты, питание и удобство работы в часы пик.</li><li><strong>Вода.</strong> Не выбирайте фильтрацию только по цене: её параметры должны соответствовать воде на площадке.</li><li><strong>То, что можно докупить.</strong> Второй помол, фильтр-кофе и витрину можно планировать по мере расширения меню.</li></ul><p>Если важно распределить оплату машины и кофемолки, посмотрите <a href="/leasing/">лизинг через Арензу</a> и <a href="/guide/kupit-lizing-ili-arenda-kofemashiny/">сравнение способов покупки</a>.</p></section>
-    <section id="visit"><h2>Где посмотреть и купить</h2><p>Кофемашины Sanremo можно увидеть в <a href="/dealers/?filter=showroom">официальных шоурумах</a> Москвы и Санкт-Петербурга. Для поставки, монтажа и сервиса найдите <a href="/dealers/">дилера</a> в своём регионе.</p><p>Выбранное исполнение можно добавить в корзину из <a href="/products/">каталога</a> и оформить заказ по опубликованной цене. Онлайн-оплаты пока нет: менеджер уточнит поставку и подготовит счёт. <a href="/order-terms/">Порядок заказа</a> и <a href="/delivery/">условия доставки</a>.</p></section>
+    <section id="visit"><h2>Где посмотреть и купить</h2><p>Кофемашины Sanremo можно увидеть в <a href="/dealers/?filter=showroom">официальных шоурумах</a> в <a href="/dealers/moskva/">Москве</a> и <a href="/dealers/sankt-peterburg/">Санкт-Петербурге</a>. Для поставки, монтажа и сервиса найдите <a href="/dealers/">дилера</a> в своём регионе.</p><p>Выбранное исполнение можно добавить в корзину из <a href="/products/">каталога</a> и оформить заказ по опубликованной цене. Онлайн-оплаты пока нет: менеджер уточнит поставку и подготовит счёт. <a href="/order-terms/">Порядок заказа</a> и <a href="/delivery/">условия доставки</a>.</p></section>
     <SeoUpgradeBlock path="/guide/oborudovanie-dlya-kofejni/" includeIntro={false} includeFaq={false} />
   </EditorialGuide>;
 }
