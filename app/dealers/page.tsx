@@ -45,13 +45,12 @@ export default function DealersPage() {
         <section className="wrap" style={{ paddingBottom: 30 }}>
           <div className="sec-head">
             <div>
-              <p className="eyebrow">Дилерская сеть · {dealers.length} партнёров в {cities.length} городах</p>
+              <p className="eyebrow">Дилерская сеть Sanremo в России</p>
               <h1>Где купить Sanremo</h1>
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>
-                Найдите официального партнёра рядом: познакомьтесь с машиной вживую, получите
-                консультацию по проекту, монтаж, запуск и дальнейшее обслуживание.
+                Выберите город или найдите партнёра по названию. Чтобы увидеть кофемашину в работе, включите фильтр шоурумов и уточните перед визитом, какая модель доступна для демонстрации.
               </p>
             </div>
           </div>
@@ -69,9 +68,9 @@ export default function DealersPage() {
           <div className="wrap">
             <div className="grid g3">
               <div>
-                <p className="eyebrow">Карта</p>
-                <h3>Карта партнёров</h3>
-                <p className="small">Выберите город в списке выше, чтобы найти ближайшего партнёра.</p>
+                <p className="eyebrow">Ваш регион</p>
+                <h3>Нет вашего города?</h3>
+                <p className="small">Укажите город и задачу в <a href="/contacts/">форме обратной связи</a>. Менеджер поможет найти дилера для поставки и запуска машины.</p>
               </div>
               <div>
                 <p className="eyebrow">Поддержка проекта</p>

@@ -32,7 +32,7 @@ export function AnalyticsEvents() {
     document.addEventListener("auxclick", crossClick);
     let quizSent = false;
     const observer = pathname === "/choose/" ? new MutationObserver(() => {
-      if (!quizSent && document.body.textContent?.includes("Основная рекомендация")) { quizSent = true; goal("quiz_done"); }
+      if (!quizSent && document.querySelector(".chooser-result [data-quiz-result]")) { quizSent = true; goal("quiz_done"); }
     }) : null;
     observer?.observe(document.body, { childList: true, subtree: true });
     return () => { document.removeEventListener("click", click); document.removeEventListener("click", crossClick); document.removeEventListener("auxclick", crossClick); observer?.disconnect(); };

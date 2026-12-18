@@ -55,19 +55,12 @@ export default function ContactsPage() {
         
         <section className="wrap section-tight">
           <div className="grid g2 contacts-layout" style={{ alignItems: "start" }}>
-            <div className="contacts-main">
+            <div className="contacts-main" id="request" style={{ scrollMarginTop: 140 }}>
               <h2 style={{ marginBottom: 20 }}>Запрос версии</h2>
               <LeadForm form="contacts" className="grid g2 contacts-form" style={{ alignItems: "start" }}>
                 <label className="field"><span>Имя</span><input name="name" placeholder="Как к вам обращаться" required /></label>
                 <label className="field"><span>Телефон или e-mail</span><input name="contact" placeholder="для ответа" required /></label>
                 <label className="field"><span>Город или регион</span><input name="city" placeholder="Москва" /></label>
-                <label className="field"><span>Формат</span>
-                  <select name="format" defaultValue="">
-                    <option value="" disabled>Выберите формат</option>
-                    <option>Кофейня</option><option>Сеть</option><option>Ресторан / пекарня</option>
-                    <option>Отель / фуд-корнер</option><option>Specialty</option><option>Обжарщик / лаборатория</option>
-                  </select>
-                </label>
                 <ContactPrefillFields models={models.map((m) => ({ name: m.name }))} />
                 <label className="field"><span>Срок запуска</span>
                   <select name="timeline" defaultValue="">

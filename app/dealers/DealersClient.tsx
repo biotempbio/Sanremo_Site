@@ -15,7 +15,16 @@ export interface DealerRow {
   showroom: boolean;
 }
 
-const SERVICES = ["Продажа", "Демонстрация", "Обучение", "Монтаж", "Гарантийный сервис", "Запчасти"];
+function searchable(value: string) {
+  return value.toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z0-9]+/g, " ").trim();
+}
+
+const aliases: Record<string, string> = {
+  "спб": "санкт петербург",
+  "питер": "санкт петербург",
+  "мск": "москва",
+  "екб": "екатеринбург",
+};
 
 export default function DealersClient({
   dealers, cities,
@@ -30,7 +39,6 @@ export default function DealersClient({
     setShowroomOnly(new URLSearchParams(window.location.search).get("filter") === "showroom");
     if (requestedCity && cities.some((item) => item.city === requestedCity)) {
       setCity(requestedCity);
-      setQ(requestedCity);
     }
     setUrlReady(true);
   }, [cities]);
@@ -39,20 +47,17 @@ export default function DealersClient({
     if (!urlReady) return;
     const params = new URLSearchParams(window.location.search);
     if (showroomOnly) params.set("filter", "showroom"); else params.delete("filter");
-    window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}`);
-  }, [showroomOnly, urlReady]);
+    if (city) params.set("city", city); else params.delete("city");
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`);
+  }, [city, showroomOnly, urlReady]);
 
   const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const terms = searchable(q).split(" ").map(term => Object.hasOwn(aliases, term) ? aliases[term] : term);
     return dealers.filter((d) => {
-      if (city && d.city !== city) return false;
+      if (city && (d.city ?? "Уточняется") !== city) return false;
       if (showroomOnly && !d.showroom) return false;
-      if (!needle) return true;
-      return (
-        d.name.toLowerCase().includes(needle) ||
-        (d.city ?? "").toLowerCase().includes(needle) ||
-        (d.address ?? "").toLowerCase().includes(needle)
-      );
+      const text = searchable([d.name, d.city, d.address].join(" "));
+      return terms.every(term => text.includes(term));
     });
   }, [dealers, q, city, showroomOnly]);
 
@@ -60,46 +65,35 @@ export default function DealersClient({
     <div className="dealers">
       <aside className="filters">
         <label className="field">
-          <span>Поиск по городу или названию</span>
-          <input value={q} onChange={(e) => { setQ(e.target.value); setCity(""); }} placeholder="Москва, Казань, Торговый Дизайн…" />
+          <span>Поиск по городу, дилеру или улице</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="СПб, Хромова, ЦИРИ…" />
         </label>
-
-        <div className="filter-group">
-          <h4>Города · {cities.length}</h4>
-          <div className="chips">
-            {cities.map((c) => (
-              <button key={c.city} className="chip" aria-pressed={city === c.city}
-                      onClick={() => { const next = city === c.city ? "" : c.city; setCity(next); setQ(next); }}>
-                {c.city} · {c.count}
-              </button>
-            ))}
-          </div>
+        <label className="field">
+          <span>Город</span>
+          <select value={city} onChange={(event) => setCity(event.target.value)}>
+            <option value="">Все города</option>
+            {cities.map(c => <option key={c.city} value={c.city}>{c.city} · {c.count}</option>)}
+          </select>
+        </label>
+        <div className="chips">
+          <button type="button" className="chip" aria-pressed={showroomOnly} onClick={() => setShowroomOnly(!showroomOnly)}>Официальный шоурум · {dealers.filter(d => d.showroom && (!city || (d.city ?? "Уточняется") === city)).length}</button>
+          {(city || showroomOnly || q) && <button className="chip" type="button" onClick={() => { setQ(""); setCity(""); setShowroomOnly(false); }}>Сбросить фильтры</button>}
         </div>
-
-        <div className="filter-group">
-          <h4>Услуги</h4>
-          <div className="chips">
-            <button type="button" className="chip" aria-pressed={showroomOnly} onClick={() => setShowroomOnly(!showroomOnly)}>Официальный шоурум · {dealers.filter((d) => d.showroom).length}</button>
-            {SERVICES.map((s) => <span className="tag" key={s}>{s}</span>)}
-          </div>
-        </div>
-
       </aside>
 
       <div>
-        <p className="small" style={{ marginBottom: 16 }}>
+        <p className="small" role="status" style={{ marginBottom: 16 }}>
           Найдено партнёров: <b>{filtered.length}</b> из {dealers.length}
           {city ? <> · город: <b>{city}</b></> : null}
         </p>
 
         {filtered.length === 0 ? (
           <div className="empty">
-            <h3>В этом городе авторизованного партнёра пока нет</h3>
+            <h3>По этим условиям дилеров не найдено</h3>
             <p className="small" style={{ maxWidth: "46ch", margin: "10px auto 18px" }}>
-              Оставьте заявку с указанием региона и задачи — её примет отдел продаж BIO и предложит
-              ближайший вариант поставки, монтажа и обслуживания.
+              Сбросьте фильтры или укажите свой город и модель кофемашины в заявке. Менеджер поможет найти партнёра.
             </p>
-            <a className="btn btn-solid" href="/contacts/">Оставить заявку в BIO</a>
+            <a className="btn btn-solid" href="/contacts/">Запросить подбор дилера</a>
           </div>
         ) : (
           <div className="grid g3">
@@ -144,6 +138,7 @@ export default function DealersClient({
 
       <style>{`
         .dealers { display: grid; grid-template-columns: minmax(0,300px) minmax(0,1fr); gap: clamp(20px,3vw,52px); align-items: start; }
+        .dealers .filters :is(select, input, button) { min-height: 44px; max-width: 100%; }
         @media (max-width: 980px) { .dealers { grid-template-columns: 1fr; } }
       `}</style>
     </div>

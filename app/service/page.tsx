@@ -1,8 +1,11 @@
+import { ServiceModel } from "./ServiceModel";
+import styles from "./Service.module.css";
+import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
-import { parts, dealerCities, models } from "@/lib/catalog";
+import { parts, dealerCities, models, skuByCode } from "@/lib/catalog";
 import { LeadForm } from "../components/LeadForm";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
@@ -14,6 +17,16 @@ export const metadata: Metadata = pageMetadata("/service/", {
 
 export default function ServicePage() {
   const cities = dealerCities();
+  const partCounts = new Map<string, number>();
+  for (const part of parts) {
+    for (const slug of new Set(part.fits.map(code => skuByCode(code)?.model))) {
+      if (slug) partCounts.set(slug, (partCounts.get(slug) ?? 0) + 1);
+    }
+  }
+  const options = [
+    ...models.map(({ slug, name }) => ({ slug, name })),
+    ...Object.entries(ARCHIVE_MODELS).map(([slug, { name }]) => ({ slug, name })),
+  ];
   return (
     <>
       <Header active="/service" />
@@ -23,18 +36,18 @@ export default function ServicePage() {
           <div className="module a">
             <div className="module-photo" style={{ minHeight: 380, background: "var(--petrol)", color: "white", display: "grid", placeItems: "center", padding: 48 }}>
               <div>
-                <b className="num" style={{ display: "block", fontSize: "clamp(64px,10vw,150px)", lineHeight: .85 }}>{parts.length}</b>
+                <b className="num" style={{ display: "block", fontSize: "clamp(64px,10vw,150px)", lineHeight: .85 }}>{parts.filter(part => part.stock > 0).length}</b>
                 <span style={{ display: "block", marginTop: 18, maxWidth: "20ch", fontSize: 18 }}>артикулов ЗИП в наличии</span>
               </div>
             </div>
             <div className="module-copy">
-              <p className="eyebrow">Инфраструктура владения</p>
+              <p className="eyebrow">Ремонт и обслуживание</p>
               <h1>Сервис кофемашин Sanremo в России</h1>
-              <span className="plaque plaque-lg">Склад, совместимость, города, сроки</span>
+              <span className="plaque plaque-lg">Запчасти, диагностика и монтаж</span>
               <p className="lead">
-                В каталоге ЗИП — {parts.length} артикулов,
-                подтверждённая совместимость с версиями, {cities.length} городов дилерской
-                сети и понятный порядок обращения.
+                Знаете артикул? Проверьте цену и наличие в каталоге. Если кофемашина требует ремонта,
+                укажите модель и опишите неисправность в заявке. Для обращения по гарантии выберите
+                продавца в <a href="/dealers/">списке дилеров</a> ({cities.length} городов).
               </p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a className="btn btn-amber" href="/parts/">Найти запчасть</a>
@@ -45,7 +58,7 @@ export default function ServicePage() {
         </section>
 
         
-        <section className="section wrap service-parts-entry"><div><p className="eyebrow">Каталог запчастей</p><h2>Найти запчасть</h2><p>Введите артикул или модель, чтобы увидеть совместимые детали и наличие.</p></div><form action="/parts/" method="get" role="search"><label htmlFor="service-parts-search">Артикул или модель</label><div><input id="service-parts-search" name="q" type="search" placeholder="Например, D8 или 10652058B" /><button className="btn btn-solid" type="submit">Найти</button></div><a href="/parts/">Весь каталог запчастей →</a></form></section>
+        <section className="section wrap service-parts-entry"><div><p className="eyebrow">Каталог запчастей</p><h2>Запчасти для кофемашин Sanremo</h2><p>Введите артикул или модель, чтобы увидеть совместимые детали и наличие.</p></div><form action="/parts/" method="get" role="search"><label htmlFor="service-parts-search">Артикул или модель</label><div><input id="service-parts-search" name="q" type="search" placeholder="Например, D8 или 10652058B" /><button className="btn btn-solid" type="submit">Найти</button></div><a href="/parts/">Весь каталог запчастей →</a></form></section>
 
         <section className="section wrap">
           <p className="small">Для владельцев архивной кофемашины Capri: <a href="/products/capri/">сервис, запчасти и подбор замены</a>.</p>
@@ -111,17 +124,17 @@ export default function ServicePage() {
               <h2>Обслуживание по моделям</h2>
             </div>
             <p className="small" style={{ maxWidth: "54ch" }}>
-              Периодичность и перечень работ формируются из эксплуатационной документации Sanremo и
-              публикуются в карточке каждой модели вместе с электросхемами и взрыв-схемами.
+              Откройте документы для своей модели и найдите номер детали на схеме.
+              В каталоге можно сверить артикул, узнать цену и запросить проверку совместимости по серийному номеру.
             </p>
           </div>
-          <div className="table-scroll">
+          <div className={`table-scroll ${styles.models}`}>
             <table className="data">
               <thead>
                 <tr>
                   <th>Модель</th>
                   <th>Документация</th>
-                  <th className="num">Связано артикулов ЗИП</th>
+                  <th className="num">Артикулов ЗИП</th>
                   <th />
                 </tr>
               </thead>
@@ -130,9 +143,9 @@ export default function ServicePage() {
                   <tr key={m.slug}>
                     <td><b style={{ fontFamily: "var(--sans)" }}>{m.name}</b></td>
                     <td className="tiny">
-                      {[...new Set(m.docs.map((d) => d.type))].join(", ") || "загружается"}
+                      <a href={`/documents/?model=${m.slug}`}>Документы {m.name} →</a>
                     </td>
-                    <td className="num">{m.docs.length ? m.docs.length : "—"}</td>
+                    <td className="num">{partCounts.get(m.slug) ?? 0}</td>
                     <td><a className="link-arrow" href={`/parts/?model=${m.slug}`}>Запчасти модели →</a></td>
                   </tr>
                 ))}
@@ -142,7 +155,7 @@ export default function ServicePage() {
         </section>
 
         <section className="section bg-gray" id="request" style={{ scrollMarginTop: 90 }}>
-          <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.1fr)", gap: "clamp(24px,4vw,64px)" }}>
+          <div className={`wrap ${styles.request}`}>
             <div>
               <p className="eyebrow">Обращение</p>
               <h2>Сервисная заявка</h2>
@@ -152,16 +165,13 @@ export default function ServicePage() {
               </p>
               <ul className="small" style={{ paddingLeft: 18 }}>
                 <li>Заявку получит сервисная команда BIO или дилер вашего региона.</li>
-                <li>Вложения: фото шильдика, фото или видео проблемы, показания манометра.</li>
+                <li>Подготовьте фото шильдика и видео неисправности на случай, если специалист попросит их при обращении.</li>
                 <li>Гарантийные обращения принимаются через дилера, продавшего оборудование.</li>
               </ul>
             </div>
             <LeadForm form="service" className="grid g2" style={{ alignItems: "start" }}>
-              <label className="field"><span>Модель</span>
-                <select name="model" defaultValue="" required>
-                  <option value="" disabled>Выберите модель</option>
-                  {models.map((m) => <option key={m.slug}>{m.name}</option>)}
-                </select>
+              <label htmlFor="service-model" className="field"><span>Модель</span>
+                <ServiceModel options={options} />
               </label>
               <label className="field"><span>Серийный номер</span><input name="serial" placeholder="например 24-08-13-N34C" /></label>
               <label className="field"><span>Город</span><input name="city" placeholder="Москва" /></label>

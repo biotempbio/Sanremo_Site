@@ -1,3 +1,4 @@
+import { skuProductPath } from "@/lib/product-search";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
@@ -19,6 +20,10 @@ export default function ChoosePage() {
     const widths = sk.map((s) => s.sizeNet?.w).filter((w): w is number => !!w);
     const powers = sk.map((s) => s.power).filter((p): p is number => !!p);
     return {
+      variants: sk.map(s => ({
+        code: s.code, groups: s.groups, width: s.sizeNet?.w ?? null, price: s.rrp,
+        free: s.free, href: skuProductPath(s), options: s.options,
+      })),
       slug: m.slug,
       name: m.name,
       family: m.family,

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { RequestLink } from "../components/RequestLink";
 import { formatPrice } from "@/lib/format";
 
 export interface ChooserModel {
+  variants: { code: string; groups: number | null; width: number | null; price: number; free: number; href: string; options: string[] }[];
   slug: string;
   name: string;
   family: string;
@@ -59,6 +61,7 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
   const [groups, setGroups] = useState<string>("");
   const [budget, setBudget] = useState<string>("");
   const [width, setWidth] = useState<string>("");
+  const [unknownWidth, setUnknownWidth] = useState(false);
   const [profiling, setProfiling] = useState(false);
 
   useEffect(() => {
@@ -73,19 +76,19 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
     const maxBudget = BUDGETS.find((b) => b.id === budget)?.max ?? Infinity;
     const w = width ? parseInt(width, 10) : null;
 
-    const narrow = (rows: ChooserModel[], test: (m: ChooserModel) => boolean) => {
-      const next = rows.filter(test);
-      return next.length ? next : rows;
-    };
-
-    let candidates = [...models];
-    if (fmt) candidates = narrow(candidates, (m) => m.scenarios.some((s) => fmt.scen.includes(s)));
-    if (volume) candidates = narrow(candidates, (m) => m.volumeBands.includes(volume));
-    if (milk === "high") candidates = narrow(candidates, (m) => /мультибойлер|Multiboiler/i.test(m.architecture) || m.options.includes("AutoSteam"));
-    if (groups) candidates = narrow(candidates, (m) => m.groups.includes(Number(groups)));
-    if (profiling) candidates = narrow(candidates, (m) => /мультибойлер|Multiboiler|профилирован/i.test(m.architecture));
-    if (budget) candidates = narrow(candidates, (m) => (m.priceFrom ?? 0) <= maxBudget);
-    if (w) candidates = narrow(candidates, (m) => !m.minWidth || m.minWidth <= w);
+    // One purchasable configuration must meet all limits simultaneously.
+    const candidates = models.flatMap(m => {
+      if (volume && !m.volumeBands.includes(volume)) return [];
+      if (profiling && !/мультибойлер|Multiboiler|профилирован/i.test(m.architecture)) return [];
+      const variants = m.variants.filter(v =>
+        (!groups || v.groups === Number(groups)) &&
+        (w === null || (v.width !== null && v.width > 0 && v.width <= w)) &&
+        (maxBudget === Infinity || (v.price > 0 && v.price <= maxBudget))
+      ).sort((a,b) => (a.price || Infinity) - (b.price || Infinity) || b.free - a.free);
+      const best = variants[0];
+      if (!best) return [];
+      return [{ ...m, variants, stockUnits: best.free, priceFrom: best.price || null, options: best.options }];
+    });
 
     const ranked = candidates
       .map((m) => {
@@ -96,7 +99,7 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
         if (milk === "high" && /мультибойлер|Multiboiler/i.test(m.architecture)) { score += 3; why.push("независимая паровая часть при молочном меню"); }
         if (milk === "high" && m.options.includes("AutoSteam")) { score += 1; why.push("AutoSteam"); }
         if (groups && m.groups.includes(Number(groups))) { score += 2; why.push(groups === "1" ? "есть одногруппная версия" : `есть версия на ${groups} группы`); }
-        if (profiling && /мультибойлер|Multiboiler|профилирован/i.test(m.architecture)) { score += 3; why.push("контроль температуры и профилирование"); }
+        if (profiling && /мультибойлер|Multiboiler|профилирован/i.test(m.architecture)) { score += 3; why.push("мультибойлер или профилирование"); }
         if (m.stockUnits > 0) { score += 1; why.push(m.stockUnits >= 3 ? `${m.stockUnits} шт. на складе в Москве` : "на складе в Москве"); }
         return { m, score, why };
       })
@@ -111,8 +114,21 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
     return { ranked, recommendations, other: ranked.filter((r) => !recommended.has(r.m.slug)) };
   }, [models, format, volume, milk, groups, budget, width, profiling]);
 
-  const answered = [format, volume, milk, groups || (profiling ? "profiling" : ""), budget, width].filter(Boolean).length;
+  const answered = [format, volume, milk, groups || (profiling ? "profiling" : ""), budget, width || unknownWidth].filter(Boolean).length;
   const complete = answered === 6;
+  const formatLabel = FORMATS.find(f => f.id === format)?.label;
+  const main = selection.recommendations[0]?.m;
+  const task = [
+    formatLabel, volume && VOLUMES.find(v => v.id === volume)?.label + " чашек в день",
+    MILK.find(v => v.id === milk)?.label, groups && "Групп: " + groups,
+    profiling && "Мультибойлер или профилирование",
+    budget && "Бюджет: " + BUDGETS.find(b => b.id === budget)?.label,
+    width && "Ширина до " + width + " мм",
+    !main ? "Нужна помощь с ограничениями." : complete && "Сравнить: " +
+      selection.recommendations.map(({ m }) => m.name + " (" + m.variants[0].code + ")").join(", "),
+  ].filter(Boolean).join(". ");
+  const request = <RequestLink task={task} format={formatLabel} model={complete ? main?.name : undefined}
+    className="btn btn-amber">Запросить предложение</RequestLink>;
 
   return (
     <div className="chooser">
@@ -155,7 +171,7 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
                       onClick={() => setGroups(groups === String(g) ? "" : String(g))}>{g} {g === 1 ? "группа" : "группы"}</button>
             ))}
             <button type="button" className="chip" aria-pressed={profiling} onClick={() => setProfiling(!profiling)}>
-              Нужен независимый контроль / профилирование
+              Мультибойлер или профилирование
             </button>
           </div>
         </fieldset>
@@ -170,18 +186,25 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
           </label>
           <label className="field">
             <span>6. Ограничение по ширине, мм</span>
-            <input inputMode="numeric" placeholder="например 800" value={width}
+            <input inputMode="numeric" disabled={unknownWidth} maxLength={5} placeholder="например 800" value={width}
                    onChange={(e) => setWidth(e.target.value.replace(/\D/g, ""))} />
           </label>
         </fieldset>
 
+        <label><input type="checkbox" checked={unknownWidth} onChange={e => {
+          setWidth(""); setUnknownWidth(e.target.checked);
+        }} /> Ширину уточню позже</label>
         <p className="small" style={{ margin: 0 }}>
           Отвечено пунктов: <b>{answered}</b> из 6. Результат доступен без передачи контактов.
         </p>
       </form>
 
       <div className="chooser-result">
-        {!complete ? (
+        {!main ? <div role="status">
+          <h2>Нет точного совпадения</h2>
+          <p>Проверьте ширину в миллиметрах, бюджет, поток и число групп. Можно изменить одно условие или обсудить ограничения со специалистом.</p>
+          {request}
+        </div> : !complete ? (
           <>
             <div className="candidate-head">
               <div>
@@ -190,7 +213,8 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
               </div>
               <p className="candidate-count"><b>{selection.ranked.length}</b> из {models.length}</p>
             </div>
-            <p className="small candidate-help">Ответьте на все шесть вопросов. На каждом шаге здесь остаются модели, которые соответствуют уже выбранным условиям.</p>
+            <p className="small candidate-help">Формат и меню влияют на порядок рекомендаций. Ширину, бюджет, поток и число групп учитываем при отборе.</p>
+            {answered > 0 && request}
             <div className="candidate-list">
               {selection.ranked.map((r) => <CandidateRow key={r.m.slug} m={r.m} />)}
             </div>
@@ -200,17 +224,16 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
             <div className="sec-head" style={{ marginBottom: 22 }}>
               <div>
                 <p className="eyebrow">Результат подбора</p>
-                <h2>Две-три подходящие версии</h2>
+                <h2 data-quiz-result>Ваш подбор</h2>
               </div>
               <p className="small" style={{ maxWidth: "50ch" }}>
-                Подходящих моделей: {selection.ranked.length}. Ниже — основная рекомендация,
-                экономичная альтернатива и апгрейд с объяснением, за что доплата.
+                Подходящих моделей: {selection.ranked.length}. Цена и наличие указаны для выбранного исполнения.
               </p>
             </div>
-            <div className="grid g3">
+            <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))" }}>
               {selection.recommendations.map((r, index) => (
                 <ResultCard key={r.m.slug} tone={index === 0 ? "main" : index === 1 ? "alt" : "up"}
-                  title={index === 0 ? "Основная рекомендация" : index === 1 ? "Экономичная альтернатива" : "Апгрейд"} r={r} />
+                  title={index === 0 ? "Основная рекомендация" : (r.m.priceFrom && main.priceFrom && r.m.priceFrom < main.priceFrom) ? "Вариант дешевле" : "Для сравнения"} r={r} />
               ))}
             </div>
 
@@ -223,12 +246,11 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
               <div>
                 <h3>Отправить подбор специалисту</h3>
                 <p className="small" style={{ margin: "8px 0 0" }}>
-                  Запрос уйдёт с уже выбранными параметрами и моделями. Запрос получит дилер или
-                  дилеру вашего региона.
+                  Проверьте параметры и модели в форме. Их можно изменить до отправки.
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a className="btn btn-amber" href="/contacts/">Запросить предложение</a>
+                {request}
                 <a className="btn" href="/dealers/">Найти дилера</a>
                 <a className="btn" href={`/leasing/?model=${encodeURIComponent(selection.recommendations[0]?.m.name ?? "")}#leasing-request`}>Купить в лизинг</a>
               </div>
@@ -286,14 +308,14 @@ function ResultCard({
           {title}
         </span>
         <p className="model-family-name" style={{ margin: "4px 0 0" }}>{m.familyName}</p>
-        <h3><a href={`/products/${m.family}/${m.slug}/`}>{m.name}</a></h3>
-        <p className="small" style={{ margin: 0 }}>{m.tagline}</p>
+        <h3><a href={m.variants[0].href}>{m.name}</a></h3>
+        <p className="small" style={{ margin: 0 }}>{m.variants[0].code}{m.variants[0].width ? " · " + m.variants[0].width + " мм" : ""}</p>
         <ul className="small" style={{ margin: "4px 0 0", paddingLeft: 18 }}>
           {why.slice(0, 4).map((w) => <li key={w}>{w}</li>)}
         </ul>
         <div className="card-foot">
           <div>
-            <span className="price-from">от</span>
+
             <span className="price num" style={{ fontSize: 21 }}>
               {formatPrice(m.priceFrom)}
             </span>
@@ -314,9 +336,9 @@ function CandidateRow({ m }: { m: ChooserModel }) {
     <article className="candidate-row">
       <div>
         <p className="model-family-name" style={{ margin: 0 }}>{m.familyName}</p>
-        <h3><a href={`/products/${m.family}/${m.slug}/`}>{m.name}</a></h3>
+        <h3><a href={m.variants[0].href}>{m.name}</a></h3>
       </div>
-      <span className="price num">{m.priceFrom ? `от ${formatPrice(m.priceFrom)}` : "Цена по запросу"}</span>
+      <span className="price num">{m.priceFrom ? formatPrice(m.priceFrom) : "Цена по запросу"}</span>
       <span className="stock-label"><i className={`dot ${m.stockUnits ? "st-in_stock" : "st-on_order"}`} />{m.stockUnits ? "На складе в Москве" : "Под заказ · 6–8 недель"}</span>
     </article>
   );

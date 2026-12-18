@@ -138,7 +138,12 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         <a className="btn" href="/products/#group-choice">Сравнить габариты</a>
         <a className="btn" href="/products/?groups=2#catalog">Двухгруппные машины</a>
         <a className="btn" href="/products/?groups=3#catalog">Трёхгруппные машины</a>
-      </nav><SeoPackageProfessional /></>}
+      </nav>
+      <section className="wrap section-tight solution-section">
+        <h2>Как выбрать профессиональную кофемашину для бизнеса</h2>
+        <p>Сравните две точки с одинаковыми продажами. В кофейне за утренние 15 минут заказали 20 чашек, в ресторане за те же 15 минут после обеда — 10. У бариста в первом случае в среднем 45 секунд на выдачу, во втором — 90. Если большая часть заказов приходится на капучино, на пробной смене проверьте ещё и скорость взбивания молока.</p>
+        <p><a href="/guide/kofemashina-dlya-kofejni/#peak-load">Рассчитать свой темп выдачи</a> · <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Оценить затраты на комплект с кофемолкой</a></p>
+      </section><SeoPackageProfessional /></>}
       {!showModelsFirst && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}

@@ -40,7 +40,7 @@ const SEARCH_ALIASES: Record<string, string[]> = {
 const normalized = normalizeCatalogSearch;
 const normalizedAliases = new Map(Object.entries(SEARCH_ALIASES).map(([key, values]) => [normalized(key), values.map(normalized)]));
 function matchesPart(part: PartRow, query: string) {
-  const source = normalized([part.name, part.article, part.code, ...part.models].filter(Boolean).join(" "));
+  const source = normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" "));
   const phrase = normalized(query.trim());
   if (source.includes(phrase)) return true;
   return phrase.split(/\s+/).every((word) => [word, ...(normalizedAliases.get(word) ?? [])].some((term) => source.includes(term)));
@@ -61,7 +61,7 @@ export default function PartsClient({
   const [sort, setSort] = useState("");
   const [expanded, setExpanded] = useState(false);
   function ask(part?: PartRow) {
-    const machine = models.find(m => m.slug === model)?.name || archive?.name || "";
+    const machine = selected?.name || archive?.name || (part?.models.length === 1 ? part.models[0] : "");
     const id = part && (part.article || part.code);
     const detail = part && id
       ? (part.name.includes(id) ? part.name : `${id} — ${part.name}`)
@@ -98,6 +98,7 @@ export default function PartsClient({
       : sort === "asc" ? a.rrp - b.rrp : b.rrp - a.rrp);
     return rows.slice(0, limit);
   }, [filtered, sort, limit]);
+  const selected = models.find(m => m.slug === model);
   const archive = Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
 
   return (
@@ -107,7 +108,13 @@ export default function PartsClient({
           <input value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE); }}
             placeholder="Артикул или название" /></label>
         <label className="field"><span>Модель</span>
-          <select aria-label="Модель кофемашины" value={model} onChange={e => { setModel(e.target.value); setLimit(PAGE); }}>
+          <select aria-label="Модель кофемашины" value={model} onChange={e => { const value = e.target.value;
+            setModel(value);
+            setLimit(PAGE);
+            const url = new URL(location.href);
+            if (value) url.searchParams.set("model", value);
+            else url.searchParams.delete("model");
+            history.replaceState(history.state, "", url); }}>
             <option value="">Все модели</option>
             {models.map(m => <option key={m.slug} value={m.slug}>{m.name}</option>)}
           </select></label>
@@ -135,6 +142,11 @@ export default function PartsClient({
           }}>Сбросить</button>}
         </div>
 
+        {selected && <div className="part-actions">
+          <a href={`/documents/?model=${selected.slug}`}>Документы {selected.name} →</a>
+          <a href={`/service/?model=${selected.slug}#request`}>Ремонт {selected.name} →</a>
+        </div>}
+        {filtered.length > 0 && !archive && <button className="btn btn-sm" type="button" onClick={() => ask()} style={{ marginBottom: 16 }}>Подобрать деталь по описанию</button>}
         {filtered.length === 0 && !archive ? (
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
@@ -168,7 +180,7 @@ export default function PartsClient({
                       <td data-label="Деталь">{p.name}</td>
                       <td data-label="Узел" className="tiny">{p.node}</td>
                       <td data-label="Модели" className="tiny">
-                        {p.models.length ? p.models.slice(0, 4).join(", ") : "уточняется"}
+                        {p.models.length ? (selected ? [selected.name, ...p.models.filter(name => name !== selected.name)] : p.models).slice(0, 4).join(", ") : "уточняется"}
                         {p.models.length > 4 ? ` +${p.models.length - 4}` : ""}
                       </td>
                       <td data-label="Цена" className="num">
@@ -220,7 +232,8 @@ export default function PartsClient({
           <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required /></label>
           <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
           <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
-          <label className="field archive-part-wide"><span>Телефон или e-mail</span><input name="contact" required /></label>
+          <label className="field"><span>Город</span><input name="city" placeholder="Для подбора дилера" /></label>
+          <label className="field"><span>Телефон или e-mail</span><input name="contact" required /></label>
           <label className="small archive-part-wide archive-part-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
         </LeadForm>}
       </dialog>
@@ -232,7 +245,9 @@ export default function PartsClient({
         .part-request::backdrop { background:#091e1aca }
         .part-request h2 { font-size:clamp(25px,4vw,36px); margin-top:14px }
         .part-request textarea { min-height:82px }
-        .parts button.link-arrow { min-height:42px; cursor:pointer }
+        .part-actions { display:flex; flex-wrap:wrap; gap:0 24px; margin-bottom:12px }
+        .part-actions a { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
+        .parts button.link-arrow { min-height:44px; cursor:pointer }
         @media(max-width:980px) {
           .part-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)) }
           .parts table.part-list { display:block; min-width:0 }
