@@ -1,0 +1,43 @@
+import { editorialOffer } from "@/lib/editorial-offers";
+import styles from "./FamilyChoice.module.css";
+
+type Option = [model: string, label: string, groups: number];
+type Choice = { title: string; text: string; options: Option[] };
+
+const choices: Partial<Record<string, Choice[]>> = {
+  d8: [
+    { title: "D8 ONE для компактной стойки", text: "Если бариста готовит эспрессо по очереди, начните с одной группы. Сверьте ширину машины с местом под кофемолку и зону выдачи.", options: [["d8", "D8 ONE · 1 группа", 1]] },
+    { title: "Две группы для утреннего потока", text: "Для эспрессо и основы капучино на одном зерне подойдёт D8. Если на соседней группе вы готовите второй сорт при другой температуре, выбирайте D8 PRO.", options: [["d8", "D8 · 2 группы", 2], ["d8-pro", "D8 PRO · 2 группы", 2]] },
+  ],
+  f18: [
+    { title: "Sanremo F18 SB", text: "В версии Single Boiler один бойлер. Если в меню преобладает один рецепт эспрессо, начните с SB. Число групп выбирайте по тому, сколько порций нужно готовить одновременно.", options: [["f18-sb", "F18 SB · 2 группы", 2], ["f18-sb", "F18 SB · 3 группы", 3]] },
+    { title: "Sanremo F18 MB", text: "В мультибойлерной версии нагрев воды для кофе и подача пара регулируются отдельно. Это удобно, когда один бариста настраивает эспрессо, пока второй взбивает молоко.", options: [["f18-mb", "F18 MB · 2 группы", 2], ["f18-mb", "F18 MB · 3 группы", 3]] },
+  ],
+  opera: [
+    { title: "Два рецепта на одной стойке", text: "На двух группах Opera можно параллельно готовить эспрессо из двух сортов. Для сравнения профилей на одном зерне сохраните дозу, помол и выход напитка, затем меняйте только профиль давления.", options: [["opera", "Sanremo Opera · 2 группы", 2]] },
+    { title: "Когда достаточно одной группы", text: "Если вы тестируете обжарку по одной чашке и место на столе ограничено, сравните Opera с одногруппной YOU. Обе машины позволяют работать с профилем экстракции.", options: [["you", "Sanremo YOU · 1 группа", 1]] },
+  ],
+  you: [
+    { title: "Как повторить удачную чашку", text: "Запишите дозу, выход эспрессо и время пролива. На следующей чашке оставьте тот же помол и сравните вкус при другом профиле давления.", options: [["you", "Sanremo YOU · 1 группа", 1]] },
+    { title: "Если нужны две группы", text: "Когда за стойкой работают два бариста и нужно готовить два эспрессо параллельно, рассмотрите Opera. У неё две группы и возможность настраивать профиль экстракции.", options: [["opera", "Sanremo Opera · 2 группы", 2]] },
+  ],
+};
+
+export default function FamilyChoice({ family }: { family: string }) {
+  const panels = choices[family];
+  if (!panels) return null;
+  return <section className="wrap section-tight guide-decision" aria-label="Выбор исполнения">
+    {panels.map(({ title, text, options }) => (
+      <div className={styles.panel} key={title}>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div className={styles.links}>
+          {options.map(([model, label, groups]) => {
+            const offer = editorialOffer(model, groups);
+            return offer && <a key={label} href={offer.href}>{label}<span aria-hidden="true"> →</span></a>;
+          })}
+        </div>
+      </div>
+    ))}
+  </section>;
+}

@@ -1,3 +1,4 @@
+import FamilyChoice from "@/app/components/FamilyChoice";
 import SeoPackageD8Family from "@/app/components/SeoPackageD8Family";
 import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
 import { seoPackageApprovedCopy } from "@/app/components/SeoPackageApprovedCopy";
@@ -104,7 +105,8 @@ export default async function FamilyPage({ params }: Props) {
         </section>
 
 
-        {d8Copy ? <SeoPackageD8Family /> : <section className="wrap section-tight guide-decision">
+        <FamilyChoice family={family} />
+        {d8Copy ? <SeoPackageD8Family /> : !["f18", "opera", "you"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
             <p>{f.scenarios.join(", ")}. Проверьте число групп, архитектуру и условия вашей площадки по выбранной версии.</p></div>
           <div><p className="eyebrow">Выбор исполнения</p><h2>Как выбрать {f.name}</h2>

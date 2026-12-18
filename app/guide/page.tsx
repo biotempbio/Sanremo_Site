@@ -27,13 +27,13 @@ const articles = [
   { name: "Водоподготовка для кофемашины", path: "/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/", summary: "Где взять пробу воды, как подготовить подключение и что проверить после монтажа.", image: optimizedImage("/photo/official/you.png"), alt: "Кофемашина Sanremo YOU", time: "≈ 3 мин", number: "10" },
 ];
 const comparisons = [
+  { name: "Sanremo или La Marzocco Linea", path: "/compare/sanremo-vs-la-marzocco-linea/", summary: "D8 PRO и F18 MB в сравнении с Linea Classic S и Linea PB. Как различаются нагрев, питание и управление." },
+  { name: "Sanremo или Nuova Simonelli Appia Life", path: "/compare/sanremo-vs-nuova-simonelli-appia/", summary: "Zoe Competition, D8 и Appia Life XT на две группы. Сравните размеры, подключение и стоимость." },
   { name: "Sanremo и Carimali", path: "/compare/sanremo-vs-carimali/", summary: "Cento и Bubble рядом с Zoe и D8: управление, подключение и полный комплект." },
   { name: "Sanremo и La Cimbali", path: "/compare/sanremo-vs-la-cimbali/", summary: "M26 SE DT2, Zoe и D8: чем отличаются BE, SE и Compact." },
   { name: "Sanremo и Fiamma", path: "/compare/sanremo-vs-fiamma/", summary: "Caravel 2 CV и Compass 2 SE: PID, размеры и переход к раздельным бойлерам." },
   { name: "Sanremo и Victoria Arduino Eagle One", path: "/compare/sanremo-vs-victoria-arduino-eagle-one/", summary: "F18 MB, Café Racer и Eagle One: нагрев, рабочая стойка и выбор исполнения." },
   { name: "Сравнить линейки Sanremo", path: "/compare/", summary: "Группы, бойлеры, управление, цена и наличие в одной таблице." },
-  { name: "Sanremo и La Marzocco Linea", path: "/compare/sanremo-vs-la-marzocco-linea/", summary: "Сопоставление бойлеров, управления и цен по открытым данным." },
-  { name: "Sanremo и Nuova Simonelli Appia Life", path: "/compare/sanremo-vs-nuova-simonelli-appia/", summary: "Двухгруппные машины для кофейни: оснащение и стоимость." },
 ];
 
 export default function GuidePage() {
@@ -41,7 +41,7 @@ export default function GuidePage() {
     <main className="wrap section guide-page guide-index"><header className="guide-intro"><p className="eyebrow">Как выбрать</p><h1>Как выбрать кофемашину Sanremo</h1>
       <p className="lead">Начните с формата заведения, числа групп или бойлерной системы. В каждой статье — ссылки на модели и доступные версии.</p></header>
       <a className="guide-choose-panel" href="/choose/"><span><small>Начните с вашей задачи</small><strong>Подобрать по задаче</strong><em>Ответьте на несколько вопросов о потоке, меню и рабочей зоне.</em></span><CardAction className="guide-choose-button">Начать подбор</CardAction></a>
-      <section className="guide-comparisons"><div className="sec-head"><div><p className="eyebrow">Выбор между моделями</p><h2>Сравнения моделей</h2></div></div><div className="guide-comparison-grid">{comparisons.map((item) => <a href={item.path} key={item.path}><strong>{item.name}</strong><span>{item.summary}</span><CardAction>Сравнить</CardAction></a>)}</div></section>
+      <section id="comparisons" className="guide-comparisons"><div className="sec-head"><div><p className="eyebrow">Выбор между моделями</p><h2>Сравнения моделей</h2></div></div><div className="guide-comparison-grid">{comparisons.map((item) => <a href={item.path} key={item.path}><strong>{item.name}</strong><span>{item.summary}</span><CardAction>Сравнить</CardAction></a>)}</div></section>
       <section className="guide-articles"><div className="sec-head"><div><p className="eyebrow">Разобраться в деталях</p><h2>Статьи и гайды</h2></div></div><div className="guide-index-grid">{articles.map((a) => <a className="guide-index-card" href={a.path} key={a.path}>
         <span className="guide-index-visual"><Image src={a.image ?? ""} alt={a.alt} width={600} height={400} unoptimized /></span>
         <div className="guide-index-meta"><span>{a.number} / ГИД</span><span>{a.time} чтения</span></div>

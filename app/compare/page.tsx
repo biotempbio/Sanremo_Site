@@ -18,6 +18,7 @@ export default function ComparePage() {
       <h1>Сравнение линеек</h1>
       <p className="lead" style={{ maxWidth: "74ch", marginTop: 14 }}>{renderInline(seoPackageApprovedCopy["/compare/"].intro, "compare-intro")}</p>
       <CompareClient />
+      <a className="btn" href="/guide/#comparisons">Сравнить с другими марками →</a>
       <SeoPackageComparison />
     </main><Footer /></>;
 }

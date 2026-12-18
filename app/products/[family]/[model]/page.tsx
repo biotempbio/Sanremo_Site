@@ -118,7 +118,7 @@ export default async function ModelPage({ params }: Props) {
       brand: { "@type": "Brand", name: "Sanremo" },
       image: skuHeroMedia(s).exact && skuHeroMedia(s).image ? absoluteUrl(skuHeroMedia(s).image!) : undefined,
       color: s.color ?? undefined,
-      size: s.groups ? `${s.groups} группы` : undefined,
+      size: s.groups ? `${s.groups} ${pluralize(s.groups, "группа", "группы", "групп")}` : undefined,
       url: absoluteUrl(skuProductPath(s)),
       offers: s.rrp > 0 ? { "@type": "Offer", price: s.rrp, priceCurrency: "RUB",
         url: absoluteUrl(skuProductPath(s)),

@@ -1,0 +1,17 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 24px;
+}
+.panel p { margin: 0 0 12px; color: var(--ink-2); }
+.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.links a:hover, .links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }

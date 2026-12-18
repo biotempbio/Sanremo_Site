@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = path => readFileSync('out/' + path, 'utf8');
+test('family shortcuts select a priced execution with matching model and group count', () => {
+  const { products } = JSON.parse(read('shop/catalog.json'));
+  for (const [family, expected] of Object.entries({
+    d8: ['d8:1', 'd8:2', 'd8-pro:2'],
+    f18: ['f18-sb:2', 'f18-sb:3', 'f18-mb:2', 'f18-mb:3'],
+    opera: ['opera:2', 'you:1'],
+    you: ['you:1', 'opera:2'],
+  })) {
+    const section = read('products/' + family + '/index.html').match(/<section[^>]*aria-label="Выбор исполнения"[^>]*>(.*?)<\/section>/s);
+    assert.ok(section, family);
+    const links = [...section[1].matchAll(/href="([^"]+)"/g)].map(m => m[1].replaceAll('&amp;', '&'));
+    assert.deepEqual(links.map(link => {
+      assert.ok(products.some(p => p.url === link && p.price > 0), link);
+      const url = new URL(link, 'https://sanremomachines.ru');
+      return url.pathname.split('/')[3] + ':' + url.searchParams.get('groups');
+    }), expected);
+  }
+});
