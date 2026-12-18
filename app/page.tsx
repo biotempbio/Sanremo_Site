@@ -46,7 +46,7 @@ function TrustIcon({ kind }: { kind: "warranty" | "warehouse" | "leasing" | "ser
 }
 
 export default function HomePage() {
-  const showcase = sanremoCases.slice(0, 6);
+  const showcase = [...sanremoCases].sort((a,b) => Number(!!b.page) - Number(!!a.page)).slice(0, 6);
   const lineup = CATALOG_LINEUP.map((line) => {
     const model = catalogModels.find((item) => item.slug === line.slug);
     return model ? { ...line, model, family: familyBySlug(model.family) } : null;
@@ -59,7 +59,7 @@ export default function HomePage() {
         <div className="home-hero-copy-native">
           <p className="eyebrow">Sanremo Coffee Machines · Россия</p>
           <h1>Профессиональные кофемашины Sanremo в России</h1>
-          <p className="home-subtitle">Кофемашина для вашего проекта</p>
+          <p className="home-subtitle">Подбор по потоку и размерам стойки</p>
           <p className="lead">{lineup.length} {pluralize(lineup.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} для кофеен, ресторанов, сетей и лабораторий. В каталоге — исполнения, характеристики, цены и наличие; поставку и запуск обеспечивают официальные дилеры Sanremo в России.</p>
           <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Открыть каталог</a></div>
         </div>

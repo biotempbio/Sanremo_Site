@@ -27,6 +27,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
+    if (query.get("model") || query.get("type")) setExpanded(GROUPS.map(group => group.id));
     setModel(query.get("model") ?? "");
     setType(query.get("type") ?? "");
   }, []);
@@ -82,7 +83,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
     </div>
     <p className="small" style={{ marginBlock: 16 }}>
       Нашли артикул на схеме? <a className="link-arrow" href={model && models.some(m => m.slug === model) ? `/parts/?model=${encodeURIComponent(model)}` : "/parts/"}>Подобрать запчасть</a>
-      {" · "}<a href="/service/#request">Обратиться в сервис</a>
+      {" · "}<a href={models.some(m => m.slug === model) ? `/service/?model=${encodeURIComponent(model)}#request` : "/service/#request"}>Обратиться в сервис</a>
     </p>
     <p className="small document-count" role="status">Найдено документов: {filtered.length}</p>
     {visibleGroups.length ? <div className="document-groups">

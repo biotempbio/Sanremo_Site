@@ -1838,3 +1838,14 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
   .xone-detail-gallery>img,.xone-detail-gallery .xone-white-photo {height:23svh;min-height:145px}
   .unified-product-hero,.xone-detail-hero {gap:8px;padding-top:4px}
 }
+
+/* Keep the project enquiry reachable alongside the gallery controls. */
+.case-lightbox-panel:has(.case-enquiry){grid-template-rows:auto auto auto auto;overflow-y:auto}
+.case-lightbox-panel:has(.case-enquiry) .case-lightbox-image{max-height:max(130px,calc(86dvh - 260px))}
+.case-lightbox-panel .case-enquiry{justify-self:start;min-height:44px;white-space:normal;text-align:center}
+@media(max-width:620px){
+  .case-lightbox-panel .case-enquiry{width:100%}
+  .case-lightbox-caption-side{white-space:normal;max-width:46%}
+}
+.solution-cases img{height:auto}
+.case-card-photo picture,.world-card-image picture,.world-teaser-image picture{display:block;height:100%}

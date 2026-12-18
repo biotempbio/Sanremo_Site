@@ -1,3 +1,4 @@
+import { ProjectShelf } from "@/app/components/ProjectPath";
 import { FamilyCare } from "@/app/components/ModelCare";
 import FamilyChoice from "@/app/components/FamilyChoice";
 import SeoPackageD8Family from "@/app/components/SeoPackageD8Family";
@@ -58,7 +59,7 @@ export default async function FamilyPage({ params }: Props) {
   const fmodels = modelsOfFamily(family);
   const allSkus = fmodels.flatMap((m) => skusOfModel(m.slug));
   const colors = [...new Map(allSkus.filter((s) => s.color).map((s) => [s.color!, s.colorHex!])).entries()];
-  const familyCases = casesForFamily(family);
+  const familyCases = casesForFamily(family).sort((a,b) => Number(!!b.page) - Number(!!a.page));
   const d8Copy = family === "d8" ? seoPackageApprovedCopy["/products/d8/"] : undefined;
   const familyFaq = [...familyQuestions(f, fmodels, allSkus), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])];
   const searchCopy = familySearchCopy(f);
@@ -234,6 +235,7 @@ export default async function FamilyPage({ params }: Props) {
           </div>
         </section>
 
+        <ProjectShelf family={family} />
         <FamilyCare name={f.name} models={fmodels} />
 
         {familyCases.length > 0 && <section className="wrap section family-cases">

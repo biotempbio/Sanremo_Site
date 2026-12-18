@@ -1,0 +1,22 @@
+.shelf h2, .next h2 {margin:0 0 20px}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(20px,3vw,40px)}
+.cards a {display:block;text-decoration:none;color:inherit;min-width:0}
+.cards a:hover h3,.cards a:focus-visible h3 {text-decoration:underline;text-underline-offset:4px}
+.cards picture,.cards img {display:block;width:100%}
+.cards img {height:auto;aspect-ratio:3/2;object-fit:cover}
+.cards h3 {margin:16px 0 8px;font-size:clamp(23px,2vw,30px)}
+.cards span {font:16px/1.5 var(--sans, sans-serif);color:var(--muted)}
+.cards a:only-child {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5%;align-items:center}
+.cards a:only-child :is(picture,img):first-child {grid-row:1/3}
+.cards a:only-child h3 {align-self:end}
+.cards a:only-child span {align-self:start}
+.next,.calculator {background:var(--cream,#f5f3ed);padding:clamp(20px,3vw,42px);margin:32px 0;scroll-margin-top:120px}
+.next p,.calculator p {margin:12px 0 20px}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.fields :is(select,input) {background:white;min-width:0;width:100%;min-height:46px;font-size:16px}
+.calculator output {display:block;margin-top:20px;font-size:18px;line-height:1.5;font-weight:600}
+.calculator a:global(.btn),.next a:global(.btn) {color:white;white-space:normal;text-align:center;text-decoration:none;min-height:46px}
+@media(max-width:700px){
+  .fields,.cards {grid-template-columns:1fr}
+  .cards a:only-child {display:block}
+}

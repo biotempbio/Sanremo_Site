@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, ReactNode, useState } from "react";
+import { requestOrigin } from "./RequestLink";
 import { BaristaAccessories } from "./BaristaAccessories";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
 
@@ -27,7 +28,9 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       const id = process.env.NEXT_PUBLIC_METRIKA_ID;
       try {
         if (id && location.hostname === "sanremomachines.ru" && window.ym) {
-          window.ym(Number(id), "reachGoal", "lead_sent");
+          const origin = form === "contacts" && location.pathname === "/contacts/" ? requestOrigin() : undefined;
+          if (origin) window.ym(Number(id), "reachGoal", "lead_sent", { request_origin: origin });
+          else window.ym(Number(id), "reachGoal", "lead_sent");
           if (location.pathname === "/leasing/" || data.task === "Лизинг кофемашины Sanremo") window.ym(Number(id), "reachGoal", "leasing_sent");
         }
       } catch { /* A tracking failure must not prompt a duplicate submission. */ }

@@ -1,3 +1,4 @@
+import { CounterPlan } from "../CounterPlan";
 import { OpeningBudget } from "../CafePlanning";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { xOneHasPrice, xOnePriceFrom } from "@/lib/x-one";
@@ -13,7 +14,7 @@ const description = "Какое оборудование нужно для ко�
 export const metadata: Metadata = pageMetadata("/guide/oborudovanie-dlya-kofejni/", { title, description });
 const sections = [
   { id: "essentials", label: "Что нужно для открытия" }, { id: "later", label: "Что добавить позже" },
-  { id: "turnkey", label: "Комплект под ключ" }, { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "budget", label: "Бюджет оборудования" }, { id: "opening-budget", label: "Рассчитать смету" }, { id: "priorities", label: "Где экономить" },
+  { id: "turnkey", label: "Комплект под ключ" }, { id: "formats", label: "Комплекты по формату" }, { id: "plan", label: "План стойки и подключений" }, { id: "counter", label: "Расчёт места на стойке" }, { id: "budget", label: "Бюджет оборудования" }, { id: "opening-budget", label: "Рассчитать смету" }, { id: "priorities", label: "Где экономить" },
   { id: "visit", label: "Где посмотреть и купить" },
 ];
 const faq = [
@@ -62,6 +63,7 @@ export default function EquipmentGuide() {
       <p><strong>Несколько адресов.</strong> Соберите отдельную смету для каждой точки и отметьте, какие позиции повторяются. <a href="/solutions/set-kofeen/">Проверьте комплектацию для сети кофеен</a> на пробной смене.</p>
     </section>
     <section id="plan"><h2>Как собрать комплект под свою кофейню</h2><p>До покупки разложите оборудование на плане стойки. Компактной точке, кофейне с посадкой и ресторану могут требоваться разные комплекты даже при одинаковом дневном числе напитков.</p><ol><li><strong>Опишите меню и пиковый час.</strong> Отдельно учтите эспрессо, молочные напитки, фильтр и заказы с собой.</li><li><strong>Назначьте рабочие места.</strong> Оставьте бариста доступ к кофемолке, темперу, пару, холодильнику и выдаче.</li><li><strong>Выберите машину и помол вместе.</strong> Сверьте группы, дозирование, число сортов и пространство для обслуживания.</li><li><strong>Получите схему подключений.</strong> Передайте монтажнику паспорт конкретной версии, данные о воде, электропитании и сливе.</li><li><strong>Разделите смету.</strong> Оборудование, доставка, подготовка площадки, запуск и дальнейшее обслуживание — отдельные строки.</li></ol><p>Сопоставьте исполнения <a href="/products/d8/">D8 и D8 PRO</a> по группам, управлению, цене и подключению. Для другой бойлерной схемы откройте семейство <a href="/products/f18/">F18</a>, а отличия линеек сведите через <a href="/compare/">сравнение Sanremo</a>. При расчёте сметы учитывайте полный состав станции и требования к подключениям.</p></section>
+    <CounterPlan />
     <section id="budget"><h2>Сколько стоит основное оборудование</h2><p>Ниже — начальные цены двухгруппных исполнений Sanremo из каталога. Это стоимость кофемашины, а не готовой кофейни. Для бюджета всей точки добавьте стоимость помола, воды, инвентаря и подготовки помещения.</p>
       <div className="editorial-table-scroll"><table aria-label="Начальные цены кофемашин для кофейни" className="editorial-data editorial-data-stack"><thead><tr><th>Формат</th><th>Кофемашина Sanremo</th><th>Цена за 2 группы</th></tr></thead><tbody>
         <tr><th>Кофейная стойка</th><td><a href="/products/d8/">D8</a></td><td><GuideModelPrice slug="d8" /></td></tr>

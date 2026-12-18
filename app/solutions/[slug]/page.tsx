@@ -40,7 +40,15 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const usesSeoUpgrade = ["kofejnya", "restoran", "otel", "ofis"].includes(entry.slug) && Boolean(seoUpgrade);
   const photo = officialImageForModel(entry.photoModel);
   const selected = entry.models.map((item) => ({ ...item, model: modelBySlug(item.slug) })).filter((item): item is { slug: string; groups?: 1 | 2; reason: string; model: Model } => item.model !== undefined);
-  const cases = sanremoCases.filter((item) => entry.caseFormats.some((format) => item.format.value.includes(format))).slice(0, 3);
+  const featured: Record<string,string[]> = {
+    "set-kofeen": ["coffee-combo", "baggins", "pravda-coffee"],
+    "kofe-s-soboj": ["coffee-combo", "utk-xsai", "pravda-coffee"],
+    kofejnya: ["coffee-combo", "st-riders", "notik"],
+    pekarnya: ["sedelice", "chaika-krichala"],
+  };
+  const picks = featured[entry.slug] ?? [];
+  const cases = [...picks.flatMap(slug => sanremoCases.filter(item => item.slug === slug)),
+    ...sanremoCases.filter(item => !picks.includes(item.slug) && entry.caseFormats.some(format => item.format.value.includes(format)))].slice(0, 3);
   const commercial = ["kofejnya", "professionalnye-kofemashiny"].includes(entry.slug);
   const entryOffer = editorialOffer("zoe-competition");
   const questions = commercial ? [...entry.questions, ...(entryOffer ? [{ question: entry.slug === "kofejnya" ? "Сколько стоит кофемашина для кофейни?" : "Сколько стоит двухгруппная профессиональная кофемашина?", answer: `Двухгруппная Sanremo Zoe Competition в выбранном исполнении стоит ${money(entryOffer.sku.rrp)}. Цена зависит от модели и комплектации: сравните конкретные исполнения в таблице и карточках.` }] : []), { question: "Можно ли оформить заказ на сайте?", answer: "Да. Выберите исполнение, добавьте его в корзину и оформите заказ по указанной РРЦ. Оплата — по счёту. Поставку и монтаж также можно согласовать с дилером в своём городе." }] : entry.questions;
@@ -124,7 +132,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {entry.slug === "set-kofeen" && <section className="wrap section-tight solution-section">
         <div className="solution-heading"><h2>Что включить в заявку на несколько адресов</h2></div>
         <p>Для каждого филиала укажите город, дату открытия, число рабочих мест и заказы за пиковые 15 минут. Приложите к внутренней спецификации схему стойки и согласуйте, кто принимает оборудование и обучает новую смену.</p>
-        <p><a href="/guide/kofemashina-dlya-kofejni/#peak-load">Как оценить поток по чекам</a> · <a href="/service/">Сервис и обслуживание</a> · <a href="#project-request">Отправить описание точек</a></p>
+        <p><a href="/guide/oborudovanie-dlya-kofejni/#counter">Проверить размеры стойки</a> · <a href="/guide/kofemashina-dlya-kofejni/#peak-load">Как оценить поток по чекам</a> · <a href="/service/">Сервис и обслуживание</a> · <a href="#project-request">Отправить описание точек</a></p>
       </section>}
       {entry.slug === "odnogruppnye-kofemashiny" && <div className="wrap solution-actions">
         <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/">Когда нужны две группы</a>
@@ -149,7 +157,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {!showModelsFirst && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
       {commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
-      {cases.length > 0 && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">На практике</p><h2>Где работают Sanremo</h2></div><div className="solution-cases">{cases.map((item) => <a href={caseHref(item)} key={item.slug}><img src={item.cover} alt={`${item.name.value}, ${item.city.value}`} loading="lazy" decoding="async" /><strong>{item.name.value}</strong><span>{item.city.value}{item.model ? ` · ${item.model.value}` : ""}</span></a>)}</div><a href="/cases/">Все проекты</a></section>}
+      {cases.length > 0 && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">На практике</p><h2>Где работают Sanremo</h2></div><div className="solution-cases">{cases.map((item) => <a href={caseHref(item)} key={item.slug}><ResponsiveImage src={item.cover} alt={`${item.name.value}, ${item.city.value}`} width={800} height={600} sizes="(max-width: 620px) 100vw, 33vw" /><strong>{item.name.value}</strong><span>{item.city.value}{item.slug === "coffee-combo" ? " · 3 группы · 3 бариста" : ""}{item.model ? ` · ${item.model.value}` : ""}</span></a>)}</div><a href="/cases/">Все проекты</a></section>}
       <section className="wrap section-tight solution-section solution-next"><div><p className="eyebrow">Следующий шаг</p><h2>Сравните исполнение и условия покупки</h2><p>Выберите машину и её исполнение по числу групп, оснащению, размерам и подключению. Цена РРЦ и наличие показаны рядом с выбранной версией.</p>{!professional && <ul><li>Добавьте выбранную машину в корзину и оформите заказ. Оплата — по счёту.</li><li>До поставки подготовьте электропитание, воду, слив и место для кофемолки.</li><li>С дилером в своём регионе можно согласовать поставку, установку и запуск.</li></ul>}</div><div><a href="/order-terms/">Заказ и оплата</a><a href="/delivery/">Доставка и самовывоз</a><a href="/choose/">Подобрать кофемашину</a><a href="/leasing/">Кофемашина в лизинг</a><a href="/dealers/">Найти дилера</a></div></section>
       <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Ответы</p><h2>Частые вопросы</h2></div>{professional ? (
         <div className="guide-faq">

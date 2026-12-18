@@ -1,3 +1,4 @@
+import { ProjectShelf } from "@/app/components/ProjectPath";
 import { regionalDealerPath } from "@/lib/dealer-regions";
 import { SelectionLinks } from "@/app/components/ModelCare";
 import {executionModelName} from "@/lib/product-execution.mjs";
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const withDistributor = `${title} — купить у официального дистрибьютора`;
   return pageMetadata(`/products/${m.family}/${m.slug}/`, {
     title: withDistributor.length <= 70 ? withDistributor : title,
-    description: `Sanremo ${m.name}${groups}. ${d8Description ?? modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
+    description: `Sanremo ${m.name}${groups}. ${m.slug === "you" ? "Одногруппная кофемашина с профилированием экстракции. Характеристики, инструкция в PDF и схемы." : d8Description ?? modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
   }, modelSearchImage(m) ?? undefined);
 }
 
@@ -145,6 +146,12 @@ export default async function ModelPage({ params }: Props) {
           <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
+        {m.slug === "you" && <nav className="wrap solution-actions" aria-label="Документация YOU">
+          <a href="/documents/you/you-eng.pdf">Инструкция Sanremo YOU · PDF, 18 МБ</a>
+          <a href="/documents/?model=you">Схемы и документы YOU</a>
+          <a href="/service/?model=you#request">Обслуживание YOU</a>
+        </nav>}
+        <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}
         {m.slug === "d8-pro" && <SeoPackageD8ProModel />}

@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 
-type Draft = { task: string; format?: string; model?: string };
+const origins = ["project", "gallery", "world", "counter"] as const;
+type Draft = { origin?: typeof origins[number]; task: string; format?: string; model?: string };
 
 export function readRequest(): Draft | null {
   const id = new URLSearchParams(location.search).get("draft");
@@ -11,6 +12,12 @@ export function readRequest(): Draft | null {
     const draft = JSON.parse(sessionStorage.getItem("sanremo-request") || "null");
     return draft?.id === id && typeof draft.task === "string" ? draft : null;
   } catch { return null; }
+}
+
+// Never send free text, draft ids or form fields to analytics.
+export function requestOrigin() {
+  const origin = readRequest()?.origin;
+  return origin && origins.includes(origin) ? origin : undefined;
 }
 
 export function RequestLink({ children, className, ...draft }: Draft & { children: ReactNode; className?: string }) {

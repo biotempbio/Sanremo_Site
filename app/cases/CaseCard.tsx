@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { caseHref, type SanremoCase } from "@/lib/cases";
 import { CardAction } from "@/app/components/ActionArrow";
 
@@ -5,8 +6,10 @@ export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: San
   const href = caseHref(entry);
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const portraitCover = Boolean(coverPhoto?.width && coverPhoto?.height && coverPhoto.height > coverPhoto.width);
-  const image = /* eslint-disable-next-line @next/next/no-img-element */
-    <img src={entry.cover} alt={coverPhoto?.alt ?? `${entry.name.value} — кофейное пространство`} style={portraitCover ? { objectFit: "contain" } : undefined} loading="lazy" decoding="async" />;
+  const image =
+    <ResponsiveImage src={entry.cover} width={coverPhoto?.width ?? 1200} height={coverPhoto?.height ?? 900}
+      sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      alt={coverPhoto?.alt ?? `${entry.name.value}, ${entry.city.value} — Sanremo${entry.model ? " " + entry.model.value : ""}`} style={portraitCover ? { objectFit: "contain" } : undefined} />;
   if (onOpenGallery && !compact) {
     return <article className="case-card case-card-index" id={entry.slug}>
       <button type="button" className="case-card-photo case-card-photo-button" onClick={() => onOpenGallery(entry)} aria-label={`Смотреть фотографии ${entry.name.value}, ${entry.photos.length}`}>{image}</button>

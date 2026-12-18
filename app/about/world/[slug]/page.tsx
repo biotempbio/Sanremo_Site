@@ -1,3 +1,5 @@
+import { WorldNext } from "@/app/components/ProjectPath";
+import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -43,9 +45,10 @@ export default async function WorldPostPage({params}:{params:Promise<{slug:strin
   const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:post.title,datePublished:post.date,dateModified:post.date,author:{"@type":"Organization",name:"SanremoFamily"},publisher:{"@type":"Organization",name:"BIO"},mainEntityOfPage:`${SITE_URL}${worldPostHref(post)}`,image:post.images.length?post.images.map((src)=>`${SITE_URL}${src}`):post.poster?`${SITE_URL}${post.poster}`:undefined};
   return <><Header active="/about" /><Crumbs items={[{href:"/",label:"Главная"},{href:"/about/",label:"О Sanremo"},{href:"/about/world/",label:"Sanremo в мире"},{label:post.title}]} />
     <main className="world-article wrap section-tight"><header><p className="eyebrow">{worldDate(post.date)}{post.country?` · ${post.city?`${post.city}, `:""}${post.country}`:""}</p><h1>{post.title}</h1></header>
-      {post.images.length ? <WorldGallery images={post.images} title={post.title} /> : post.poster ? <figure className="world-article-hero"><img src={post.poster} alt={post.title} /><figcaption>Видео доступно ниже</figcaption></figure> : null}
+      {post.images.length ? <WorldGallery images={post.images} title={post.title} /> : post.poster ? <figure className="world-article-hero"><ResponsiveImage src={post.poster} alt={post.title} width={1080} height={1080} sizes="(max-width: 1120px) 100vw, 1120px" priority style={{ height: "auto" }} /><figcaption>Видео доступно ниже</figcaption></figure> : null}
       <div className="world-article-body">{post.text.split("\n").filter(Boolean).map((paragraph,index)=><p key={index}>{linkedText(paragraph)}</p>)}</div>
       {post.video ? <WorldVideo id={post.id} poster={post.poster} title={post.title} src={post.videoSrc} /> : null}
+      <WorldNext slug={slug} title={post.title} />
       <div className="world-article-end"><a href={post.source} target="_blank" rel="noopener noreferrer">Пост в Telegram</a><a href="/about/world/">Все истории Sanremo в мире</a></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
     </main><Footer /></>;
