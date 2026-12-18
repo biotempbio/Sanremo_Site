@@ -1,3 +1,4 @@
+import { preferredGrinder } from "../catalogSelection.mjs";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
@@ -25,7 +26,7 @@ const features = [
 export default function GrindersPage() {
   const entries = xOneEntries;
   const priceFrom = xOneHasPrice ? xOnePriceFrom : null;
-  const nero = xOneVariants.find((variant) => variant.color === "Nero")!;
+  const selected = preferredGrinder(xOneVariants);
 
   return <>
     <Header active="/products" />
@@ -56,7 +57,7 @@ export default function GrindersPage() {
                 <div className="card-body">
                   <span className="price-from">от</span>
                   <span className="price num">{money(priceFrom)}</span>
-                  <p className="small" style={{ marginTop: 12 }}>{xOneStockLabel(nero)}</p>
+                  <p className="small" style={{ marginTop: 12 }}>{xOneStockLabel(selected)}</p>
                   <a className="btn btn-solid" href="/contacts/?type=model" style={{ marginTop: 18 }}>Запросить поставку</a>
                 </div>
               </div>

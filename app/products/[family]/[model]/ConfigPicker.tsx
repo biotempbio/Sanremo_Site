@@ -1,5 +1,6 @@
 "use client";
 
+import { initialGroup, preferred as chooseSku } from "../../catalogSelection.mjs";
 import { useEffect, useMemo, useState } from "react";
 import SkuImage from "../../../components/SkuImage";
 import { formatPrice } from "@/lib/format";
@@ -41,14 +42,6 @@ const LABEL: Record<PickerSku["availability"], string> = {
   on_order: "Под заказ · 6–8 недель",
 };
 
-function chooseSku(pool: PickerSku[], modelSlug: string) {
-  return pool.find((s) => modelSlug === "d8" && s.code === "194570" && s.free >= 3)
-    ?? pool.find((s) => /ч[её]рн|black/i.test(s.color ?? "") && s.free >= 3)
-    ?? pool.find((s) => s.free >= 3)
-    ?? pool.find((s) => /ч[её]рн|black/i.test(s.color ?? ""))
-    ?? pool[0];
-}
-
 export default function ConfigPicker({
   skus,
   modelName,
@@ -62,13 +55,7 @@ export default function ConfigPicker({
     () => [...new Set(skus.map((s) => s.groups).filter((g): g is number => !!g))].sort(),
     [skus]
   );
-  const DEFAULT_GROUPS: Record<string, number> = {
-    "zoe-competition": 2, "zoe-compact": 2, "zoe-sed": 2, "zoe-sap": 2,
-    d8: 2, "d8-pro": 2, "f18-sb": 2, "f18-mb": 2,
-    "cafe-racer": 2, opera: 2, you: 1,
-  };
-  const preferredGroup = DEFAULT_GROUPS[modelSlug];
-  const defaultGroup = groupOptions.includes(preferredGroup) ? preferredGroup : groupOptions[0] ?? null;
+  const defaultGroup = initialGroup(skus, modelSlug);
   const [groups, setGroups] = useState<number | null>(defaultGroup);
 
   const byGroups = useMemo(
@@ -81,7 +68,7 @@ export default function ConfigPicker({
     const requestedCode = params.get("sku");
     const requestedGroup = Number(params.get("groups"));
     const requestedColor = params.get("color")?.toLocaleLowerCase("ru-RU");
-    const match = skus.find((s) => s.code === requestedCode || s.vendorCode === requestedCode)
+    const match = (requestedCode ? skus.find((s) => s.code === requestedCode || s.vendorCode === requestedCode) : undefined)
       ?? chooseSku(skus.filter((s) => (!requestedGroup || s.groups === requestedGroup)
         && (!requestedColor || s.color?.toLocaleLowerCase("ru-RU") === requestedColor)), modelSlug);
     if (match && (requestedCode || requestedGroup || requestedColor)) {

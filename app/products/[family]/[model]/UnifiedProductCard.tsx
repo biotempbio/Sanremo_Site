@@ -1,5 +1,6 @@
 "use client";
 
+import { initialGroup, preferred } from "../../catalogSelection.mjs";
 import {executionModelName,isD8One,D8_ONE_INTRO} from "@/lib/product-execution.mjs";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { BomberContextLinks } from "@/app/components/BaristaAccessories";
@@ -13,18 +14,6 @@ import type { PickerSku } from "./ConfigPicker";
 
 export type CardSku = Omit<PickerSku, "title" | "availability" | "description">;
 
-const DEFAULT_GROUPS: Record<string, number> = {
-  "zoe-competition": 2, "zoe-compact": 2, "zoe-sed": 2, "zoe-sap": 2,
-  d8: 2, "d8-pro": 2, "f18-sb": 2, "f18-mb": 2,
-  "cafe-racer": 2, opera: 2, you: 1,
-};
-function preferred(pool: CardSku[], slug: string) {
-  return pool.find((item) => slug === "d8" && item.code === "194570" && item.free >= 3)
-    ?? pool.find((item) => /ч[её]рн|black/i.test(item.color ?? "") && item.free >= 3)
-    ?? pool.find((item) => item.free >= 3)
-    ?? pool.find((item) => /ч[её]рн|black/i.test(item.color ?? ""))
-    ?? pool[0];
-}
 function stock(item: CardSku) {
   if (item.free >= 3) return `В наличии · на складе ${item.free} шт`;
   return item.free > 0 ? "В наличии" : "Под заказ";
@@ -60,7 +49,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   skus: CardSku[]; modelName: string; modelSlug: string; familyName: string; territory: string; architecture: string;
 }) {
   const groupsAvailable = useMemo(() => [...new Set(skus.map((item) => item.groups).filter((value): value is number => Boolean(value)))].sort(), [skus]);
-  const defaultGroup = groupsAvailable.includes(DEFAULT_GROUPS[modelSlug]) ? DEFAULT_GROUPS[modelSlug] : groupsAvailable[0] ?? null;
+  const defaultGroup = initialGroup(skus, modelSlug);
   const [group, setGroup] = useState<number | null>(defaultGroup);
   const pool = useMemo(() => skus.filter((item) => group === null || item.groups === group), [skus, group]);
   const [code, setCode] = useState(preferred(pool, modelSlug)?.code ?? "");
@@ -73,7 +62,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
     const requestedCode = params.get("sku");
     const requestedGroup = Number(params.get("groups"));
     const requestedColor = params.get("color")?.toLocaleLowerCase("ru-RU");
-    const exact = skus.find((item) => item.code === requestedCode || item.vendorCode === requestedCode);
+    const exact = requestedCode ? skus.find((item) => item.code === requestedCode || item.vendorCode === requestedCode) : undefined;
     const matched = exact ?? preferred(skus.filter((item) => (!requestedGroup || item.groups === requestedGroup) && (!requestedColor || item.color?.toLocaleLowerCase("ru-RU") === requestedColor)), modelSlug);
     if (matched && (requestedCode || requestedGroup || requestedColor)) { setGroup(matched.groups); setCode(matched.code); }
     const hero = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
@@ -85,7 +74,9 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   const current = pool.find((item) => item.code === code) ?? pool[0];
   if (!current) return null;
   const label = (item: CardSku) => [item.color ?? item.edition ?? "Исполнение", item.edition && item.edition !== "Base" ? item.edition : null].filter((value, index, all) => value && all.indexOf(value) === index).join(" · ");
-  const labels = [...new Map(pool.map((item) => [label(item), item])).values()];
+  const labels = [...new Set(pool.map(label))].map(name =>
+    preferred(pool.filter(item => label(item) === name), modelSlug)!
+  );
   const specs = distinctSpecs(current, architecture);
   const description = current.descriptionBlocks;
   const distinctDescription = description.filter((block) => block.type !== "paragraph" || block.text.trim() !== territory.trim());
@@ -106,7 +97,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
       <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1>
         <ProductPurchase code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
         {groupsAvailable.length > 1 && <div className="unified-product-choice"><h2>Количество групп</h2><div>{groupsAvailable.map((value) => <button type="button" key={value} aria-pressed={group === value} onClick={() => { const next = preferred(skus.filter((item) => item.groups === value), modelSlug); setGroup(value); if (next) change(next); }}>{value} {pluralize(value, "группа", "группы", "групп")}</button>)}</div></div>}
-        <div className="unified-product-choice"><h2>Исполнение и цвет</h2><div>{labels.map((item) => <button type="button" key={item.code} aria-pressed={item.code === current.code} onClick={() => change(item)}>{item.colorHex && <i className="swatch" style={{ background: item.colorHex }} aria-hidden="true" />}{label(item)}</button>)}</div></div>
+        <div className="unified-product-choice"><h2>Исполнение и цвет</h2><div>{labels.map((item) => <button type="button" key={item.code} aria-pressed={label(item) === label(current)} onClick={() => change(item)}>{item.colorHex && <i className="swatch" style={{ background: item.colorHex }} aria-hidden="true" />}{label(item)}</button>)}</div></div>
         {pool.length > labels.length && <label className="shop-sku-choice"><span>Точное исполнение по артикулу</span><select value={current.code} onChange={event => {const item = pool.find(entry => entry.code === event.target.value); if (item) change(item);}}>{pool.map(item => <option key={item.code} value={item.code}>{label(item)} · {item.vendorCode || item.code} · {formatPrice(item.rrp)}</option>)}</select></label>}
         <p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>
         <div className="unified-product-facts"><span>{groupsAvailable.join("/")} {pluralize(groupsAvailable.at(-1) ?? 0, "группа", "группы", "групп")}</span><span>{architecture}</span><span>{skus.length} {pluralize(skus.length, "исполнение", "исполнения", "исполнений")}</span></div>

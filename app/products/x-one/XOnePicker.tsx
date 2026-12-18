@@ -1,5 +1,6 @@
 "use client";
 
+import { preferredGrinder } from "../catalogSelection.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
 import { ProductPurchase } from "@/app/components/ProductPurchase";
@@ -27,7 +28,8 @@ const benefits = [
 ] as const;
 
 export default function XOnePicker({ variants, entries }: { variants: XOneVariant[]; entries: XOneEntry[] }) {
-  const [color, setColor] = useState<XOneColor>("Nero");
+  const defaultColor = preferredGrinder(variants).color;
+  const [color, setColor] = useState<XOneColor>(defaultColor);
   const [heroVisible, setHeroVisible] = useState(true);
   const [formVisible, setFormVisible] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
@@ -35,13 +37,14 @@ export default function XOnePicker({ variants, entries }: { variants: XOneVarian
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const selected = entries.find(entry => entry.code === params.get("sku"));
-    setColor(selected ? xOneEntryColor(selected) : params.get("color")?.toLowerCase() === "white" ? "White" : "Nero");
+    const requested = variants.find(item => item.color.toLowerCase() === params.get("color")?.toLowerCase());
+    setColor(selected ? xOneEntryColor(selected) : requested?.color ?? defaultColor);
     const hero = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
     const form = new IntersectionObserver(([entry]) => setFormVisible(entry.isIntersecting), { rootMargin: "0px 0px 100px 0px" });
     if (heroRef.current) hero.observe(heroRef.current);
     if (formRef.current) form.observe(formRef.current);
     return () => { hero.disconnect(); form.disconnect(); };
-  }, [entries]);
+  }, [entries, variants, defaultColor]);
   const current = variants.find((item) => item.color === color) ?? variants[0];
   const leasingSku = entries.find((item) => item.code === current.codes[0]);
   const leasingHref = `/leasing/?model=${encodeURIComponent(`X-One ${color}`)}&sku=${encodeURIComponent(current.codes[0] ?? "")}#leasing-request`;

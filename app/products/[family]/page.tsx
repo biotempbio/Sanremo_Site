@@ -19,6 +19,7 @@ import { familySearchCopy, familyPriceDescription, machineOfferCatalog, modelSea
 import { casesForFamily } from "@/lib/cases";
 import { CaseCard } from "../../cases/CaseCard";
 import { stockSummary } from "@/lib/format";
+import { initialGroup } from "../catalogSelection.mjs";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { skuProductPath } from "@/lib/product-search";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
@@ -131,7 +132,7 @@ export default async function FamilyPage({ params }: Props) {
             {fmodels.map((m) => {
               const sk = skusOfModel(m.slug);
               const stockUnits = stockUnitsOfModel(m.slug);
-              const offer = editorialOffer(m.slug, m.groupsAvailable.includes(2) ? 2 : m.groupsAvailable[0]);
+              const offer = editorialOffer(m.slug, initialGroup(sk, m.slug) ?? undefined);
               const hero = offer?.sku ?? sk.find((s) => s.free > 0) ?? sk[0];
               const href = offer?.href ?? `/products/${family}/${m.slug}/`;
               return (
