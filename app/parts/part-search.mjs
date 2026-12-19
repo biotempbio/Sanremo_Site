@@ -1,0 +1,37 @@
+import { normalizeCatalogSearch as normalized } from "../../lib/search-normalization.mjs";
+
+const aliases = {
+  помпа: ["насос"], насос: ["помпа"],
+  тэн: ["нагреватель", "нагревательный элемент"],
+  нагреватель: ["тэн", "нагревательный элемент"],
+  нагревательный: ["тэн"],
+  клапан: ["электроклапан", "электромагнитный клапан"],
+  электроклапан: ["клапан", "электромагнитный клапан"],
+  манометр: ["датчик давления"],
+};
+for (const group of [
+  ["рожок", "рожки", "холдер", "портафильтр", "держатель фильтра", "фильтродержатель"],
+  ["прокладки", "прокладка", "прокладку", "уплотнение", "уплотнитель", "уплотнительное"],
+  ["ремкомплект", "комплект запасных частей", "ремонтный комплект"],
+]) {
+  for (const word of group) aliases[word] = group;
+}
+const keys = new Map(Object.entries(aliases).map(([key, terms]) => [normalized(key), terms.map(normalized)]));
+
+export function matchesPart(part, query) {
+  const phrase = normalized(query);
+  const source = normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" "));
+  if (source.includes(phrase)) return true;
+  if (keys.get(phrase)?.some(term => source.includes(term))) return true;
+  return phrase.split(/\s+/).every(word => [word, ...(keys.get(word) ?? [])].some(term => source.includes(term)));
+}
+
+export function detailForRequest(part, query, node, symptom) {
+  const id = part && (part.article || part.code);
+  if (id) return part.name.includes(id) ? part.name : `${id} — ${part.name}`;
+  return [
+    symptom && `Симптом: ${symptom}. Нужна помощь в подборе детали.`,
+    query.trim(),
+    node && `Узел: ${node}`,
+  ].filter(Boolean).join("\n");
+}

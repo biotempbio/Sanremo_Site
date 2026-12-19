@@ -61,7 +61,6 @@ export default function ContactsPage() {
               <LeadForm form="contacts" className="grid g2 contacts-form" style={{ alignItems: "start" }}>
                 <label className="field"><span>Имя</span><input name="name" placeholder="Как к вам обращаться" required /></label>
                 <label className="field"><span>Телефон или e-mail</span><input name="contact" placeholder="для ответа" required /></label>
-                <label className="field"><span>Город или регион</span><input name="city" placeholder="Москва" /></label>
                 <ContactPrefillFields models={models.map((m) => ({ name: m.name }))} />
                 <label className="field"><span>Срок запуска</span>
                   <select name="timeline" defaultValue="">

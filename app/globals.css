@@ -1849,3 +1849,11 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
 }
 .solution-cases img{height:auto}
 .case-card-photo picture,.world-card-image picture,.world-teaser-image picture{display:block;height:100%}
+
+.dealer-selection { display:grid; gap:10px; border-bottom:1px solid #dadfdc; padding-bottom:18px; overflow-wrap:anywhere }
+.dealer-selection p { margin:0 }
+.dealer-selection .btn { white-space:normal; text-align:center; min-height:44px }
+@media(max-width:760px){
+  #partners .dealer-contact, #partners .filters button { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere }
+  #partners .dealer-selection { grid-column:1/-1 }
+}

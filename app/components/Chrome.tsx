@@ -41,7 +41,7 @@ export function Header({ active }: { active?: string }) {
         <div className="wrap">
           <a className="brand" href="/" aria-label="Sanremo — на главную">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/sanremo-official-black-v4.svg" alt="Sanremo Coffee Machines" />
+            <img src="/brand/sanremo-official-black-v4.svg" width={617} height={152} alt="Sanremo Coffee Machines" />
           </a>
           <CartLink />
           <button className="burger" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-main-nav">
@@ -70,7 +70,7 @@ export function Footer() {
         <div className="cols">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/sanremo-official-white-v4.svg" alt="Sanremo Coffee Machines" style={{ width: 150 }} />
+            <img src="/brand/sanremo-official-white-v4.svg" width={617} height={152} alt="Sanremo Coffee Machines" style={{ width: 150, height: "auto" }} />
             <p className="small" style={{ color: "#b9b6b1", marginTop: 18, maxWidth: "30ch" }}>
               Профессиональные кофемашины Sanremo в России: официальная дистрибуция, склад в Москве,
               дилерская сеть, сервис и запчасти.

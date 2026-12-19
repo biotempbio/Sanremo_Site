@@ -1,3 +1,4 @@
+import { imageSize } from "@/lib/responsive-images";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
@@ -51,7 +52,7 @@ export default function MultiboilerGuide() {
       <p>F18 MB, Café Racer, Opera и YOU представлены в мультибойлерном сегменте. D8 PRO включена для сравнения как гибридная платформа с отдельной настройкой температуры групп. У YOU одна группа; остальные модели предлагают два или три рабочих места в зависимости от исполнения.</p>
       <div className="table-scroll" role="region" aria-label="Мультибойлерные и гибридные модели Sanremo" tabIndex={0}><table className="data guide-model-table"><thead><tr><th>Модель</th><th>Архитектура</th><th>Группы</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stock, offer }) => <tr key={model.slug}><th><a href={offer.href}>{model.name}</a></th><td>{architectureForModel(model)}</td><td>{model.groupsAvailable.includes(2) ? "2" : "1 · отдельная задача"}</td><td>{price ? money(price) : "По запросу"}</td><td>{stockSummary(stock)}</td></tr>)}</tbody></table></div>
       <p className="guide-note">Характеристики подключения смотрите в карточке выбранной версии.</p>
-      <div className="guide-model-cards">{rows.filter((row) => row.price).slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`} loading="lazy" />}<span>{model.name} · {offer?.sku.groups} гр.</span><small>{money(price)} →</small></a>)}</div>
+      <div className="guide-model-cards">{rows.filter((row) => row.price).slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} {...imageSize(offer.image)} alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`} loading="lazy" />}<span>{model.name} · {offer?.sku.groups} гр.</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <FaqBlock questions={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Мультибойлерная кофемашина: что это и когда нужна", description, path, { modified: "2026-11-23" })) }} />

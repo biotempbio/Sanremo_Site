@@ -6,3 +6,12 @@ export function equipmentCost(price, count) {
   if (!Number.isSafeInteger(total) || total < 1) return { state: "quote" };
   return { state: "ready", total: total / 100 };
 }
+
+/** Incomplete line items must never look like a complete package price. */
+export function packageCost(lines) {
+  const amounts = lines.map(({ price, quantity }) => equipmentCost(price, quantity));
+  if (amounts.some(item => item.state === "quantity")) return { state: "quantity" };
+  if (!amounts.length || amounts.some(item => item.state !== "ready")) return { state: "quote" };
+  const cents = amounts.reduce((sum, item) => sum + Math.round(item.total * 100), 0);
+  return Number.isSafeInteger(cents) ? { state: "ready", total: cents / 100 } : { state: "quote" };
+}

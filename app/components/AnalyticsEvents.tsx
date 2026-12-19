@@ -22,10 +22,11 @@ export function AnalyticsEvents() {
       if (href.startsWith("tel:")) goal("phone_click");
       if (href.startsWith("mailto:")) goal("email_click");
       if (link.hasAttribute("download") || /\.(?:pdf|docx?|xlsx?)(?:[?#]|$)/i.test(href)) goal("document_download");
-      const dealerLink = href === "/dealers/" || link.matches("[data-dealer-link]") || (pathname === "/dealers/" && /^https?:\/\//.test(href));
+      const dealerPage = href === "/dealers/" || (href.startsWith("/dealers/?sku=") && link.dataset.analyticsAction === "dealer-buy");
+      const dealerLink = dealerPage || link.matches("[data-dealer-link]") || (pathname === "/dealers/" && /^https?:\/\//.test(href));
       if (dealerLink) goal("dealer_click");
-      if (href === "/dealers/" && (link.dataset.analyticsAction === "dealer-buy" || (pathname?.startsWith("/products/") && label === "где купить"))) goal("dealer_buy_click");
-      if (href === "/dealers/" && (link.dataset.analyticsAction === "dealer-find" || label === "найти дилера")) goal("dealer_find_click");
+      if (dealerPage && (link.dataset.analyticsAction === "dealer-buy" || (pathname?.startsWith("/products/") && label === "где купить"))) goal("dealer_buy_click");
+      if (dealerPage && (link.dataset.analyticsAction === "dealer-find" || label === "найти дилера")) goal("dealer_find_click");
     };
     document.addEventListener("click", click);
     document.addEventListener("click", crossClick);

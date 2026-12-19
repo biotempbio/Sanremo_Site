@@ -17,7 +17,7 @@ export function ProductPurchase({ code, price, status, article, request }: Props
     </div>
     <div className="product-options">
       {code ? <AddToCart key={code} code={code} /> : <a className="btn btn-solid" href={request}>Узнать цену</a>}
-      <a className="btn" href="/dealers/" data-analytics-action="dealer-buy">Где купить</a>
+      <a className="btn" href={code ? `/dealers/?sku=${encodeURIComponent(code)}#partners` : "/dealers/"} data-analytics-action="dealer-buy">Где купить</a>
       {code && <a className="product-question" href={request}>Уточнить наличие →</a>}
     </div>
   </div>;

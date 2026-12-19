@@ -51,7 +51,7 @@ export default function PartsPage() {
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>
-                Найдите деталь по артикулу, названию или модели. Номер детали можно уточнить в <a href="/documents/">схемах и каталогах запчастей</a>.
+                Чтобы найти запчасти для Sanremo Zoe, D8, F18 или Café Racer, выберите точную модель. Артикул можно сверить по <a href="/documents/">схеме машины</a>. Если номер неизвестен, опишите неисправность.
               </p>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function PartsPage() {
 
         
         <section className="wrap section-tight">
-          <p className="small">Ищете запчасти для архивной Capri? <a href="/products/capri/">Откройте страницу Capri</a> или укажите модель и серийный номер в запросе.</p>
+          <p className="small">Для архивной модели <a href="/products/capri/">Sanremo Capri</a> откройте <a href="/parts/?q=Capri">запчасти Capri</a>.</p>
           <PartsClient
             parts={rows}
             nodes={Array.from(counts, ([node, count]) => ({ node, count }))}
@@ -84,8 +84,7 @@ export default function PartsPage() {
                 <p className="eyebrow">Совместимость</p>
                 <h3>Схемы и серийные диапазоны</h3>
                 <p className="small">
-                  Навигация «модель → узел → деталь» и взрыв-схемы из эксплуатационной документации.
-                  Совместимость проверяется по модели, исполнению и серийному диапазону.
+                  Для прокладки группы укажите маркировку и размер старой детали, для рожка — число носиков. Специалист сверит артикул с исполнением и серийным номером машины.
                 </p>
               </div>
               <div>

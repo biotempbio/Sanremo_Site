@@ -4,18 +4,21 @@ import { readRequest } from "../components/RequestLink";
 import { useEffect, useState } from "react";
 
 export default function ContactPrefillFields({ models }: { models: { name: string }[] }) {
+  const [city, setCity] = useState("");
   const [format, setFormat] = useState("");
   const [model, setModel] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const draft = readRequest();
+    if (draft?.city) setCity(draft.city);
     if (draft?.format) setFormat(draft.format);
     const requested = draft?.model || params.get("model") || "";
     if (models.some((item) => item.name === requested)) setModel(requested);
   }, [models]);
 
   return <>
+                <label className="field"><span>Город или регион</span><input name="city" value={city} onChange={event => setCity(event.target.value)} placeholder="Москва" /></label>
                 <label className="field"><span>Формат</span>
                   <select name="format" value={format} onChange={event => setFormat(event.target.value)}>
                     <option value="" disabled>Выберите формат</option>

@@ -1,3 +1,4 @@
+import { imageSize } from "@/lib/responsive-images";
 import CounterSpace from "./CounterSpace";
 import type { Metadata } from "next";
 import { Header, Footer } from "@/app/components/Chrome";
@@ -34,7 +35,7 @@ export default function SmallCoffeeShopGuide() {
           <p className="lead">{entry.intro}</p>
         </div>
         {offer?.image && <div className="editorial-guide-photo">
-          <img src={offer.image} alt="Sanremo Zoe Compact для кофейной стойки" />
+          <img src={offer.image} {...imageSize(offer.image)} alt="Sanremo Zoe Compact для кофейной стойки" />
         </div>}
       </header>
       <div className="editorial-guide-layout">

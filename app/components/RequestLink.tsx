@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 
-const origins = ["project", "gallery", "world", "counter"] as const;
-type Draft = { origin?: typeof origins[number]; task: string; format?: string; model?: string };
+const origins = ["project", "gallery", "world", "counter", "dealer"] as const;
+type Draft = { origin?: typeof origins[number]; task: string; city?: string; format?: string; model?: string };
 
 export function readRequest(): Draft | null {
   const id = new URLSearchParams(location.search).get("draft");

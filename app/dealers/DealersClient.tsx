@@ -30,14 +30,22 @@ const aliases: Record<string, string> = {
 };
 
 export default function DealersClient({
-  dealers, cities,
-}: { dealers: DealerRow[]; cities: { city: string; count: number }[] }) {
+  dealers, cities, products,
+}: { dealers: DealerRow[]; products: {code:string; article:string; name:string; url:string; model?:string}[]; cities: { city: string; count: number }[] }) {
+  const [code, setCode] = useState("");
   const [q, setQ] = useState("");
   const [city, setCity] = useState<string>("");
   const [showroomOnly, setShowroomOnly] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
 
+  const product = products.find(item => item.code === code);
+  const place = city && city !== "Уточняется" ? city : "";
+  const enquiry = product ? [
+    showroomOnly ? "Хочу посмотреть оборудование в шоуруме." : "Подскажите наличие и срок поставки.",
+    product.name, "Артикул " + product.article
+  ].join("\n") : "";
   useEffect(() => {
+    setCode(new URLSearchParams(window.location.search).get("sku") || "");
     const requestedCity = new URLSearchParams(window.location.search).get("city");
     setShowroomOnly(new URLSearchParams(window.location.search).get("filter") === "showroom");
     if (requestedCity && cities.some((item) => item.city === requestedCity)) {
@@ -67,6 +75,15 @@ export default function DealersClient({
   return (
     <div className="dealers" id="partners" style={{ scrollMarginTop: 140 }}>
       <aside className="filters">
+        {product && <div className="dealer-selection">
+          <p className="eyebrow">Ваш выбор</p>
+          <a href={product.url}><strong>{product.name}</strong></a>
+          <p className="small">Артикул {product.article}</p>
+          <p className="small">Назовите артикул дилеру или отправьте запрос с выбранным исполнением.</p>
+          <RequestLink origin="dealer" city={place} model={product.model} task={enquiry} className="btn btn-solid">
+            {showroomOnly ? "Запросить показ" : "Уточнить поставку"}
+          </RequestLink>
+        </div>}
         <label className="field">
           <span>Поиск по городу, дилеру или улице</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="СПб, Хромова, ЦИРИ…" />
@@ -78,6 +95,10 @@ export default function DealersClient({
             {cities.map(c => <option key={c.city} value={c.city}>{c.city} · {c.count}</option>)}
           </select>
         </label>
+        {!city && !q && <div className="chips">
+          {["Москва", "Санкт-Петербург", "Екатеринбург"].filter(name => cities.some(c => c.city === name)).map(name =>
+            <button type="button" className="chip" key={name} onClick={() => setCity(name)}>{name}</button>)}
+        </div>}
         <div className="chips">
           <button type="button" className="chip" aria-pressed={showroomOnly} onClick={() => setShowroomOnly(!showroomOnly)}>Официальный шоурум · {dealers.filter(d => d.showroom && (!city || (d.city ?? "Уточняется") === city)).length}</button>
           {(city || showroomOnly || q) && <button className="chip" type="button" onClick={() => { setQ(""); setCity(""); setShowroomOnly(false); }}>Сбросить фильтры</button>}
@@ -96,9 +117,9 @@ export default function DealersClient({
             <p className="small" style={{ maxWidth: "46ch", margin: "10px auto 18px" }}>
               Сбросьте фильтры или укажите свой город и модель кофемашины в заявке. Менеджер поможет найти партнёра.
             </p>
-            <RequestLink className="btn btn-solid" task={[
+            <RequestLink className="btn btn-solid" origin="dealer" city={place} model={product?.model} task={[
               showroomOnly ? "Помогите найти шоурум Sanremo" : "Помогите выбрать дилера Sanremo",
-              city && city !== "Уточняется" ? city : "",
+              product ? product.name + ", артикул " + product.article : "",
             ].filter(Boolean).join(" · ")}>Запросить подбор дилера</RequestLink>
           </div>
         ) : (
@@ -115,8 +136,8 @@ export default function DealersClient({
                   {(d.contacts?.length ? d.contacts : [{ name: d.contactName, phone: d.phone, email: d.email }]).map((contact, index) => (
                     <div key={`${contact.phone ?? contact.email ?? contact.name}-${index}`} style={{ marginTop: index ? 12 : 0 }}>
                       {contact.name ? <p className="small" style={{ margin: 0 }}>{contact.name}</p> : null}
-                      {contact.phone ? <p className="small" style={{ margin: 0 }}><a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a></p> : null}
-                      {contact.email ? <p className="small" style={{ margin: 0 }}><a href={`mailto:${contact.email}`}>{contact.email}</a></p> : null}
+                      {contact.phone ? <p className="small" style={{ margin: 0 }}><a className="dealer-contact" href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a></p> : null}
+                      {contact.email ? <p className="small" style={{ margin: 0 }}><a className="dealer-contact" href={`mailto:${contact.email}${product ? "?subject=" + encodeURIComponent(product.name) + "&body=" + encodeURIComponent([enquiry, place].filter(Boolean).join("\n")) : ""}`}>{contact.email}</a></p> : null}
                     </div>
                   ))}
                   <div className="chips">

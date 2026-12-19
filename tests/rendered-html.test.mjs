@@ -227,7 +227,7 @@ test("product purchase, dealer and inquiry routes precede detailed copy", async 
     const purchase = html.slice(start, end);
     assert.match(purchase, /class="product-offer"/);
     assert.match(purchase, /В корзину|Узнать цену/);
-    assert.match(purchase, /href="\/dealers\/" data-analytics-action="dealer-buy"/);
+    assert.match(purchase, /href="\/dealers\/\?sku=[^"&]+#partners" data-analytics-action="dealer-buy"/);
     assert.ok(purchase.includes('href="#' + request + '"'));
     assert.ok(html.includes('id="' + request + '"'));
   }

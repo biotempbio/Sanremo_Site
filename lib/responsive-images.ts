@@ -6,3 +6,8 @@ export function optimizedImage(src: string) { return imageVariants[src]?.fallbac
 
 const byFallback = Object.fromEntries(Object.values(imageVariants).map((entry) => [entry.fallback, entry]));
 export function variantsForImage(src: string) { return imageVariants[src] ?? byFallback[src]; }
+
+export function imageSize(src?: string | null) {
+  const variant = src && variantsForImage(src);
+  return variant ? { width: variant.width, height: variant.height } : {};
+}

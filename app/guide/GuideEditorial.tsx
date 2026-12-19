@@ -1,3 +1,4 @@
+import { imageSize } from "@/lib/responsive-images";
 import type { ReactNode } from "react";
 import { Header, Footer } from "@/app/components/Chrome";
 import { Crumbs } from "@/app/components/Bits";
@@ -14,7 +15,7 @@ export function GuideProductCard({ slug, groups = 2 }: { slug: string; groups?: 
     const status = xOneVariants.some((item) => item.stock === null)
       ? xOneStockLabel(xOneVariants[0]) : stockSummary(stock);
     return <a className="editorial-product-card" href="/products/x-one/">
-      <img src="/photo/official/x-one.webp" alt="Кофемолка Sanremo X-One" loading="lazy" />
+      <img src="/photo/official/x-one.webp" width={1536} height={864} alt="Кофемолка Sanremo X-One" loading="lazy" />
       <span className="editorial-product-copy"><small>Кофемолка Sanremo</small><strong>X-One</strong><span>{xOneHasPrice ? `от ${money(xOnePriceFrom)}` : "Цена по запросу"}</span><em>{status}</em><b>Открыть карточку →</b></span>
     </a>;
   }
@@ -22,7 +23,7 @@ export function GuideProductCard({ slug, groups = 2 }: { slug: string; groups?: 
   if (!offer) return null;
   const { model, sku } = offer;
   return <a className="editorial-product-card" href={offer.href}>
-    {offer.image && <img src={offer.image} alt={`Sanremo ${model.name} · ${groups} группы · ${sku.color ?? ""}`} loading="lazy" />}
+    {offer.image && <img src={offer.image} {...imageSize(offer.image)} alt={`Sanremo ${model.name} · ${groups} группы · ${sku.color ?? ""}`} loading="lazy" />}
     <span className="editorial-product-copy"><small>Кофемашина Sanremo</small><strong>{model.name}</strong><span>{groups === 1 ? "1 группа" : `${groups} группы`} · {sku.color}</span><span>{money(sku.rrp)}</span><em>{stockSummary(sku.free)}</em><b>Открыть карточку →</b></span>
   </a>;
 }
@@ -48,7 +49,7 @@ export function EditorialGuide({ path, title, crumb, description, eyebrow, lead,
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: crumb }]} />
     <main className="wrap editorial-guide"><header className="editorial-guide-head"><div className="editorial-guide-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{lead}</p>
       <div className="editorial-quick"><h2>Коротко</h2><ul>{quick.map((item) => <li key={item.lead}><strong>{item.lead}</strong> — {item.text}</li>)}</ul></div></div>
-      <div className="editorial-guide-photo">{(aside.slug === "x-one" || featured?.image) && <img src={aside.slug === "x-one" ? "/photo/official/x-one.webp" : featured!.image!} alt={aside.slug === "x-one" ? "Кофемолка Sanremo X-One" : `Кофемашина Sanremo ${modelBySlug(aside.slug)?.name ?? ""} · 2 группы`} />}</div>
+      <div className="editorial-guide-photo">{(aside.slug === "x-one" || featured?.image) && <img src={aside.slug === "x-one" ? "/photo/official/x-one.webp" : featured!.image!} {...imageSize(aside.slug === "x-one" ? "/photo/official/x-one.webp" : featured!.image!)} alt={aside.slug === "x-one" ? "Кофемолка Sanremo X-One" : `Кофемашина Sanremo ${modelBySlug(aside.slug)?.name ?? ""} · 2 группы`} />}</div>
     </header>
     <div className="editorial-guide-layout"><article className="editorial-guide-body prose"><nav className="editorial-toc" aria-label="Содержание статьи"><strong>В этой статье</strong><ol>{sections.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></nav>
       {children}

@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
+import { shopProducts } from "@/lib/shop-catalog";
+import { liveSkus } from "@/lib/catalog";
 import DealersClient from "./DealersClient";
 import { dealers, dealerCities } from "@/lib/catalog";
 import { isOfficialShowroom } from "@/lib/showrooms";
@@ -61,6 +63,9 @@ export default function DealersPage() {
           <DealersClient
             dealers={dealers.map((d) => ({ name: d.name, city: d.city, address: d.address, site: d.site, showroom: isOfficialShowroom(d), contacts: d.contacts, contactName: d.contactName, phone: d.phone, email: d.email }))}
             cities={cities}
+            products={shopProducts().map(({ code, article, name, url }) => ({
+              code, article, name, url, model: liveSkus.find(item => item.code === code)?.modelName
+            }))}
           />
         </section>
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
+import { matchesPart, detailForRequest } from "./part-search.mjs";
 import { normalizeCatalogSearch } from "@/lib/search-normalization.mjs";
 
 export interface PartRow {
@@ -26,25 +27,20 @@ const LABEL: Record<PartRow["availability"], string> = {
 };
 
 const PAGE = 40;
-const SEARCH_ALIASES: Record<string, string[]> = {
-  помпа: ["насос"], насос: ["помпа"],
-  тэн: ["нагреватель", "нагревательный элемент"],
-  нагреватель: ["тэн", "нагревательный элемент"],
-  нагревательный: ["тэн"],
-  прокладка: ["уплотнение", "уплотнитель", "уплотнительное"],
-  уплотнение: ["прокладка", "уплотнитель", "уплотнительное"], уплотнитель: ["прокладка", "уплотнение"],
-  клапан: ["электроклапан", "электромагнитный клапан"],
-  электроклапан: ["клапан", "электромагнитный клапан"],
-  манометр: ["датчик давления"],
-};
 const normalized = normalizeCatalogSearch;
-const normalizedAliases = new Map(Object.entries(SEARCH_ALIASES).map(([key, values]) => [normalized(key), values.map(normalized)]));
-function matchesPart(part: PartRow, query: string) {
-  const source = normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" "));
-  const phrase = normalized(query.trim());
-  if (source.includes(phrase)) return true;
-  return phrase.split(/\s+/).every((word) => [word, ...(normalizedAliases.get(word) ?? [])].some((term) => source.includes(term)));
-}
+const shortcuts = [
+  ["Прокладки группы", "прокладка группы"],
+  ["Рожки и детали холдера", "рожок"],
+  ["Помпы", "помпа"],
+  ["Клапаны", "клапан"],
+  ["Ремкомплекты", "ремкомплект"],
+];
+const symptoms = [
+  ["Течёт у рожка", "Укажите, на какой группе видна течь и когда она появляется."],
+  ["Нет подачи воды", "Уточните, на одной или на всех группах нет воды."],
+  ["Слабый пар", "Укажите, какой паровой кран работает слабее и когда это началось."],
+  ["Ошибка на дисплее", "Добавьте код ошибки и текст с дисплея."],
+];
 
 export default function PartsClient({
   parts, nodes, models,
@@ -57,16 +53,13 @@ export default function PartsClient({
   const [node, setNode] = useState("");
   const [model, setModel] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  const [request, setRequest] = useState<{ detail: string; machine: string } | null>(null);
+  const [request, setRequest] = useState<{ detail: string; machine: string; hint: string } | null>(null);
   const [sort, setSort] = useState("");
   const [expanded, setExpanded] = useState(false);
-  function ask(part?: PartRow) {
+  function ask(part?: PartRow, symptom = "", hint = "") {
     const machine = selected?.name || archive?.name || (part?.models.length === 1 ? part.models[0] : "");
-    const id = part && (part.article || part.code);
-    const detail = part && id
-      ? (part.name.includes(id) ? part.name : `${id} — ${part.name}`)
-      : q.trim() || node;
-    setRequest({ machine, detail });
+    const detail = detailForRequest(part, archive && !selected ? "" : q, node, symptom);
+    setRequest({ machine, detail, hint });
   }
   useEffect(() => {
     if (request) dialog.current?.showModal();
@@ -99,13 +92,31 @@ export default function PartsClient({
     return rows.slice(0, limit);
   }, [filtered, sort, limit]);
   const selected = models.find(m => m.slug === model);
-  const archive = Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
+  const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
+
+  const quickFilters = useMemo(() => {
+    const pool = parts.filter(p => (!model || p.modelSlugs.includes(model)) && (!node || p.node === node));
+    return shortcuts.map(([label, term]) => ({
+      label, term, count: pool.filter(part => matchesPart(part, term)).length,
+    })).filter(item => item.count);
+  }, [model, node, parts]);
+
+  function search(value: string) {
+    setQ(value);
+    setLimit(PAGE);
+    // Drop a stale incoming article without putting free text in the URL.
+    const url = new URL(location.href);
+    if (url.searchParams.has("q")) {
+      url.searchParams.delete("q");
+      history.replaceState(history.state, "", url);
+    }
+  }
 
   return (
     <div className="parts">
       <div className="part-toolbar">
         <label className="field"><span>Поиск детали</span>
-          <input value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE); }}
+          <input value={q} onChange={e => search(e.target.value)}
             placeholder="Артикул или название" /></label>
         <label className="field"><span>Модель</span>
           <select aria-label="Модель кофемашины" value={model} onChange={e => { const value = e.target.value;
@@ -124,6 +135,13 @@ export default function PartsClient({
           </select></label>
         <button type="button" className="btn" aria-expanded={expanded} aria-controls="part-options" onClick={() => setExpanded(!expanded)}>Фильтры{node ? " (1)" : ""}</button>
       </div>
+      {!archive && quickFilters.length > 0 && <div className="part-shortcuts" role="group" aria-label="Быстрый поиск по типу детали">
+        {quickFilters.map(({label, term, count}) => (
+          <button type="button" key={term} aria-pressed={q === term} onClick={() => search(q === term ? "" : term)}>
+            {label} <span>{count}</span>
+          </button>
+        ))}
+      </div>}
       <div id="part-options" hidden={!expanded}>
         <label className="field"><span>Узел</span>
           <select onKeyDown={e => { if (e.key === "Escape") { setExpanded(false); document.querySelector<HTMLButtonElement>('[aria-controls="part-options"]')?.focus(); } }} value={node} onChange={e => { setNode(e.target.value); setLimit(PAGE); }}>
@@ -146,6 +164,13 @@ export default function PartsClient({
           <a href={`/documents/?model=${selected.slug}`}>Документы {selected.name} →</a>
           <a href={`/service/?model=${selected.slug}#request`}>Ремонт {selected.name} →</a>
         </div>}
+        <details className="part-help">
+          <summary>Подобрать по симптому</summary>
+          <p className="small">Что происходит с кофемашиной{selected || archive ? ` Sanremo ${selected?.name || archive?.name}` : ""}? Выберите симптом, чтобы заполнить запрос. Специалист уточнит исполнение машины и совместимость детали.</p>
+          <div className="part-shortcuts">
+            {symptoms.map(([title, hint]) => <button key={title} type="button" aria-haspopup="dialog" onClick={() => ask(undefined, title, hint)}>{title}</button>)}
+          </div>
+        </details>
         {filtered.length > 0 && !archive && <button className="btn btn-sm" type="button" onClick={() => ask()} style={{ marginBottom: 16 }}>Подобрать деталь по описанию</button>}
         {filtered.length === 0 && !archive ? (
           <div className="empty">
@@ -229,7 +254,7 @@ export default function PartsClient({
         <h2 id="request-title">Запрос запчасти</h2>
         {request && <LeadForm form="service" className="archive-part-form" submitLabel="Отправить запрос">
           <input type="hidden" name="task" value="Запрос запчасти" />
-          <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required /></label>
+          <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required />{request.hint && <small>{request.hint}</small>}</label>
           <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
           <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
           <label className="field"><span>Город</span><input name="city" placeholder="Для подбора дилера" /></label>
@@ -238,6 +263,17 @@ export default function PartsClient({
         </LeadForm>}
       </dialog>
       <style>{`
+        .part-shortcuts { display:flex; flex-wrap:wrap; gap:8px }
+        .part-shortcuts button { min-height:44px; padding:8px 14px; border:1px solid var(--line); background:white; color:var(--ink); cursor:pointer; font:600 14px/1.35 var(--sans) }
+        .part-shortcuts button span { margin-left:6px; font-weight:400 }
+        .part-shortcuts button:is(:hover,[aria-pressed=true]) { background:var(--ink); color:white }
+        .part-help { background:var(--gray-bg); padding:0 18px; margin-bottom:16px }
+        .part-help summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; min-height:52px; font-weight:600 }
+        .part-help summary::-webkit-details-marker { display:none }
+        .part-help summary::after { content:"+"; font-size:22px }
+        .part-help[open] summary::after { content:"−" }
+        .part-help p { max-width:76ch; margin-bottom:14px }
+        .part-help .part-shortcuts { padding-bottom:18px }
         .part-toolbar { display:grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap:14px; align-items:end; margin:24px 0 16px }
         .part-toolbar .field, .parts select { min-width:0; width:100% }
         .part-summary { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; font-size:14px }

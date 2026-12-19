@@ -1,3 +1,4 @@
+import { imageSize } from "@/lib/responsive-images";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
@@ -64,8 +65,9 @@ export default function TwoGroupGuide() {
       <p>Сравните двухгруппные исполнения: их комплектацию, цену и доступное количество.</p>
       <div className="table-scroll solution-table-scroll"><table aria-label="Двухгруппные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Система</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stocked, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Система">{architectureForModel(model)}</td><td data-label="РРЦ">{money(price)}</td><td data-label="Москва">{stockSummary(stocked)}</td></tr>)}</tbody></table></div>
       <p className="guide-note">Питание и высоту группы смотрите в карточке выбранного исполнения.</p>
-      <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} alt={`Sanremo ${model.name} · 2 группы`} loading="lazy" />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
+      <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} {...imageSize(offer.image)} alt={`Sanremo ${model.name} · 2 группы`} loading="lazy" />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
+      <p className="guide-note">Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
       <FaqBlock questions={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-13" })) }} />
     </article></main><Footer /></>;

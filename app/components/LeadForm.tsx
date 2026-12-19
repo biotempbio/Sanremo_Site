@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useState } from "react";
+import { FormEvent, ReactNode, useRef, useState } from "react";
 import { requestOrigin } from "./RequestLink";
 import { BaristaAccessories } from "./BaristaAccessories";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
@@ -10,6 +10,16 @@ declare global { interface Window { ym?: (...args: unknown[]) => void } }
 export function LeadForm({ form, children, className, style, submitLabel }: { form: "contacts" | "service"; children: ReactNode; className?: string; style?: React.CSSProperties; submitLabel?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [ticket, setTicket] = useState("");
+  const started = useRef(false);
+  function measure(stage: "start" | "invalid" | "error" | "accepted") {
+    const id = process.env.NEXT_PUBLIC_METRIKA_ID;
+    if (!id || location.hostname !== "sanremomachines.ru") return;
+    // Fixed funnel labels only. No form values, query strings or tickets.
+    const source = location.pathname === "/parts/" ? "parts" : location.pathname === "/leasing/" ? "leasing"
+      : location.pathname === "/contacts/" ? requestOrigin() || "contacts" : form;
+    try { window.ym?.(Number(id), "params", { lead_form: { [source]: { [stage]: 1 } } }); }
+    catch { /* Measurement must not interrupt the request. */ }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -24,7 +34,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       if (!result || result.ok === false || result.error || !(result.requestId || result.id || result.ok === true)) {
         throw new Error("request rejected");
       }
-      setTicket(result.requestId || result.id || ""); setState("sent");
+      setTicket(result.requestId || result.id || ""); setState("sent"); measure("accepted");
       const id = process.env.NEXT_PUBLIC_METRIKA_ID;
       try {
         if (id && location.hostname === "sanremomachines.ru" && window.ym) {
@@ -34,11 +44,13 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
           if (location.pathname === "/leasing/" || data.task === "Лизинг кофемашины Sanremo") window.ym(Number(id), "reachGoal", "leasing_sent");
         }
       } catch { /* A tracking failure must not prompt a duplicate submission. */ }
-    } catch { setState("error"); }
+    } catch { setState("error"); measure("error"); }
   }
   if (state === "sent") return <div className="form-result" role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
   return <form className={className} style={style} onSubmit={submit}
+    onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
+      measure("invalid");
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (field.validity.valueMissing) field.setCustomValidity(field.type === "checkbox" ? "Подтвердите согласие на обработку персональных данных." : `Заполните поле «${field.closest("label")?.querySelector("span")?.textContent || field.name}».`);
     }}
