@@ -1,3 +1,5 @@
+import { PriceChooser } from "./PriceChooser";
+import { shopProducts } from "@/lib/shop-catalog";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
@@ -15,6 +17,9 @@ export default function PricesPage() {
     <main><section className="section wrap">
       <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены и наличие</h1></div>
         <div><p className="lead">Сравните версии, цены и наличие. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>.</p></div></div>
+      <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
+        .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url}))} />
+      <h2>Все модели и исполнения</h2>
       <div className="table-scroll">
         <table className="data prices-table">
           <thead><tr><th>Модель</th><th>Конфигурации</th><th>Цена и наличие</th><th></th></tr></thead>

@@ -2,10 +2,10 @@ import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
-import PartsClient, { PartRow } from "./PartsClient";
-import { parts, models, skuByCode } from "@/lib/catalog";
-import { capriParts } from "@/lib/capri-parts";
-import { plainArticle } from "@/lib/format";
+import PartsClient from "./PartsClient";
+import { models } from "@/lib/catalog";
+import { rows, byModel, byType, partPath } from "./sections";
+
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/parts/", {
@@ -15,26 +15,6 @@ export const metadata: Metadata = pageMetadata("/parts/", {
 });
 
 export default function PartsPage() {
-  const capriCodes = new Set(capriParts.map((part) => part.code));
-  const existingCodes = new Set(parts.map((part) => part.code));
-  const allParts = [...parts, ...capriParts.filter((part) => !existingCodes.has(part.code))];
-  const rows: PartRow[] = allParts.map((p) => {
-    const linked = p.fits.map((c) => skuByCode(c)).filter(Boolean);
-    const names = [...new Set([...linked.map((s) => s!.modelName), ...(capriCodes.has(p.code) ? ["Capri"] : [])])];
-    const slugs = [...new Set(linked.map((s) => s!.model))];
-    return {
-      code: p.code,
-      article: plainArticle(p.article),
-      name: p.name,
-      node: p.node,
-      rrp: p.rrp,
-      stock: p.stock,
-      availability: p.availability,
-      models: names,
-      modelSlugs: slugs,
-    };
-  });
-
   const counts = new Map<string, number>();
   for (const part of rows) counts.set(part.node, (counts.get(part.node) ?? 0) + 1);
 
@@ -46,7 +26,7 @@ export default function PartsPage() {
         <section className="wrap" style={{ paddingBottom: 26 }}>
           <div className="sec-head">
             <div>
-              <p className="eyebrow">Каталог ЗИП · {rows.length} артикулов</p>
+              <p className="eyebrow">Каталог ЗИП · {rows.length} позиций</p>
               <h1>Запчасти для кофемашин Sanremo</h1>
             </div>
             <div>
@@ -60,6 +40,12 @@ export default function PartsPage() {
         
         <section className="wrap section-tight">
           <p className="small">Для архивной модели <a href="/products/capri/">Sanremo Capri</a> откройте <a href="/parts/?q=Capri">запчасти Capri</a>.</p>
+          <nav className="part-directory" aria-label="Каталоги запчастей">
+            {[byType, byModel].map((group,index) => <details key={index}>
+              <summary>{index ? "По модели кофемашины" : "По типу детали"}</summary>
+              <div>{group.map(item => <a key={item.slug} href={partPath(item.slug)}>{item.name} <span>{item.items.length}</span></a>)}</div>
+            </details>)}
+          </nav>
           <PartsClient
             parts={rows}
             nodes={Array.from(counts, ([node, count]) => ({ node, count }))}

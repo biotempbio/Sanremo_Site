@@ -1857,3 +1857,13 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
   #partners .dealer-contact, #partners .filters button { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere }
   #partners .dealer-selection { grid-column:1/-1 }
 }
+
+.part-directory { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0 24px; align-items:start; }
+.part-directory details { border:1px solid var(--line,#ddd); }
+.part-directory summary,.part-directory a { padding:12px 16px; min-height:46px; cursor:pointer; }
+.part-directory summary { font-weight:600; background:#f5f5f3; }
+.part-directory a { display:flex; justify-content:space-between; gap:10px; border-top:1px solid #ddd; }
+.part-directory a:hover { text-decoration:underline; }
+.part-directory a span { font-variant-numeric:tabular-nums; color:#575757; }
+@media(max-width:700px) { .part-directory { grid-template-columns:1fr; } }
+.drawing-request { display:flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:4px; white-space:normal; }

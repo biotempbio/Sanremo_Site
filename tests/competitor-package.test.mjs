@@ -25,7 +25,7 @@ test("new brand comparisons have independent metadata, verifiable versions and c
     const article = schemas.find((schema) => schema["@type"] === "Article");
     assert.ok(article, path);
     assert.equal(article.datePublished, "2026-11-24");
-    assert.equal(article.dateModified, "2026-11-24");
+    assert.equal(article.dateModified, slug === "la-cimbali" ? "2026-12-19" : "2026-11-24");
     assert.ok(sitemap.includes(`https://sanremomachines.ru${path}`), path);
     for (const route of ["guide"]) {
       assert.ok(readFileSync(`out/${route}/index.html`, "utf8").includes(`href="${path}"`), `${route} must link to ${path}`);
@@ -44,4 +44,18 @@ test("main comparison hub focuses on Sanremo while archived comparisons retain n
  const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<[^>]+>/g," ");
  assert.doesNotMatch(visible,/Carimali|La Cimbali|Fiamma|Nuova Simonelli|La Marzocco|Victoria Arduino/i);
  for(const path of ["/products/d8/","/products/f18/","/products/you/"])assert.ok(html.includes('href="'+path+'"'));
+});
+
+test("counter comparison uses body width and depth, including fractional millimetres", () => {
+  for (const [slug, figures] of [
+    ["nuova-simonelli-appia", ["116", "105", "180", "126", "92", "95"]],
+    ["la-cimbali", ["106", "122", "180", "126", "92", "95"]],
+    ["victoria-arduino-eagle-one", ["142", "74", "2", "3,5", "23", "52"]],
+  ]) {
+    const html = readFileSync("out/compare/sanremo-vs-" + slug + "/index.html", "utf8");
+    const table = html.split('id="counter-fit"')[1].split("</table>")[0];
+    const actual = [...table.matchAll(/<td>(?:Не хватает|Остаётся) ([\d,]+) мм<\/td>/g)].map(item => item[1]);
+    assert.deepEqual(actual, figures, slug);
+    if (slug.includes("eagle")) assert.match(table, /Не хватает 52 мм/);
+  }
 });

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata("/compare/sanremo-vs-nuova-simone
 export default function AppiaComparisonPage() {
   return <CompetitorComparison
     path="/compare/sanremo-vs-nuova-simonelli-appia/"
-    published="2026-11-16" modified="2026-12-18"
+    published="2026-11-16" modified="2026-12-19" checkCounter
     title="Sanremo или Nuova Simonelli Appia Life"
     lead="Для стойки на две группы сравните Sanremo Zoe Competition и D8 с Nuova Simonelli Appia Life XT. Если в смете указана Appia Life Standard или Timer, запросите характеристики именно этой версии."
     sanremoSlugs={["zoe-competition", "d8"]}

@@ -166,6 +166,11 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           </details>)}
         </div>
       ) : <FaqBlock questions={questions} title="" schema={false} />}</section>
+      {["kofejnya", "pekarnya", "kofe-s-soboj", "restoran", "set-kofeen"].includes(entry.slug) && <nav className="wrap solution-actions" aria-label="Стоимость проекта">
+        <a className="btn" href="/prices/#machine-budget">Выбрать машину по бюджету</a>
+        <a className="btn" href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Собрать смету оборудования</a>
+        <a className="btn" href="/service/#service-cost">Оценить обслуживание</a>
+      </nav>}
       <section id="project-request" style={{ scrollMarginTop: 100 }} className="wrap section-tight solution-section solution-request"><div><p className="eyebrow">Ваш проект</p><h2>Задать вопрос о модели</h2><p>Укажите город, формат и способ связи. Компания BIO подберёт исполнение и ближайшего дилера.</p></div><LeadForm form="contacts" className="solution-form" submitLabel="Отправить запрос"><input type="hidden" name="task" value={`Вопрос о кофемашине: ${entry.label}`} /><label className="field"><span>Имя</span><input name="name" required /></label><label className="field"><span>Телефон или e-mail</span><input name="contact" required /></label><label className="field"><span>Город</span><input name="city" /></label><label className="field"><span>Вопрос</span><textarea name="message" rows={4} placeholder={entry.slug === "set-kofeen" ? "Города, число точек, сроки запуска и нагрузка по адресам" : undefined} /></label><label className="leasing-consent"><input type="checkbox" name="consent" value="yes" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label></LeadForm></section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema([...questions, ...packageQuestions.map(({ question, answer }) => ({ question, answer: answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") }))])) }} />
     </main><Footer /></>;

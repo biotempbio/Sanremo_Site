@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
@@ -43,26 +44,32 @@ const symptoms = [
 ];
 
 export default function PartsClient({
-  parts, nodes, models,
+  parts, nodes, models, sectionName, fixedModel,
 }: {
+  sectionName?: string;
+  fixedModel?: string;
   parts: PartRow[];
   nodes: { node: string; count: number }[];
   models: { slug: string; name: string }[];
 }) {
   const [q, setQ] = useState("");
   const [node, setNode] = useState("");
-  const [model, setModel] = useState("");
+  const [model, setModel] = useState(fixedModel ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
-  const [request, setRequest] = useState<{ detail: string; machine: string; hint: string } | null>(null);
+  const [request, setRequest] = useState<{ detail: string; machine: string; hint: string; drawing?: string } | null>(null);
   const [sort, setSort] = useState("");
   const [expanded, setExpanded] = useState(false);
   function ask(part?: PartRow, symptom = "", hint = "") {
     const machine = selected?.name || archive?.name || (part?.models.length === 1 ? part.models[0] : "");
-    const detail = detailForRequest(part, archive && !selected ? "" : q, node, symptom);
+    const detail = [
+      detailForRequest(part, archive && !selected ? "" : q, node, symptom),
+      part && part.code !== part.article && "Код позиции " + part.code,
+      !part && sectionName,
+    ].filter(Boolean).join("\n");
     setRequest({ machine, detail, hint });
   }
   useEffect(() => {
-    if (request) dialog.current?.showModal();
+    if (request && !dialog.current?.open) dialog.current?.showModal();
   }, [request]);
   const [limit, setLimit] = useState(PAGE);
 
@@ -70,9 +77,19 @@ export default function PartsClient({
     const params = new URLSearchParams(window.location.search);
     const requestedModel = params.get("model");
     const requestedQuery = params.get("q");
-    if (requestedModel && models.some((item) => item.slug === requestedModel)) setModel(requestedModel);
+    if (!fixedModel && requestedModel && models.some((item) => item.slug === requestedModel)) setModel(requestedModel);
     if (requestedQuery) setQ(requestedQuery);
-  }, [models]);
+    const drawing = !sectionName && documents.find(file => file.id === params.get("drawing") && file.type.endsWith("схема"));
+    if (drawing) {
+      const options = models.filter(item => drawing.models.includes(item.slug));
+      const match = options.find(item => item.slug === requestedModel) ?? (options.length === 1 ? options[0] : undefined);
+      setRequest({
+        machine: match?.name ?? "",
+        detail: "", drawing: drawing.name + "\n" + drawing.href,
+        hint: "Добавьте номер позиции и страницу схемы или опишите нужную деталь.",
+      });
+    }
+  }, [models, fixedModel, sectionName]);
 
   const filtered = useMemo(() => {
     const needle = q.trim();
@@ -89,8 +106,8 @@ export default function PartsClient({
     if (sort) rows.sort((a,b) => !a.rrp || !b.rrp
       ? Number(Boolean(b.rrp)) - Number(Boolean(a.rrp))
       : sort === "asc" ? a.rrp - b.rrp : b.rrp - a.rrp);
-    return rows.slice(0, limit);
-  }, [filtered, sort, limit]);
+    return sectionName ? rows : rows.slice(0, limit);
+  }, [filtered, sort, limit, sectionName]);
   const selected = models.find(m => m.slug === model);
   const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
 
@@ -119,7 +136,7 @@ export default function PartsClient({
           <input value={q} onChange={e => search(e.target.value)}
             placeholder="Артикул или название" /></label>
         <label className="field"><span>Модель</span>
-          <select aria-label="Модель кофемашины" value={model} onChange={e => { const value = e.target.value;
+          <select disabled={!!fixedModel} aria-label="Модель кофемашины" value={model} onChange={e => { const value = e.target.value;
             setModel(value);
             setLimit(PAGE);
             const url = new URL(location.href);
@@ -151,16 +168,16 @@ export default function PartsClient({
       </div>
       <div>
         <div className="part-summary">
-          <span role="status">Найдено артикулов: <b>{filtered.length}</b> из {parts.length}{node && ` · ${node}`}</span>
-          {(q || node || model || sort) && <button type="button" className="link-arrow" onClick={() => {
-            setQ(""); setNode(""); setModel(""); setSort(""); setLimit(PAGE);
+          <span role="status">Найдено позиций: <b>{filtered.length}</b> из {parts.length}{node && ` · ${node}`}</span>
+          {(q || node || (!fixedModel && model) || sort) && <button type="button" className="link-arrow" onClick={() => {
+            setQ(""); setNode(""); setModel(fixedModel ?? ""); setSort(""); setLimit(PAGE);
             const url = new URL(location.href);
             url.searchParams.delete("model"); url.searchParams.delete("q");
             history.replaceState(history.state, "", url);
           }}>Сбросить</button>}
         </div>
 
-        {selected && <div className="part-actions">
+        {selected && !fixedModel && <div className="part-actions">
           <a href={`/documents/?model=${selected.slug}`}>Документы {selected.name} →</a>
           <a href={`/service/?model=${selected.slug}#request`}>Ремонт {selected.name} →</a>
         </div>}
@@ -176,7 +193,7 @@ export default function PartsClient({
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
             <p className="small" style={{ maxWidth: "48ch", margin: "10px auto 18px" }}>
-              Попробуйте часть артикула или название узла. Если детали нет в каталоге — пришлите
+              {sectionName && <><a href="/parts/">Поиск по всему каталогу</a>. </>}Попробуйте часть артикула или название узла. Если детали нет в каталоге — пришлите
               модель и описание нужной детали.
             </p>
             <button className="btn btn-solid" type="button" onClick={() => ask()}>Запросить деталь</button>
@@ -198,9 +215,10 @@ export default function PartsClient({
                 </thead>
                 <tbody>
                   {shown.map((p) => (
-                    <tr key={p.code}>
+                    <tr key={p.code} data-part-code={p.code} id={`part-${p.code}`}>
                       <td data-label="Артикул" className="sku" style={{ fontWeight: 700 }}>
-                        {p.article ?? p.code}
+                        <span>{p.article ?? p.code}
+                        {p.article && p.code !== p.article && <small style={{display:"block",fontWeight:400}}>Код {p.code}</small>}</span>
                       </td>
                       <td data-label="Деталь">{p.name}</td>
                       <td data-label="Узел" className="tiny">{p.node}</td>
@@ -254,7 +272,13 @@ export default function PartsClient({
         <h2 id="request-title">Запрос запчасти</h2>
         {request && <LeadForm form="service" className="archive-part-form" submitLabel="Отправить запрос">
           <input type="hidden" name="task" value="Запрос запчасти" />
-          <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required />{request.hint && <small>{request.hint}</small>}</label>
+          {request.drawing ? <label className="field archive-part-wide">
+            <span>{request.drawing.split("\n")[0]}</span>
+            <textarea aria-label="Позиция на схеме или описание детали" placeholder="Например, страница 5, позиция 33" required
+              value={request.detail} onChange={event => setRequest({...request, detail: event.target.value})} />
+            <small>{request.hint}</small>
+            <input type="hidden" name="symptom" value={request.drawing + "\nПозиция или описание: " + request.detail} />
+          </label> : <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required />{request.hint && <small>{request.hint}</small>}</label>}
           <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
           <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
           <label className="field"><span>Город</span><input name="city" placeholder="Для подбора дилера" /></label>

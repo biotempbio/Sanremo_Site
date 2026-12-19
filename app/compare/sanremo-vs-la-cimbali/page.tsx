@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata("/compare/sanremo-vs-la-cimbali/"
 export default function CimbaliComparisonPage() {
   return <CompetitorComparison
     path="/compare/sanremo-vs-la-cimbali/"
-    published="2026-11-24" modified="2026-11-24"
+    published="2026-11-24" modified="2026-12-19" checkCounter
     title="Sanremo или La Cimbali M26: какую выбрать для кофейни"
     lead="В предложениях на La Cimbali M26 встречаются BE, SE и Compact. Сравним полноразмерную двухгруппную M26 SE DT2 Tall Cup с Sanremo Zoe Competition и D8, а различия версий разберём отдельно."
     sanremoSlugs={["zoe-competition", "d8"]}
@@ -31,6 +31,8 @@ export default function CimbaliComparisonPage() {
     <p><a href="/products/d8/">D8</a> добавляет в выбор PID. Это повод обсудить настройку рецепта на вашем кофе и работу сотрудников с температурой. Smart Boiler у M26 SE и PID у D8 обозначают разные решения; сравнивайте нужные действия оператора на демонстрации. Для нескольких температурных режимов групп посмотрите также <a href="/guide/multiboylernaya-kofemashina/">руководство по мультибойлерным машинам</a>.</p>
     <h2>Если вам предлагают La Cimbali M23UP</h2>
     <p>У <a href="https://www.cimbali.com/products/traditional-machines/m23" target="_blank" rel="noopener noreferrer">M23UP</a> тоже нужно различать управление: DT имеет четыре кнопки доз и непрерывную подачу, C — непрерывную подачу с одной кнопкой. Эти обозначения помогают сравнить работу смены, но не заменяют паспорт M26. Попросите отдельное предложение на M23UP с указанием групп и высоты, если рассматриваете её вместо M26.</p>
+    <h2>Если на стойке стоит Faema E61</h2>
+    <p>Уточните версию до выбора замены. На полуавтоматической E61 Legend бариста сам останавливает пролив. Если команда привыкла к автоматической E61 Jubilé, проверьте, как на <a href="/products/zoe/zoe-competition/">Zoe Competition</a> программируются дозы. На демонстрации приготовьте две чашки по одному рецепту и сравните выход напитка на весах. Для расчёта места укажите фактические размеры свободного участка стойки.</p>
     <h2>Что должно войти в предложение на кофейню</h2>
     <ul>
       <li>Полное обозначение машины, управление и высота групп.</li>

@@ -48,31 +48,60 @@ export function PeakLoad() {
 }
 
 type Machine = { model: string; code: string; label: string; href: string; price: number };
-export function OpeningBudget({ machines, grinder }: { machines: Machine[]; grinder: number }) {
+type KitItem = Machine & { free: number };
+function kitLine(item: KitItem, quantity: number) {
+  return `${item.label} (код ${item.code}) · ${quantity} шт. × ${rub(item.price)} = ${rub(quantity * item.price)}` +
+    (quantity > item.free ? ". Уточнить срок поставки" : "");
+}
+
+export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; grinders: KitItem[] }) {
   const [index, setIndex] = useState(0);
+  const [grinderIndex, setGrinder] = useState(0);
+  const [counts, setCounts] = useState(["1", "1"]);
   const [values, setValues] = useState(costs.map(() => ""));
   const selection = machines[index];
+  const grinder = grinders[grinderIndex];
   if (!selection || !grinder) return <p id="opening-budget"><a href="/dealers/">Запросить стоимость комплекта у дилера →</a></p>;
-  const result = openingBudget(selection.price, grinder, values);
+  const [units, mills] = counts.map(Number);
+  const valid = counts.every(value => /^[1-9]\d?$/.test(value));
+  const result = openingBudget(selection.price * units, grinder.price * mills, values);
+  const equipment = selection.price * units + grinder.price * mills;
+  const lines = [kitLine(selection, units), kitLine(grinder, mills)];
   return <section className={styles.panel} id="opening-budget" aria-labelledby="opening-title">
     <h3 id="opening-title">Калькулятор затрат на открытие кофейни</h3>
-    <label>Двухгруппная кофемашина
-      <select value={index} onChange={event => setIndex(Number(event.target.value))}>
-        {machines.map((item, i) => <option key={item.href} value={i}>{item.label}</option>)}
-      </select>
-    </label>
-    <p><a href={selection.href}>{selection.label}</a> — {rub(selection.price)}. Кофемолка <a href="/products/x-one/">X-One</a> — от {rub(grinder)}.</p>
-    <p>Добавьте суммы из своих предложений в рублях. Если услуга уже включена в стоимость оборудования, поставьте 0. Пока цена неизвестна, оставьте поле пустым.</p>
+    <p>Выберите оснащение для одной или нескольких точек. Для двух сортов зерна можно предусмотреть отдельную кофемолку под каждый сорт.</p>
+    <div className={styles.fields}>
+      <label>Двухгруппная кофемашина
+        <select value={index} onChange={event => setIndex(Number(event.target.value))}>
+          {machines.map((item, i) => <option key={item.code} value={i}>{item.label}</option>)}
+        </select>
+      </label>
+      <label>Кофемолка
+        <select value={grinderIndex} onChange={event => setGrinder(Number(event.target.value))}>
+          {grinders.map((item, i) => <option key={item.code} value={i}>{item.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <NumberFields labels={["Кофемашины, шт.", "Кофемолки, шт."]} values={counts} update={setCounts} />
+    {valid ? <>
+      <p><a href={selection.href}>{lines[0]}</a></p>
+      <p><a href={grinder.href}>{lines[1]}</a></p>
+      <strong>Оборудование — {rub(equipment)}</strong>
+    </> : <p role="alert">Укажите от 1 до 99 единиц каждого вида оборудования.</p>}
+    <p>Добавьте суммы из своих предложений в рублях на все точки. Если услуга уже включена в стоимость оборудования, поставьте 0. Пока цена неизвестна, оставьте поле пустым.</p>
     <NumberFields currency labels={costs} values={values} update={setValues} />
-    <output aria-live="polite" aria-atomic="true">{result.error ?? <>
-      По заполненным статьям — от {rub(result.total!)}
+    <output aria-live="polite" aria-atomic="true">{valid && (result.error ?? <>
+      По заполненным статьям — {rub(result.total!)}
       <span>Из них дополнительные расходы — {rub(result.subtotal!)}. Без оценки осталось статей — {result.missing}.</span>
-    </>}</output>
-    {!result.error && <RequestLink className="btn btn-solid" format="Кофейня" model={selection.model}
-      task={[`Прошу рассчитать комплект: ${selection.label} (${selection.code}) и X-One.`,
-        ...values.map((v,i) => v && costs[i] + ": " + rub(Number(v))),
-        "Оценка по заполненным статьям от " + rub(result.total!) + ". Без оценки: " + result.missing,
-      ].filter(Boolean).join("\n")}>
+    </>)}</output>
+    {valid && !result.error && <RequestLink origin="budget" className="btn btn-solid" format="Кофейня" model={selection.model}
+      task={[`Прошу коммерческое предложение на оборудование Sanremo и сроки поставки. Кофемашины на две группы.`,
+        ...lines,
+        "Оборудование — " + rub(equipment) + ".",
+        "Дополнительные расходы по моей оценке:",
+        ...values.map((v,i) => costs[i] + " — " + (v ? rub(Number(v)) : "уточнить")),
+        "Смета по заполненным статьям — " + rub(result.total!) + ".",
+      ].join("\n")}>
       Запросить предложение по смете
     </RequestLink>}
     <div className={styles.actions}><a href="/dealers/">Обсудить смету с дилером →</a>

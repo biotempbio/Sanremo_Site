@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(path, {
 });
 
 export default function EagleOneComparisonPage() {
-  return <CompetitorComparison path={path} published="2026-11-23" modified="2026-12-18"
+  return <CompetitorComparison path={path} published="2026-11-23" modified="2026-12-19" checkCounter
     title="Sanremo или Victoria Arduino Eagle One"
     lead="Выбираете Eagle One для кофейни? Сравните её с Sanremo F18 MB и Café Racer по работе с рецептом, паром, подключению и месту на стойке. Ниже рассматриваем двухгруппную Eagle One; E1 Prima в эту таблицу не входит."
     sanremoSlugs={["f18-mb", "cafe-racer"]}

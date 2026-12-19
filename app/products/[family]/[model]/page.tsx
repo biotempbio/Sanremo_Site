@@ -1,3 +1,4 @@
+import { byModel, partPath } from "@/app/parts/sections";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { regionalDealerPath } from "@/lib/dealer-regions";
 import { SelectionLinks } from "@/app/components/ModelCare";
@@ -248,7 +249,7 @@ export default async function ModelPage({ params }: Props) {
               </div>
             )}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-              <a className="btn" href={`/parts/?model=${m.slug}`}>{modelParts.length ? "Все запчасти модели" : "Подобрать деталь"}</a>
+              <a className="btn" href={byModel.some(item => item.slug === m.slug) ? partPath(m.slug) : `/parts/?model=${m.slug}`}>{modelParts.length ? "Все запчасти модели" : "Подобрать деталь"}</a>
               <a className="btn" href={`/service/?model=${m.slug}#request`}>Сервисное обращение</a>
               {family === "d8" && <a className="btn" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка {m.name}</a>}
             </div>

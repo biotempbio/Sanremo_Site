@@ -15,7 +15,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     const id = process.env.NEXT_PUBLIC_METRIKA_ID;
     if (!id || location.hostname !== "sanremomachines.ru") return;
     // Fixed funnel labels only. No form values, query strings or tickets.
-    const source = location.pathname === "/parts/" ? "parts" : location.pathname === "/leasing/" ? "leasing"
+    const source = location.pathname.startsWith("/parts/") ? (new URLSearchParams(location.search).has("drawing") ? "drawing" : "parts") : location.pathname === "/leasing/" ? "leasing"
       : location.pathname === "/contacts/" ? requestOrigin() || "contacts" : form;
     try { window.ym?.(Number(id), "params", { lead_form: { [source]: { [stage]: 1 } } }); }
     catch { /* Measurement must not interrupt the request. */ }

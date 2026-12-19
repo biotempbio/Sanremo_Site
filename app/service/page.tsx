@@ -1,3 +1,4 @@
+import { byModel, partPath } from "../parts/sections";
 import { ServiceModel } from "./ServiceModel";
 import styles from "./Service.module.css";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
@@ -148,7 +149,7 @@ export default function ServicePage() {
                       <a href={`/documents/?model=${m.slug}`}>Документы {m.name} →</a>
                     </td>
                     <td className="num">{partCounts.get(m.slug) ?? 0}</td>
-                    <td><a className="link-arrow" href={`/parts/?model=${m.slug}`}>Запчасти модели →</a></td>
+                    <td><a className="link-arrow" href={byModel.some(item => item.slug === m.slug) ? partPath(m.slug) : `/parts/?model=${m.slug}`}>Запчасти модели →</a></td>
                   </tr>
                 ))}
               </tbody>
@@ -156,6 +157,16 @@ export default function ServicePage() {
           </div>
         </section>
 
+        <section className="wrap section-tight" id="service-cost">
+          <h2>Сколько стоит обслуживание профессиональной кофемашины</h2>
+          <p className="lead">Для расчёта укажите город, модель, серийный номер и дату последнего обслуживания. Если машина остановилась, сообщите, какие группы работают и что показывает дисплей.</p>
+          <div className="grid g3">
+            <div><h3>Плановое обслуживание</h3><p>Попросите отдельно указать выезд, работу и расходные материалы. Уточните, входит ли замена фильтра воды в смету.</p></div>
+            <div><h3>Ремонт</h3><p>Согласуйте стоимость диагностики и повторного выезда. Если известен номер детали, проверьте её цену в <a href="/parts/">каталоге запчастей</a>.</p></div>
+            <div><h3>Замена машины</h3><p>К стоимости ремонта добавьте расходы на подменную машину и простой. Сравните итог с <a href="/prices/#machine-budget">ценой доступной модели</a> с учётом монтажа.</p></div>
+          </div>
+          <a className="btn" href="#request">Запросить расчёт обслуживания</a>
+        </section>
         <section className="section bg-gray" id="request" style={{ scrollMarginTop: 90 }}>
           <div className={`wrap ${styles.request}`}>
             <div>

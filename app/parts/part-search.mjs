@@ -20,6 +20,11 @@ const keys = new Map(Object.entries(aliases).map(([key, terms]) => [normalized(k
 
 export function matchesPart(part, query) {
   const phrase = normalized(query);
+  // A spaced or hyphenated number from a diagram may be printed without separators.
+  const article = phrase.replace(/[\s.‐‑–-]/g, "");
+  if (/\d/.test(article) && article.length >= 4 && [part.article, part.code].some(value =>
+    normalized(value).split(/[,;/]/).some(id => id.replace(/[\s.‐‑–-]/g, "") === article)
+  )) return true;
   const source = normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" "));
   if (source.includes(phrase)) return true;
   if (keys.get(phrase)?.some(term => source.includes(term))) return true;

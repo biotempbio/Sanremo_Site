@@ -14,6 +14,6 @@ test('Planning tools link to editable contact form', async () => {
 test('Model-specific service and parts navigation survives static export', async () => {
   const page = await html('service/');
   assert.match(page, /id="service-model"/);
-  assert.match(page, /href="\/parts\/\?model=d8"/);
+  assert.match(page, /href="\/parts\/d8\/"/);
   for (const city of ['moskva', 'sankt-peterburg']) assert.match(await html('dealers/' + city + '/'), /id="dealer-request"/);
 });

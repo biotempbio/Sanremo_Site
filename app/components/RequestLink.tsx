@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-const origins = ["project", "gallery", "world", "counter", "dealer"] as const;
+const origins = ["project", "gallery", "world", "counter", "dealer", "budget"] as const;
 type Draft = { origin?: typeof origins[number]; task: string; city?: string; format?: string; model?: string };
 
 export function readRequest(): Draft | null {

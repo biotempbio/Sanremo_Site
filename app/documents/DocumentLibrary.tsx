@@ -20,6 +20,14 @@ const GROUPS: Group[] = [
   { id: "archive", title: "Архивные модели", intro: "Napoli, Cube, Verona, Verona RS и Torino." },
 ];
 
+function DrawingRequest({file, selected}: {file: DocumentEntry; selected: string}) {
+  if (file.type !== "Взрыв-схема" && file.type !== "Электросхема") return null;
+  const model = file.models.includes(selected) ? selected : file.models.length === 1 ? file.models[0] : "";
+  const params = new URLSearchParams({drawing: file.id});
+  if (model) params.set("model", model);
+  return <a className="drawing-request" href={`/parts/?${params}`}>Запросить деталь по схеме</a>;
+}
+
 export function DocumentLibrary({ models }: { models: ModelOption[] }) {
   const [model, setModel] = useState("");
   const [type, setType] = useState("");
@@ -97,13 +105,13 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
             <div className="table-scroll document-desktop"><table className="data"><thead><tr><th>Модель</th><th>Документ</th><th>Тип</th><th>Файл</th></tr></thead><tbody>
               {group.files.map((document) => <tr id={document.id} key={document.id}>
                 <td>{document.models.map(nameOf).join(", ")}</td><td><b>{document.name}</b>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}</td><td>{document.type}</td>
-                <td><a className="link-arrow" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a></td>
+                <td><a className="link-arrow" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} /></td>
               </tr>)}
             </tbody></table></div>
             <div className="document-mobile">
               {group.files.map((document) => <article className="document-card" key={document.id}>
                 <p className="eyebrow">{document.type}</p><h3>{document.name}</h3>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<p className="small">{document.models.map(nameOf).join(", ")}</p>
-                <a className="btn btn-solid" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a>
+                <a className="btn btn-solid" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} />
               </article>)}
             </div>
           </> : <div className="document-no-files"><p>Нужен документ для {group.title === "Архивные модели" ? "архивной модели" : group.title}? Укажите название или тип документа и оставьте контакт для ответа.</p>

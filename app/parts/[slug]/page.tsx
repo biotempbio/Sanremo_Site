@@ -1,0 +1,51 @@
+import { notFound } from "next/navigation";
+import { Header, Footer } from "@/app/components/Chrome";
+import { Crumbs } from "@/app/components/Bits";
+import { modelPath, models } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/page-metadata";
+import { sections, byType, byModel, partPath } from "../sections";
+import PartsClient from "../PartsClient";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() { return sections.map(({slug}) => ({slug})); }
+async function lookup({params}: Props) {
+  const {slug} = await params;
+  const section = sections.find(item => item.slug === slug);
+  if (!section) notFound();
+  const heading = section.model ? `Запчасти для Sanremo ${section.name}` : `${section.name} для кофемашин Sanremo`;
+  return { ...section, heading };
+}
+export async function generateMetadata(props: Props) {
+  const {slug, heading, intro} = await lookup(props);
+  const path = partPath(slug);
+  return pageMetadata(path, { title: heading + " — цены и наличие", description: heading + ". " + intro });
+}
+export default async function Page(props: Props) {
+  const {model, name, intro, items, heading} = await lookup(props);
+  const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
+  const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
+  const related = (model ? byType : byModel).filter(section => section.items.some(row => items.includes(row)));
+  return <>
+    <Header active="/service" />
+    <Crumbs items={[{href:"/",label:"Главная"},{href:"/parts/",label:"Запчасти"},{label:name}]} />
+    <main>
+      <section className="wrap section-tight">
+        <h1>{heading}</h1>
+        <p className="lead">{intro}</p>
+        <nav className="solution-actions" aria-label="Подбор и обслуживание">
+          <a className="btn" href="/parts/">Все запчасти</a>
+          {model && <a className="btn" href={modelPath(model)}>О модели {name}</a>}
+          <a className="btn" href={model ? `/documents/?model=${model.slug}` : "/documents/"}>Инструкции и схемы</a>
+          <a className="btn" href={model ? `/service/?model=${model.slug}#request` : "/service/#request"}>Запросить ремонт</a>
+        </nav>
+        <PartsClient parts={items} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+      </section>
+      {related.length > 0 && <section className="wrap section-tight">
+        <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>
+        <nav className="solution-actions">{related.map(item => <a className="btn" key={item.slug} href={partPath(item.slug)}>{item.name}</a>)}</nav>
+      </section>}
+    </main>
+    <Footer />
+  </>;
+}
