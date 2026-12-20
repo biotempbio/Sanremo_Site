@@ -18,7 +18,7 @@ export default function ContactPrefillFields({ models }: { models: { name: strin
   }, [models]);
 
   return <>
-                <label className="field"><span>Город или регион</span><input name="city" value={city} onChange={event => setCity(event.target.value)} placeholder="Москва" /></label>
+                <label className="field"><span>Город или регион</span><input name="city" autoComplete="address-level2" value={city} onChange={event => setCity(event.target.value)} placeholder="Москва" /></label>
                 <label className="field"><span>Формат</span>
                   <select name="format" value={format} onChange={event => setFormat(event.target.value)}>
                     <option value="" disabled>Выберите формат</option>
@@ -45,7 +45,7 @@ export function ContactTaskField() {
     else if (sku) setTask(`Интересует версия, артикул ${sku}.`);
   }, []);
   return <label className="field" style={{ gridColumn: "1 / -1" }}>
-    <span>Задача</span>
-    <textarea rows={5} name="task" placeholder="Поток, меню, число бариста, ограничения площадки" value={task} onChange={(event) => setTask(event.target.value)} />
+    <span>Что вас интересует (необязательно)</span>
+    <textarea rows={3} name="task" placeholder="Поток, меню, число бариста, ограничения площадки" value={task} onChange={(event) => setTask(event.target.value)} />
   </label>;
 }

@@ -15,3 +15,20 @@ export function packageCost(lines) {
   const cents = amounts.reduce((sum, item) => sum + Math.round(item.total * 100), 0);
   return Number.isSafeInteger(cents) ? { state: "ready", total: cents / 100 } : { state: "quote" };
 }
+
+// Share identifiers only. Prices and the selected variants come from the destination catalog.
+export function budgetLeasePath(machine, quantity, grinder, mills) {
+  const params = new URLSearchParams({ sku: machine, quantity, grinder, mills });
+  return "/leasing/?" + params.toString() + "#leasing-calculator";
+}
+
+export function budgetSelection(params, options) {
+  const sku = params.get("sku");
+  const grinder = params.get("grinder");
+  const quantity = params.get("quantity");
+  const mills = params.get("mills");
+  if (![quantity, mills].every(value => /^[1-9]\d?$/.test(value))) return null;
+  if (!options.some(option => option.slug !== "x-one" && option.variants.some(v => v.codes.includes(sku)))) return null;
+  if (!options.some(option => option.slug === "x-one" && option.variants.some(v => v.codes.includes(grinder)))) return null;
+  return { sku, grinder, quantity, mills };
+}

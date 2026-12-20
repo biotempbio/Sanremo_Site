@@ -11,13 +11,13 @@ export const metadata: Metadata = pageMetadata("/compare/sanremo-vs-la-cimbali/"
 export default function CimbaliComparisonPage() {
   return <CompetitorComparison
     path="/compare/sanremo-vs-la-cimbali/"
-    published="2026-11-24" modified="2026-12-19" checkCounter
+    published="2026-11-24" modified="2026-12-20" checkCounter
     title="Sanremo или La Cimbali M26: какую выбрать для кофейни"
     lead="В предложениях на La Cimbali M26 встречаются BE, SE и Compact. Сравним полноразмерную двухгруппную M26 SE DT2 Tall Cup с Sanremo Zoe Competition и D8, а различия версий разберём отдельно."
     sanremoSlugs={["zoe-competition", "d8"]}
     choice="Zoe Competition включите в выбор для двухгруппного бара с теплообменной системой. D8 — если оператору нужна настройка температуры через PID. Для M26 сначала зафиксируйте обозначение SE DT2 и полноразмерный корпус: у Compact другие размеры и бойлер, а оснащение BE отличается от SE. Таблица относится к M26 SE DT2 Tall Cup."
     rivals={[
-      { name: "La Cimbali M26 SE DT2 Tall Cup · full size", groups: "2", boiler: "Тепловая система LaCimbali, общий бойлер", temperature: "Smart Boiler в исполнении SE", steam: "10 л", control: "Кнопочная панель, дисплей SE", height: "Tall Cup", electrical: "4,2–4,9 кВт; 220–240 В, 50/60 Гц", dimensions: "794 × 548 × 528 мм (Ш × В × Г)", ...competitorPrice("cimbali"), specUrl: "https://www.cimbali.com/sites/default/files/dati_tecnici_m26.pdf" },
+      { name: "La Cimbali M26 SE DT2 Tall Cup · full size", compact: { name: "La Cimbali M26 DT2 Compact", width: 594, depth: 528 }, groups: "2", boiler: "Тепловая система LaCimbali, общий бойлер", temperature: "Smart Boiler в исполнении SE", steam: "10 л", control: "Кнопочная панель, дисплей SE", height: "Tall Cup", electrical: "4,2–4,9 кВт; 220–240 В, 50/60 Гц", dimensions: "794 × 548 × 528 мм (Ш × В × Г)", ...competitorPrice("cimbali"), specUrl: "https://www.cimbali.com/sites/default/files/dati_tecnici_m26.pdf" },
     ]}
   >
     <h2>M26 BE и SE: за что сравнивать комплектацию</h2>
@@ -25,6 +25,7 @@ export default function CimbaliComparisonPage() {
     <p>Составьте список операций своей смены: настройка дозы, чтение показаний, промывка, работа с паром и горячей водой. Затем попросите продемонстрировать их на предлагаемой версии. Так становится понятно, за какое оснащение вы платите и кто будет им пользоваться.</p>
     <h2>Почему M26 Compact нужно считать отдельно</h2>
     <p>Две группы не делают Compact и полноразмерную M26 одинаковыми. По техническому листу у Compact ширина 594 мм и бойлер 5 л, у полноразмерной двухгруппной версии — 794 мм и 10 л. Compact стоит рассматривать, когда место на стойке определяет проект. Для базового сравнения здесь взята полноразмерная машина.</p>
+    <p>Если для кофемашины свободно 600 мм по ширине, у M26 DT2 Compact останется всего 6 мм на обе стороны. Глубина у обоих корпусов одинаковая, 528 мм. Выберите Compact в <a href="#counter-fit">расчёте места на стойке</a>, чтобы проверить свой участок.</p>
     <p>Проверьте место не только под корпус: бариста нужны кофемолка, зона темперовки, нок-бокс и доступ к воде и сливу. Разницу в литрах бойлера нельзя напрямую переводить в чашки в час. Для приёмки воспроизведите свою пиковую серию заказов с обычной посудой и молочным меню.</p>
     <h2>Zoe или D8 рядом с M26</h2>
     <p><a href="/products/zoe/">Zoe Competition</a> — отправная точка для сравнения базовой двухгруппной стойки Sanremo. Сверьте не только цену машины, но и высоту групп, управление выбранного артикула, подключение и состав запуска. В таблице показано исполнение Zoe в наличии, если такая двухгруппная версия есть в каталоге.</p>

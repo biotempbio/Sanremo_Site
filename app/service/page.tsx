@@ -1,4 +1,4 @@
-import { byModel, partPath } from "../parts/sections";
+import { modelPartsPath } from "../parts/sections";
 import { ServiceModel } from "./ServiceModel";
 import styles from "./Service.module.css";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
@@ -149,7 +149,7 @@ export default function ServicePage() {
                       <a href={`/documents/?model=${m.slug}`}>Документы {m.name} →</a>
                     </td>
                     <td className="num">{partCounts.get(m.slug) ?? 0}</td>
-                    <td><a className="link-arrow" href={byModel.some(item => item.slug === m.slug) ? partPath(m.slug) : `/parts/?model=${m.slug}`}>Запчасти модели →</a></td>
+                    <td><a className="link-arrow" href={modelPartsPath(m.slug)}>Запчасти модели →</a></td>
                   </tr>
                 ))}
               </tbody>

@@ -1867,3 +1867,26 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
 .part-directory a span { font-variant-numeric:tabular-nums; color:#575757; }
 @media(max-width:700px) { .part-directory { grid-template-columns:1fr; } }
 .drawing-request { display:flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:4px; white-space:normal; }
+
+/* Keep optional fields accessible without pushing the action below the first screen. */
+.lead-options {grid-column:1/-1;border-block:1px solid var(--line)}
+.lead-options summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 15px var(--text);cursor:pointer;list-style:none}
+.lead-options summary::-webkit-details-marker {display:none}
+.lead-options summary::after {content:"+";font-size:20px}
+.lead-options[open] summary::after {content:"−"}
+.lead-options .grid {padding:10px 0 16px;gap:12px}
+.form-result {scroll-margin-top:115px}
+@media(max-width:700px){
+  form[aria-busy] .field :is(input,textarea,select){font-size:16px;min-height:44px}
+  form[aria-busy] .field textarea {min-height:78px}
+  .contacts-form,.part-request .archive-part-form {gap:12px}
+  .part-request .archive-part-form {margin-top:14px}
+  .contacts-form .small,.archive-part-consent {min-height:44px}
+  .unified-product-mobile-buybar .btn {min-height:44px}
+}
+@media(max-width:380px){
+  .unified-product-mobile-buybar {gap:5px;padding-inline:8px}
+  .unified-product-mobile-buybar .btn {padding-inline:7px}
+  .unified-product-mobile-buybar strong {font-size:16px}
+}
+.unified-product-mobile-buybar {flex-wrap:wrap}

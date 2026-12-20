@@ -1,4 +1,4 @@
-import { byModel, partPath } from "@/app/parts/sections";
+import { modelPartsPath } from "@/app/parts/sections";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { regionalDealerPath } from "@/lib/dealer-regions";
 import { SelectionLinks } from "@/app/components/ModelCare";
@@ -17,7 +17,8 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "../../../components/Chrome";
 import { ShowroomVisit } from "../../../components/ShowroomVisit";
 import { Crumbs, Stock } from "../../../components/Bits";
-import type { PickerSku } from "./ConfigPicker";
+import type { CardSku } from "./UnifiedProductCard";
+import { variantsForImage } from "@/lib/responsive-images";
 import UnifiedProductCard from "./UnifiedProductCard";
 import { ResponsiveImage } from "../../../components/ResponsiveImage";
 import { modelQuestions } from "@/lib/model-faq";
@@ -89,7 +90,15 @@ export default async function ModelPage({ params }: Props) {
     if (!sharedValues.has(key)) sharedValues.set(key, value);
     return sharedValues.get(key) as T;
   }
-  const pickerSkus: Omit<PickerSku, "title" | "availability" | "description">[] = sk.map((s) => ({
+  // Serialize only the selected model's photo sources, without build checksums.
+  function photoSources(src: string | null | undefined) {
+    const entry = src && variantsForImage(src);
+    if (!entry) return undefined;
+    const source = ({ src, width }: { src: string; width: number }) => ({ src, width });
+    return shared({ width: entry.width, height: entry.height, fallback: entry.fallback,
+      webp: entry.webp.map(source), avif: entry.avif?.map(source) });
+  }
+  const pickerSkus: CardSku[] = sk.map((s) => ({
     code: s.code, vendorCode: s.vendorCode, groups: s.groups,
     groupHeight: s.groupHeight, color: s.color, colorHex: s.colorHex, edition: s.edition,
     options: shared(s.options), rrp: s.rrp, free: s.free,
@@ -97,6 +106,7 @@ export default async function ModelPage({ params }: Props) {
     sizeNet: shared(s.sizeNet), weightNet: s.weightNet,
     secondaryProps: shared(s.secondaryProps ?? []), descriptionBlocks: shared(showDescription(s.descriptionBlocks ?? [], s.description ?? "", m.name)),
     image: skuHeroMedia(s).image,
+    photo: photoSources(skuHeroMedia(s).image),
     imageExact: skuHeroMedia(s).exact,
     imageWidth: skuHeroMedia(s).width,
     imageHeight: skuHeroMedia(s).height,
@@ -228,7 +238,7 @@ export default async function ModelPage({ params }: Props) {
                     {modelParts.slice(0, 10).map((p) => (
                       <tr key={p.code}>
                         <td data-label="Артикул" className="tiny sku">
-                          <a className="link-arrow" href={`/parts/?model=${m.slug}&q=${encodeURIComponent(p.article || p.code)}`}>
+                          <a className="link-arrow" href={modelPartsPath(m.slug, String(p.article || p.code))}>
                             {p.article || p.code}
                           </a>
                         </td>
@@ -249,7 +259,7 @@ export default async function ModelPage({ params }: Props) {
               </div>
             )}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-              <a className="btn" href={byModel.some(item => item.slug === m.slug) ? partPath(m.slug) : `/parts/?model=${m.slug}`}>{modelParts.length ? "Все запчасти модели" : "Подобрать деталь"}</a>
+              <a className="btn" href={modelPartsPath(m.slug)}>{modelParts.length ? "Все запчасти модели" : "Подобрать деталь"}</a>
               <a className="btn" href={`/service/?model=${m.slug}#request`}>Сервисное обращение</a>
               {family === "d8" && <a className="btn" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка {m.name}</a>}
             </div>

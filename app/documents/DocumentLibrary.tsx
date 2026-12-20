@@ -5,7 +5,7 @@ import { documents, fileSizeMb, type DocumentEntry } from "@/lib/documents";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
 
-type ModelOption = { slug: string; name: string; family: string };
+type ModelOption = { slug: string; name: string; family: string; partsHref: string };
 type Group = { id: string; title: string; intro: string };
 
 const GROUPS: Group[] = [
@@ -62,6 +62,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
   const visibleGroups = GROUPS.map((group) => ({
     ...group,
     files: filtered.filter((document) => groupOf(document) === group.id),
+    parts: models.filter(m => m.family === group.id && !m.partsHref.includes("?")),
   })).filter((group) => group.files.length || (!model && !type && ["x-one", "archive"].includes(group.id)));
 
   function toggleGroup(id: string) {
@@ -90,7 +91,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
       {(model || type) && <button className="btn" type="button" onClick={() => select("", "")}>Сбросить фильтры</button>}
     </div>
     <p className="small" style={{ marginBlock: 16 }}>
-      Нашли артикул на схеме? <a className="link-arrow" href={model && models.some(m => m.slug === model) ? `/parts/?model=${encodeURIComponent(model)}` : "/parts/"}>Подобрать запчасть</a>
+      Нашли артикул на схеме? <a className="link-arrow" href={models.find(m => m.slug === model)?.partsHref ?? "/parts/"}>Подобрать запчасть</a>
       {" · "}<a href={models.some(m => m.slug === model) ? `/service/?model=${encodeURIComponent(model)}#request` : "/service/#request"}>Обратиться в сервис</a>
     </p>
     <p className="small document-count" role="status">Найдено документов: {filtered.length}</p>
@@ -102,6 +103,13 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
         </div>
         <div className="document-group-body" id={`docs-body-${group.id}`}>
           {group.files.length ? <>
+            {!model && group.parts.length > 0 && (
+              <nav className="solution-actions" aria-label={`Запчасти ${group.title}`}>
+                {group.parts.map(m =>
+                  <a className="btn" key={m.slug} href={m.partsHref}>Запчасти {m.name}</a>
+                )}
+              </nav>
+            )}
             <div className="table-scroll document-desktop"><table className="data"><thead><tr><th>Модель</th><th>Документ</th><th>Тип</th><th>Файл</th></tr></thead><tbody>
               {group.files.map((document) => <tr id={document.id} key={document.id}>
                 <td>{document.models.map(nameOf).join(", ")}</td><td><b>{document.name}</b>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}</td><td>{document.type}</td>

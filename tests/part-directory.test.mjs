@@ -35,3 +35,20 @@ test('Original article accepts punctuation and Cyrillic lookalikes without joini
   for(const q of ['1012-2050A','10 122 050А','2345.6789'])assert.ok(matchesPart(row,q));
   assert.equal(matchesPart(row,'2050A2345'),false);
 });
+
+test('Documents and family pages lead to model sections, while individual parts retain their search', () => {
+  const directory = html('/parts/').match(/<nav class="part-directory".*?<\/nav>/s)[0];
+  const models = Array.from(directory.split('</details>')[1].matchAll(/href="(\/parts\/([^/"]+)\/)"/g));
+  assert.ok(models.length > 0);
+  const documents = html('/documents/');
+  for (const [, path, slug] of models) {
+    const model = html(path).match(/href="(\/products\/([^/"]+)\/[^/"]+\/)"/);
+    assert.ok(model, path);
+    const family = html('/products/' + model[2] + '/');
+    assert.ok(family.includes('href="' + path + '"'), path);
+    assert.ok(documents.includes('href="' + path + '"'), path);
+    const page = html(model[1]);
+    assert.ok(page.includes('href="' + path + '"'), slug);
+    assert.ok(page.includes('href="' + path + '?q='), slug);
+  }
+});

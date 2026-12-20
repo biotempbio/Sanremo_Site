@@ -25,6 +25,9 @@ export function AnalyticsEvents() {
       const dealerPage = href === "/dealers/" || (href.startsWith("/dealers/?sku=") && link.dataset.analyticsAction === "dealer-buy");
       const dealerLink = dealerPage || link.matches("[data-dealer-link]") || (pathname === "/dealers/" && /^https?:\/\//.test(href));
       if (dealerLink) goal("dealer_click");
+      // Keep the historical goal, split only verified dealer links in visit parameters.
+      const step = link.hasAttribute("data-dealer-link") ? "external" : href.startsWith("/dealers/") ? "directory" : null;
+      if (step) window.ym?.(id, "params", { dealer_path: { [step]: 1 } });
       if (dealerPage && (link.dataset.analyticsAction === "dealer-buy" || (pathname?.startsWith("/products/") && label === "где купить"))) goal("dealer_buy_click");
       if (dealerPage && (link.dataset.analyticsAction === "dealer-find" || label === "найти дилера")) goal("dealer_find_click");
     };

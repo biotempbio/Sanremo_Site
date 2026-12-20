@@ -11,17 +11,19 @@ export const metadata: Metadata = pageMetadata("/compare/sanremo-vs-nuova-simone
 export default function AppiaComparisonPage() {
   return <CompetitorComparison
     path="/compare/sanremo-vs-nuova-simonelli-appia/"
-    published="2026-11-16" modified="2026-12-19" checkCounter
+    published="2026-11-16" modified="2026-12-20" checkCounter
     title="Sanremo или Nuova Simonelli Appia Life"
     lead="Для стойки на две группы сравните Sanremo Zoe Competition и D8 с Nuova Simonelli Appia Life XT. Если в смете указана Appia Life Standard или Timer, запросите характеристики именно этой версии."
     sanremoSlugs={["zoe-competition", "d8"]}
     choice="Zoe стоит рассмотреть для двухгруппной стойки с теплообменной системой. D8 — если важен PID. В семействе Appia Life есть разные версии: Standard, Timer и XT. Для числовой таблицы ниже выбрана Appia Life XT 2 Groups Volumetric с TFT-дисплеем: именно это исполнение описано в текущем техническом листе производителя. Его характеристики нельзя автоматически переносить на Standard 2GR V или Compact."
     rivals={[{
-      name: "Appia Life XT 2 Groups Volumetric", groups: "2", boiler: "Бойлер по техническому листу XT", temperature: "Настройки — по паспорту исполнения XT", steam: "11 л", control: "Волюметрика, TFT-дисплей", height: "Уточнить исполнение группы", electrical: "3,35 кВт; питание — по паспорту поставки", dimensions: "784 × 498 × 545 мм (Ш × В × Г)", ...competitorPrice("appia"), specUrl: "https://nuovasimonelli.com/en/machine/appia-life-2/",
+      name: "Appia Life XT 2 Groups Volumetric", compact: { name: "Appia Life Standard Compact 2 GR", width: 554, depth: 545 }, groups: "2", boiler: "Бойлер по техническому листу XT", temperature: "Настройки — по паспорту исполнения XT", steam: "11 л", control: "Волюметрика, TFT-дисплей", height: "Уточнить исполнение группы", electrical: "3,35 кВт; питание — по паспорту поставки", dimensions: "784 × 498 × 545 мм (Ш × В × Г)", ...competitorPrice("appia"), specUrl: "https://nuovasimonelli.com/en/machine/appia-life-2/",
     }]}
   >
     <h2>Appia Life Standard, Timer и XT: что сравнивать</h2>
     <p>Название Appia Life без полного обозначения не определяет комплектацию. Standard включает разные группы и размеры; у Timer есть отображение времени пролива, у XT — TFT-интерфейс. Спросите продавца о версии, управлении дозой и высоте группы. Нельзя сравнить цену компактной машины с паспортом полноразмерной.</p>
+    <h2>Поместится ли Appia Life Compact на стойке шириной 600 мм?</h2>
+    <p>У двухгруппной Appia Life Standard Compact корпус шириной 554 мм и глубиной 545 мм. На участке шириной 600 мм останется 46 мм по ширине. У полноразмерной XT глубина такая же, но корпус шире на 230 мм. Выберите Compact в <a href="#counter-fit">расчёте места на стойке</a> и укажите свободную глубину.</p>
     <h2>Когда рассмотреть Zoe, а когда D8</h2>
     <p>Для постоянного меню сравните <a href="/products/zoe/zoe-competition/">Zoe Competition</a> и Appia Life XT в работе. Приготовьте подряд эспрессо и два капучино в своих чашках. Проверьте, удобно ли запускать пролив, ставить высокий стакан и одновременно работать питчером. Если бариста меняет температуру под разные обжарки, посмотрите, как она регулируется на <a href="/products/d8/">D8 и D8 PRO</a>.</p>
     <h2>Какая машина поместится вместо Appia Life XT</h2>

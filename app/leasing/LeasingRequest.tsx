@@ -6,7 +6,7 @@ import type { LeasingModelOption } from "@/lib/leasing-options";
 import { ARENZA_CALCULATOR_URL } from "@/lib/arenza-config";
 import { formatPrice } from "@/lib/format";
 import { ArenzaCalculator } from "./ArenzaCalculator";
-import { packageCost } from "./equipment-cost.mjs";
+import { budgetSelection, packageCost } from "./equipment-cost.mjs";
 import styles from "./LeasingRequest.module.css";
 
 export function LeasingRequest({ options, prices }: { options: LeasingModelOption[]; prices: Record<string, number> }) {
@@ -17,11 +17,22 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
   const [quantity, setQuantity] = useState("1");
   const [grinderCode, setGrinderCode] = useState("");
   const [grinderCount, setGrinderCount] = useState("1");
+  const [expiredKit, setExpiredKit] = useState(false);
   const [inn, setInn] = useState("");
   const [comment, setComment] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (params.has("grinder") || params.has("mills")) {
+      const kit = budgetSelection(params, options);
+      if (!kit) {
+        setExpiredKit(true);
+        return;
+      }
+      setGrinderCode(kit.grinder);
+      setGrinderCount(kit.mills);
+      setQuantity(kit.quantity);
+    }
     const requestedSku = params.get("sku") ?? "";
     const bySku = options.find((option) => option.variants.some((variant) => variant.codes.includes(requestedSku)));
     const requestedModel = (params.get("model") ?? "").toLocaleLowerCase("ru-RU");
@@ -53,7 +64,10 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
 
   const unit = selectedVariant ? prices[sku] : undefined;
   const grinder = selectedModel && modelSlug !== "x-one" ? options.find(item => item.slug === "x-one") : undefined;
-  const extra = grinder?.variants.find(item => item.value === grinderCode);
+  const grinderVariants = grinder?.variants.flatMap(item => item.codes.map(value => ({
+    value, label: item.codes.length > 1 ? item.label + " · " + value : item.label,
+  })));
+  const extra = grinderVariants?.find(item => item.value === grinderCode);
   const items = [
     { name: selectedModel?.name, code: sku, price: unit, quantity },
     ...(extra ? [{ name: `X-One ${extra.label}`, code: extra.value, price: prices[extra.value], quantity: grinderCount }] : []),
@@ -67,17 +81,18 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
       .forEach(field => field.setCustomValidity(""));
   }, [modelSlug, variantValue, quantity, grinderCode, grinderCount]);
   const fields = (inForm: boolean) => <>
-    <label className="field"><span>Модель</span><select value={modelSlug} onChange={(event) => { setModelSlug(event.target.value); if (["", "x-one"].includes(event.target.value)) { setGrinderCode(""); setGrinderCount("1"); } setVariantValue(""); setSku(""); }} required><option value="">Выберите модель</option>{options.map((option) => <option key={option.slug} value={option.slug}>{option.name}</option>)}</select></label>
+    {expiredKit && <p className={styles.summary} role="alert">Комплект из сметы не найден. Выберите оборудование заново.</p>}
+    <label className="field"><span>Модель</span><select value={modelSlug} onChange={(event) => { setExpiredKit(false); setModelSlug(event.target.value); if (["", "x-one"].includes(event.target.value)) { setGrinderCode(""); setGrinderCount("1"); } setVariantValue(""); setSku(""); }} required><option value="">Выберите модель</option>{options.map((option) => <option key={option.slug} value={option.slug}>{option.name}</option>)}</select></label>
     <label className="field"><span>Исполнение</span><select value={variantValue} onChange={(event) => { const value = event.target.value; setVariantValue(value); setSku(value); }} disabled={!selectedModel} required><option value="">Выберите исполнение</option>{selectedModel?.variants.map((variant) => <option key={variant.value} value={variant.value}>{variant.label}</option>)}</select></label>
     <label className="field"><span>Количество</span><input name={inForm ? "quantity" : undefined} type="text" inputMode="numeric" pattern="[1-9][0-9]{0,2}" title="Укажите от 1 до 999 единиц" value={quantity} onChange={(event) => setQuantity(event.target.value)} required /></label>
-    {grinder && grinder.variants.length > 0 && <div className={styles.extra}>
+    {grinderVariants && grinderVariants.length > 0 && <div className={styles.extra}>
       <label className="field"><span>Кофемолка для комплекта</span>
         <select value={grinderCode} onChange={event => {
           setGrinderCode(event.target.value);
           if (!event.target.value) setGrinderCount("1");
         }}>
           <option value="">Без кофемолки</option>
-          {grinder.variants.map(item => <option key={item.value} value={item.value}>X-One {item.label}{prices[item.value] > 0 ? ` · ${formatPrice(prices[item.value])}` : ""}</option>)}
+          {grinderVariants.map(item => <option key={item.value} value={item.value}>X-One {item.label}{prices[item.value] > 0 ? ` · ${formatPrice(prices[item.value])}` : ""}</option>)}
         </select>
       </label>
       {extra && <label className="field"><span>Кофемолок, шт.</span>
@@ -91,6 +106,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
           {items.map(item => <span key={item.code}>{item.name} · Код {item.code} · {formatPrice(item.price)} × {item.quantity} шт.</span>)}
           <strong>Стоимость оборудования {formatPrice(cost.total)}</strong>
           <span>Монтаж и доставку уточните отдельно.</span>
+          {!inForm && <a className="btn btn-solid" href="#leasing-request">Запросить график платежей</a>}
         </> : "Укажите контакты в заявке, чтобы узнать цену этого исполнения."}
     </div>
   </>;

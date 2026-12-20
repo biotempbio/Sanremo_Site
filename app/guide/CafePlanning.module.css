@@ -25,3 +25,16 @@
 @media (max-width: 680px) { .fields { grid-template-columns: minmax(0, 1fr); gap: 12px } }
 .panel .actions + a { margin-top: 18px; white-space: normal; text-align: center }
 .panel select { text-overflow: ellipsis }
+.equipment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-block: 1px solid #aeb9b5;
+}
+.equipment strong { font: 600 18px/1.35 var(--sans); color: var(--forest); }
+.equipment span { flex-basis: 100%; font: 400 15px/1.5 var(--sans); }
+.panel .equipment a { min-height: 46px; white-space: normal; text-align: center; }
+@media (max-width: 680px) { .equipment a { width: 100%; } }

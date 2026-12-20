@@ -53,3 +53,7 @@ form .choice { grid-column: 1 / -1; margin: 0; min-width: 0; }
 @media (max-width: 760px) {
   .extra { grid-template-columns: minmax(0, 1fr); }
 }
+.summary a { justify-self: start; min-height: 46px; margin-top: 8px; }
+@media (max-width: 760px) {
+  .summary a { width: 100%; text-align: center; white-space: normal; }
+}

@@ -280,9 +280,14 @@ export default function PartsClient({
             <input type="hidden" name="symptom" value={request.drawing + "\nПозиция или описание: " + request.detail} />
           </label> : <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required />{request.hint && <small>{request.hint}</small>}</label>}
           <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
+          <label className="field"><span>Телефон или e-mail</span><input name="contact" autoCapitalize="none" required /></label>
+          <details className="lead-options archive-part-wide">
+            <summary>Добавить серийный номер и город</summary>
+            <div className="grid g2">
           <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
           <label className="field"><span>Город</span><input name="city" placeholder="Для подбора дилера" /></label>
-          <label className="field"><span>Телефон или e-mail</span><input name="contact" required /></label>
+            </div>
+          </details>
           <label className="small archive-part-wide archive-part-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
         </LeadForm>}
       </dialog>

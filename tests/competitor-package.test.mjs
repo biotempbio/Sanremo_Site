@@ -25,7 +25,7 @@ test("new brand comparisons have independent metadata, verifiable versions and c
     const article = schemas.find((schema) => schema["@type"] === "Article");
     assert.ok(article, path);
     assert.equal(article.datePublished, "2026-11-24");
-    assert.equal(article.dateModified, slug === "la-cimbali" ? "2026-12-19" : "2026-11-24");
+    assert.equal(article.dateModified, slug === "la-cimbali" ? "2026-12-20" : "2026-11-24");
     assert.ok(sitemap.includes(`https://sanremomachines.ru${path}`), path);
     for (const route of ["guide"]) {
       assert.ok(readFileSync(`out/${route}/index.html`, "utf8").includes(`href="${path}"`), `${route} must link to ${path}`);
@@ -56,6 +56,12 @@ test("counter comparison uses body width and depth, including fractional millime
     const table = html.split('id="counter-fit"')[1].split("</table>")[0];
     const actual = [...table.matchAll(/<td>(?:Не хватает|Остаётся) ([\d,]+) мм<\/td>/g)].map(item => item[1]);
     assert.deepEqual(actual, figures, slug);
-    if (slug.includes("eagle")) assert.match(table, /Не хватает 52 мм/);
+    if (slug.includes("eagle")) {
+      assert.match(table, /Не хватает 52 мм/);
+      assert.doesNotMatch(table, /value="compact"/);
+    } else {
+      assert.ok(table.includes(slug === "la-cimbali" ? "La Cimbali M26 DT2 Compact" : "Appia Life Standard Compact 2 GR"));
+      assert.ok(html.includes('href="#counter-fit"'));
+    }
   }
 });

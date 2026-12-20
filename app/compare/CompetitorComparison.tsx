@@ -20,6 +20,7 @@ type Rival = {
   height: string;
   electrical: string;
   dimensions: string;
+  compact?: { name: string; width: number; depth: number };
   price: string;
   specUrl: string;
   priceSources: { name: string; url: string; price: string }[];
@@ -63,7 +64,7 @@ export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, 
       <section className="competitor-wide">
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Let keyboard users scroll the wide comparison table horizontally. */}
         <div className="competitor-scroll" role="region" aria-label="Таблица сравнения моделей" tabIndex={0}><table className="data competitor-table"><thead><tr><th>Параметр</th>{columns.map((item) => <th key={item.name}><a href={item.href}>{item.name} <ActionArrow /></a></th>)}</tr></thead><tbody>{labels.map((label, index) => <tr key={label}><th>{label}</th>{columns.map((item) => <td key={item.name}>{item.rows[index] ?? "Нет данных"}</td>)}</tr>)}</tbody></table></div><div className="competitor-mobile">{columns.map((item) => <article key={item.name}><h2><a href={item.href}>{item.name} <ActionArrow /></a></h2><dl>{labels.map((label, index) => item.rows[index] ? <div key={label}><dt>{label}</dt><dd>{item.rows[index]}</dd></div> : null)}</dl></article>)}</div></section>
-      {checkCounter && <CounterFit machines={[
+      {checkCounter && <CounterFit compact={rivals[0].compact} machines={[
         ...rivals.map(item => footprint(item.name, item.dimensions)),
         ...ours.map((item, index) => footprint(item.name, comparisonSpecifications[sanremoSlugs[index]].dimensions)),
       ]} />}

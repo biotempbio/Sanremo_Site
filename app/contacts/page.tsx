@@ -57,10 +57,13 @@ export default function ContactsPage() {
         <section className="wrap section-tight">
           <div className="grid g2 contacts-layout" style={{ alignItems: "start" }}>
             <div className="contacts-main" id="request" style={{ scrollMarginTop: 140 }}>
-              <h2 style={{ marginBottom: 20 }}>Запрос версии</h2>
+              <h2 style={{ marginBottom: 20 }}>Запросить предложение</h2>
               <LeadForm form="contacts" className="grid g2 contacts-form" style={{ alignItems: "start" }}>
-                <label className="field"><span>Имя</span><input name="name" placeholder="Как к вам обращаться" required /></label>
-                <label className="field"><span>Телефон или e-mail</span><input name="contact" placeholder="для ответа" required /></label>
+                <label className="field"><span>Имя</span><input name="name" autoComplete="name" placeholder="Как к вам обращаться" required /></label>
+                <label className="field"><span>Телефон или e-mail</span><input name="contact" autoCapitalize="none" placeholder="Для ответа" required /></label>
+                <details className="lead-options">
+                  <summary>Модель, город и срок запуска</summary>
+                  <div className="grid g2">
                 <ContactPrefillFields models={models.map((m) => ({ name: m.name }))} />
                 <label className="field"><span>Срок запуска</span>
                   <select name="timeline" defaultValue="">
@@ -68,6 +71,8 @@ export default function ContactsPage() {
                     <option>В течение месяца</option><option>1–3 месяца</option><option>Более 3 месяцев</option>
                   </select>
                 </label>
+                  </div>
+                </details>
                 <ContactTaskField />
                 <div style={{ gridColumn: "1 / -1" }}>
                   <label className="small" style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>

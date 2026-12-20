@@ -3,6 +3,7 @@
 import { RequestLink } from "../components/RequestLink";
 import { useState } from "react";
 import { peakLoad, openingBudget, ownershipCost } from "@/lib/cafe-planning.mjs";
+import { budgetLeasePath } from "../leasing/equipment-cost.mjs";
 import styles from "./CafePlanning.module.css";
 
 const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
@@ -86,7 +87,11 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
     {valid ? <>
       <p><a href={selection.href}>{lines[0]}</a></p>
       <p><a href={grinder.href}>{lines[1]}</a></p>
-      <strong>Оборудование — {rub(equipment)}</strong>
+      <div className={styles.equipment}>
+        <strong>Оборудование — {rub(equipment)}</strong>
+        <a className="btn" href={budgetLeasePath(selection.code, counts[0], grinder.code, counts[1])}>Рассчитать комплект в лизинг</a>
+        <span>В расчёт перейдут кофемашины и кофемолки в выбранном количестве. Условия лизинга для ИП и компаний определяет Аренза.</span>
+      </div>
     </> : <p role="alert">Укажите от 1 до 99 единиц каждого вида оборудования.</p>}
     <p>Добавьте суммы из своих предложений в рублях на все точки. Если услуга уже включена в стоимость оборудования, поставьте 0. Пока цена неизвестна, оставьте поле пустым.</p>
     <NumberFields currency labels={costs} values={values} update={setValues} />

@@ -54,3 +54,13 @@ export const byModel = models.map(model => ({
 })).filter(section => section.items.length >= 10);
 export const sections = [...byType, ...byModel];
 export const partPath = (slug: string) => `/parts/${slug}/`;
+
+// Keep the full catalogue filter for models without a dedicated section.
+export function modelPartsPath(slug: string, query?: string) {
+  const dedicated = byModel.some(section => section.slug === slug);
+  const base = dedicated ? partPath(slug) : "/parts/";
+  const params = new URLSearchParams();
+  if (!dedicated) params.set("model", slug);
+  if (query) params.set("q", query);
+  return params.size ? `${base}?${params}` : base;
+}
