@@ -6,7 +6,9 @@ import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { DocumentPages } from "./DocumentPages";
 import { LeadForm } from "@/app/components/LeadForm";
 
-type ModelOption = { slug: string; name: string; family: string; partsHref: string };
+import { NodeLinks, type NodeLink } from "../parts/NodeLinks";
+
+type ModelOption = { slug: string; name: string; family: string; nodes: NodeLink[]; partsHref: string };
 type Group = { id: string; title: string; intro: string };
 
 const GROUPS: Group[] = [
@@ -38,7 +40,7 @@ function DrawingRequest({file, selected}: {file: DocumentEntry; selected: string
   return <a className="drawing-request" href={`/parts/?${params}`}>Запросить деталь по схеме</a>;
 }
 
-export function DocumentLibrary({ models }: { models: ModelOption[] }) {
+export function DocumentLibrary({ models, nodes }: { models: ModelOption[]; nodes: NodeLink[] }) {
   const [model, setModel] = useState("");
   const [type, setType] = useState("");
   const [expanded, setExpanded] = useState<string[]>(["zoe"]);
@@ -147,5 +149,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
     </div> : <div className="empty"><p>Документов с такими параметрами нет.</p>
       <DocumentRequest key={model + ":" + type} task={["Нужен документ Sanremo", models.find(item => item.slug === model)?.name, types.includes(type) && type].filter(Boolean).join(" · ")} />
       <button className="btn" type="button" onClick={() => select("", "")}>Показать все документы</button></div>}
+    <NodeLinks label={model ? "Запчасти по узлам · " + nameOf(model) : "От схемы к запчастям по узлам"}
+      nodes={model ? models.find(m => m.slug === model)?.nodes ?? [] : nodes} model={model} />
   </>;
 }

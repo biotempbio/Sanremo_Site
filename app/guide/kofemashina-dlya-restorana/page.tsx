@@ -1,3 +1,4 @@
+import { GuideRequest } from "../GuideRequest";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
@@ -34,6 +35,7 @@ export default function RestaurantGuide() {
       <p>Цена машины — только часть бюджета проекта. Добавьте кофемолку, водоподготовку, подключение, расходные материалы и сервис. Цену, исполнение и наличие смотрите в карточке машины; условия поставки и монтажа уточняйте у официального дилера вашего региона. Машины под заказ поставляют из Италии за 6–8 недель; наличие на московском складе указано у версии.</p>
       <h2>Какие линейки открыть первыми?</h2>
       <p>Для <a href="/solutions/pekarnya/">пекарни с кофейной стойкой</a> и ресторана сравните Zoe, для растущей точки — D8, для высокого потока и молочного меню — F18. Внутри линейки версии различаются по управлению, числу групп, цене и наличию. Откройте страницы <a href="/products/zoe/">Zoe</a>, <a href="/products/d8/">D8</a> и <a href="/products/f18/">F18</a>, затем задайте параметры в <a href="/choose/">подборщике</a>.</p>
+      <GuideRequest topic="restaurant" />
       <RelatedReading />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Как выбрать кофемашину для ресторана", description, "/guide/kofemashina-dlya-restorana/", { modified: "2026-12-13" })) }} />
     </article></main><Footer /></>;

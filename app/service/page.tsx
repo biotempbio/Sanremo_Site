@@ -1,3 +1,4 @@
+import { Diagnosis, DiagnosisProvider } from "./Diagnosis";
 import ServiceTopic from "./ServiceTopic";
 import { modelPartsPath, rows, rowsForModel } from "../parts/sections";
 import { ServiceModel } from "./ServiceModel";
@@ -28,6 +29,7 @@ export default function ServicePage() {
       <Header active="/service" />
       <Crumbs items={[{ href: "/", label: "Главная" }, { label: "Сервис и запчасти" }]} />
       <main>
+        <DiagnosisProvider>
         <section>
           <div className="module a">
             <div className="module-photo" style={{ minHeight: 380, background: "var(--petrol)", color: "white", display: "grid", placeItems: "center", padding: 48 }}>
@@ -47,6 +49,7 @@ export default function ServicePage() {
               </p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a className="btn btn-amber" href="/parts/">Найти запчасть</a>
+                <a className="btn" href="#diagnosis">Выбрать симптом</a>
                 <a className="btn" href="#request">Сервисное обращение</a>
               </div>
             </div>
@@ -54,6 +57,8 @@ export default function ServicePage() {
         </section>
 
         
+        <Diagnosis />
+
         <section className="section wrap service-parts-entry"><div><p className="eyebrow">Каталог запчастей</p><h2>Запчасти для кофемашин Sanremo</h2><p>Введите артикул или модель, чтобы увидеть совместимые детали и наличие.</p></div><form action="/parts/" method="get" role="search"><label htmlFor="service-parts-search">Артикул или модель</label><div><input id="service-parts-search" name="q" type="search" placeholder="Например, D8 или 10652058B" /><button className="btn btn-solid" type="submit">Найти</button></div><a href="/parts/">Весь каталог запчастей →</a></form></section>
 
         <section className="section wrap">
@@ -213,6 +218,7 @@ export default function ServicePage() {
           </div>
         </section>
       <SeoUpgradeBlock path="/service/" />
+        </DiagnosisProvider>
       </main>
       <Footer />
     </>

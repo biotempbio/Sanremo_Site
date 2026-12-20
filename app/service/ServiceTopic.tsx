@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDiagnosis } from "./Diagnosis";
 
 const topics = [
   ["Ремонт и диагностика", "Что изменилось в работе машины? Укажите, на одной или на всех группах виден симптом."],
@@ -11,7 +11,7 @@ const topics = [
 ] as const;
 
 export default function ServiceTopic() {
-  const [index, setIndex] = useState(0);
+  const { topic: index, setTopic: setIndex, symptom, change } = useDiagnosis();
   return <>
     <label className="field" style={{gridColumn:"1 / -1"}}>
       <span>Что нужно сделать</span>
@@ -22,7 +22,7 @@ export default function ServiceTopic() {
     <label className="field" style={{gridColumn:"1 / -1"}}>
       <span>Подробности</span>
       <small aria-live="polite" id="service-hint">{topics[index][1]}</small>
-      <textarea name="symptom" aria-describedby="service-hint" rows={3} />
+      <textarea name="symptom" value={symptom} onChange={event => change(event.target.value)} aria-describedby="service-hint" rows={3} />
     </label>
   </>;
 }

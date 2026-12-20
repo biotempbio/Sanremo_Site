@@ -59,6 +59,7 @@ export default function PartsPage() {
 
         <section className="section bg-gray">
           <div className="wrap">
+            <h2 style={{ marginBottom: 24 }}>Как заказать запчасти Sanremo</h2>
             <div className="grid g3">
               <div>
                 <p className="eyebrow">Как получить</p>
@@ -78,7 +79,7 @@ export default function PartsPage() {
                 <p className="eyebrow">Не нашли деталь</p>
                 <h3>Подберём по серийному номеру</h3>
                 <p className="small">
-                  Укажите модель, серийный номер и город, опишите нужный узел. Специалист поможет подобрать деталь.
+                  Укажите модель, серийный номер и город, опишите нужный узел. Если причина неисправности неизвестна, <a href="/service/#diagnosis">выберите симптом</a>.
                 </p>
                 <a className="btn btn-sm" href="/service/#request" style={{ marginTop: 8 }}>Сервисное обращение</a>
               </div>

@@ -1,4 +1,5 @@
-import { modelPartsPath, rowsForModel } from "@/app/parts/sections";
+import { NodeLinks } from "@/app/parts/NodeLinks";
+import { partNodes, modelPartsPath, rowsForModel } from "@/app/parts/sections";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { regionalDealerPath } from "@/lib/dealer-regions";
 import { SelectionLinks } from "@/app/components/ModelCare";
@@ -263,6 +264,7 @@ export default async function ModelPage({ params }: Props) {
               <a className="btn" href={`/service/?model=${m.slug}#request`}>Сервисное обращение</a>
               {family === "d8" && <a className="btn" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка {m.name}</a>}
             </div>
+            <NodeLinks nodes={partNodes(m.slug)} model={m.slug} label={`Запчасти ${m.name} по узлам`} />
           </div>
         </section>
 

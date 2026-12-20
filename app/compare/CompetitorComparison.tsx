@@ -1,3 +1,4 @@
+import { RequestLink } from "../components/RequestLink";
 import { CounterFit } from "./CounterFit";
 import type { ReactNode } from "react";
 import { Header, Footer } from "../components/Chrome";
@@ -58,6 +59,11 @@ function footprint(name: string, dimensions: string) {
 
 export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, rivals, choice, path, children, published, modified = "2026-11-23" }: { checkCounter?: boolean; title: string; lead: string; sanremoSlugs: string[]; rivals: Rival[]; choice: string; path: string; children?: ReactNode; published?: string; modified?: string }) {
   const ours = sanremoSlugs.map(sanremoColumn);
+  const pair = [
+    "Прошу сравнить два варианта для одной стойки и рассчитать каждый отдельно.",
+    ...ours.map(item => item.name + " · код " + item.code),
+    "Интересуют наличие, срок поставки, габариты, подключение и стоимость монтажа.",
+  ].join("\n");
   const columns = [...ours.map((item) => ({ name: item.name, href: item.href, rows: item.rows })), ...rivals.map((item) => ({ name: item.name, href: item.specUrl, rows: rivalRows(item) }))];
   return <><Header active="/compare" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/compare/", label: "Сравнение" }, { label: title }]} />
     <main className="wrap section guide-page competitor-page"><header className="competitor-intro"><p className="eyebrow">Сравнение для кофейни</p><h1>{title}</h1><p className="lead">{lead}</p><p>Сравниваем двухгруппные исполнения. Откройте карточку, чтобы выбрать комплектацию.</p>{checkCounter && <a className="link-arrow" href="#counter-fit">Проверить размеры стойки <ActionArrow /></a>}</header>
@@ -75,9 +81,10 @@ export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, 
       </section>
       <section className="competitor-reading">
         <h2>Запросить предложение на две группы</h2>
-        <p>Выберите машину из таблицы. В заявке уже будут модель и артикул. Укажите город и дату запуска, чтобы обсудить доставку и монтаж.</p>
+        <p>Запросите два расчёта для сравнения или выберите одну машину. Коды исполнений добавятся в заявку. Укажите город и дату запуска, чтобы обсудить доставку и монтаж.</p>
         <div className="competitor-actions">
-          {ours.map(item => <a className="btn btn-solid" key={item.code}
+          <RequestLink origin="comparison" task={pair} className="btn btn-solid">Получить расчёт обоих вариантов</RequestLink>
+          {ours.map(item => <a className="btn" key={item.code}
             href={`/contacts/?model=${encodeURIComponent(item.name)}&sku=${encodeURIComponent(item.code)}#request`}>
             {item.name} · {item.code} <ActionArrow />
           </a>)}

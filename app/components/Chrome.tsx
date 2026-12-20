@@ -77,25 +77,25 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h4>Каталог</h4>
+            <h2>Каталог</h2>
             <nav>
               <a href="/products/">Все кофемашины</a><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины</a><a href="/products/grinders/">Кофемолки</a><a href="/products/#discontinued-models">Архивные модели</a><a href="/choose/">Подобрать по задаче</a><a href="/guide/">Как выбрать</a><a href="/faq/">Частые вопросы</a><a href="/solutions/">Решения по формату</a><a href="/solutions/kofejnya/">Для кофейни</a><a href="/leasing/">Лизинг</a><a href="/compare/">Сравнения</a><a href="/prices/">Цены и наличие</a>
             </nav>
           </div>
           <div>
-            <h4>Владение</h4>
+            <h2>Владение</h2>
             <nav>
               <a href="/cart/">Корзина</a><a href="/order-terms/">Заказ и оплата</a><a href="/delivery/">Доставка и самовывоз</a><a href="/returns/">Возврат и обмен</a><a href="/dealers/">Где купить</a><a href="/service/">Сервис</a><a href="/parts/">Запчасти</a><a href="/documents/">Документы</a>
             </nav>
           </div>
           <div>
-            <h4>Компания</h4>
+            <h2>Компания</h2>
             <nav>
               <a href="/about/">О Sanremo</a><a href="/about/world/">Sanremo в мире</a><a href="/bio/">BIO в России</a><a href="/cases/">Кейсы</a><a href="/news/">Новости</a><a href="/contacts/">Контакты</a><a href="/contacts/?type=dealer">Стать дилером</a><a href="/privacy/">Политика обработки данных</a>
             </nav>
           </div>
           <div>
-            <h4>Sanremo в России</h4>
+            <h2>Sanremo в России</h2>
             <p className="small" style={{ color: "#e7e5e1" }}>
               <a href="https://holdingbio.ru/">Официальный дистрибьютор Sanremo в России — компания BIO</a>
             </p>

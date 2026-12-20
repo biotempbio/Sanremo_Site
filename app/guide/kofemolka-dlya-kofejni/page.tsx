@@ -1,3 +1,4 @@
+import { GuideRequest } from "../GuideRequest";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import type { Metadata } from "next";
@@ -48,5 +49,6 @@ export default function GrinderGuide() {
       </ul>
       <p><a href="/guide/kofemashina-dlya-kofejni/#peak-load">Оценить темп выдачи</a> · <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Рассчитать бюджет комплекта</a></p>
     </section>
+    <GuideRequest topic="grinder" />
   </EditorialGuide>;
 }

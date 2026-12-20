@@ -1,4 +1,4 @@
-import { modelPartsPath } from "../parts/sections";
+import { partNodes, modelPartsPath } from "../parts/sections";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
@@ -12,10 +12,10 @@ export const metadata: Metadata = pageMetadata("/documents/", {
 });
 
 export default function DocumentsPage() {
-  const options = models.map((model) => ({ slug: model.slug, name: model.name, family: model.family, partsHref: modelPartsPath(model.slug) }));
+  const options = models.map((model) => ({ slug: model.slug, name: model.name, family: model.family, partsHref: modelPartsPath(model.slug), nodes: partNodes(model.slug) }));
   return <><Header /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Документы" }]} /><main>
     <section className="section wrap"><div className="sec-head"><div><p className="eyebrow">Техническая библиотека</p><h1>Документы Sanremo</h1></div><p className="lead">Выберите модель и тип файла. В инструкциях и взрыв-схемах можно перейти к нужному разделу. Если просмотрщик открыл обложку, введите указанный номер страницы PDF.</p></div>
-      <DocumentLibrary models={options} />
+      <DocumentLibrary models={options} nodes={partNodes()} />
     </section>
   </main><Footer /></>;
 }

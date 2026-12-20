@@ -87,3 +87,10 @@ export function modelPartsPath(slug: string, query?: string) {
   if (query) params.set("q", query);
   return params.size ? `${base}?${params}` : base;
 }
+
+// Use the same intersections as the parts filter, including its model restrictions.
+export function partNodes(model?: string) {
+  return byType.map(({ slug, name, items }) => ({
+    slug, name, count: model ? items.filter(row => row.modelSlugs.includes(model)).length : items.length,
+  })).filter(node => node.count > 0);
+}

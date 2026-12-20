@@ -18,6 +18,8 @@ export default function ReviewedGuide() {
  <main className="wrap section guide-page guide-long"><article className="prose"><h1>{h1}</h1>
  <figure><ResponsiveImage src={image} alt={h1} width={1536} height={864} sizes="(max-width: 760px) calc(100vw - 32px), 720px" eager style={{width:"100%",height:"auto"}} /></figure>
  {blocks.map((block,index) => block.type === "heading" ? <h2 key={index}>{block.text}</h2> : block.type === "paragraph" ? <p key={index}>{block.text}</p> : block.type === "ordered_list" ? <ol key={index}>{block.items?.map((item,i)=><li key={i}>{item}</li>)}</ol> : <ul key={index}>{block.items?.map((item,i)=><li key={i}>{item}</li>)}</ul>)}
+ <h2>Как подобрать детали для обслуживания</h2>
+ <p>Перед заказом сверьте модель и серийный номер на шильдике. У <a href="/parts/d8/">D8</a> и <a href="/parts/d8-pro/">D8 PRO</a> отдельные подборки. Для проверки размера <a href="/parts/uplotneniya/">прокладки</a> или исполнения <a href="/parts/gruppa/">детали группы</a> приложите к запросу артикул со схемы.</p>
  <nav aria-label="Полезные ссылки"><ul>{links.map(link=><li key={link.path}><a href={link.path}>{link.label}</a></li>)}</ul></nav>
  </article><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(article)}} /></main><Footer /></>;
 }

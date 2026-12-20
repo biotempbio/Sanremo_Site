@@ -409,7 +409,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .footer { background: var(--ink); color: #b9b6b1; padding-block: clamp(40px, 4vw, 70px) 34px; }
 .footer a { text-decoration: none; color: #e7e5e1; }
 .footer a:hover { color: #fff; }
-.footer h4 { color: #fff; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+.footer h2 { line-height: 1.25; color: #fff; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
 .footer nav { display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
 .footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: clamp(20px, 2.5vw, 44px); }
 @media (max-width: 1000px) { .footer .cols { grid-template-columns: 1fr 1fr; } }

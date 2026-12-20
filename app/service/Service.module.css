@@ -33,3 +33,17 @@
 .routes a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:4px; }
 .request form > label { min-width:0; }
 .request form select { width:100%; min-width:0; }
+
+.diagnosis { scroll-margin-top: 140px; }
+.diagnosis > p { max-width: 76ch; margin: 16px 0 24px; }
+.symptoms { display: grid; gap: 0 32px; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+.symptoms details { border-top: 1px solid var(--line,#ccc); padding-bottom: 8px; }
+.symptoms summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px 0 8px; min-height: 52px; font-weight: 600; gap: 16px; }
+.symptoms summary::-webkit-details-marker { display: none; }
+.symptoms summary::after { content: "+"; font-size: 22px; }
+.symptoms details[open] summary::after { content: "−"; }
+.symptoms details p { margin: 6px 0; max-width: 58ch; }
+.references { display:flex; flex-wrap:wrap; gap:0 16px; margin-bottom:10px; }
+.references a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+.symptoms details > a { margin-bottom:12px; max-width:100%; white-space:normal; min-height:44px; }
+@media (max-width:780px) { .symptoms { grid-template-columns:minmax(0,1fr); } }

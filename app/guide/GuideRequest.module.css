@@ -1,0 +1,13 @@
+.offer {
+  margin-block: clamp(32px, 5vw, 56px);
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--gray-bg);
+}
+main .offer h2 { margin: 0 0 12px; text-wrap: balance; }
+main .offer p { margin: 0; max-width: 62ch; }
+.offer > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
+.offer > div a { display: inline-flex; align-items: center; min-height: 44px; font: 600 14px/1.4 var(--sans); text-decoration: none; }
+.offer > div a:last-child:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .offer > div a { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+}
