@@ -6,7 +6,7 @@ import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
-import { matchesPart, detailForRequest } from "./part-search.mjs";
+import { exactPartCode, matchesPart, detailForRequest } from "./part-search.mjs";
 import { normalizeCatalogSearch } from "@/lib/search-normalization.mjs";
 
 export interface PartRow {
@@ -124,6 +124,8 @@ export default function PartsClient({
     });
   }, [parts, q, node, model]);
 
+  const exact = useMemo(() => q.trim() ? filtered.filter(p => exactPartCode(p, q)) : [], [filtered, q]);
+
   // Count a settled non-empty search, not every intermediate keystroke.
   useEffect(() => {
     if (!q.trim()) return;
@@ -217,7 +219,25 @@ export default function PartsClient({
             {symptoms.map(([title, hint]) => <button key={title} type="button" aria-haspopup="dialog" onClick={() => ask(undefined, title, hint)}>{title}</button>)}
           </div>
         </details>
-        {filtered.length > 0 && !archive && <button className="btn btn-sm" type="button" onClick={() => ask()} style={{ marginBottom: 16 }}>Подобрать деталь по описанию</button>}
+        {!!exact.length && !archive && (
+          <div className="part-match">
+            {filtered.length === 1 ? (
+              <>
+                <div>
+                  <strong>{exact[0].name}</strong>
+                  <p className="small">Код {exact[0].code} · {exact[0].rrp ? formatPrice(exact[0].rrp) : "Цена по запросу"} · {LABEL[exact[0].availability]}</p>
+                </div>
+                <button className="btn btn-solid" type="button" aria-haspopup="dialog" onClick={() => ask(exact[0])}>Уточнить совместимость и срок</button>
+              </>
+            ) : (
+              <>
+                <p>Найдено несколько позиций. Укажите модель кофемашины, чтобы специалист проверил, какая деталь подходит.</p>
+                <button className="btn btn-solid" type="button" aria-haspopup="dialog" onClick={() => ask()}>Помочь с выбором детали</button>
+              </>
+            )}
+          </div>
+        )}
+        {!exact.length && filtered.length > 0 && !archive && <button className="btn btn-sm" type="button" onClick={() => ask()} style={{ marginBottom: 16 }}>Подобрать деталь по описанию</button>}
         {filtered.length === 0 && !archive ? (
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
@@ -326,6 +346,9 @@ export default function PartsClient({
         </LeadForm>}
       </dialog>
       <style>{`
+        .part-match { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:18px; margin-bottom:18px; background:var(--gray-bg); overflow-wrap:anywhere }
+        .part-match > :first-child { flex:1 1 32ch; min-width:0 }
+        .part-match .btn { min-height:44px; height:auto; white-space:normal; max-width:100%; text-align:center }
         .part-shortcuts { display:flex; flex-wrap:wrap; gap:8px }
         .part-shortcuts button { min-height:44px; padding:8px 14px; border:1px solid var(--line); background:white; color:var(--ink); cursor:pointer; font:600 14px/1.35 var(--sans) }
         .part-shortcuts button span { margin-left:6px; font-weight:400 }

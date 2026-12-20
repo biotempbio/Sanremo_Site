@@ -27,13 +27,26 @@ function searchable(part) {
   return searchText.get(part);
 }
 
+// Labels copied from invoices and diagrams are not part of the manufacturer's code.
+// Compare individual identifiers. Do not join alternatives or discard suffixes.
+function compact(value) {
+  return normalized(value).replace(/[\s.‐‑–—−-]/g, "");
+}
+
+const identifiers = new WeakMap();
+export function exactPartCode(part, query) {
+  const clean = query.trim().replace(/^(?:(?:sanremo\b|арт(?:икул)?\.?|код(?:\s+позиции)?|sku\b|№|#)\s*[:№#-]?\s*)+/iu, "");
+  const key = compact(clean);
+  if (!key) return false;
+  if (!identifiers.has(part)) {
+    identifiers.set(part, [part.code, ...(part.article ?? "").split(/[,;/]/)].map(compact));
+  }
+  return identifiers.get(part).includes(key);
+}
+
 export function matchesPart(part, query) {
+  if (exactPartCode(part, query)) return true;
   const phrase = normalized(query);
-  // A spaced or hyphenated number from a diagram may be printed without separators.
-  const article = phrase.replace(/[\s.‐‑–-]/g, "");
-  if (/\d/.test(article) && article.length >= 4 && [part.article, part.code].some(value =>
-    normalized(value).split(/[,;/]/).some(id => id.replace(/[\s.‐‑–-]/g, "") === article)
-  )) return true;
   const source = searchable(part);
   if (source.includes(phrase)) return true;
   if (keys.get(phrase)?.some(term => source.includes(term))) return true;

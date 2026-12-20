@@ -13,6 +13,8 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   // Native GET submission before hydration would expose the form in the URL.
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
+  const reportingInvalid = useRef(false);
+  const [invalidHint, setInvalidHint] = useState("");
   const started = useRef(false);
   const pending = useRef(false);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -49,6 +51,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       }
     }
     if (!element.reportValidity()) return;
+    setInvalidHint("");
     pending.current = true;
     measure("submit");
     const data = Object.fromEntries(new FormData(element).entries());
@@ -78,11 +81,23 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   return <form method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
     onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
-      measure("invalid");
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (field.validity.valueMissing) field.setCustomValidity(field.type === "checkbox" ? "Подтвердите согласие на обработку персональных данных." : `Заполните поле «${field.closest("label")?.querySelector("span")?.textContent || field.name}».`);
+      // A single submit can invalidate several fields. Report the first only.
+      if (!reportingInvalid.current) {
+        reportingInvalid.current = true;
+        queueMicrotask(() => { reportingInvalid.current = false; });
+        measure("invalid");
+        setInvalidHint(field.validationMessage);
+        const reason = field.name === "contact" ? "contact" : field.name === "consent" ? "consent" : "other";
+        const id = process.env.NEXT_PUBLIC_METRIKA_ID;
+        if (id && location.hostname === "sanremomachines.ru") {
+          try { window.ym?.(Number(id), "params", { lead_validation: { [form]: { [reason]: 1 } } }); }
+          catch { /* No input data or validation messages in analytics. */ }
+        }
+      }
     }}
-    onInput={(event) => (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
+    onInput={(event) => { setInvalidHint(""); (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity(""); }}
     onChange={(event) => (event.target as unknown as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
-  >{children}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
+  >{children}{invalidHint && <p className="small" role="alert" style={{ gridColumn: "1 / -1" }}>{invalidHint}</p>}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
 }

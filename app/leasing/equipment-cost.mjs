@@ -32,3 +32,15 @@ export function budgetSelection(params, options) {
   if (!options.some(option => option.slug === "x-one" && option.variants.some(v => v.codes.includes(grinder)))) return null;
   return { sku, grinder, quantity, mills };
 }
+
+// A buyer's preferences, never a quote from the financing partner.
+export function leasePreferences(total, percent, months) {
+  if (!Number.isFinite(total) || total <= 0) return "";
+  const parts = [];
+  if (/^(0|[1-9]\d?)$/.test(percent)) {
+    const amount = Math.round(total * Number(percent) / 100);
+    parts.push(`аванс ${percent}% (≈ ${amount.toLocaleString("ru-RU")} ₽)`);
+  }
+  if (/^[1-9]\d{0,2}$/.test(months)) parts.push(`срок ${months} мес.`);
+  return parts.length ? "Пожелания к расчёту — " + parts.join(", ") : "";
+}

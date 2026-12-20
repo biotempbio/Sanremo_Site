@@ -9,3 +9,8 @@
 .summary :global(.btn) { min-height:44px;white-space:normal;text-align:center }
 @media(max-width:850px){.quote{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.line{flex-direction:column}.summary :global(.btn){width:100%}}
+.peak {margin:18px 0;border-block:1px solid var(--line,#ddd);padding:6px 0}
+.peak summary {font-weight:600;cursor:pointer;padding:12px 0;min-height:44px}
+.peak > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.peak input {min-width:0;width:100%;font-size:16px;min-height:44px}
+.quote h2 + p, .peak > div + p {margin-top:12px}

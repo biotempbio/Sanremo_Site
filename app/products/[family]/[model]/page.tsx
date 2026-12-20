@@ -266,6 +266,16 @@ export default async function ModelPage({ params }: Props) {
           </div>
         </section>
 
+        {["you", "d8", "zoe-compact", "f18-sb"].includes(m.slug) && (
+          <div className="wrap section-tight">
+            <h2>Как оценить нагрузку на {m.name}</h2>
+            <div className="solution-actions">
+              {m.slug !== "f18-sb" && <a className="btn" href="/solutions/ofis/#station-quote">Кофейная станция для офиса с бариста</a>}
+              {m.slug !== "you" && <a className="btn" href="/solutions/otel/#station-quote">Стойка для завтраков в отеле</a>}
+            </div>
+          </div>
+        )}
+
         {/* 7.2.10 — документы */}
         {modelDocuments.length > 0 && (
           <section className="section wrap">

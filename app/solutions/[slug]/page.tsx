@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const stationFormats: Record<string, {title:string; hint:string}> = {
   restoran: { title: "Кофемашина и кофемолка для ресторана или бара", hint: "Для общей барной стойки сравните две группы по глубине корпуса. Уточните, останется ли место для второго сотрудника, когда бариста снимает рожок." },
+  ofis: { title: "Кофемашина и кофемолка для офиса с бариста", hint: "Для кофейного уголка с самообслуживанием сначала сравните рожковую машину и суперавтомат. Если напитки готовит сотрудник, оцените очередь перед началом рабочего дня и во время перерывов." },
   otel: { title: "Стоимость кофейной станции для отеля", hint: "Расчёт на одну стойку с бариста. Если завтраки и лобби обслуживают разные команды, укажите в заявке часы работы и число заказов для каждой зоны." },
   pekarnya: { title: "Комплект для пекарни у кассы", hint: "Проверьте габариты обоих приборов у витрины. Оставьте место для снятия бункера кофемолки и выдачи горячих стаканов." },
   "kofe-s-soboj": { title: "Стоимость оборудования для кофе с собой", hint: "Сравните затраты на машину и отдельную кофемолку. Для высокого стакана проверьте расстояние от носика рожка до поддона у выбранного исполнения." },
@@ -58,7 +59,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
     const offer = editorialOffer(item.slug, item.groups ?? (item.slug === "you" ? 1 : 2));
     return products.filter(product => product.code === offer?.sku.code);
   }).sort(byAvailability);
-  const stationBlock = station && mill && machines.length > 0 ? <StationQuote {...station} machines={machines} mill={mill} /> : null;
+  const stationBlock = station && mill && machines.length > 0 ? <StationQuote format={entry.slug} {...station} machines={machines} mill={mill} /> : null;
   const featured: Record<string,string[]> = {
     "set-kofeen": ["coffee-combo", "baggins", "pravda-coffee"],
     "kofe-s-soboj": ["coffee-combo", "utk-xsai", "pravda-coffee"],

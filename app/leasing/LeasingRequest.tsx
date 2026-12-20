@@ -6,7 +6,7 @@ import type { LeasingModelOption } from "@/lib/leasing-options";
 import { ARENZA_CALCULATOR_URL } from "@/lib/arenza-config";
 import { formatPrice } from "@/lib/format";
 import { ArenzaCalculator } from "./ArenzaCalculator";
-import { budgetSelection, packageCost } from "./equipment-cost.mjs";
+import { budgetSelection, leasePreferences, packageCost } from "./equipment-cost.mjs";
 import styles from "./LeasingRequest.module.css";
 
 export function LeasingRequest({ options, prices }: { options: LeasingModelOption[]; prices: Record<string, number> }) {
@@ -19,6 +19,8 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
   const [grinderCount, setGrinderCount] = useState("1");
   const [expiredKit, setExpiredKit] = useState(false);
   const [inn, setInn] = useState("");
+  const [advance, setAdvance] = useState("");
+  const [months, setMonths] = useState("");
   const [comment, setComment] = useState("");
 
   useEffect(() => {
@@ -73,6 +75,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
     ...(extra ? [{ name: `X-One ${extra.label}`, code: extra.value, price: prices[extra.value], quantity: grinderCount }] : []),
   ];
   const cost = packageCost(items);
+  const wishes = cost.state === "ready" ? leasePreferences(cost.total, advance, months) : "";
   const kit = extra ? ` + X-One ${extra.label} (${extra.value}) × ${grinderCount} шт.` : "";
   const equipmentFields = useRef<HTMLDivElement>(null);
   // The calculator can fill a field after a failed submit in the mirrored form.
@@ -106,6 +109,16 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
           {items.map(item => <span key={item.code}>{item.name} · Код {item.code} · {formatPrice(item.price)} × {item.quantity} шт.</span>)}
           <strong>Стоимость оборудования {formatPrice(cost.total)}</strong>
           <span>Монтаж и доставку уточните отдельно.</span>
+          <div className={styles.preferences}>
+            <label className="field"><span>Желаемый аванс, %</span>
+              <input data-lease-advance="" type="text" inputMode="numeric" pattern="0|[1-9][0-9]?" title="Введите целое число от 0 до 99" placeholder="Необязательно" value={advance} onChange={event => setAdvance(event.target.value)} />
+            </label>
+            <label className="field"><span>Желаемый срок, мес.</span>
+              <input data-lease-term="" type="text" inputMode="numeric" pattern="[1-9][0-9]{0,2}" title="Укажите срок в полных месяцах" placeholder="Необязательно" value={months} onChange={event => setMonths(event.target.value)} />
+            </label>
+          </div>
+          {wishes && <b>{wishes}</b>}
+          <span>Пожелания сохранятся в заявке. Аренза уточнит доступные условия после рассмотрения.</span>
           {!inForm && <a className="btn btn-solid" href="#leasing-request">Запросить график платежей</a>}
         </> : "Укажите контакты в заявке, чтобы узнать цену этого исполнения."}
     </div>
@@ -135,10 +148,10 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
       <div className="leasing-section-head">
         <p className="eyebrow">Заявка на лизинг</p>
         <h2>Запросить условия для ИП или компании</h2>
-        <p>Проверьте исполнение и количество. Желаемый аванс и срок укажите в комментарии. Менеджер уточнит детали для Арензы.</p>
+        <p>Проверьте исполнение и количество. Менеджер уточнит детали для Арензы.</p>
       </div>
       <LeadForm form="contacts" className="leasing-form leasing-form-full" submitLabel="Отправить заявку">
-        <input type="hidden" name="task" value={`Лизинг кофемашины Sanremo. Компания: ${company}; модель: ${model}; артикул: ${sku || "не указан"}; количество: ${quantity}${kit}; ИНН: ${inn || "не указан"}; комментарий: ${comment || "нет"}`} />
+        <input type="hidden" name="task" value={`Лизинг кофемашины Sanremo. Компания: ${company}; модель: ${model}; артикул: ${sku || "не указан"}; количество: ${quantity}${kit}; ${wishes ? wishes + "; " : ""}ИНН: ${inn || "не указан"}; комментарий: ${comment || "нет"}`} />
         <div ref={equipmentFields} className={styles.choice}>{fields(true)}</div>
         <label className="field"><span>Компания или ИП</span><input name="company" pattern=".*\S.*" value={company} onChange={(event) => setCompany(event.target.value)} autoComplete="organization" required /></label>
         <label className="field"><span>ИНН (необязательно)</span><input name="inn" value={inn} onChange={(event) => setInn(event.target.value.replace(/\D/g, "").slice(0, 12))} inputMode="numeric" pattern="(?:\d{10}|\d{12})?" title="Введите 10 или 12 цифр ИНН" /></label>
@@ -146,7 +159,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
         <label className="field"><span>Телефон</span><input name="contact" type="tel" pattern="(?:[^0-9]*[0-9]){7,15}[^0-9]*" title="Введите телефон с кодом города или оператора" autoComplete="tel" required /></label>
         <label className="field"><span>E-mail</span><input name="email" type="email" autoComplete="email" required /></label>
         <input type="hidden" name="model" value={model + kit} />
-        <label className="field leasing-comment"><span>Комментарий</span><textarea name="comment" rows={4} value={comment} onChange={(event) => setComment(event.target.value)} placeholder="Город установки, желаемый аванс, срок и вопросы о выкупе" /></label>
+        <label className="field leasing-comment"><span>Комментарий</span><textarea name="comment" rows={4} value={comment} onChange={(event) => setComment(event.target.value)} placeholder="Город установки, вопросы о выкупе или второй вариант расчёта" /></label>
         <label className="leasing-consent"><input type="checkbox" name="consent" value="yes" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label>
       </LeadForm>
     </section>
