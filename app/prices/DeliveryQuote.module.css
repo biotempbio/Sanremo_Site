@@ -1,0 +1,7 @@
+.quote { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,5vw,82px); padding-top:36px; margin-top:48px; border-top:1px solid var(--line); scroll-margin-top:120px }
+.quote > div { display:grid; align-content:start; justify-items:start; gap:16px; min-width:0 }
+.quote label { width:100%; min-width:0 }
+.quote :is(select,input) { width:100%; max-width:100%; min-height:46px; font-size:16px }
+.quote :is(p,h2) { margin:0; overflow-wrap:anywhere }
+.quote a { min-height:44px; white-space:normal }
+@media(max-width:760px){.quote{grid-template-columns:minmax(0,1fr)}}

@@ -39,11 +39,6 @@ export default function DealersClient({
   const [urlReady, setUrlReady] = useState(false);
 
   const product = products.find(item => item.code === code);
-  const place = city && city !== "Уточняется" ? city : "";
-  const enquiry = product ? [
-    showroomOnly ? "Хочу посмотреть оборудование в шоуруме." : "Подскажите наличие и срок поставки.",
-    product.name, "Артикул " + product.article
-  ].join("\n") : "";
   useEffect(() => {
     setCode(new URLSearchParams(window.location.search).get("sku") || "");
     const requestedCity = new URLSearchParams(window.location.search).get("city");
@@ -72,6 +67,15 @@ export default function DealersClient({
     });
   }, [dealers, q, city, showroomOnly]);
 
+  // A text search may identify a single city even when the dropdown is empty.
+  const onlyCity = filtered[0]?.city;
+  const inferred = searchable(q) && onlyCity && filtered.every(d => d.city === onlyCity) ? onlyCity : "";
+  const place = (city || inferred) === "Уточняется" ? "" : city || inferred;
+  const enquiry = product ? [
+    showroomOnly ? "Хочу посмотреть оборудование в шоуруме." : "Подскажите наличие и срок поставки.",
+    product.name, "Артикул " + product.article, place && "Город — " + place,
+  ].filter(Boolean).join("\n") : "";
+
   return (
     <div className="dealers" id="partners" style={{ scrollMarginTop: 140 }}>
       <aside className="filters">
@@ -96,7 +100,7 @@ export default function DealersClient({
           </select>
         </label>
         {!city && !q && <div className="chips">
-          {["Москва", "Санкт-Петербург", "Екатеринбург"].filter(name => cities.some(c => c.city === name)).map(name =>
+          {["Москва", "Санкт-Петербург", "Екатеринбург", "Казань", "Новосибирск"].filter(name => cities.some(c => c.city === name)).map(name =>
             <button type="button" className="chip" key={name} onClick={() => setCity(name)}>{name}</button>)}
         </div>}
         <div className="chips">
@@ -110,6 +114,16 @@ export default function DealersClient({
           Найдено партнёров: <b>{filtered.length}</b> из {dealers.length}
           {city ? <> · город: <b>{city}</b></> : null}
         </p>
+
+        {place && !product && filtered.length > 0 && (
+          <div className="regional-enquiry">
+            <span className="small">{showroomOnly ? "Уточните, какую модель можно посмотреть в работе." : "Уточните срок поставки и условия запуска в вашем городе."}</span>
+            <RequestLink origin="dealer" city={place} className="btn"
+              task={showroomOnly ? "Хочу согласовать демонстрацию Sanremo. Город — " + place + "." : "Прошу подобрать кофемашину Sanremo и уточнить условия поставки и запуска. Город — " + place + "."}>
+              {showroomOnly ? "Согласовать показ" : "Запросить условия"}
+            </RequestLink>
+          </div>
+        )}
 
         {filtered.length === 0 ? (
           <div className="empty">
@@ -144,6 +158,15 @@ export default function DealersClient({
                     <span className="tag">Продажа</span>
                     <span className="tag">Консультация</span>
                   </div>
+                  {d.city === "Новосибирск" && !product && !showroomOnly && (
+                    <div className="regional-d8">
+                      <p className="small">Выбираете <a href="/products/d8/d8/">Sanremo D8</a>? Укажите число групп и размеры стойки. Менеджер уточнит исполнение, стоимость и срок поставки.</p>
+                      <RequestLink className="link-arrow" origin="dealer" city={d.city} model="D8"
+                        task="Интересует Sanremo D8 в Новосибирске. Помогите выбрать исполнение и уточните цену, срок поставки и условия подключения.">
+                        Запросить D8 в Новосибирске
+                      </RequestLink>
+                    </div>
+                  )}
                   <div className="card-foot">
                     {d.showroom && d.address ? <a className="link-arrow" href={`https://yandex.ru/maps/?text=${encodeURIComponent(d.address)}`} target="_blank" rel="noopener noreferrer">Официальный шоурум на карте</a> : null}
                     {d.site ? (
@@ -164,6 +187,10 @@ export default function DealersClient({
       </div>
 
       <style>{`
+        .regional-enquiry { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-bottom:18px }
+        .regional-enquiry span { flex:1 1 240px }
+        .regional-enquiry .btn,.regional-d8 .link-arrow { min-height:44px; display:inline-flex; align-items:center; white-space:normal }
+        .regional-d8 .small { margin:0 }
         .dealers { display: grid; grid-template-columns: minmax(0,300px) minmax(0,1fr); gap: clamp(20px,3vw,52px); align-items: start; }
         .dealers .filters :is(select, input, button) { min-height: 44px; max-width: 100%; }
         @media (max-width: 980px) { .dealers { grid-template-columns: 1fr; } }

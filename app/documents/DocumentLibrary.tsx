@@ -3,15 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { documents, fileSizeMb, type DocumentEntry } from "@/lib/documents";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
+import { DocumentPages } from "./DocumentPages";
 import { LeadForm } from "@/app/components/LeadForm";
 
 type ModelOption = { slug: string; name: string; family: string; partsHref: string };
 type Group = { id: string; title: string; intro: string };
 
 const GROUPS: Group[] = [
-  { id: "zoe", title: "Zoe", intro: "Инструкции, схемы и брошюры линейки Zoe." },
-  { id: "d8", title: "D8", intro: "Документы D8 и D8 PRO." },
-  { id: "f18", title: "F18", intro: "Документы F18 MB и F18 Single Boiler." },
+  { id: "zoe", title: "Zoe", intro: "Для Zoe SED и SAP сверьте исполнение и год выпуска. У Zoe Compact и Competition свои схемы." },
+  { id: "d8", title: "D8", intro: "Русский раздел инструкции D8 начинается на странице 61 PDF, D8 PRO — на странице 72." },
+  { id: "f18", title: "F18", intro: "Для деталировки F18 выберите версию MB или SB по маркировке машины. Схемы варочной группы различаются." },
   { id: "cafe-racer", title: "Café Racer", intro: "Инструкции и схемы Café Racer." },
   { id: "opera", title: "Opera", intro: "Инструкции и схемы Opera." },
   { id: "you", title: "YOU", intro: "Документы одногруппной YOU." },
@@ -19,6 +20,15 @@ const GROUPS: Group[] = [
   { id: "x-one", title: "X-One", intro: "Документы кофемолки X-One." },
   { id: "archive", title: "Архивные модели", intro: "Napoli, Cube, Verona, Verona RS и Torino." },
 ];
+
+function DocumentRequest({ task }: { task: string }) {
+  return <LeadForm form="contacts" className="document-request-form" submitLabel="Запросить документ">
+    <label className="field"><span>Имя</span><input name="name" autoComplete="name" required /></label>
+    <label className="field"><span>Телефон или e-mail</span><input name="contact" autoCapitalize="none" required /></label>
+    <label className="field document-request-task"><span>Какой документ нужен</span><textarea name="task" defaultValue={task} required /></label>
+    <label className="small document-request-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+  </LeadForm>;
+}
 
 function DrawingRequest({file, selected}: {file: DocumentEntry; selected: string}) {
   if (file.type !== "Взрыв-схема" && file.type !== "Электросхема") return null;
@@ -36,7 +46,12 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     if (query.get("model") || query.get("type")) setExpanded(GROUPS.map(group => group.id));
-    setModel(query.get("model") ?? "");
+    const requested = query.get("model");
+    if (requested === "x-one" || requested && Object.hasOwn(ARCHIVE_MODELS, requested)) {
+      const group = requested === "x-one" ? "x-one" : "archive";
+      setExpanded([group]);
+      document.getElementById("docs-" + group)?.scrollIntoView();
+    } else setModel(requested ?? "");
     setType(query.get("type") ?? "");
   }, []);
 
@@ -94,6 +109,7 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
       Нашли артикул на схеме? <a className="link-arrow" href={models.find(m => m.slug === model)?.partsHref ?? "/parts/"}>Подобрать запчасть</a>
       {" · "}<a href={models.some(m => m.slug === model) ? `/service/?model=${encodeURIComponent(model)}#request` : "/service/#request"}>Обратиться в сервис</a>
     </p>
+    <p className="small">Год в названии сборника может отличаться от даты отдельного чертежа. Перед заказом детали сверьте исполнение по шильдику и редакцию схемы.</p>
     <p className="small document-count" role="status">Найдено документов: {filtered.length}</p>
     {visibleGroups.length ? <div className="document-groups">
       {visibleGroups.map((group) => <section className="document-group" id={`docs-${group.id}`} key={group.id} data-open={expanded.includes(group.id)}>
@@ -112,27 +128,24 @@ export function DocumentLibrary({ models }: { models: ModelOption[] }) {
             )}
             <div className="table-scroll document-desktop"><table className="data"><thead><tr><th>Модель</th><th>Документ</th><th>Тип</th><th>Файл</th></tr></thead><tbody>
               {group.files.map((document) => <tr id={document.id} key={document.id}>
-                <td>{document.models.map(nameOf).join(", ")}</td><td><b>{document.name}</b>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}</td><td>{document.type}</td>
+                <td>{document.models.map(nameOf).join(", ")}</td><td><b>{document.name}</b>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<DocumentPages href={document.href} /></td><td>{document.type}</td>
                 <td><a className="link-arrow" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} /></td>
               </tr>)}
             </tbody></table></div>
             <div className="document-mobile">
               {group.files.map((document) => <article className="document-card" key={document.id}>
-                <p className="eyebrow">{document.type}</p><h3>{document.name}</h3>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<p className="small">{document.models.map(nameOf).join(", ")}</p>
+                <p className="eyebrow">{document.type}</p><h3>{document.name}</h3><DocumentPages href={document.href} />{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<p className="small">{document.models.map(nameOf).join(", ")}</p>
                 <a className="btn btn-solid" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} />
               </article>)}
             </div>
           </> : <div className="document-no-files"><p>Нужен документ для {group.title === "Архивные модели" ? "архивной модели" : group.title}? Укажите название или тип документа и оставьте контакт для ответа.</p>
             {group.id === "archive" && <p className="document-archive-links">{Object.entries(ARCHIVE_MODELS).map(([slug, entry]) => <a key={slug} href={`/products/${slug}/`}>{entry.name}</a>)}</p>}
             {group.id === "x-one" && <p><a href="/products/x-one/">Кофемолка X-One →</a></p>}
-            <LeadForm form="contacts" className="document-request-form" submitLabel="Запросить документ">
-              <label className="field"><span>Имя</span><input name="name" autoComplete="name" required /></label>
-              <label className="field"><span>Телефон или e-mail</span><input name="contact" autoComplete="email" required /></label>
-              <label className="field document-request-task"><span>Какой документ нужен</span><textarea name="task" defaultValue={`Нужен документ для ${group.title === "Архивные модели" ? "архивной модели Sanremo: " : `Sanremo ${group.title}: `}`} required /></label>
-              <label className="document-request-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label>
-            </LeadForm></div>}
+            <DocumentRequest task={group.id === "archive" ? "Нужен документ для архивной модели Sanremo: " : `Нужен документ для Sanremo ${group.title}: `} /></div>}
         </div>
       </section>)}
-    </div> : <div className="empty"><p>Документов с такими параметрами нет.</p><button className="btn" type="button" onClick={() => select("", "")}>Показать все документы</button></div>}
+    </div> : <div className="empty"><p>Документов с такими параметрами нет.</p>
+      <DocumentRequest key={model + ":" + type} task={["Нужен документ Sanremo", models.find(item => item.slug === model)?.name, types.includes(type) && type].filter(Boolean).join(" · ")} />
+      <button className="btn" type="button" onClick={() => select("", "")}>Показать все документы</button></div>}
   </>;
 }

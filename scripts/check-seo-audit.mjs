@@ -44,3 +44,22 @@ assert.match(await read('/search/'),/name="robots" content="noindex, follow"/);a
 for(const [source,e]of Object.entries(manifest))for(const v of e.webp)assert.ok((await stat('out'+v.src)).size>0,source);
 console.log(`SEO audit: ${checks} representative routes, schema, OG, alt, responsive assets, archive text, search and sitemap passed`);
 console.log(`Café Racer identity HTML: ${(await stat(root+'/products/cafe-racer/cafe-racer/index.html')).size} bytes`);
+
+const imageUrls = new Set([...((await read('/sitemap.xml')).matchAll(/<image:loc>([^<]+)<\/image:loc>/g))].map(m => decode(m[1])));
+assert.ok(imageUrls.size, 'Missing sitemap images');
+for (const url of imageUrls) {
+  assert.equal(new URL(url).origin, origin);
+  assert.ok((await stat(root + decodeURIComponent(new URL(url).pathname))).size > 0, url);
+}
+const posts = JSON.parse(await readFile('data/world-posts.json', 'utf8'));
+for (const post of posts.filter(p => p.video && p.videoSrc && p.poster)) {
+  const page = await read('/about/world/' + post.slug + '/');
+  const [video] = all(schemas(page), 'VideoObject');
+  assert.equal(video.contentUrl, origin + post.videoSrc);
+  assert.equal(video.thumbnailUrl, origin + post.poster);
+  assert.ok(imageUrls.has(video.thumbnailUrl));
+  assert.equal(video.uploadDate, post.date);
+  assert.equal((page.match(/<video\b/g) ?? []).length, 1);
+}
+assert.match(await read('/prices/'), /id="delivery-quote"/);
+assert.match(await read('/guide/dvuhgruppnaya-kofemashina/'), /id="power-choice"/);

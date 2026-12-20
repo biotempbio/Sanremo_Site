@@ -1,3 +1,4 @@
+import { quickCounts } from "./quickCounts";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
@@ -47,7 +48,7 @@ export default function PartsPage() {
             </details>)}
           </nav>
           <PartsClient
-            parts={rows}
+            parts={rows} initialFilters={quickCounts(rows)}
             nodes={Array.from(counts, ([node, count]) => ({ node, count }))}
             models={models.map((m) => ({
               slug: m.slug,

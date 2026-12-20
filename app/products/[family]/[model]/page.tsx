@@ -22,6 +22,7 @@ import { variantsForImage } from "@/lib/responsive-images";
 import UnifiedProductCard from "./UnifiedProductCard";
 import { ResponsiveImage } from "../../../components/ResponsiveImage";
 import { modelQuestions } from "@/lib/model-faq";
+import { DocumentPages } from "@/app/documents/DocumentPages";
 import { documentsForModel, fileSizeMb } from "@/lib/documents";
 import { absoluteUrl, faqSchema, jsonLd } from "@/lib/seo";
 import {
@@ -277,7 +278,7 @@ export default async function ModelPage({ params }: Props) {
               <p className="lead">Файлы для {m.name} можно скачать без запроса и регистрации.</p>
             </div>
             <ul className="model-documents">{modelDocuments.map((document) => <li key={document.id}>
-              <span><b>{document.name}</b><small>{document.type}</small></span>
+              <span><b>{document.name}</b><small>{document.type}</small><DocumentPages href={document.href} /></span>
               <a className="link-arrow" href={document.href} download>Скачать PDF · {fileSizeMb(document.bytes)}</a>
             </li>)}</ul>
             <p style={{ marginTop: 20 }}><a href={`/documents/?model=${m.slug}`}>Все документы для {m.name} →</a></p>

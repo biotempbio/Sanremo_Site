@@ -1,7 +1,7 @@
 import { sections, partPath } from "./parts/sections";
 import type { MetadataRoute } from "next";
 import { execFileSync } from "node:child_process";
-import { families, models } from "@/lib/catalog";
+import { families, models, skuHeroMedia, skusOfModel } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/seo";
 import { detailedCases } from "@/lib/cases";
 import { newsPosts } from "@/lib/news";
@@ -27,6 +27,13 @@ function lastModified(paths: string[]): Date | undefined {
   return latest ? new Date(`${latest}T00:00:00Z`) : undefined;
 }
 
+function modelImages(slug: string) {
+  return [...new Set(skusOfModel(slug).flatMap(sku => {
+    const media = skuHeroMedia(sku);
+    return media.exact && media.image?.startsWith("/photo/") ? [SITE_URL + media.image] : [];
+  }))];
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["/guide/ezhednevnaya-chistka-sanremo-d8", "", "/about", "/about/world", "/bio", "/cases", "/choose", "/compare", "/compare/sanremo-vs-nuova-simonelli-appia", "/compare/sanremo-vs-la-marzocco-linea", "/compare/sanremo-vs-victoria-arduino-eagle-one", "/compare/sanremo-vs-carimali", "/compare/sanremo-vs-la-cimbali", "/compare/sanremo-vs-fiamma", "/contacts", "/dealers", "/documents", "/faq", "/guide", "/guide/kofemolka-dlya-kofejni", "/guide/kupit-lizing-ili-arenda-kofemashiny", "/guide/oborudovanie-dlya-kofejni", "/guide/kofemashina-dlya-kofejni", "/guide/kofemashina-dlya-malenkoj-kofejni", "/guide/novaya-ili-bu-kofemashina", "/guide/kofemashina-dlya-restorana", "/guide/linejki-sanremo", "/guide/dvuhgruppnaya-kofemashina", "/guide/multiboylernaya-kofemashina", "/guide/rozhkovaya-kofemashina-ili-superavtomat", "/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny", "/leasing", "/news", "/parts", "/prices", "/order-terms", "/delivery", "/returns", "/privacy", "/products", "/products/grinders", "/products/x-one", "/products/napoli", "/products/cube", "/products/verona", "/products/verona-rs", "/products/torino", "/products/capri", "/service", "/solutions"];
   return [
@@ -35,9 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...solutionLandings.map((entry) => ({ url: `${SITE_URL}/solutions/${entry.slug}/`, lastModified: lastModified(["app/solutions/[slug]/page.tsx", "lib/solution-landings.ts"]) })),
     ...["moskva", "sankt-peterburg"].map((city) => ({ url: `${SITE_URL}/dealers/${city}/`, lastModified: lastModified(["app/dealers/[city]/page.tsx", "data/catalog.json"]) })),
     ...families.map((family) => ({ url: `${SITE_URL}/products/${family.slug}/`, lastModified: lastModified(["app/products/[family]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
-    ...models.map((model) => ({ url: `${SITE_URL}/products/${model.family}/${model.slug}/`, lastModified: lastModified(["app/products/[family]/[model]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
+    ...models.map((model) => ({ url: `${SITE_URL}/products/${model.family}/${model.slug}/`, images: modelImages(model.slug), lastModified: lastModified(["app/products/[family]/[model]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
     ...detailedCases.map((entry) => ({ url: `${SITE_URL}/cases/${entry.slug}/`, lastModified: lastModified(["app/cases/[slug]/page.tsx", "data/cases.json"]) })),
-    ...worldPosts.map((post) => ({ url: `${SITE_URL}/about/world/${post.slug}/`, lastModified: lastModified(["data/world-posts.json", "app/about/world/[slug]/page.tsx"]) })),
+    ...worldPosts.map((post) => ({ url: `${SITE_URL}/about/world/${post.slug}/`, images: (post.images.length ? post.images : post.poster ? [post.poster] : []).map(src => SITE_URL + src), lastModified: lastModified(["data/world-posts.json", "app/about/world/[slug]/page.tsx"]) })),
     ...newsPosts.map((post) => ({ url: `${SITE_URL}/news/${post.slug}/`, lastModified: lastModified(["data/news.json", "app/news/[slug]/page.tsx"]) })),
   ];
 }

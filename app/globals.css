@@ -1260,12 +1260,12 @@ table.data.compare tbody tr:hover th[scope="row"] { background: var(--wash-sage)
 .world-article-gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 32px 0; }
 .world-article-gallery button { padding: 0; border: 0; background: #eee; cursor: zoom-in; aspect-ratio: 4/3; overflow: hidden; }
 .world-article-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.world-article-video { margin: 48px 0; max-width: 720px; }
+.world-article-video { margin: 22px 0 30px; max-width: 720px; }
 .world-article-video h2 { font-size: clamp(26px,2.5vw,36px); margin-bottom: 18px; }
 .world-telegram-player { min-height: 420px; background: #f3f2ef; }
 .world-telegram-player iframe { display: block; border: 0; width: 100%; min-height: 520px; }
 .world-local-video { display:block; width:100%; max-width:720px; max-height:70vh; height:auto; margin-inline:auto; object-fit:contain; background:transparent; }
-.world-local-video-portrait { width:min(100%,420px); max-height:none; }
+.world-local-video-portrait { width:min(100%,420px); max-height:68svh; }
 .world-article-end { border-top: 1px solid var(--line); margin-top: 46px; padding-top: 18px; display: flex; gap: 24px; flex-wrap: wrap; }
 .world-article-end a { color: var(--forest); font-weight: 600; }
 .world-teasers-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }

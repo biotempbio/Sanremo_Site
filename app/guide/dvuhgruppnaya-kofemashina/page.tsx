@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
 import { FaqBlock } from "../../components/GuideBlocks";
-import { VOLUME_BANDS, architectureForModel, modelBySlug, money } from "@/lib/catalog";
+import { PowerChoice } from "./PowerChoice";
+import { compareEditorialSkus } from "@/lib/editorial-offers";
+import { VOLUME_BANDS, skusOfModel, modelPath, kw, architectureForModel, modelBySlug, money } from "@/lib/catalog";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { articleSchema, jsonLd } from "@/lib/seo";
 import { stockSummary } from "@/lib/format";
@@ -23,6 +25,15 @@ const rows = modelSlugs.flatMap((slug) => {
   if (!offer) return [];
   return [{ model, price: offer.sku.rrp, stocked: offer.sku.free, offer }];
 });
+const options = rows.flatMap(({model}) => skusOfModel(model.slug)
+  .filter(s => s.groups === 2 && s.rrp > 0)
+  .map(sku => ({model, sku})))
+  .sort((a,b) => compareEditorialSkus(a.sku,b.sku))
+  .map(({model,sku}) => ({
+    code: sku.code, label: [model.name, sku.color, sku.vendorCode || sku.code, money(sku.rrp)].filter(Boolean).join(" · "),
+    voltage: sku.voltage ?? "", height: sku.groupHeight ?? "", power: sku.power ? kw(sku.power) + " кВт" : "",
+    href: modelPath(model) + "?sku=" + encodeURIComponent(sku.code) + "&groups=2", stocked: sku.free > 0,
+  }));
 const minPrice = Math.min(...rows.map((row) => row.price));
 const maxPrice = Math.max(...rows.map((row) => row.price));
 const faq = [
@@ -61,6 +72,7 @@ export default function TwoGroupGuide() {
       <h2>Управление, высота групп и питание</h2>
       <p>Волюметрика останавливает пролив после заданного объёма воды и помогает повторять базовые напитки в смене. Полуавтомат оставляет момент остановки за бариста. В линейке Zoe есть оба подхода — SAP и SED. Решение зависит от того, как команда ведёт рецепты и обучает новых сотрудников.</p>
       <p>Высокая группа оставляет место под стакан; проверьте высоту именно у нужной версии. До заказа сопоставьте мощность, напряжение и габариты с проектом стойки. Подготовьте линию питания, водоподвод, слив и место для фильтрации. На одной стойке рядом с кофемашиной должны разместиться кофемолка, питчеры и зона выдачи.</p>
+      <PowerChoice options={options} />
       <h2>Двухгруппные модели Sanremo</h2>
       <p>Сравните двухгруппные исполнения: их комплектацию, цену и доступное количество.</p>
       <div className="table-scroll solution-table-scroll"><table aria-label="Двухгруппные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Система</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stocked, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Система">{architectureForModel(model)}</td><td data-label="РРЦ">{money(price)}</td><td data-label="Москва">{stockSummary(stocked)}</td></tr>)}</tbody></table></div>

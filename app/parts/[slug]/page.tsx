@@ -1,3 +1,4 @@
+import { quickCounts } from "../quickCounts";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "@/app/components/Chrome";
 import { Crumbs } from "@/app/components/Bits";
@@ -39,7 +40,7 @@ export default async function Page(props: Props) {
           <a className="btn" href={model ? `/documents/?model=${model.slug}` : "/documents/"}>Инструкции и схемы</a>
           <a className="btn" href={model ? `/service/?model=${model.slug}#request` : "/service/#request"}>Запросить ремонт</a>
         </nav>
-        <PartsClient parts={items} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+        <PartsClient parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">
         <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { quickCounts } from "./quickCounts";
 import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
@@ -29,13 +30,6 @@ const LABEL: Record<PartRow["availability"], string> = {
 
 const PAGE = 40;
 const normalized = normalizeCatalogSearch;
-const shortcuts = [
-  ["Прокладки группы", "прокладка группы"],
-  ["Рожки и детали холдера", "рожок"],
-  ["Помпы", "помпа"],
-  ["Клапаны", "клапан"],
-  ["Ремкомплекты", "ремкомплект"],
-];
 const symptoms = [
   ["Течёт у рожка", "Укажите, на какой группе видна течь и когда она появляется."],
   ["Нет подачи воды", "Уточните, на одной или на всех группах нет воды."],
@@ -44,8 +38,9 @@ const symptoms = [
 ];
 
 export default function PartsClient({
-  parts, nodes, models, sectionName, fixedModel,
+  parts, nodes, models, sectionName, fixedModel, initialFilters,
 }: {
+  initialFilters: ReturnType<typeof quickCounts>;
   sectionName?: string;
   fixedModel?: string;
   parts: PartRow[];
@@ -111,12 +106,11 @@ export default function PartsClient({
   const selected = models.find(m => m.slug === model);
   const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
 
+  // Static counts are supplied for the default selection, including dedicated model pages.
   const quickFilters = useMemo(() => {
-    const pool = parts.filter(p => (!model || p.modelSlugs.includes(model)) && (!node || p.node === node));
-    return shortcuts.map(([label, term]) => ({
-      label, term, count: pool.filter(part => matchesPart(part, term)).length,
-    })).filter(item => item.count);
-  }, [model, node, parts]);
+    if (!node && model === (fixedModel ?? "")) return initialFilters;
+    return quickCounts(parts.filter(p => (!model || p.modelSlugs.includes(model)) && (!node || p.node === node)));
+  }, [model, node, parts, initialFilters, fixedModel]);
 
   function search(value: string) {
     setQ(value);

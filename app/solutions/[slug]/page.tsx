@@ -145,6 +145,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {entry.slug === "kofejnya" && grinder && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Машина и кофемолка</p><h2>Три комплекта для сравнения</h2><p>В каждом комплекте — двухгруппная машина и кофемолка X-One из текущего каталога. Варианты исполнения и наличие смотрите в карточках.</p></div><div className="solution-sets">{coffeeSets.map((set) => { const offer = editorialOffer(set.slug); if (!offer) return null; const { model } = offer; return <article key={set.slug}><p className="eyebrow">{set.title}</p><h3>{model.name} · 2 группы + X-One</h3><p>{set.text}</p><strong>от {money(offer.sku.rrp + grinder.rrp)}</strong><div><a href={offer.href}>Кофемашина</a><a href="/products/x-one/">Кофемолка</a></div></article>; })}</div></section>}
       {entry.slug === "kofejnya" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Выбор модели</p><h2>Сопоставьте исполнения Sanremo</h2></div><p>Для базовой кофейной стойки сравните цены, наличие и рабочую архитектуру в карточках <a href="/products/d8/">D8 и D8 PRO</a>. Если важно рассмотреть другую схему бойлеров, откройте семейство <a href="/products/f18/">F18</a>.</p><p>Перед выбором сверьте число групп, управление, габариты, питание и подключение с планом стойки. Общее <a href="/compare/">сравнение линеек Sanremo</a> поможет собрать различия в одном месте, а <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a> — учесть помол, воду и запуск.</p></section>}
       {professional && <><nav className="wrap solution-actions" aria-label="Выбор по числу групп">
+        <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#power-choice">Сравнить две группы на 220 и 380 В</a>
         <a className="btn" href="/products/#group-choice">Сравнить габариты</a>
         <a className="btn" href="/products/?groups=2#catalog">Двухгруппные машины</a>
         <a className="btn" href="/products/?groups=3#catalog">Трёхгруппные машины</a>
@@ -167,6 +168,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         </div>
       ) : <FaqBlock questions={questions} title="" schema={false} />}</section>
       {["kofejnya", "pekarnya", "kofe-s-soboj", "restoran", "set-kofeen"].includes(entry.slug) && <nav className="wrap solution-actions" aria-label="Стоимость проекта">
+        {["restoran", "kofe-s-soboj", "kofejnya"].includes(entry.slug) && <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#power-choice">{entry.slug === "kofe-s-soboj" ? "Выбрать высоту группы под стакан" : "Проверить питание двухгруппной машины"}</a>}
         <a className="btn" href="/prices/#machine-budget">Выбрать машину по бюджету</a>
         <a className="btn" href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Собрать смету оборудования</a>
         <a className="btn" href="/service/#service-cost">Оценить обслуживание</a>
