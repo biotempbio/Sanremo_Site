@@ -1,4 +1,4 @@
-import { modelPartsPath } from "@/app/parts/sections";
+import { modelPartsPath, rowsForModel } from "@/app/parts/sections";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { regionalDealerPath } from "@/lib/dealer-regions";
 import { SelectionLinks } from "@/app/components/ModelCare";
@@ -31,7 +31,6 @@ import {
   modelsOfFamily,
   familyBySlug,
   skusOfModel,
-  partsForSku,
   dealerCities,
   money,
   moneyPrecise,
@@ -77,7 +76,7 @@ export default async function ModelPage({ params }: Props) {
 
   const sk = skusOfModel(m.slug);
   const siblings = modelsOfFamily(family).filter((x) => x.slug !== m.slug);
-  const modelParts = [...new Map(sk.flatMap((s) => partsForSku(s.code)).map((p) => [p.code, p])).values()];
+  const modelParts = rowsForModel(m.slug);
   const cities = dealerCities().slice(0, 8);
   const currentLineSlug = m.family === "d8" ? "d8" : m.family === "zoe" ? "zoe-competition" : m.slug;
   const d8Copy = family === "d8" ? seoPackageApprovedCopy[`/products/d8/${m.slug}/`] : undefined;

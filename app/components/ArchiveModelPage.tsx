@@ -1,3 +1,4 @@
+import { rows } from "../parts/sections";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "./Chrome";
@@ -31,6 +32,7 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
   const model = ARCHIVE_MODELS[slug];
   const copy = ARCHIVE_COPY[slug];
   const partsHref = `/parts/?q=${encodeURIComponent(model.partsQuery)}`;
+  const tray = slug === "cube" && rows.find(row => row.models.includes("CUBE V A 1GR"));
   const matchingParts = slug === "capri" ? capriParts : [];
   return <>
     <Header active="/products" />
@@ -47,6 +49,9 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
 
       {copy.detail ? <section className="wrap section-tight"><h2>{copy.heading}</h2><p>{copy.detail}</p><p>{copy.service}</p>{copy.source ? <p className="small"><a href={copy.source} target="_blank" rel="noopener noreferrer">Документация Sanremo</a></p> : null}</section> : null}
 
+      {tray && <section className="wrap section-tight"><h2>Каплесборник для Cube V A 1GR</h2>
+        <a className="link-arrow" href={"/parts/?q=" + tray.code}>Запросить каплесборник без дренажа · {tray.article} →</a>
+      </section>}
       {slug === "capri" ? <section className="wrap section-tight">
         <div className="sec-head"><div><p className="eyebrow">Каталог запчастей</p><h2>Детали для Capri · {matchingParts.length}</h2></div><p className="lead">Совместимость конкретной машины проверяем по серийному номеру.</p></div>
         <CapriPartsTable rows={matchingParts.map((part) => ({ code: part.code, name: part.name, article: plainArticle(part.article) ?? part.code, price: part.rrp > 0 ? money(part.rrp) : "Цена по запросу", stock: part.stock, availability: capriAvailability(part.stock) }))} />

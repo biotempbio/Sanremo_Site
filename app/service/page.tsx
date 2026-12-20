@@ -1,4 +1,5 @@
-import { modelPartsPath } from "../parts/sections";
+import ServiceTopic from "./ServiceTopic";
+import { modelPartsPath, rows, rowsForModel } from "../parts/sections";
 import { ServiceModel } from "./ServiceModel";
 import styles from "./Service.module.css";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
@@ -6,7 +7,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
-import { parts, dealerCities, models, skuByCode } from "@/lib/catalog";
+import { dealerCities, models } from "@/lib/catalog";
 import { LeadForm } from "../components/LeadForm";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
@@ -18,12 +19,6 @@ export const metadata: Metadata = pageMetadata("/service/", {
 
 export default function ServicePage() {
   const cities = dealerCities();
-  const partCounts = new Map<string, number>();
-  for (const part of parts) {
-    for (const slug of new Set(part.fits.map(code => skuByCode(code)?.model))) {
-      if (slug) partCounts.set(slug, (partCounts.get(slug) ?? 0) + 1);
-    }
-  }
   const options = [
     ...models.map(({ slug, name }) => ({ slug, name })),
     ...Object.entries(ARCHIVE_MODELS).map(([slug, { name }]) => ({ slug, name })),
@@ -37,8 +32,8 @@ export default function ServicePage() {
           <div className="module a">
             <div className="module-photo" style={{ minHeight: 380, background: "var(--petrol)", color: "white", display: "grid", placeItems: "center", padding: 48 }}>
               <div>
-                <b className="num" style={{ display: "block", fontSize: "clamp(64px,10vw,150px)", lineHeight: .85 }}>{parts.filter(part => part.stock > 0).length}</b>
-                <span style={{ display: "block", marginTop: 18, maxWidth: "20ch", fontSize: 18 }}>артикулов ЗИП в наличии</span>
+                <b className="num" style={{ display: "block", fontSize: "clamp(64px,10vw,150px)", lineHeight: .85 }}>{rows.filter(part => part.stock > 0).length}</b>
+                <span style={{ display: "block", marginTop: 18, maxWidth: "20ch", fontSize: 18 }}>позиций ЗИП в наличии</span>
               </div>
             </div>
             <div className="module-copy">
@@ -120,6 +115,24 @@ export default function ServicePage() {
           </div>
         </section>
 
+        <section className="wrap section-tight">
+          <h2>Подключение, настройка и уход</h2>
+          <div className={styles.routes}>
+            <div><h3>Подключение D8 и D8 PRO</h3>
+              <p>Перед монтажом сверьте исполнение по шильдику. Для D8 схема подключения приведена на странице 84, для D8 PRO — на странице 94.</p>
+              <a href="/documents/d8/81017010-en-ru-r0.pdf#page=84">Инструкция D8</a> · <a href="/documents/d8-pro/d8-pro-manual-eng-ru.pdf#page=94">Инструкция D8 PRO</a>
+            </div>
+            <div><h3>Настройка Opera и F18 SB</h3>
+              <p>Для Opera откройте раздел настройки доз. Для F18 SB используйте руководство по программированию именно этой версии.</p>
+              <a href="/documents/opera/opera.pdf#page=47">Дозировка Opera</a> · <a href="/documents/f18-sb/f18sb-elettronica-ru-12-2021.pdf#page=3">Программирование F18 SB</a>
+            </div>
+            <div><h3>Когда нужна декальцинация</h3>
+              <p>Для оценки отложений специалисту нужны модель, история обслуживания и данные о воде. Укажите, какой фильтр установлен и когда меняли картридж.</p>
+              <a href="#request">Запросить оценку обслуживания</a>
+            </div>
+          </div>
+        </section>
+
         <section className="section wrap">
           <div className="sec-head">
             <div>
@@ -148,7 +161,7 @@ export default function ServicePage() {
                     <td className="tiny">
                       <a href={`/documents/?model=${m.slug}`}>Документы {m.name} →</a>
                     </td>
-                    <td className="num">{partCounts.get(m.slug) ?? 0}</td>
+                    <td className="num">{rowsForModel(m.slug).length}</td>
                     <td><a className="link-arrow" href={modelPartsPath(m.slug)}>Запчасти модели →</a></td>
                   </tr>
                 ))}
@@ -173,7 +186,7 @@ export default function ServicePage() {
               <p className="eyebrow">Обращение</p>
               <h2>Сервисная заявка</h2>
               <p className="lead" style={{ marginTop: 14 }}>
-                Чем точнее описан симптом, тем выше шанс решить вопрос без повторного выезда.
+                Выберите задачу и укажите, как с вами связаться.
                 Серийный номер находится на шильдике под поддоном или на задней панели.
               </p>
               <ul className="small" style={{ paddingLeft: 18 }}>
@@ -188,11 +201,8 @@ export default function ServicePage() {
               </label>
               <label className="field"><span>Серийный номер</span><input name="serial" placeholder="например 24-08-13-N34C" /></label>
               <label className="field"><span>Город</span><input name="city" placeholder="Москва" /></label>
-              <label className="field"><span>Контакт</span><input name="contact" placeholder="телефон или e-mail" required /></label>
-              <label className="field" style={{ gridColumn: "1 / -1" }}>
-                <span>Симптом</span>
-                <textarea name="symptom" placeholder="Что происходит, когда началось, что уже проверяли" />
-              </label>
+              <label className="field"><span>Телефон или e-mail</span><input name="contact" autoCapitalize="none" placeholder="телефон или e-mail" required /></label>
+              <ServiceTopic />
               <div style={{ gridColumn: "1 / -1" }}>
                 <label className="small" style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                   <input name="consent" value="yes" type="checkbox" style={{ width: 18, minHeight: 18, marginTop: 3 }} required />

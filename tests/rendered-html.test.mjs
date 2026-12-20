@@ -182,7 +182,7 @@ test("case archive has traceable facts, local photos and only substantive detail
   assert.match(d8, /Где работает/);
   assert.match(d8, /Музей транспорта Москвы/);
   const detailed = entries.filter((entry) => entry.page);
-  assert.deepEqual(detailed.map((entry) => entry.slug), ["sibaristica-moskva", "coffee-combo"]);
+  assert.deepEqual(detailed.map((entry) => entry.slug), ["sibaristica-moskva", "st-riders", "coffee-combo", "utk-xsai", "litsey"]);
   for (const entry of entries) {
     for (const [field, value] of Object.entries(entry)) {
       if (["slug", "page", "order", "cover"].includes(field)) continue;
@@ -195,6 +195,12 @@ test("case archive has traceable facts, local photos and only substantive detail
     assert.ok(entry.photos.some((photo) => photo.value === entry.cover), entry.slug);
     await stat(new URL(`../out${entry.cover}`, import.meta.url));
     if (entry.page) {
+      const project = await read(`cases/${entry.slug}/index.html`);
+      assert.ok(listing.includes(`href="/cases/${entry.slug}/"`));
+      assert.ok(project.includes(`href="https://sanremomachines.ru/cases/${entry.slug}/"`));
+      assert.match(project, /"@type":"Article"/);
+      assert.match(project, /href="\/contacts\/#request"/);
+      if (entry.model) assert.ok(project.includes(`href="/products/${entry.model.family}/"`));
       assert.ok(entry.story.map((paragraph) => paragraph.value).join(" ").split(/\s+/).length >= 120, entry.slug);
       assert.match(sitemap, new RegExp(`/cases/${entry.slug}/</loc>`));
     } else assert.doesNotMatch(sitemap, new RegExp(`/cases/${entry.slug}/</loc>`));

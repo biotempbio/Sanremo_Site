@@ -1,3 +1,5 @@
+import { StationQuote } from "../StationQuote";
+import { shopProducts } from "@/lib/shop-catalog";
 import SeoPackageProfessional from "@/app/components/SeoPackageProfessional";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { approvedQuestions, renderInline } from "@/app/components/SeoPackageCopyBody";
@@ -24,6 +26,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return entry ? pageMetadata(`/solutions/${entry?.slug}/`, { title: entry.title, description: entry.description }, undefined) : {};
 }
 
+const stationFormats: Record<string, {title:string; hint:string}> = {
+  restoran: { title: "Кофемашина и кофемолка для ресторана или бара", hint: "Для общей барной стойки сравните две группы по глубине корпуса. Уточните, останется ли место для второго сотрудника, когда бариста снимает рожок." },
+  otel: { title: "Стоимость кофейной станции для отеля", hint: "Расчёт на одну стойку с бариста. Если завтраки и лобби обслуживают разные команды, укажите в заявке часы работы и число заказов для каждой зоны." },
+  pekarnya: { title: "Комплект для пекарни у кассы", hint: "Проверьте габариты обоих приборов у витрины. Оставьте место для снятия бункера кофемолки и выдачи горячих стаканов." },
+  "kofe-s-soboj": { title: "Стоимость оборудования для кофе с собой", hint: "Сравните затраты на машину и отдельную кофемолку. Для высокого стакана проверьте расстояние от носика рожка до поддона у выбранного исполнения." },
+};
+
 const coffeeSets = [
   { title: "Старт", slug: "zoe-competition", text: "Двухгруппная теплообменная машина для кофейной стойки." },
   { title: "Поток", slug: "d8", text: "Выбор числа групп и PID для растущей кофейни." },
@@ -40,6 +49,16 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const usesSeoUpgrade = ["kofejnya", "restoran", "otel", "ofis"].includes(entry.slug) && Boolean(seoUpgrade);
   const photo = officialImageForModel(entry.photoModel);
   const selected = entry.models.map((item) => ({ ...item, model: modelBySlug(item.slug) })).filter((item): item is { slug: string; groups?: 1 | 2; reason: string; model: Model } => item.model !== undefined);
+  const station = stationFormats[entry.slug];
+  const products = station ? shopProducts() : [];
+  const byAvailability = (a: typeof products[number], b: typeof products[number]) =>
+    Number(b.free > 0) - Number(a.free > 0) || a.price - b.price;
+  const mill = products.filter(item => item.url.startsWith("/products/x-one/")).sort(byAvailability)[0];
+  const machines = (station ? selected : []).flatMap(item => {
+    const offer = editorialOffer(item.slug, item.groups ?? (item.slug === "you" ? 1 : 2));
+    return products.filter(product => product.code === offer?.sku.code);
+  }).sort(byAvailability);
+  const stationBlock = station && mill && machines.length > 0 ? <StationQuote {...station} machines={machines} mill={mill} /> : null;
   const featured: Record<string,string[]> = {
     "set-kofeen": ["coffee-combo", "baggins", "pravda-coffee"],
     "kofe-s-soboj": ["coffee-combo", "utk-xsai", "pravda-coffee"],
@@ -79,7 +98,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       </section>);
   return <><Header active="/solutions/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/solutions/", label: "Решения" }, { label: entry.label }]} />
     <main className="solution-landing">
-      <section className="wrap solution-hero"><div><p className="eyebrow">Решения / {entry.label}</p><h1>{entry.h1}</h1><p className="lead">{professional ? professionalCopy.intro : usesSeoUpgrade ? seoUpgrade?.intro : entry.intro}</p><div className="solution-actions"><a className="btn btn-solid" href={entry.slug === "kofejnya" ? "#cafe-fit" : "#models"}>{entry.slug === "kofejnya" ? "Сравнить модели" : professional ? "Сравнить модели и цены" : "Смотреть модели"}</a><a className="btn" href="/choose/">{entry.slug === "kofejnya" ? "Помощь с подбором" : professional ? "Подобрать под мою задачу" : "Подобрать по задаче"}</a></div></div><div className="solution-hero-image">{photo && <ResponsiveImage
+      <section className="wrap solution-hero"><div><p className="eyebrow">Решения / {entry.label}</p><h1>{entry.h1}</h1><p className="lead">{professional ? professionalCopy.intro : usesSeoUpgrade ? seoUpgrade?.intro : entry.intro}</p><div className="solution-actions"><a className="btn btn-solid" href={entry.slug === "kofejnya" ? "#cafe-fit" : "#models"}>{entry.slug === "kofejnya" ? "Сравнить модели" : professional ? "Сравнить модели и цены" : "Смотреть модели"}</a><a className="btn" href="/choose/">{entry.slug === "kofejnya" ? "Помощь с подбором" : professional ? "Подобрать под мою задачу" : "Подобрать по задаче"}</a>{stationBlock && <a className="btn" href="#station-quote">Рассчитать комплект</a>}</div></div><div className="solution-hero-image">{photo && <ResponsiveImage
         src={photo}
         alt={`Профессиональная кофемашина Sanremo ${modelBySlug(entry.photoModel)?.name ?? ""}`}
         width={1536}
@@ -103,6 +122,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           <article><h3>Бар и кофе за одной стойкой</h3><p>Оставьте отдельное место для чистой посуды. <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитайте длину кофейной зоны</a>.</p></article>
         </div>
       </section>}
+      {stationBlock}
       {showModelsFirst && modelSection}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section" id="bar">
         <div className="solution-heading"><h2>Кофемашина для бара с общей стойкой</h2></div>

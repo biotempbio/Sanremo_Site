@@ -1,18 +1,40 @@
 import { parts, models, skuByCode } from "@/lib/catalog";
 import { capriParts } from "@/lib/capri-parts";
 import { plainArticle } from "@/lib/format";
+import reviewed from "@/data/reviewed-part-models.json";
 import type { PartRow } from "./PartsClient";
 
+// A match in a model drawing is not evidence that every SKU fits.
+// These reviewed model-level links only fill gaps, never replace current SKU data.
+const approved = new Map(reviewed.map(entry => [entry.code, entry]));
+// Separate from the current espresso machine filters and their SKU lists.
+const otherEquipment = new Map<string, [string, string]>([
+  ["176270", ["10061212", "CUBE V A 1GR"]],
+  ["209816", ["KR0913000001", "X-One"]],
+  ["209815", ["10073161", "X-One"]],
+  ["209814", ["10071116", "X-One"]],
+  ["209819", ["KR0913000000A", "X-One"]],
+]);
+const modelNames = new Map(models.map(model => [model.slug, model.name]));
 const capriCodes = new Set(capriParts.map((part) => part.code));
 const existingCodes = new Set(parts.map((part) => part.code));
 const allParts = [...parts, ...capriParts.filter((part) => !existingCodes.has(part.code))];
 export const rows: PartRow[] = allParts.map((p) => {
   const linked = p.fits.map((c) => skuByCode(c)).filter(Boolean);
-  const names = [...new Set([...linked.map((s) => s!.modelName), ...(capriCodes.has(p.code) ? ["Capri"] : [])])];
-  const slugs = [...new Set(linked.map((s) => s!.model))];
+  const article = plainArticle(p.article);
+  const review = approved.get(p.code);
+  const slugs = !linked.length && review && review.article === article
+    ? review.models.filter(slug => modelNames.has(slug))
+    : [...new Set(linked.map(s => s!.model))];
+  const other = otherEquipment.get(p.code);
+  const names = [...new Set([
+    ...slugs.map(slug => modelNames.get(slug)!).filter(Boolean),
+    ...(other && other[0] === article ? [other[1]] : []),
+    ...(capriCodes.has(p.code) ? ["Capri"] : []),
+  ])];
   return {
     code: p.code,
-    article: plainArticle(p.article),
+    article,
     name: p.name,
     node: p.node,
     rrp: p.rrp,
@@ -47,9 +69,10 @@ export const byType = types.map(([slug, name, , intro]) => ({
   slug, name, intro, items: typeBuckets.get(slug) ?? [], model: undefined,
 })).filter(section => section.items.length);
 
+export const rowsForModel = (slug: string) => rows.filter(row => row.modelSlugs.includes(slug));
 export const byModel = models.map(model => ({
   slug: model.slug, name: model.name, model,
-  items: rows.filter(row => row.modelSlugs.includes(model.slug)),
+  items: rowsForModel(model.slug),
   intro: `Укажите серийный номер Sanremo ${model.name} и артикул со схемы. Если номер детали неизвестен, выберите симптом или опишите узел в заявке.`,
 })).filter(section => section.items.length >= 10);
 export const sections = [...byType, ...byModel];

@@ -17,19 +17,42 @@ const comboPhotos: Record<string, string> = {
   "/photo/case-projects/combo/telegram-299-02.webp": "Рабочая сторона Sanremo D8 со стопками стаканов на верхней панели",
 };
 
+const projectChoices: Record<string, { heading: string; href: string; label: string; task: string }> = {
+  "st-riders": {
+    heading: "Как разместить F18 в узком зале?",
+    href: "/guide/oborudovanie-dlya-kofejni/#counter",
+    label: "Проверить размеры стойки",
+    task: "Сравните исполнения F18 для открытой стойки. Хочу проверить глубину столешницы и место для кофемолки.",
+  },
+  "utk-xsai": {
+    heading: "Какая Zoe поместится за окном выдачи?",
+    href: "/solutions/kofe-s-soboj/",
+    label: "Оборудование для кофе с собой",
+    task: "Прошу подобрать Zoe для стойки с окном выдачи и сравнить габариты доступных версий.",
+  },
+  litsey: {
+    heading: "Как подобрать машину к витрине с выпечкой?",
+    href: "/solutions/pekarnya/",
+    label: "Комплектация для пекарни",
+    task: "Помогите подобрать Café Racer для кафе с выпечкой, заказами в зале и выдачей с собой.",
+  },
+};
+
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return detailedCases.map((entry) => ({ slug: entry.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) return {};
-  return pageMetadata(`/cases/${slug}/`, { title: `${entry.name.value} — ${entry.city.value}: Sanremo за стойкой`, description: entry.summary.value, openGraph: { images: [entry.cover] } }, entry.cover);
+  const topic = projectChoices[slug] && entry.model ? `Sanremo ${entry.model.value}` : "Sanremo";
+  return pageMetadata(`/cases/${slug}/`, { title: `${entry.name.value} — ${entry.city.value}: ${topic} за стойкой`, description: entry.summary.value, openGraph: { images: [entry.cover] } }, entry.cover);
 }
 
 export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) notFound();
+  const choice = projectChoices[slug];
   const title = `${entry.name.value} — ${entry.city.value}`;
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const gallery = entry.photos.filter((photo) => photo.value !== entry.cover);
@@ -63,6 +86,10 @@ export default async function CasePage({ params }: Props) {
             <h2>Проверьте свой рецепт в шоуруме</h2>
             <p>Перед поездкой согласуйте доступные модели и возможность дегустации на своём зерне.</p>
             <RequestLink origin="project" className="btn btn-solid" task={`Интересует шоурум ${title}. Хочу уточнить доступные модели Sanremo и возможность дегустации на своём зерне.`}>Уточнить условия визита</RequestLink>
+          </> : choice ? <>
+            <h2>{choice.heading}</h2>
+            <p><a href={choice.href}>{choice.label}</a></p>
+            <RequestLink origin="project" className="btn btn-solid" task={`Ориентир — ${title}. ${choice.task}`}>Подобрать {entry.model?.value} для своей стойки</RequestLink>
           </> : <RequestLink origin="project" className="btn btn-solid" task={`Ориентир — ${title}. Прошу подобрать кофемашину для моей точки.`}>Подобрать оборудование</RequestLink>}
         </aside>
         <p className="case-back"><a className="btn" href="/cases/">Все проекты</a></p>

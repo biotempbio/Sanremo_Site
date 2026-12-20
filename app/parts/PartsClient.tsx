@@ -37,6 +37,15 @@ const symptoms = [
   ["Ошибка на дисплее", "Добавьте код ошибки и текст с дисплея."],
 ];
 
+type SearchStage = "found" | "empty" | "selected" | "enquiry" | "broadened";
+
+function measureSearch(stage: SearchStage) {
+  const id = Number(process.env.NEXT_PUBLIC_METRIKA_ID);
+  if (!id || location.hostname !== "sanremomachines.ru") return;
+  try { window.ym?.(id, "params", { parts_search: { [stage]: 1 } }); }
+  catch { /* Optional visit parameters must never block a request. */ }
+}
+
 export default function PartsClient({
   parts, nodes, models, sectionName, fixedModel, initialFilters,
 }: {
@@ -56,6 +65,7 @@ export default function PartsClient({
   const [sort, setSort] = useState("");
   const [expanded, setExpanded] = useState(false);
   function ask(part?: PartRow, symptom = "", hint = "") {
+    measureSearch(part ? "selected" : "enquiry");
     const machine = selected?.name || archive?.name || (part?.models.length === 1 ? part.models[0] : "");
     const detail = [
       detailForRequest(part, archive && !selected ? "" : q, node, symptom),
@@ -73,13 +83,20 @@ export default function PartsClient({
   // Read it before any render can replace the value with the incoming URL query.
   useLayoutEffect(() => {
     const typed = searchInput.current?.value;
+    if (!sectionName && location.hash === "#all-parts") {
+      try {
+        const previous = sessionStorage.getItem("sanremo-parts-once");
+        sessionStorage.removeItem("sanremo-parts-once");
+        if (!typed && previous) { search(previous); return; }
+      } catch { /* The full catalogue is still available. */ }
+    }
     if (typed) {
       search(typed);
     } else {
       const requestedQuery = new URLSearchParams(location.search).get("q");
       if (requestedQuery) setQ(requestedQuery);
     }
-  }, []);
+  }, [sectionName]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -106,6 +123,13 @@ export default function PartsClient({
       return matchesPart(p, needle);
     });
   }, [parts, q, node, model]);
+
+  // Count a settled non-empty search, not every intermediate keystroke.
+  useEffect(() => {
+    if (!q.trim()) return;
+    const timer = setTimeout(() => measureSearch(filtered.length ? "found" : "empty"), 700);
+    return () => clearTimeout(timer);
+  }, [q, filtered]);
 
   const shown = useMemo(() => {
     const rows = [...filtered];
@@ -136,7 +160,7 @@ export default function PartsClient({
 
   return (
     <div className="parts">
-      <div className="part-toolbar">
+      <div className="part-toolbar" id="all-parts" style={{scrollMarginTop: 140}}>
         <label className="field"><span>Поиск детали</span>
           <input ref={searchInput} value={q} onChange={e => search(e.target.value)}
             placeholder="Артикул или название" /></label>
@@ -198,7 +222,12 @@ export default function PartsClient({
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
             <p className="small" style={{ maxWidth: "48ch", margin: "10px auto 18px" }}>
-              {sectionName && <><a href="/parts/">Поиск по всему каталогу</a>. </>}Попробуйте часть артикула или название узла. Если детали нет в каталоге — пришлите
+              {sectionName && <><a href="/parts/#all-parts" onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                measureSearch("broadened");
+                try { sessionStorage.setItem("sanremo-parts-once", q.trim()); }
+                catch { /* No free text in URLs or analytics. */ }
+              }}>Поиск по всему каталогу</a>. </>}Попробуйте часть артикула или название узла. Если детали нет в каталоге — пришлите
               модель и описание нужной детали.
             </p>
             <button className="btn btn-solid" type="button" onClick={() => ask()}>Запросить деталь</button>
