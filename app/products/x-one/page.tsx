@@ -1,3 +1,4 @@
+import { rows } from "../../parts/sections";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../../components/Chrome";
@@ -13,6 +14,7 @@ export const metadata: Metadata = pageMetadata("/products/x-one/", {
 });
 
 export default function XOnePage() {
+  const spares = rows.filter(row => row.models.includes("X-One"));
   const product = {
     "@context": "https://schema.org", "@type": "ProductGroup", productGroupID: "x-one", variesBy: ["https://schema.org/color"], name: "Кофемолка Sanremo X-One",
     description: X_ONE_SEARCH_DESCRIPTION, brand: { "@type": "Brand", name: "Sanremo" },
@@ -29,5 +31,11 @@ export default function XOnePage() {
       },
     })),
   };
-  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} /><SeoUpgradeBlock path="/products/x-one/" /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
+  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} />{spares.length > 0 && <section className="wrap section-tight">
+    <h2>Запчасти для кофемолки Sanremo X-One</h2>
+    <p>Выберите артикул и укажите серийный номер кофемолки для проверки исполнения.</p>
+    <ul>{spares.map(part => <li key={part.code}>
+      <a className="link-arrow" style={{display:"inline-flex",minHeight:44,alignItems:"center"}} href={"/parts/?q=" + encodeURIComponent(part.code)}>{part.name}</a>
+    </li>)}</ul>
+  </section>}<SeoUpgradeBlock path="/products/x-one/" /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
 }

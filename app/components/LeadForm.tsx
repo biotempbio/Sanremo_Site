@@ -10,6 +10,9 @@ declare global { interface Window { ym?: (...args: unknown[]) => void } }
 export function LeadForm({ form, children, className, style, submitLabel }: { form: "contacts" | "service"; children: ReactNode; className?: string; style?: React.CSSProperties; submitLabel?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [ticket, setTicket] = useState("");
+  // Native GET submission before hydration would expose the form in the URL.
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const started = useRef(false);
   const pending = useRef(false);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -21,6 +24,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     if (!id || location.hostname !== "sanremomachines.ru") return;
     // Fixed funnel labels only. No form values, query strings or tickets.
     const source = location.pathname.startsWith("/parts/") ? (new URLSearchParams(location.search).has("drawing") ? "drawing" : "parts") : location.pathname === "/leasing/" ? "leasing"
+      : location.pathname.startsWith("/solutions/") ? "solution"
       : location.pathname.startsWith("/products/") ? "product"
       : location.pathname.startsWith("/dealers/") ? "dealer"
       : location.pathname === "/documents/" ? "documents"
@@ -34,6 +38,15 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     if (pending.current) return;
     for (const field of element.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required]:not([type=checkbox]),textarea[required]")) {
       if (!field.value.trim()) field.setCustomValidity("Введите текст вместо пробелов.");
+    }
+    const contact = element.elements.namedItem("contact");
+    if (contact instanceof HTMLInputElement && contact.value.trim()) {
+      const value = contact.value.trim();
+      const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const phone = !value.includes("@") && value.replace(/\D/g, "").length >= 7;
+      if (!phone && !(email && contact.type !== "tel")) {
+        contact.setCustomValidity(contact.type === "tel" ? "Проверьте номер телефона." : "Укажите телефон с кодом города или e-mail, например name@example.ru.");
+      }
     }
     if (!element.reportValidity()) return;
     pending.current = true;
@@ -62,7 +75,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     finally { pending.current = false; }
   }
   if (state === "sent") return <div className="form-result" ref={resultRef} tabIndex={-1} role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
-  return <form className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
+  return <form method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
     onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
       measure("invalid");
@@ -71,5 +84,5 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     }}
     onInput={(event) => (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
     onChange={(event) => (event.target as unknown as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
-  >{children}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
+  >{children}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
 }
