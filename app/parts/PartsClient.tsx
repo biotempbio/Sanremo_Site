@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { quickCounts } from "./quickCounts";
 import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
@@ -47,6 +47,7 @@ export default function PartsClient({
   nodes: { node: string; count: number }[];
   models: { slug: string; name: string }[];
 }) {
+  const searchInput = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [node, setNode] = useState("");
   const [model, setModel] = useState(fixedModel ?? "");
@@ -68,12 +69,22 @@ export default function PartsClient({
   }, [request]);
   const [limit, setLimit] = useState(PAGE);
 
+  // The static input accepts typing before React attaches its change handler.
+  // Read it before any render can replace the value with the incoming URL query.
+  useLayoutEffect(() => {
+    const typed = searchInput.current?.value;
+    if (typed) {
+      search(typed);
+    } else {
+      const requestedQuery = new URLSearchParams(location.search).get("q");
+      if (requestedQuery) setQ(requestedQuery);
+    }
+  }, []);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requestedModel = params.get("model");
-    const requestedQuery = params.get("q");
     if (!fixedModel && requestedModel && models.some((item) => item.slug === requestedModel)) setModel(requestedModel);
-    if (requestedQuery) setQ(requestedQuery);
     const drawing = !sectionName && documents.find(file => file.id === params.get("drawing") && file.type.endsWith("схема"));
     if (drawing) {
       const options = models.filter(item => drawing.models.includes(item.slug));
@@ -127,7 +138,7 @@ export default function PartsClient({
     <div className="parts">
       <div className="part-toolbar">
         <label className="field"><span>Поиск детали</span>
-          <input value={q} onChange={e => search(e.target.value)}
+          <input ref={searchInput} value={q} onChange={e => search(e.target.value)}
             placeholder="Артикул или название" /></label>
         <label className="field"><span>Модель</span>
           <select disabled={!!fixedModel} aria-label="Модель кофемашины" value={model} onChange={e => { const value = e.target.value;
