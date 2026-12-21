@@ -12,7 +12,7 @@
   {
     "path": "app/prices/page.tsx",
     "date": "2026-12-21",
-    "sha256": "57a023056eff239e55d31a8e71f6979ffa57bd2977d8687c04a93d47e5b9fb63"
+    "sha256": "97d02cce5b63823cb215111599815d859f780ded74d116572dad81ef4c346549"
   },
   {
     "path": "app/service/page.tsx",
@@ -27,7 +27,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-21",
-    "sha256": "a8c0d99ddc1d11b362d4edcd3fdac45508c648ee7ad3eb70068edda4b91cbee0"
+    "sha256": "210e6887d2f884c483e5fdbf27cdfb41dc7060464dfc59279dd9458bbd141ada"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -47,12 +47,12 @@
   {
     "path": "app/components/FamilyChoice.tsx",
     "date": "2026-12-21",
-    "sha256": "a05348ed2e62b5baa5206b411ef0e9576ef6101394ae1f4fc3884aabba3bdc0c"
+    "sha256": "63547b1c5ec45f8bdfc93e1704e518cf56268b3da5ad529d9036fd75f45cab69"
   },
   {
     "path": "app/components/ArchiveModelPage.tsx",
     "date": "2026-12-21",
-    "sha256": "4d060e11234cfad5832da32dc08ea5fc5610b1f9acacf09503ce3921d141d4df"
+    "sha256": "3eba0528c1a85b65a6957a7110496dce4c197a90b8d9af231ad7223e5642690e"
   },
   {
     "path": "app/components/ProductPurchase.tsx",
@@ -67,7 +67,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/PowerChoice.tsx",
     "date": "2026-12-21",
-    "sha256": "7ccfada98a72e3eb2c096109b1ab2a818915ab6f26a9d5e3a97bd4e6b5639bc3"
+    "sha256": "3724628ff82652f84db82e308cacfde0855e23102e3fce30b98061eb17cced2d"
   },
   {
     "path": "app/guide/kofemashina-dlya-malenkoj-kofejni/page.tsx",
@@ -92,7 +92,7 @@
   {
     "path": "app/parts/PartsClient.tsx",
     "date": "2026-12-21",
-    "sha256": "7b26b66c331802db65302d18618ffa1807906d772b4cb3fbc983a3431487a4a2"
+    "sha256": "bb4333f503cb30f4d7b5734c7dff0883eb522b3eff959a8ac1594b537612fce4"
   },
   {
     "path": "app/solutions/StationQuote.tsx",
@@ -108,5 +108,60 @@
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-21",
     "sha256": "2c08dd0bec1f32798c2d787df37397f674c52ed7509fd7e4c362fbd3a404ff5b"
+  },
+  {
+    "path": "app/cart/ProposalView.tsx",
+    "date": "2026-12-21",
+    "sha256": "e98f11b61ebc0ac3074c908211a48130049afe29dcfcdadc32065c90811eb105"
+  },
+  {
+    "path": "app/choose/ChooserClient.tsx",
+    "date": "2026-12-21",
+    "sha256": "f46924cc4a7bd961ddb25504e1ffad1deb4104999c6a2094b64d32140c7756af"
+  },
+  {
+    "path": "app/choose/PersonalQuote.tsx",
+    "date": "2026-12-21",
+    "sha256": "35c70adc43f38b17de33f99cc42b790cb3a2f66b7a5258bb804f1775cb8eb19c"
+  },
+  {
+    "path": "app/choose/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "21d01f6f640bc857dee36c752edd172fbd15d25ce7595697dac615592a19661b"
+  },
+  {
+    "path": "app/compare/CompareClient.tsx",
+    "date": "2026-12-21",
+    "sha256": "2271eb9b4337e1a07c4329ad76e11a6ec36cf28728d423a78228b5a0e7ec2377"
+  },
+  {
+    "path": "app/components/LeadForm.tsx",
+    "date": "2026-12-21",
+    "sha256": "37b4bde7180ec499371c1eaf8a5f17b7291f2a5da4fa483c1a5bebe18666d2e2"
+  },
+  {
+    "path": "app/components/QuoteDownload.tsx",
+    "date": "2026-12-21",
+    "sha256": "80b1aa225aa3f2b28f9303d222541591348a52217b5f86fcbac970822849d3d8"
+  },
+  {
+    "path": "app/components/ShareProposal.tsx",
+    "date": "2026-12-21",
+    "sha256": "7f7c8447794c8afb9da856870725322fecd2a6e57d0e5f15b8ebc87e55297dbb"
+  },
+  {
+    "path": "app/prices/DeliveryQuote.tsx",
+    "date": "2026-12-21",
+    "sha256": "a6ed1e1ab83c577da822f03ef2c9dca36cc9773fc666e6d4efc1f534a2f91762"
+  },
+  {
+    "path": "app/prices/PriceChooser.tsx",
+    "date": "2026-12-21",
+    "sha256": "ac7de5062e96200f0d027a4d84c4cfb4faafee321aad20f77f565dfd6ac52131"
+  },
+  {
+    "path": "lib/comparison-quote.ts",
+    "date": "2026-12-21",
+    "sha256": "24d847210cf64ba0df4c297dd186151d478c3d51f4550d4955df0abf7ca25c5a"
   }
 ]

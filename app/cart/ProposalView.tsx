@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { parseProposal, proposalEvent } from "@/lib/shared-quote";
+import { parseProposal, proposalEvent, proposalOrigin } from "@/lib/shared-quote";
 import { resolveQuote, type QuoteCatalog } from "@/lib/quote";
 import { formatPrice } from "@/lib/format";
 import { QuoteDownload } from "../components/QuoteDownload";
@@ -30,11 +30,11 @@ export function ProposalView({hash}:{hash:string}) {
       if (!active) return;
       setQuote(result);
       setLease(Boolean(result.terms));
-      proposalEvent("shared","opened");
+      proposalEvent(proposalOrigin(),"opened");
     }).catch(()=>{
       if (!active) return;
       setFailed(true);
-      proposalEvent("shared","unavailable");
+      proposalEvent(proposalOrigin(),"unavailable");
     }).finally(()=>clearTimeout(timeout));
     return ()=>{active=false;clearTimeout(timeout);controller.abort();};
   },[hash]);
@@ -66,7 +66,7 @@ export function ProposalView({hash}:{hash:string}) {
       <LeadForm form="contacts" className={styles.form} submitLabel="Отправить запрос">
         <label className="field"><span>Что подготовить</span>
           <select value={lease?"lease":"invoice"} onChange={e=>{
-            setLease(e.target.value==="lease");proposalEvent("shared",e.target.value);
+            setLease(e.target.value==="lease");proposalEvent(proposalOrigin(),e.target.value);
           }}><option value="invoice">Счёт на оплату</option><option value="lease">Расчёт лизинга</option></select>
         </label>
         <input type="hidden" name="task" value={task} />

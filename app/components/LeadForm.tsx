@@ -1,6 +1,6 @@
 "use client";
 
-import { proposalEvent } from "@/lib/shared-quote";
+import { proposalEvent, proposalOrigin } from "@/lib/shared-quote";
 import { FormEvent, ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./LeadValidation.module.css";
@@ -42,7 +42,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     const id = process.env.NEXT_PUBLIC_METRIKA_ID;
     if (!id || location.hostname !== "sanremomachines.ru") return;
     // Fixed funnel labels only. No form values, query strings or tickets.
-    const source = location.pathname === "/cart/" ? "shared" : location.pathname.startsWith("/parts/") ? (new URLSearchParams(location.search).has("drawing") ? "drawing" : "parts") : location.pathname === "/leasing/" ? "leasing"
+    const source = location.pathname === "/cart/" ? (proposalOrigin()) : location.pathname.startsWith("/parts/") ? (new URLSearchParams(location.search).has("drawing") ? "drawing" : "parts") : location.pathname === "/leasing/" ? "leasing"
       : location.pathname.startsWith("/solutions/") ? "solution"
       : location.pathname.startsWith("/products/") ? "product"
       : location.pathname.startsWith("/dealers/") ? "dealer"
@@ -101,7 +101,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       }
       setTicket(result.requestId || result.id || ""); setState("sent"); measure("accepted");
       const sharedLease = location.pathname === "/cart/" && String(data.task).startsWith("Расчёт лизинга.");
-      if (location.pathname === "/cart/") proposalEvent("shared",sharedLease?"lease_accepted":"invoice_accepted");
+      if (location.pathname === "/cart/") proposalEvent(proposalOrigin(),sharedLease?"lease_accepted":"invoice_accepted");
       const id = process.env.NEXT_PUBLIC_METRIKA_ID;
       try {
         if (id && location.hostname === "sanremomachines.ru" && window.ym) {

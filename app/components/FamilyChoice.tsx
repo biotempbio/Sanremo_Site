@@ -44,7 +44,7 @@ function PricedOptions({ options, family }: { options: Option[]; family: string 
   const [compact, competition] = widths;
   const names = pair.map(({ sku }) => `${sku.modelName}, ${sku.groups} гр. (код ${sku.code})`).join(" и ");
   const task = pair.length > 1
-    ? `Сравниваю двухгруппные Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`
+    ? `Сравниваю исполнения Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`
     : `Прошу прислать КП на Sanremo ${names}. Укажите габариты, требования к подключению и срок поставки.`;
   return <div className={styles.pair}>
     {compact && competition && competition > compact ? (
@@ -54,6 +54,11 @@ function PricedOptions({ options, family }: { options: Option[]; family: string 
       <a key={sku.code} href={href} data-quoted-sku={sku.code} data-zoe-option={family === "zoe" ? sku.code : undefined}>
         <strong>{sku.modelName}{family !== "zoe" && ` · ${sku.groups} гр.`}</strong>
         <b className="num">{money(sku.rrp)}</b>
+        {family !== "zoe" && <span>{[
+          sku.edition !== "Base" && sku.edition,
+          sku.vendorCode ? "Арт. " + sku.vendorCode : "Код " + sku.code,
+          family === "cafe-racer" && (sku.groups === 2 || sku.groups === 3) && "Ширина " + (sku.groups === 2 ? 877 : 1057) + " мм",
+        ].filter(Boolean).join(" · ")}</span>}
         {family === "zoe" && <span>{[sku.vendorCode && "Арт. " + sku.vendorCode, sku.groupHeight && sku.groupHeight + " группа"].filter(Boolean).join(" · ") || "Код " + sku.code}</span>}
         <span>{[sku.color, sku.voltage && `${sku.voltage} В`, sku.power && `${kw(sku.power)} кВт`, AVAILABILITY_LABEL[sku.availability]].filter(Boolean).join(" · ")}</span>
       </a>
@@ -72,7 +77,7 @@ export default function FamilyChoice({ family }: { family: string }) {
       <div className={styles.panel} key={title}>
         <h2>{title}</h2>
         <p>{text}</p>
-        {["zoe", "d8", "you", "cafe-racer"].includes(family) ? <PricedOptions options={options} family={family} /> : <div className={styles.links}>
+        {["zoe", "d8", "you", "cafe-racer", "f18", "opera"].includes(family) ? <PricedOptions options={options} family={family} /> : <div className={styles.links}>
           {options.map(([model, label, groups]) => {
             const offer = editorialOffer(model, groups);
             return offer && <a key={label} href={offer.href}>{label}<span aria-hidden="true"> →</span></a>;

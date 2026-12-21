@@ -31,7 +31,7 @@ const options = rows.flatMap(({model}) => skusOfModel(model.slug)
   .map(sku => ({model, sku})))
   .sort((a,b) => compareEditorialSkus(a.sku,b.sku))
   .map(({model,sku}) => ({
-    code: sku.code, label: [model.name, sku.color, sku.vendorCode || sku.code, money(sku.rrp)].filter(Boolean).join(" · "),
+    price: sku.rrp, code: sku.code, label: [model.name, sku.edition !== "Base" && sku.edition, sku.color, sku.vendorCode || sku.code, money(sku.rrp)].filter(Boolean).join(" · "),
     voltage: sku.voltage ?? "", height: sku.groupHeight ?? "", power: sku.power ? kw(sku.power) + " кВт" : "",
     href: modelPath(model) + "?sku=" + encodeURIComponent(sku.code) + "&groups=2", stocked: sku.free > 0,
   }));

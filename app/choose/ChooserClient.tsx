@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { PersonalQuote, type Equipment } from "./PersonalQuote";
 import { RequestLink } from "../components/RequestLink";
 import { formatPrice } from "@/lib/format";
 
@@ -54,7 +55,7 @@ const BUDGETS = [
   { id: "b4", label: `до ${formatPrice(1_500_000)}`, max: 1_500_000 },
 ];
 
-export default function ChooserClient({ models }: { models: ChooserModel[] }) {
+export default function ChooserClient({ models, equipment }: { models: ChooserModel[]; equipment: Equipment[] }) {
   const [format, setFormat] = useState<string>("");
   const [volume, setVolume] = useState<string>("");
   const [milk, setMilk] = useState<string>("");
@@ -118,15 +119,20 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
   const complete = answered === 6;
   const formatLabel = FORMATS.find(f => f.id === format)?.label;
   const main = selection.recommendations[0]?.m;
-  const task = [
+  const context = [
     formatLabel, volume && VOLUMES.find(v => v.id === volume)?.label + " чашек в день",
     MILK.find(v => v.id === milk)?.label, groups && "Групп: " + groups,
     profiling && "Мультибойлер или профилирование",
     budget && "Бюджет: " + BUDGETS.find(b => b.id === budget)?.label,
     width && "Ширина до " + width + " мм",
+  ].filter(Boolean).join(". ");
+  const task = [context,
     !main ? "Нужна помощь с ограничениями." : complete && "Сравнить: " +
       selection.recommendations.map(({ m }) => m.name + " (" + m.variants[0].code + ")").join(", "),
   ].filter(Boolean).join(". ");
+  const byCode = new Map(equipment.map(item => [item.code,item]));
+  const machines = selection.recommendations.flatMap(({m}) => m.variants.flatMap(v => byCode.get(v.code) ?? []));
+  const grinders = equipment.filter(item => item.url.startsWith("/products/x-one/")).sort((a,b)=>b.free-a.free);
   const request = <RequestLink origin="selection" task={task} format={formatLabel} model={complete ? main?.name : undefined}
     className="btn btn-amber">Запросить предложение</RequestLink>;
 
@@ -237,6 +243,8 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
               ))}
             </div>
 
+            <PersonalQuote key={machines.map(m=>m.code).join(",")} machines={machines} grinders={grinders}
+              limit={BUDGETS.find(b=>b.id===budget)?.max ?? Infinity} task={context} />
             {selection.other.length > 0 && <div className="other-results">
               <div className="candidate-head"><h3>Другие подходящие модели</h3><span className="tiny">Можно выбрать самостоятельно</span></div>
               <div className="candidate-list">{selection.other.map((r) => <CandidateRow key={r.m.slug} m={r.m} />)}</div>

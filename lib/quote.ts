@@ -1,8 +1,8 @@
 import type { ShopProduct } from "./shop-catalog";
 
 export type QuoteItem = { code: string; quantity: number; expectedPrice?: number };
-export type QuoteSource = "leasing" | "cart" | "product" | "station" | "shared";
-export type QuoteCatalog = { currency: string; priceDate: string; stockDate: string; products: (ShopProduct & { specs?: string })[] };
+export type QuoteSource = "leasing" | "cart" | "product" | "station" | "shared" | "prices" | "chooser" | "compare";
+export type QuoteCatalog = { currency: string; priceDate: string; stockDate: string; products: (ShopProduct & { specs?: string; comparison?: ReturnType<typeof import("./comparison-quote").comparisonFacts> })[] };
 
 export function resolveQuote(items: QuoteItem[], catalog: QuoteCatalog) {
   if (catalog.currency !== "RUB" || !items.length || items.length > 20 ||

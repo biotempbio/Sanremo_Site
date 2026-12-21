@@ -26,3 +26,17 @@ export function proposalEvent(source: string, stage: string) {
   try { window.ym?.(id,"params",{ proposal: { [source]: { [stage]: 1 } } }); }
   catch { /* Measurement is optional. */ }
 }
+
+export function comparisonPath(codes:string[]) {
+  return codes.length>=2 && codes.length<=3 && new Set(codes).size===codes.length &&
+    codes.every(code=>/^\d{6}$/.test(code)) ? "/compare/#compare="+codes.join(",") : "";
+}
+
+export function selectionPath(code:string) {
+  return "/cart/?from=compare#kp=1."+code+"x1";
+}
+
+export function proposalOrigin() {
+  const source = new URLSearchParams(location.search).get("from");
+  return source === "compare" || source === "prices" || source === "chooser" ? source : "shared";
+}

@@ -19,7 +19,7 @@ export default function PricesPage() {
   return <><Header /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Цены и наличие" }]} />
     <main><section className="section wrap">
       <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены на кофемашины Sanremo и наличие</h1></div>
-        <div><p className="lead">Если модель уже выбрана, <a href="#price-models">перейдите к ценам по моделям</a>. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. Для своего города <a href="#delivery-quote">запросите расчёт доставки</a>.</p></div></div>
+        <div><p className="lead">Если модель уже выбрана, <a href="#price-models">перейдите к ценам по моделям</a>. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. <a href="#delivery-quote">Скачайте КП на выбранное исполнение или запросите расчёт доставки</a>.</p></div></div>
       <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
         .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null,model:skuByCode(code)?.modelName ?? ""}))} />
       <h2 id="price-models">Все модели и исполнения</h2>
@@ -41,6 +41,6 @@ export default function PricesPage() {
           );})}</tbody>
         </table>
       </div>
-      <DeliveryQuote items={shopProducts().map(({code,name,free}) => ({code,name,free}))} />
+      <DeliveryQuote items={shopProducts().map(({code,name,free,price}) => ({code,name,free,price}))} />
     </section></main><Footer /></>;
 }

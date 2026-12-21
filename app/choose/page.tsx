@@ -1,3 +1,4 @@
+import { shopProducts } from "@/lib/shop-catalog";
 import { skuProductPath } from "@/lib/product-search";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -64,7 +65,7 @@ export default function ChoosePage() {
         </section>
         
         <section className="wrap section-tight">
-          <ChooserClient models={rows} />
+          <ChooserClient models={rows} equipment={shopProducts().map(({code,name,price,free,url})=>({code,name,price,free,url}))} />
         </section>
         <section className="wrap section-tight"><div className="callout"><h2 style={{ fontSize: 28 }}>Разобраться перед подбором</h2><p>Что меняют группы, архитектура бойлеров и электропитание? Ответы собраны в гиде.</p><a href="/guide/kofemashina-dlya-kofejni/">Гид для кофейни →</a> · <a href="/guide/linejki-sanremo/">Сравнить линейки →</a></div></section>
       <SeoUpgradeBlock path="/choose/" />

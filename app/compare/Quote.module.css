@@ -1,0 +1,12 @@
+.panel {display:grid;grid-template-columns: minmax(0,1fr) minmax(280px,35%);gap:24px;align-items:center;margin-top:24px;background:#eff4f1;padding:clamp(16px,2.4vw,36px);border-top:2px solid var(--forest)}
+.panel h2 {font-size:clamp(24px,2.3vw,34px);line-height:1.14;margin:0 0 8px}
+.panel p {font-size:16px;line-height:1.5;margin:0;max-width:62ch}
+.panel button {background:white}
+.panel button:first-child {background:var(--forest);color:white}
+.picker {display:grid;gap:6px;margin:12px 0;font:500 14px/1.35 var(--sans);text-transform:none;letter-spacing:normal;color:var(--forest)}
+.picker select {width:100%;min-width:0;max-width:100%;font:400 16px/1.25 var(--sans);min-height:46px;color:#192720;background:white;border:1px solid #aebcb7;padding:8px 6px}
+.picker span {font-size:13px;overflow-wrap:anywhere;min-height:36px}
+.actions {display:grid;gap:8px;margin-top:14px}
+.actions a {min-height:44px;white-space:normal;text-align:center}
+.actions strong {font:600 15px/1.4 var(--sans);color:var(--forest);text-transform:none;letter-spacing:0}
+@media(max-width:780px){.panel{grid-template-columns:minmax(0,1fr);gap:10px}.panel p{font-size:15px}.picker span{min-height:0}}

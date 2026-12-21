@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ShopProduct } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
+import { QuoteDownload } from "../components/QuoteDownload";
 import { RequestLink } from "../components/RequestLink";
 
 export function PriceChooser({ machines }: {machines: (Pick<ShopProduct, "name"|"price"|"code"|"url"> & {model: string; groups: number | null})[]}) {
@@ -47,6 +48,7 @@ export function PriceChooser({ machines }: {machines: (Pick<ShopProduct, "name"|
     {valid && <><div className="grid g3">{visible.map(item=><div key={item.code}>
       <a href={item.url}><b>{item.name}</b></a>
       <p>{formatPrice(item.price)} · код {item.code}</p>
+      <QuoteDownload source="prices" items={[{code:item.code,quantity:1,expectedPrice:item.price}]} />
       <RequestLink origin="budget" model={item.model} className="link-arrow" task={`Прошу предложение на ${item.name}, код ${item.code}. Цена ${formatPrice(item.price)}. Бюджет на машину ${formatPrice(limit)}.${preference}`}>Запросить предложение →</RequestLink>
     </div>)}</div>
     {!choices.length && <RequestLink origin="budget" className="btn" task={`Помогите подобрать кофемашину в пределах ${formatPrice(limit)}. Уточните срок поставки.${preference}`}>Подобрать в моём бюджете</RequestLink>}</>}

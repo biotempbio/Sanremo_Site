@@ -160,6 +160,12 @@ export default function PartsClient({
   }, [filtered, sort, limit, sectionName]);
   const selected = models.find(m => m.slug === model);
   const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
+  useEffect(() => {
+    if (!archive || location.hash !== "#archive-request" ||
+        new URLSearchParams(location.search).get("q") !== archive.partsQuery) return;
+    const frame = requestAnimationFrame(() => document.getElementById("archive-request")?.scrollIntoView({behavior: "instant"}));
+    return () => cancelAnimationFrame(frame);
+  }, [archive]);
 
   const candidate = selected && !filtered.length ? unverifiedPart(parts, q, node) : undefined;
 
@@ -363,7 +369,7 @@ export default function PartsClient({
           </>
         ) : null}
 
-        {archive && <div className="archive-part-request" style={{ marginTop: filtered.length ? 28 : 0 }}>
+        <div id="archive-request" style={{scrollMarginTop:145}}>{archive && <div className="archive-part-request" style={{ marginTop: filtered.length ? 28 : 0 }}>
           <p className="eyebrow">Архивная модель</p>
           <h2>Запчасти для {archive.name}</h2>
           <p>Деталь подберём по серийному номеру машины. Укажите город и опишите нужный узел — запрос получит сервисная команда.</p>
@@ -376,7 +382,7 @@ export default function PartsClient({
             <label className="field archive-part-wide"><span>Какая деталь нужна</span><textarea name="symptom" placeholder="Опишите узел или укажите артикул" required /></label>
             <label className="small archive-part-wide archive-part-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/">обработку персональных данных</a></span></label>
           </LeadForm>
-        </div>}
+        </div>}</div>
       </div>
 
       <dialog ref={dialog} className="part-request" aria-labelledby="request-title" onClose={() => setRequest(null)}>

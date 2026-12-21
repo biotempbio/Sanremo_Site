@@ -21,6 +21,15 @@ const ARCHIVE_COPY: Record<ArchiveModelSlug, { intro: string; heading: string; d
   capri: { intro: "Sanremo Capri снята с производства. Владельцам доступны каталог деталей, поиск по артикулу и запрос на обслуживание по серийному номеру.", heading: "", detail: "", service: "" },
 };
 
+const REPLACEMENT: Record<ArchiveModelSlug,string> = {
+  napoli: "Если меняете рычажную Napoli, укажите, как бариста управляет проливом и какие этапы приготовления важно сохранить. Для расчёта нужны число групп и количество чашек за 15 минут в час пик.",
+  cube: "Замерьте свободную ширину и глубину столешницы, высоту до полки и укажите, как сейчас подаётся вода. Для одногруппной машины учитывайте место для кофемолки.",
+  torino: "Укажите число групп Torino, напряжение на табличке и доступную мощность на стойке. Для подбора по загрузке посчитайте заказы на эспрессо и молочные напитки за самые загруженные 15 минут.",
+  capri: "Снимите размеры места под Capri и проверьте высоту самой большой чашки. Если рассматриваете две группы, сравните габариты Zoe Compact и Competition.",
+  verona: "Укажите ширину свободного места на стойке, число групп и доступную мощность. Менеджер подберёт машину под вашу кофейню.",
+  "verona-rs": "Укажите число групп Verona RS, размеры стойки и какие настройки приготовления важны для бариста. Менеджер уточнит требования к подключению.",
+};
+
 export function archiveMetadata(slug: ArchiveModelSlug): Metadata {
   const { name } = ARCHIVE_MODELS[slug];
   return pageMetadata(`/products/${slug}/`, {
@@ -36,6 +45,8 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
   const copy = ARCHIVE_COPY[slug];
   const sibling = slug === "verona" ? "verona-rs" : slug === "verona-rs" ? "verona" : null;
   const partsHref = `/parts/?q=${encodeURIComponent(model.partsQuery)}`;
+  const serviceHref = `/service/?model=${slug}#request`;
+  const replacement = <RequestLink origin="selection" className="btn" task={`Ищу замену Sanremo ${model.name}. Прошу подобрать машину под мою стойку и сравнить стоимость, требования к подключению и сроки поставки.`}>Запросить подбор замены</RequestLink>;
   const tray = slug === "cube" && rows.find(row => row.models.includes("CUBE V A 1GR"));
   const cubeParts = slug === "cube" ? rows.filter(row => row.models.includes("Cube V / Cube R")) : [];
   const matchingParts = slug === "capri" ? capriParts : [];
@@ -50,17 +61,20 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
           {sibling ? <a className="link-arrow" href={`/products/${sibling}/`}>Sanremo {ARCHIVE_MODELS[sibling].name} →</a>
             : <p>Для точного подбора совместимых деталей и обслуживания укажите серийный номер и исполнение машины.</p>}
         </div>
-        <aside className="archive-hero-panel"><span className="eyebrow">Для владельцев</span><strong>{model.name}</strong><p>Найдите запчасть или оставьте запрос на обслуживание машины.</p><a className="btn btn-solid" href={partsHref}>Сервис и запчасти →</a></aside>
+        <aside className="archive-hero-panel"><span className="eyebrow">Для владельцев</span><strong>{model.name}</strong><p>Для обращения подготовьте серийный номер с заводской таблички.</p>
+          <a className="btn btn-solid" href={serviceHref}>Запросить обслуживание</a>
+          <a className="btn" href={partsHref + "#archive-request"}>Запросить запчасть</a>
+          <a className="link-arrow" href="#replacement">Подобрать замену →</a></aside>
       </section>
 
-      {sibling && <section className="wrap section-tight guide-decision">
+      {sibling && <section id="replacement" style={{scrollMarginTop:145}} className="wrap section-tight guide-decision">
         <div>
           <h2>Чем заменить Sanremo {model.name}</h2>
           <p>Если нужны две группы, сравните <a href="/products/zoe/#family-prices">цены и подключение Zoe</a> и <a href="/products/d8/#family-prices">исполнения D8 и D8 PRO</a>.</p>
         </div>
         <div>
-          <p>Укажите ширину свободного места на стойке, число групп и доступную мощность. Менеджер подберёт машину под вашу кофейню.</p>
-          <RequestLink origin="selection" className="btn" task={`Ищу замену Sanremo ${model.name}. Прошу подобрать машину под мою стойку и сравнить стоимость, требования к подключению и сроки поставки.`}>Запросить подбор замены</RequestLink>
+          <p>{REPLACEMENT[slug]}</p>
+          {replacement}
         </div>
       </section>}
 
@@ -81,12 +95,20 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
       </section> : null}
 
       <section className="bg-gray"><div className="wrap section"><div className="grid g3">
-        <div><p className="eyebrow">Владельцам</p><h2 style={{ fontSize: "clamp(23px,2.3vw,32px)" }}>Сервис</h2><p className="small">Диагностика, обслуживание и запрос работ по вашей машине.</p><a className="link-arrow" href="/service/">Перейти в сервис</a></div>
+        <div><p className="eyebrow">Владельцам</p><h2 style={{ fontSize: "clamp(23px,2.3vw,32px)" }}>Сервис</h2><p className="small">Диагностика, обслуживание и запрос работ по вашей машине.</p><a className="link-arrow" href={serviceHref}>Перейти в сервис</a></div>
         <div><p className="eyebrow">Владельцам</p><h2 style={{ fontSize: "clamp(23px,2.3vw,32px)" }}>Запчасти</h2><p className="small">Найдите подходящую деталь по названию модели или отправьте запрос с серийным номером.</p><a className="link-arrow" href={partsHref}>Искать запчасти</a></div>
         <div><p className="eyebrow">Покупка и поддержка</p><h2 style={{ fontSize: "clamp(23px,2.3vw,32px)" }}>Официальные дилеры</h2><p className="small">Найдите партнёра в вашем регионе для консультации и дальнейшего обслуживания.</p><a className="link-arrow" href="/dealers/">Найти дилера</a></div>
       </div></div></section>
 
-      {!sibling && <section className="wrap section"><div className="sec-head"><div><p className="eyebrow">Актуальная замена</p><h2>Подберём модель под ваш проект</h2></div><p className="lead">{slug === "capri" ? "Как и Verona, Capri осталась в архиве. Для новой кофейни сравните исполнения Zoe и подберите машину по потоку и меню." : "Подберём замену из текущих линеек Sanremo по вашему потоку и меню."}</p></div><a className="btn btn-solid" href="/choose/">Подобрать актуальную модель</a>{slug === "capri" ? <p className="small" style={{ marginTop: 16 }}><a href="/products/verona/">Сравнить с архивной Verona</a> · <a href="/products/zoe/">Посмотреть Zoe</a></p> : null}</section>}
+      {!sibling && <section className="wrap section guide-decision" id="replacement" style={{scrollMarginTop:145}}>
+        <div><h2>Чем заменить Sanremo {model.name}</h2><p>{REPLACEMENT[slug]}</p></div>
+        <div>
+          {replacement}
+          <p><a className="link-arrow" href="/choose/">Подобрать самостоятельно →</a></p>
+          {slug === "capri" && <p><a href="/products/zoe/#family-prices">Сравнить исполнения Zoe</a></p>}
+          {slug === "cube" && <p><a href="/solutions/odnogruppnye-kofemashiny/">Одногруппные кофемашины</a></p>}
+        </div>
+      </section>}
     </main>
     <div className="wrap"><BomberContextLinks placement="product" /></div>
     <Footer />

@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { formatPrice } from "@/lib/format";
+import { QuoteDownload } from "../components/QuoteDownload";
 import { RequestLink } from "../components/RequestLink";
 import type { ShopProduct } from "@/lib/shop-catalog";
 import styles from "./DeliveryQuote.module.css";
 
-type Choice = Pick<ShopProduct, "code" | "name" | "free">;
+type Choice = Pick<ShopProduct, "code" | "name" | "free" | "price">;
 
 export default function DeliveryQuote({ items }: { items: Choice[] }) {
   const [code, select] = useState("");
@@ -33,7 +35,8 @@ export default function DeliveryQuote({ items }: { items: Choice[] }) {
           {items.map(row => <option key={row.code} value={row.code}>{row.name} · {row.code}</option>)}
         </select>
       </label>
-      {item && <p role="status">{item.name} · Код {item.code} · {item.free > 0 ? "В наличии" : "Под заказ"}</p>}
+      {item && <p role="status">{item.name} · Код {item.code} · {item.free > 0 ? "В наличии" : "Под заказ"} · {formatPrice(item.price)}</p>}
+      {item && <QuoteDownload key={item.code} source="prices" items={[{code:item.code,quantity:1,expectedPrice:item.price}]} />}
       <label className="field"><span>Город доставки</span>
         <input autoComplete="address-level2" placeholder="Например, Казань" value={city} maxLength={100} onChange={event => setCity(event.target.value)} />
       </label>
