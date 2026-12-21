@@ -47,11 +47,56 @@
   {
     "path": "app/components/FamilyChoice.tsx",
     "date": "2026-12-21",
-    "sha256": "85d08a5c3ead27010706f40a09eff7065c1d906542513c1e3db5825dbed64a93"
+    "sha256": "511b555810d8f3411349ae045de828049967287384b910a79b3b6987be927cad"
   },
   {
     "path": "app/components/ArchiveModelPage.tsx",
     "date": "2026-12-21",
     "sha256": "4d060e11234cfad5832da32dc08ea5fc5610b1f9acacf09503ce3921d141d4df"
+  },
+  {
+    "path": "app/components/ProductPurchase.tsx",
+    "date": "2026-12-21",
+    "sha256": "ffd29ce381fff52484a9def349347acd71ea6993c3d515c6b736e4db1647721f"
+  },
+  {
+    "path": "app/documents/DocumentLibrary.tsx",
+    "date": "2026-12-21",
+    "sha256": "ae0437234ebe42d886d92d7f163ac1328ac02acebcd43ca61ca1d4c5b48fbb69"
+  },
+  {
+    "path": "app/guide/dvuhgruppnaya-kofemashina/PowerChoice.tsx",
+    "date": "2026-12-21",
+    "sha256": "7ccfada98a72e3eb2c096109b1ab2a818915ab6f26a9d5e3a97bd4e6b5639bc3"
+  },
+  {
+    "path": "app/guide/kofemashina-dlya-malenkoj-kofejni/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "9afbceefadc26cb73568798e37d662a15cdf8e0af5196d7eff1f8c19aebe0da2"
+  },
+  {
+    "path": "app/guide/kupit-lizing-ili-arenda-kofemashiny/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "8c52a9801773aa84d57b2ecb3c87bb1cf01e738e1be60d32f80dbf1d4a4a1a37"
+  },
+  {
+    "path": "app/leasing/LeasingRequest.tsx",
+    "date": "2026-12-21",
+    "sha256": "a02d242605fbaac385a218143490efef755d67de3a34c6ad136e7865f5389e67"
+  },
+  {
+    "path": "app/leasing/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "8ef18263d18a1de3c24c00b7a60b24ddf25f9ce2d3acc8949b8239e5ebc88797"
+  },
+  {
+    "path": "app/parts/PartsClient.tsx",
+    "date": "2026-12-21",
+    "sha256": "4dbd5e289e919e7b6bf58747427a16555df34e089340cd1810ab4e3886f17682"
+  },
+  {
+    "path": "app/solutions/StationQuote.tsx",
+    "date": "2026-12-21",
+    "sha256": "5f38a62a2f0c313c3df4103fe875ea1a796247f8fa813db5354edb209320e3bf"
   }
 ]

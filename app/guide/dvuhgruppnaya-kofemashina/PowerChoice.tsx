@@ -15,7 +15,7 @@ export function PowerChoice({ options }: { options: Option[] }) {
   const task = [
     "Нужна двухгруппная кофемашина для бизнеса.",
     requirement && "Требования к исполнению — " + requirement + ".",
-    selected && "Рассматриваю Sanremo " + selected.label + ".",
+    selected && "Рассматриваю Sanremo " + selected.label + ", код " + selected.code + ".",
     "Прошу сверить питание, мощность и высоту чашки для выбранного исполнения, уточнить цену и срок поставки.",
   ].filter(Boolean).join("\n");
   return <section className={css.box} id="power-choice" aria-labelledby="power-title">
@@ -50,6 +50,7 @@ export function PowerChoice({ options }: { options: Option[] }) {
     <p>Для версии 220/380 В уточните схему подключения по артикулу. До заказа согласуйте с электриком нагрузку на линию с учётом соседнего оборудования.</p>
     <div className={css.actions}>
       <RequestLink origin="power" className="btn btn-solid" task={task}>Проверить исполнение с менеджером</RequestLink>
+      {selected && <a className="btn" href={`/leasing/?sku=${encodeURIComponent(selected.code)}#leasing-calculator`}>Рассчитать лизинг</a>}
       {(line || height || code) && <button className="btn" type="button" onClick={() => {setLine(""); setHeight(""); setCode("");}}>Сбросить</button>}
     </div>
   </section>;

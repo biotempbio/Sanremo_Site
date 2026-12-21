@@ -17,7 +17,7 @@
 .links a:hover, .links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
 .pair { margin-top: auto; display: grid; gap: 12px; }
-.pair [data-zoe-option] {
+.pair [data-quoted-sku] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 6px 12px;
@@ -26,9 +26,9 @@
   color: var(--ink);
   text-decoration: none;
 }
-.pair [data-zoe-option] span { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
-.pair [data-zoe-option]:is(:hover, :focus-visible) strong { text-decoration: underline; }
-.pair > :last-child:not([data-zoe-option]) { justify-self: start; min-height: 44px; }
+.pair [data-quoted-sku] span { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+.pair [data-quoted-sku]:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.pair > :last-child:not([data-quoted-sku]) { justify-self: start; min-height: 44px; white-space: normal; text-align: center; }
 @media (max-width: 380px) {
-  .pair [data-zoe-option] { grid-template-columns: minmax(0, 1fr); }
+  .pair [data-quoted-sku] { grid-template-columns: minmax(0, 1fr); }
 }

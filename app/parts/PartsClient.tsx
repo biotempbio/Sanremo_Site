@@ -40,10 +40,12 @@ const symptoms = [
 
 type SearchStage = "found" | "empty" | "selected" | "enquiry" | "broadened";
 
-function measureSearch(stage: SearchStage) {
+type SearchMiss = "section" | "filters" | "identifier" | "description";
+
+function measureSearch(stage: SearchStage, miss?: SearchMiss) {
   const id = Number(process.env.NEXT_PUBLIC_METRIKA_ID);
   if (!id || location.hostname !== "sanremomachines.ru") return;
-  try { window.ym?.(id, "params", { parts_search: { [stage]: 1 } }); }
+  try { window.ym?.(id, "params", { parts_search: { [stage]: 1 }, ...(miss ? { parts_miss: { [miss]: 1 } } : {}) }); }
   catch { /* Optional visit parameters must never block a request. */ }
 }
 
@@ -130,12 +132,22 @@ export default function PartsClient({
 
   const exact = useMemo(() => q.trim() ? filtered.filter(p => exactPartCode(p, q)) : [], [filtered, q]);
 
+  // Only count catalogue matches outside the current filters. A match does not prove fit.
+  const outsideFilters = useMemo(() => {
+    if (sectionName || filtered.length || !q.trim() || (!model && !node)) return 0;
+    return parts.filter(p => matchesPart(p, q)).length;
+  }, [sectionName, filtered, q, model, node, parts]);
+
   // Count a settled non-empty search, not every intermediate keystroke.
   useEffect(() => {
     if (!q.trim()) return;
-    const timer = setTimeout(() => measureSearch(filtered.length ? "found" : "empty"), 700);
+    const timer = setTimeout(() => {
+      if (filtered.length) measureSearch("found");
+      else measureSearch("empty", sectionName ? "section" : outsideFilters ? "filters"
+        : /\d{4}/.test(q) ? "identifier" : "description");
+    }, 700);
     return () => clearTimeout(timer);
-  }, [q, filtered]);
+  }, [q, filtered, sectionName, outsideFilters]);
 
   const shown = useMemo(() => {
     const rows = [...filtered];
@@ -263,7 +275,17 @@ export default function PartsClient({
           </div>
         ) : filtered.length === 0 && !archive ? (
           <div className="empty">
-            <h3>По этому запросу артикул не найден</h3>
+            <h3>{outsideFilters ? "С выбранными фильтрами совпадений нет" : "По этому запросу артикул не найден"}</h3>
+            {outsideFilters > 0 && <>
+              <p className="small">В других разделах есть совпадения. Перед заказом сверьте совместимость с вашей машиной.</p>
+              <button type="button" className="btn" onClick={() => {
+                measureSearch("broadened");
+                setNode(""); setModel(""); setLimit(PAGE);
+                const url = new URL(location.href);
+                url.searchParams.delete("model");
+                history.replaceState(history.state, "", url);
+              }}>Показать без фильтров ({outsideFilters})</button>
+            </>}
             <p className="small" style={{ maxWidth: "48ch", margin: "10px auto 18px" }}>
               {sectionName && <><a href="/parts/#all-parts" onClick={event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

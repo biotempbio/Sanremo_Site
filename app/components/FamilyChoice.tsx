@@ -33,25 +33,27 @@ const choices: Partial<Record<string, Choice[]>> = {
   ],
 };
 
-function ZoePair({ options }: { options: Option[] }) {
+function PricedOptions({ options, family }: { options: Option[]; family: string }) {
   const pair = options.flatMap(([model, , groups]) => {
     const offer = editorialOffer(model, groups);
     return offer ? [offer] : [];
   });
   if (!pair.length) return null;
-  const names = pair.map(({ sku }) => `${sku.modelName} (код ${sku.code})`).join(" и ");
+  const names = pair.map(({ sku }) => `${sku.modelName}, ${sku.groups} гр. (код ${sku.code})`).join(" и ");
+  const task = pair.length > 1
+    ? `Сравниваю двухгруппные Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`
+    : `Прошу прислать КП на Sanremo ${names}. Укажите габариты, требования к подключению и срок поставки.`;
   return <div className={styles.pair}>
     {pair.map(({ sku, href }) => (
-      <a key={sku.code} href={href} data-zoe-option={sku.code}>
-        <strong>{sku.modelName}</strong>
+      <a key={sku.code} href={href} data-quoted-sku={sku.code} data-zoe-option={family === "zoe" ? sku.code : undefined}>
+        <strong>{sku.modelName}{family !== "zoe" && ` · ${sku.groups} гр.`}</strong>
         <b className="num">{money(sku.rrp)}</b>
         <span>{[sku.color, sku.voltage && `${sku.voltage} В`, sku.power && `${kw(sku.power)} кВт`, AVAILABILITY_LABEL[sku.availability]].filter(Boolean).join(" · ")}</span>
       </a>
     ))}
-    {pair.length === 2 && <RequestLink origin="comparison" className="btn"
-      task={`Сравниваю двухгруппные Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`}>
-      Сравнить в одном КП
-    </RequestLink>}
+    <RequestLink origin={pair.length > 1 ? "comparison" : "family"} className="btn" task={task}>
+      {pair.length > 1 ? "Сравнить в одном КП" : "Запросить КП на эту версию"}
+    </RequestLink>
   </div>;
 }
 
@@ -63,7 +65,7 @@ export default function FamilyChoice({ family }: { family: string }) {
       <div className={styles.panel} key={title}>
         <h2>{title}</h2>
         <p>{text}</p>
-        {family === "zoe" ? <ZoePair options={options} /> : <div className={styles.links}>
+        {["zoe", "d8", "you", "cafe-racer"].includes(family) ? <PricedOptions options={options} family={family} /> : <div className={styles.links}>
           {options.map(([model, label, groups]) => {
             const offer = editorialOffer(model, groups);
             return offer && <a key={label} href={offer.href}>{label}<span aria-hidden="true"> →</span></a>;

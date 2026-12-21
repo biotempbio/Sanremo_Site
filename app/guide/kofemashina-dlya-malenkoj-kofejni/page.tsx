@@ -1,4 +1,5 @@
-import { imageSize } from "@/lib/responsive-images";
+import { counterMachines } from "@/lib/counter-machines";
+import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import CounterSpace from "./CounterSpace";
 import type { Metadata } from "next";
 import { Header, Footer } from "@/app/components/Chrome";
@@ -18,6 +19,10 @@ export const metadata: Metadata = pageMetadata(entry.path, {
 
 export default function SmallCoffeeShopGuide() {
   const offer = editorialOffer("zoe-compact");
+  const examples = counterMachines.filter(machine => machine.groups <= 2).flatMap(machine => {
+    const option = editorialOffer(machine.slug, machine.groups);
+    return option ? [{ name: option.model.name, code: option.sku.code, href: option.href, width: machine.width, depth: machine.depth }] : [];
+  });
   const article = {
     ...articleSchema(entry.h1, entry.description, entry.path),
     datePublished: undefined,
@@ -35,12 +40,12 @@ export default function SmallCoffeeShopGuide() {
           <p className="lead">{entry.intro}</p>
         </div>
         {offer?.image && <div className="editorial-guide-photo">
-          <img src={offer.image} {...imageSize(offer.image)} alt="Sanremo Zoe Compact для кофейной стойки" />
+          <ResponsiveImage src={offer.image} width={900} height={900} priority alt="Sanremo Zoe Compact для кофейной стойки" />
         </div>}
       </header>
       <div className="editorial-guide-layout">
         <div className="editorial-guide-body seo-package-copy">
-          <CounterSpace />
+          <CounterSpace examples={examples} />
           <SeoPackageCopyBody path={entry.path} includeIntro={false} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(faqSchema(approvedQuestions(entry.path)))}}/>
         </div>

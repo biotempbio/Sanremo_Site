@@ -35,7 +35,7 @@ function compact(value) {
 
 const identifiers = new WeakMap();
 export function exactPartCode(part, query) {
-  const clean = query.trim().replace(/^(?:(?:sanremo\b|арт(?:икул)?\.?|код(?:\s+позиции)?|sku\b|№|#)\s*[:№#-]?\s*)+/iu, "");
+  const clean = query.trim().replace(/^(?:(?:sanremo\b|арт(?:икул)?\.?|код(?:\s+позиции)?|sku\b|(?:art|cod(?:ice)?|part\s+no|p\/n)\b\.?|№|#)\s*[:№#-]?\s*)+/iu, "");
   const key = compact(clean);
   if (!key) return false;
   if (!identifiers.has(part)) {

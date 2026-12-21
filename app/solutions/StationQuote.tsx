@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatPrice } from "@/lib/format";
 import type { ShopProduct } from "@/lib/shop-catalog";
+import { QuoteDownload } from "../components/QuoteDownload";
 import { RequestLink } from "../components/RequestLink";
 import { budgetLeasePath, packageCost } from "../leasing/equipment-cost.mjs";
 import styles from "./StationQuote.module.css";
@@ -72,7 +73,10 @@ export function StationQuote({ format, title, hint, machines, mill }: {
       <p className="small">Доставку, водоподготовку и монтаж нужно рассчитать отдельно. Срок поставки подтвердит менеджер.</p>
       <div className="solution-actions">
         <RequestLink origin="station" task={task} className="btn btn-solid">Запросить предложение</RequestLink>
-        {!ownMill && <a className="btn" href={budgetLeasePath(machine.code, "1", mill.code, "1")}>Комплект в лизинг</a>}
+        <a className="btn" href={ownMill ? `/leasing/?sku=${encodeURIComponent(machine.code)}#leasing-calculator` : budgetLeasePath(machine.code, "1", mill.code, "1")}>
+          {ownMill ? "Кофемашина в лизинг" : "Комплект в лизинг"}
+        </a>
+        <QuoteDownload source="station" items={items.map(item => ({ code: item.code, expectedPrice: item.price, quantity: 1 }))} />
       </div>
     </div>
   </section>;

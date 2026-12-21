@@ -1,3 +1,4 @@
+import { editorialOffer } from "@/lib/editorial-offers";
 import { imageSize } from "@/lib/responsive-images";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -24,7 +25,7 @@ const questions: Question[] = [
   { question: "Сколько времени занимает оформление?", answer: "Срок зависит от рассмотрения заявки и готовности документов. После обращения менеджер расскажет о следующих шагах." },
   { question: "Что происходит с гарантией и сервисом?", answer: "Гарантия 12 месяцев с даты продажи. Дилеры и сервисные партнёры BIO выполняют монтаж, запуск и обслуживание." },
   { question: "Можно ли выбрать конкретное исполнение?", answer: "Да. Укажите модель, число групп и нужное исполнение в заявке. Из карточки машины эти данные подставятся автоматически." },
-  { question: "Какие аванс, срок и ежемесячный платёж?", answer: "Аренза определяет аванс, срок, график платежей и выкуп после рассмотрения заявки. В комментарии укажите, какую сумму готовы внести сразу и в течение какого срока планируете платить." },
+  { question: "Какие аванс, срок и ежемесячный платёж?", answer: "Аренза определяет аванс, срок, график платежей и выкуп после рассмотрения заявки. В расчёте можно указать желаемый процент аванса и срок в месяцах." },
   { question: "Можно ли купить машину без лизинга?", answer: "Да, выберите исполнение в каталоге и оформите заказ через корзину либо обратитесь к дилеру. Менеджер уточнит поставку и подготовит счёт." },
 ];
 const steps = [
@@ -37,14 +38,19 @@ const steps = [
 const chosen = ["zoe-compact", "d8", "f18-sb", "cafe-racer"].map(modelBySlug).filter((model) => model !== undefined);
 
 export default function LeasingPage() {
+  const examples = ["zoe-competition", "d8", "f18-mb"].flatMap(slug => {
+    const offer = editorialOffer(slug, 2);
+    return offer ? [{ slug, code: offer.sku.code, name: offer.model.name, color: offer.sku.color ?? "" }] : [];
+  });
+  const machineCodes = Object.fromEntries(liveSkus.filter(sku => sku.vendorCode).map(sku => [sku.vendorCode!, sku.code]));
   const prices = Object.fromEntries([
     ...liveSkus.flatMap(sku => [sku.code, sku.vendorCode].filter(Boolean).map(code => [code, sku.rrp])),
     ...grinders.filter(item => !item.markdown).map(item => [item.code, item.rrp]),
   ]);
   return <><Header active="/solutions/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/solutions/", label: "Решения" }, { label: "Лизинг" }]} />
     <main className="leasing-page">
-      <section className="wrap leasing-hero"><div className="leasing-hero-copy"><p className="eyebrow">Для кофейни и ресторана</p><h1>Кофемашина Sanremo в лизинг</h1><p className="lead">Для ИП и юридических лиц. Выберите исполнение и количество машин, чтобы узнать стоимость оборудования для расчёта лизинга.</p><div className="leasing-hero-actions"><a className="btn btn-solid" href="#leasing-calculator">Рассчитать стоимость</a><a className="btn" href="#leasing-request">Оставить заявку</a></div></div><div className="leasing-hero-photo"><img src={officialImageForModel("f18-sb") ?? ""} {...imageSize(officialImageForModel("f18-sb") ?? "")} alt="Профессиональная кофемашина Sanremo F18 Single Boiler" /></div></section>
-      <LeasingRequest options={leasingModelOptions()} prices={prices} />
+      <section className="wrap leasing-hero"><div className="leasing-hero-copy"><p className="eyebrow">Для кофейни и ресторана</p><h1>Кофемашина Sanremo в лизинг</h1><p className="lead">Для ИП и юридических лиц. Соберите комплект для кофейни, скачайте предложение в PDF и запросите график платежей для своей компании.</p><div className="leasing-hero-actions"><a className="btn btn-solid" href="#leasing-calculator">Рассчитать стоимость</a><a className="btn" href="#leasing-request">Оставить заявку</a></div></div><div className="leasing-hero-photo"><img src={officialImageForModel("f18-sb") ?? ""} {...imageSize(officialImageForModel("f18-sb") ?? "")} alt="Профессиональная кофемашина Sanremo F18 Single Boiler" /></div></section>
+      <LeasingRequest options={leasingModelOptions()} prices={prices} examples={examples} machineCodes={machineCodes} />
       <section className="wrap section-tight leasing-section leasing-editorial" aria-labelledby="leasing-project-heading">
         <div className="leasing-section-head"><p className="eyebrow">Покупка оборудования</p><h2 id="leasing-project-heading">Как выбрать кофемашину в лизинг для кофейни</h2></div>
         <div className="leasing-editorial-body">

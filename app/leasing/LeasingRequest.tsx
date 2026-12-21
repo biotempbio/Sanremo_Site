@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { QuoteDownload } from "../components/QuoteDownload";
 import { LeadForm } from "../components/LeadForm";
 import type { LeasingModelOption } from "@/lib/leasing-options";
 import { ARENZA_CALCULATOR_URL } from "@/lib/arenza-config";
@@ -9,7 +10,14 @@ import { ArenzaCalculator } from "./ArenzaCalculator";
 import { budgetSelection, leasePreferences, packageCost } from "./equipment-cost.mjs";
 import styles from "./LeasingRequest.module.css";
 
-export function LeasingRequest({ options, prices }: { options: LeasingModelOption[]; prices: Record<string, number> }) {
+type Props = {
+  options: LeasingModelOption[];
+  prices: Record<string, number>;
+  machineCodes: Record<string, string>;
+  examples: { slug: string; code: string; name: string; color: string }[];
+};
+
+export function LeasingRequest({ options, prices, machineCodes, examples }: Props) {
   const [modelSlug, setModelSlug] = useState("");
   const [variantValue, setVariantValue] = useState("");
   const [sku, setSku] = useState("");
@@ -47,7 +55,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
     const variant = selected.variants.find((item) => item.codes.includes(requestedSku));
     if (variant) {
       setVariantValue(variant.value);
-      setSku(requestedSku);
+      setSku(machineCodes[requestedSku] ?? requestedSku);
       // The completed subtotal above the request grows after hydration.
       if (window.location.hash === "#leasing-request") {
         const align = requestAnimationFrame(() => {
@@ -58,7 +66,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
         return () => cancelAnimationFrame(align);
       }
     }
-  }, [options]);
+  }, [options, machineCodes]);
 
   const selectedModel = options.find((option) => option.slug === modelSlug);
   const selectedVariant = selectedModel?.variants.find((variant) => variant.value === variantValue);
@@ -119,7 +127,10 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
           </div>
           {wishes && <b>{wishes}</b>}
           <span>Пожелания сохранятся в заявке. Аренза уточнит доступные условия после рассмотрения.</span>
-          {!inForm && <a className="btn btn-solid" href="#leasing-request">Запросить график платежей</a>}
+          <div className={styles.actions}>
+            {!inForm && <a className="btn btn-solid" href="#leasing-request">Запросить график платежей</a>}
+            <QuoteDownload items={items.map(item => ({ code: item.code, expectedPrice: item.price, quantity: Number(item.quantity) }))} source="leasing" wishes={wishes} />
+          </div>
         </> : "Укажите контакты в заявке, чтобы узнать цену этого исполнения."}
     </div>
   </>;
@@ -129,8 +140,26 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
       <div className="leasing-section-head">
         <p className="eyebrow">Предварительный расчёт</p>
         <h2>Сколько стоит оборудование</h2>
-        <p>Выберите кофемашину. Если нужна кофемолка, добавьте X-One и укажите количество для каждой позиции. Состав комплекта сохранится в заявке.</p>
+        <p>Выберите кофемашину. Если нужна кофемолка, добавьте X-One и укажите количество для каждой позиции. Состав и стоимость оборудования можно скачать в PDF без заполнения заявки. График платежей рассчитывается отдельно.</p>
       </div>
+      {examples.length > 0 && <div className={styles.quick}>
+        <h3>Выбрать двухгруппную машину для расчёта</h3>
+        <div className={styles.rows}>
+          {examples.map(example => <button key={example.code} type="button" aria-pressed={sku === example.code}
+            data-lease-example={example.code} onClick={() => {
+              const variant = options.find(o => o.slug === example.slug)?.variants.find(v => v.codes.includes(example.code));
+              if (!variant) return;
+              setExpiredKit(false);
+              setModelSlug(example.slug);
+              setVariantValue(variant.value);
+              setSku(example.code);
+            }}>
+            <strong>{example.name}</strong>
+            <span>{example.color && example.color + " · "}Код {example.code}</span>
+            <b>{formatPrice(prices[example.code])}</b>
+          </button>)}
+        </div>
+      </div>}
       <div className={styles.choice}>{fields(false)}</div>
       {ARENZA_CALCULATOR_URL && <>
         <div className="leasing-section-head">
@@ -140,7 +169,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
         <ArenzaCalculator />
       </>}
       <div className={styles.route}>
-        <a className="btn btn-solid" href="#leasing-request">Запросить условия</a>
+        {cost.state !== "ready" && <a className="btn btn-solid" href="#leasing-request">Запросить условия</a>}
         <span>Для сравнения предложений запросите график платежей, уточните размер выкупа и входит ли аванс в общую сумму договора.</span>
       </div>
     </section>
@@ -151,7 +180,7 @@ export function LeasingRequest({ options, prices }: { options: LeasingModelOptio
         <p>Проверьте исполнение и количество. Менеджер уточнит детали для Арензы.</p>
       </div>
       <LeadForm form="contacts" className="leasing-form leasing-form-full" submitLabel="Отправить заявку">
-        <input type="hidden" name="task" value={`Лизинг кофемашины Sanremo. Компания: ${company}; модель: ${model}; артикул: ${sku || "не указан"}; количество: ${quantity}${kit}; ${wishes ? wishes + "; " : ""}ИНН: ${inn || "не указан"}; комментарий: ${comment || "нет"}`} />
+        <input type="hidden" name="task" value={`Лизинг кофемашины Sanremo. Компания: ${company}; модель: ${model}; артикул: ${sku || "не указан"}; количество: ${quantity}${kit}; ${cost.state === "ready" ? "стоимость оборудования " + formatPrice(cost.total) + "; " : ""}${wishes ? wishes + "; " : ""}ИНН: ${inn || "не указан"}; комментарий: ${comment || "нет"}`} />
         <div ref={equipmentFields} className={styles.choice}>{fields(true)}</div>
         <label className="field"><span>Компания или ИП</span><input name="company" pattern=".*\S.*" value={company} onChange={(event) => setCompany(event.target.value)} autoComplete="organization" required /></label>
         <label className="field"><span>ИНН (необязательно)</span><input name="inn" value={inn} onChange={(event) => setInn(event.target.value.replace(/\D/g, "").slice(0, 12))} inputMode="numeric" pattern="(?:\d{10}|\d{12})?" title="Введите 10 или 12 цифр ИНН" /></label>
