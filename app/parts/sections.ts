@@ -9,6 +9,18 @@ import type { PartRow } from "./PartsClient";
 const approved = new Map(reviewed.map(entry => [entry.code, entry]));
 // Separate from the current espresso machine filters and their SKU lists.
 const otherEquipment = new Map<string, [string, string]>([
+  // Sanremo CUBE V/R 83011001, ed. 01/2022, drawing 8, pp. 24–26.
+  ["200358", ["10054438", "Cube V / Cube R"]],
+  ["200360", ["10054440", "Cube V / Cube R"]],
+  ["200364", ["10054448", "Cube V / Cube R"]],
+  ["200936", ["10054450", "Cube V / Cube R"]],
+  ["200939", ["10054452", "Cube V / Cube R"]],
+  ["200941", ["10054454", "Cube V / Cube R"]],
+  ["200942", ["10054456", "Cube V / Cube R"]],
+  ["200943", ["10054458", "Cube V / Cube R"]],
+  ["200946", ["10054460", "Cube V / Cube R"]],
+  ["200947", ["10054462", "Cube V / Cube R"]],
+  ["200949", ["10054446", "Cube V / Cube R"]],
   ["176270", ["10061212", "CUBE V A 1GR"]],
   ["209816", ["KR0913000001", "X-One"]],
   ["209815", ["10073161", "X-One"]],
@@ -23,7 +35,12 @@ export const rows: PartRow[] = allParts.map((p) => {
   const linked = p.fits.map((c) => skuByCode(c)).filter(Boolean);
   const article = plainArticle(p.article);
   const review = approved.get(p.code);
-  const slugs = !linked.length && review && review.article === article
+  // Match a complete equipment field, not a series substring or a similar article.
+  const explicitModels = (p.model || "").split(",").map(label => label.trim().toUpperCase());
+  const tall = p.code === "208739" && article === "10113068" && explicitModels.includes("ZOE COMPETITION TALL");
+  const compact = p.code === "202200" && article === "10304169" && explicitModels.includes("ZOE KOMPAKT");
+  const scoped = tall ? ["zoe-competition"] : compact ? ["zoe-compact"] : [];
+  const slugs = !linked.length && scoped.length ? scoped : !linked.length && review && review.article === article
     ? review.models.filter(slug => modelNames.has(slug))
     : [...new Set(linked.map(s => s!.model))];
   const other = otherEquipment.get(p.code);
@@ -35,7 +52,7 @@ export const rows: PartRow[] = allParts.map((p) => {
   return {
     code: p.code,
     article,
-    name: p.name,
+    name: tall ? p.name + " · Для Zoe Competition Tall" : p.name,
     node: p.node,
     rrp: p.rrp,
     stock: p.stock,

@@ -62,3 +62,13 @@ export function detailForRequest(part, query, node, symptom) {
     node && `Узел: ${node}`,
   ].filter(Boolean).join("\n");
 }
+
+// An exact identifier outside the model filter is a lead for verification only.
+// Do not guess when an alternate article belongs to more than one part.
+export function unverifiedPart(parts, query, node) {
+  if (!query.trim()) return;
+  const matches = parts.filter(part => exactPartCode(part, query));
+  if (matches.length !== 1) return;
+  const part = matches[0];
+  if (!part.models.length && !part.modelSlugs.length && (!node || part.node === node)) return part;
+}

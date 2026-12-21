@@ -1289,7 +1289,7 @@ table.data.compare tbody tr:hover th[scope="row"] { background: var(--wash-sage)
 .site-search-results { display: grid; gap: 0; max-width: 850px; margin-top: 24px; border-top: 1px solid var(--line); }
 .site-search-results a { display: flex; align-items: center; gap: 18px; min-height: 120px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .site-search-results img { width: 130px; height: 90px; object-fit: contain; background: #f4f3f0; }
-.site-search-results span { display: grid; gap: 4px; }
+.site-search-results span { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 4px; }
 .site-search-results small { color: var(--forest); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
 .site-search-results strong { font: 500 24px var(--sans); }
 .site-search-results em { font-style: normal; color: var(--muted); font-size: 13px; }
@@ -1913,3 +1913,7 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
   .unified-product-availability .data td { white-space:normal; }
   .unified-product-nav { gap:16px; }
 }
+
+.catalog-card-foot .family-actions { display: grid; gap: 12px; margin-top: 12px; }
+.family-actions .family-offer-action { margin: 0; }
+.family-actions .family-quote { min-height: 44px; }

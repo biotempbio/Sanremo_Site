@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
 import { OfferLink } from "../components/OfferLink";
-import { exactPartCode, matchesPart, detailForRequest } from "./part-search.mjs";
+import { exactPartCode, matchesPart, unverifiedPart, detailForRequest } from "./part-search.mjs";
 import { normalizeCatalogSearch } from "@/lib/search-normalization.mjs";
 
 export interface PartRow {
@@ -63,18 +63,20 @@ export default function PartsClient({
   const [node, setNode] = useState("");
   const [model, setModel] = useState(fixedModel ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
-  const [request, setRequest] = useState<{ detail: string; machine: string; hint: string; drawing?: string } | null>(null);
+  const [request, setRequest] = useState<{ detail: string; machine: string; hint: string; checkFit?: boolean; drawing?: string } | null>(null);
   const [sort, setSort] = useState("");
   const [expanded, setExpanded] = useState(false);
   function ask(part?: PartRow, symptom = "", hint = "") {
     measureSearch(part ? "selected" : "enquiry");
     const machine = selected?.name || archive?.name || (part?.models.length === 1 ? part.models[0] : "");
+    const checkFit = part?.models.length === 0;
     const detail = [
+      checkFit && "Прошу проверить совместимость детали с моей машиной и уточнить срок поставки.",
       detailForRequest(part, archive && !selected ? "" : q, node, symptom),
       part && part.code !== part.article && "Код позиции " + part.code,
       !part && sectionName,
     ].filter(Boolean).join("\n");
-    setRequest({ machine, detail, hint });
+    setRequest({ machine, detail, hint, checkFit });
   }
   useEffect(() => {
     if (request && !dialog.current?.open) dialog.current?.showModal();
@@ -144,6 +146,8 @@ export default function PartsClient({
   }, [filtered, sort, limit, sectionName]);
   const selected = models.find(m => m.slug === model);
   const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
+
+  const candidate = selected && !filtered.length ? unverifiedPart(parts, q, node) : undefined;
 
   // Static counts are supplied for the default selection, including dedicated model pages.
   const quickFilters = useMemo(() => {
@@ -249,7 +253,15 @@ export default function PartsClient({
           </div>
         )}
         {!exact.length && filtered.length > 0 && !archive && <button className="btn btn-sm" type="button" onClick={() => ask()} style={{ marginBottom: 16 }}>Подобрать деталь по описанию</button>}
-        {filtered.length === 0 && !archive ? (
+        {candidate && selected ? (
+          <div className="part-match" data-check-fit={candidate.code}>
+            <div>
+              <strong>{candidate.name}</strong>
+              <p className="small">В каталоге есть деталь с этим номером. Совместимость с Sanremo {selected.name} нужно проверить по серийному номеру машины.</p>
+            </div>
+            <button type="button" className="btn btn-solid" aria-haspopup="dialog" onClick={() => ask(candidate)}>Проверить совместимость</button>
+          </div>
+        ) : filtered.length === 0 && !archive ? (
           <div className="empty">
             <h3>По этому запросу артикул не найден</h3>
             <p className="small" style={{ maxWidth: "48ch", margin: "10px auto 18px" }}>
@@ -346,11 +358,12 @@ export default function PartsClient({
           </label> : <label className="field archive-part-wide"><span>Деталь и комментарий</span><textarea name="symptom" defaultValue={request.detail} required />{request.hint && <small>{request.hint}</small>}</label>}
           <label className="field"><span>Модель</span><input name="model" defaultValue={request.machine} placeholder="Укажите модель" required /></label>
           <label className="field"><span>Телефон или e-mail</span><input name="contact" autoCapitalize="none" required /></label>
-          <details className="lead-options archive-part-wide">
+          <details className="lead-options archive-part-wide" open={request.checkFit || undefined}>
             <summary>Добавить серийный номер и город</summary>
+            {request.checkFit && <p className="small">Серийный номер с таблички на корпусе поможет проверить совместимость. Если его нет под рукой, отправьте запрос без номера.</p>}
             <div className="grid g2">
           <label className="field"><span>Серийный номер</span><input name="serial" placeholder="Если известен" /></label>
-          <label className="field"><span>Город</span><input name="city" placeholder="Для подбора дилера" /></label>
+          <label className="field"><span>Город</span><input name="city" placeholder="Город доставки" /></label>
             </div>
           </details>
           <label className="small archive-part-wide archive-part-consent"><input name="consent" value="yes" type="checkbox" required /><span>Согласен на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>

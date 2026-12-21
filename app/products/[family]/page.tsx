@@ -21,7 +21,7 @@ import { casesForFamily } from "@/lib/cases";
 import { CaseCard } from "../../cases/CaseCard";
 import { stockSummary } from "@/lib/format";
 import { initialGroup } from "../catalogSelection.mjs";
-import { editorialOffer } from "@/lib/editorial-offers";
+import { compareEditorialSkus, editorialOffer } from "@/lib/editorial-offers";
 import { skuProductPath } from "@/lib/product-search";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 import {
@@ -60,6 +60,7 @@ export default async function FamilyPage({ params }: Props) {
 
   const fmodels = modelsOfFamily(family);
   const allSkus = fmodels.flatMap((m) => skusOfModel(m.slug));
+  const firstOffer = allSkus.filter(s => s.rrp > 0).sort(compareEditorialSkus)[0];
   const colors = [...new Map(allSkus.filter((s) => s.color).map((s) => [s.color!, s.colorHex!])).entries()];
   const familyCases = casesForFamily(family).sort((a,b) => Number(!!b.page) - Number(!!a.page));
   const d8Copy = family === "d8" ? seoPackageApprovedCopy["/products/d8/"] : undefined;
@@ -96,7 +97,7 @@ export default async function FamilyPage({ params }: Props) {
               <div className="grid g3" style={{ gap: 14, marginBottom: 24 }}>
                 <Fact k="Моделей" v={String(fmodels.length)} />
                 <Fact k="Исполнений" v={String(allSkus.length)} />
-                <Fact k="Цена от" v={money(Math.min(...fmodels.map((m) => m.priceFrom ?? Infinity)))} />
+                {firstOffer && <Fact k={firstOffer.free > 0 ? "Со склада от" : "Под заказ от"} v={money(firstOffer.rrp)} />}
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a className="btn btn-solid" href="#family-models">Смотреть цены и исполнения</a>
@@ -112,7 +113,7 @@ export default async function FamilyPage({ params }: Props) {
 
 
         <FamilyChoice family={family} />
-        {d8Copy ? <SeoPackageD8Family /> : !["f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
+        {d8Copy ? <SeoPackageD8Family /> : !["zoe", "f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
             <p>{f.scenarios.join(", ")}. Проверьте число групп, архитектуру и условия вашей площадки по выбранной версии.</p></div>
           <div><p className="eyebrow">Выбор исполнения</p><h2>Как выбрать {f.name}</h2>
@@ -156,9 +157,13 @@ export default async function FamilyPage({ params }: Props) {
                       <div className="catalog-card-availability">
                         {offer ? <Stock status={offer.sku.availability} free={offer.sku.free} /> : <><i className={`dot ${stockUnits >= 3 ? "st-in_stock" : stockUnits ? "st-limited" : "st-on_order"}`} aria-hidden="true" /><span>{stockSummary(stockUnits)}</span></>}
                       </div>
+                      <div className="family-actions">
+                        {offer && <p className="small family-offer-action"><a href={href}>Выбрать это исполнение →</a></p>}
+                        <a className="small" href={`/products/${family}/${m.slug}/`}>Все исполнения {m.name}</a>
+                        {offer && <RequestLink origin="family" model={m.name} className="btn family-quote"
+                          task={`Прошу прислать КП на Sanremo ${m.name}, ${offer.sku.groups} гр. ${[offer.sku.color, offer.sku.edition !== "Base" && offer.sku.edition].filter(Boolean).join(" ")} (код ${offer.sku.code}). Цена на сайте ${money(offer.sku.rrp)}. Уточните срок поставки и условия доставки.`}>Запросить КП</RequestLink>}
+                      </div>
                     </div>
-                    {offer && <p className="small family-offer-action"><a href={href}>Выбрать это исполнение →</a></p>}
-                    <a className="small" href={`/products/${family}/${m.slug}/`}>Все исполнения {m.name}</a>
                   </div>
                 </article>
               );

@@ -1,9 +1,10 @@
 import { sections, partPath } from "./parts/sections";
 import type { MetadataRoute } from "next";
 import { execFileSync } from "node:child_process";
-import { families, models, skuHeroMedia, skusOfModel } from "@/lib/catalog";
+import { families, models, officialImageForFamily, skuHeroMedia, skusOfModel } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/seo";
-import { detailedCases } from "@/lib/cases";
+import { xOneEntries, xOneProductImage } from "@/lib/x-one";
+import { detailedCases, sanremoCases } from "@/lib/cases";
 import { newsPosts } from "@/lib/news";
 import { worldPosts } from "@/lib/world-posts";
 import { solutionLandings } from "@/lib/solution-landings";
@@ -34,14 +35,25 @@ function modelImages(slug: string) {
   }))];
 }
 
+function photos(paths: (string | null | undefined)[]) {
+  return [...new Set(paths.filter((src): src is string => !!src?.startsWith("/photo/"))
+    .map(src => new URL(src, SITE_URL).href))];
+}
+
+function routePhotos(route: string) {
+  if (route === "/products/x-one") return photos(xOneEntries.map(xOneProductImage));
+  // Projects with their own story already have a separate image entry.
+  if (route === "/cases") return photos(sanremoCases.filter(entry => !entry.page).map(entry => entry.cover));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["/guide/ezhednevnaya-chistka-sanremo-d8", "", "/about", "/about/world", "/bio", "/cases", "/choose", "/compare", "/compare/sanremo-vs-nuova-simonelli-appia", "/compare/sanremo-vs-la-marzocco-linea", "/compare/sanremo-vs-victoria-arduino-eagle-one", "/compare/sanremo-vs-carimali", "/compare/sanremo-vs-la-cimbali", "/compare/sanremo-vs-fiamma", "/contacts", "/dealers", "/documents", "/faq", "/guide", "/guide/kofemolka-dlya-kofejni", "/guide/kupit-lizing-ili-arenda-kofemashiny", "/guide/oborudovanie-dlya-kofejni", "/guide/kofemashina-dlya-kofejni", "/guide/kofemashina-dlya-malenkoj-kofejni", "/guide/novaya-ili-bu-kofemashina", "/guide/kofemashina-dlya-restorana", "/guide/linejki-sanremo", "/guide/dvuhgruppnaya-kofemashina", "/guide/multiboylernaya-kofemashina", "/guide/rozhkovaya-kofemashina-ili-superavtomat", "/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny", "/leasing", "/news", "/parts", "/prices", "/order-terms", "/delivery", "/returns", "/privacy", "/products", "/products/grinders", "/products/x-one", "/products/napoli", "/products/cube", "/products/verona", "/products/verona-rs", "/products/torino", "/products/capri", "/service", "/solutions"];
   return [
     ...sections.map(({slug}) => ({ url: SITE_URL + partPath(slug), lastModified: lastModified(["app/parts/[slug]/page.tsx", "app/parts/sections.ts", "app/parts/PartsClient.tsx", "data/bio-catalog.snapshot.json", "data/catalog.json", "data/capri-parts.json"]) })),
-    ...routes.map((route) => ({ url: `${SITE_URL}${route}/`, lastModified: lastModified([`app${route || ""}/page.tsx`]) })),
+    ...routes.map((route) => ({ url: `${SITE_URL}${route}/`, images: routePhotos(route), lastModified: lastModified([`app${route || ""}/page.tsx`, ...(route === "/cases" ? ["data/cases.json"] : [])]) })),
     ...solutionLandings.map((entry) => ({ url: `${SITE_URL}/solutions/${entry.slug}/`, lastModified: lastModified(["app/solutions/[slug]/page.tsx", "lib/solution-landings.ts", ...(["ofis","otel","restoran","pekarnya","kofe-s-soboj"].includes(entry.slug) ? ["app/solutions/StationQuote.tsx"] : [])]) })),
     ...["moskva", "sankt-peterburg"].map((city) => ({ url: `${SITE_URL}/dealers/${city}/`, lastModified: lastModified(["app/dealers/[city]/page.tsx", "data/catalog.json"]) })),
-    ...families.map((family) => ({ url: `${SITE_URL}/products/${family.slug}/`, lastModified: lastModified(["app/products/[family]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
+    ...families.map((family) => ({ url: `${SITE_URL}/products/${family.slug}/`, images: photos([officialImageForFamily(family.slug)]), lastModified: lastModified(["app/products/[family]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
     ...models.map((model) => ({ url: `${SITE_URL}/products/${model.family}/${model.slug}/`, images: modelImages(model.slug), lastModified: lastModified(["app/products/[family]/[model]/page.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
     ...detailedCases.map((entry) => ({ url: `${SITE_URL}/cases/${entry.slug}/`, images: [...new Set([entry.cover, ...entry.photos.map(photo => photo.value)])].map(src => new URL(src, SITE_URL).href), lastModified: lastModified(["app/cases/[slug]/page.tsx", "data/cases.json"]) })),
     ...worldPosts.map((post) => ({ url: `${SITE_URL}/about/world/${post.slug}/`, images: (post.images.length ? post.images : post.poster ? [post.poster] : []).map(src => SITE_URL + src), lastModified: lastModified(["data/world-posts.json", "app/about/world/[slug]/page.tsx"]) })),

@@ -23,3 +23,16 @@ test("Letters alone are valid manufacturer identifiers", () => {
   assert.ok(exactPartCode({article: "KITPOMPAINT"}, "арт. KITPOMPAINT"));
   assert.ok(!exactPartCode({article: null}, "арт."));
 });
+
+import { unverifiedPart } from "../app/parts/part-search.mjs";
+test("Unmatched model can request verification only for a unique exact unassigned part", () => {
+  const part = {...ring, node:"Группа", modelSlugs:[]};
+  const known = {...part, models:["Capri"]};
+  assert.equal(unverifiedPart([part],"арт. 1050–5090А","Группа"), part);
+  assert.equal(unverifiedPart([part],"199231",""), part);
+  assert.equal(unverifiedPart([part],"10505090",""), undefined);
+  assert.equal(unverifiedPart([part],"199231","Клапан"), undefined);
+  assert.equal(unverifiedPart([known],"199231",""), undefined);
+  assert.equal(unverifiedPart([part,known],"10505090A",""), undefined);
+  assert.deepEqual(part.modelSlugs,[]);
+});

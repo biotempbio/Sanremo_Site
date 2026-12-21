@@ -101,18 +101,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/bistro/photo-0.webp",
+        "alt": "Бистро 9/18 — Кофейная стойка и столы в зале бистро",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/bistro/photo-1.webp",
+        "alt": "Бистро 9/18 — Зал за перегородкой из стеклоблоков",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/bistro/photo-2.webp",
+        "alt": "Бистро 9/18 — Вход в бистро под чёрным козырьком",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/bistro/photo-6.webp",
+        "alt": "Бистро 9/18 — Мраморная стойка и посадочные места у окна",
         "source": "old-site"
       }
     ],
@@ -238,18 +242,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/cofefest/photo-0.webp",
+        "alt": "CofeFest — Угловой фасад кофейни с тёмной кирпичной облицовкой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/cofefest/photo-1.webp",
+        "alt": "CofeFest — Вывеска кофейни над витринными окнами",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/cofefest/photo-2.webp",
+        "alt": "CofeFest — Касса и меню над стойкой с буквами COFE FEST",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/cofefest/photo-3.webp",
+        "alt": "CofeFest — Две чашки под группами кофемашины",
         "source": "old-site"
       }
     ],
@@ -277,26 +285,32 @@
     "photos": [
       {
         "value": "/photo/case-projects/speshl/photo-0.webp",
+        "alt": "Спэшл — Вход с напольной табличкой «Спэшл»",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/speshl/photo-1.webp",
+        "alt": "Спэшл — Рабочая сторона кофемашины под аркой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/speshl/photo-2.webp",
+        "alt": "Спэшл — Зал со сводчатым потолком и столиками",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/speshl/photo-3.webp",
+        "alt": "Спэшл — Вывеска над окном выдачи",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/speshl/photo-4.webp",
+        "alt": "Спэшл — Витрины в цокольном этаже здания",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/speshl/photo-5.webp",
+        "alt": "Спэшл — Стол у кофейной стойки в глубине зала",
         "source": "old-site"
       }
     ],
@@ -328,10 +342,12 @@
     "photos": [
       {
         "value": "/photo/case-projects/sedelice/0fa857df39bc5426b9dc92d693867ce0_w1200_h630.webp",
+        "alt": "French Bakery SeDelice — Зал пекарни с цветным витражом",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/sedelice/photo_2026-08-26_11-02-21.jpg",
+        "alt": "French Bakery SeDelice — Белая Sanremo Café Racer за стойкой пекарни",
         "source": "old-site"
       }
     ],
@@ -364,10 +380,12 @@
     "photos": [
       {
         "value": "/photo/case-projects/pravda/photo_2026-08-26_10-54-36.jpg",
+        "alt": "Правда Кофе — Касса и рабочая зона бариста на фоне зелёной плитки",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/pravda/photo_2026-08-26_10-54-49.jpg",
+        "alt": "Правда Кофе — Чёрная Sanremo D8 рядом с кофемолкой",
         "source": "old-site"
       }
     ],
@@ -408,18 +426,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/vkusvill/photo_2026-08-26_11-15-33.jpg",
+        "alt": "Кафе ВкусВилл — Вход в кафе с аркой из воздушных шаров",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/vkusvill/photo_2026-08-26_11-15-50.jpg",
+        "alt": "Кафе ВкусВилл — Кофейная станция под двумя экранами меню",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/vkusvill/photo_2026-08-26_11-16-00.jpg",
+        "alt": "Кафе ВкусВилл — Sanremo D8 между кофемолкой и бутылками сиропов",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/vkusvill/photo_2026-08-26_11-16-05.jpg",
+        "alt": "Кафе ВкусВилл — Паровая трубка и манометр Sanremo D8",
         "source": "old-site"
       }
     ],
@@ -452,14 +474,17 @@
     "photos": [
       {
         "value": "/photo/case-projects/vanlav/photo-0.webp",
+        "alt": "Ванлав — Бумажный стакан кофе на фоне улицы",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/vanlav/photo-1.webp",
+        "alt": "Ванлав — Вход в кофейню в обрамлении цветов",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/vanlav/photo-3.webp",
+        "alt": "Ванлав — Стопки стаканов на белой кофемашине",
         "source": "old-site"
       }
     ],
@@ -491,10 +516,12 @@
     "photos": [
       {
         "value": "/photo/case-projects/baggins/photo_2_2026-08-26_10-24-10.jpg",
+        "alt": "Baggins Coffee — Световая вывеска Baggins Coffee над силуэтом гор",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/baggins/photo_3_2026-08-26_10-24-10.jpg",
+        "alt": "Baggins Coffee — Белая Sanremo D8 под прямоугольным светильником",
         "source": "old-site"
       }
     ],
@@ -527,26 +554,32 @@
     "photos": [
       {
         "value": "/photo/case-projects/notik/photo-0.webp",
+        "alt": "Нотик Кофе — Кофемашина у белой стойки с растениями",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/notik/photo-1.webp",
+        "alt": "Нотик Кофе — Чашка с рисунком на пене у панели Sanremo",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/notik/photo-2.webp",
+        "alt": "Нотик Кофе — Вид из зала на стойку и полки с растениями",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/notik/photo-3.webp",
+        "alt": "Нотик Кофе — Кофемолки и чашки на рабочей стороне стойки",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/notik/photo-4.webp",
+        "alt": "Нотик Кофе — Белая Sanremo Café Racer и высокие стулья у стойки",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/notik/photo-5.webp",
+        "alt": "Нотик Кофе — Подсветка полок за кофейной стойкой",
         "source": "old-site"
       }
     ],
@@ -662,18 +695,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/coffee4human/photo_2026-07-03_15-57-22.jpg",
+        "alt": "Coffee 4 Human — Пакеты зерна перед белой Sanremo D8",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/coffee4human/photo_2026-07-03_15-57-28.jpg",
+        "alt": "Coffee 4 Human — Пакет кофе у логотипа Sanremo",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/coffee4human/photo_2026-07-03_15-57-37.jpg",
+        "alt": "Coffee 4 Human — Кофе и стаканы на полке перед кофемашиной",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/coffee4human/photo_2026-07-03_15-57-39.jpg",
+        "alt": "Coffee 4 Human — Тёмный стакан на фоне вывески кофейни",
         "source": "old-site"
       }
     ],
@@ -706,26 +743,32 @@
     "photos": [
       {
         "value": "/photo/case-projects/chaika/photo_7_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Меню над деревянной стойкой и кассой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/chaika/photo_6_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Чёрная Sanremo F18 за рядом пакетов зерна",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/chaika/photo_8_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Столики в зале с панорамными окнами",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/chaika/photo_5_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Выпечка за стеклом витрины",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/chaika/photo_4_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Деревянные ящики с кофейным зерном",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/chaika/photo_2_2026-08-26_10-17-02.jpg",
+        "alt": "Чайка кричала — Холодный напиток на фоне павильона",
         "source": "old-site"
       }
     ],
@@ -758,14 +801,17 @@
     "photos": [
       {
         "value": "/photo/case-projects/zatsepi-1/01.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 1 — Посадочные места вдоль прохода к стойке",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-1/02.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 1 — Столики у перегородки с растениями",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-1/03.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 1 — Касса рядом с витриной десертов",
         "source": "old-site"
       }
     ],
@@ -798,10 +844,12 @@
     "photos": [
       {
         "value": "/photo/case-projects/zatsepi-2/01.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 2 — Кресла у кофейной стойки в вечернем освещении",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-2/02.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 2 — Подсвеченная витрина с десертами",
         "source": "old-site"
       }
     ],
@@ -834,18 +882,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/zatsepi-3/03.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 3 — Кофейный зал с большим подвесным абажуром",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-3/04.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 3 — Оранжевый диван под светильником с бахромой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-3/02.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 3 — Зона отдыха рядом с кофейной стойкой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/zatsepi-3/01.webp",
+        "alt": "Зацепи Кофе — Краснодар, точка 3 — Вход в кофейню с красными растениями по бокам",
         "source": "old-site"
       }
     ],
@@ -882,18 +934,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/on-sight-outdoor/01.webp",
+        "alt": "On Sight Outdoor — Складные кресла у входа",
         "source": "telegram-79"
       },
       {
         "value": "/photo/case-projects/on-sight-outdoor/02.webp",
+        "alt": "On Sight Outdoor — Стол у большого окна с видом на зелень",
         "source": "telegram-79"
       },
       {
         "value": "/photo/case-projects/on-sight-outdoor/03.webp",
+        "alt": "On Sight Outdoor — Чёрная кофемашина за каменной стойкой",
         "source": "telegram-79"
       },
       {
         "value": "/photo/case-projects/on-sight-outdoor/04.webp",
+        "alt": "On Sight Outdoor — Высокие столы и скамейки в зале",
         "source": "telegram-79"
       }
     ],
@@ -1000,18 +1056,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/rustaveli-14/01.webp",
+        "alt": "Кофейня в ЖК «Руставели 14» — Белая кофейная стойка рядом с витриной выпечки",
         "source": "telegram-164"
       },
       {
         "value": "/photo/case-projects/rustaveli-14/02.webp",
+        "alt": "Кофейня в ЖК «Руставели 14» — Бариста за стойкой под подвесным освещением",
         "source": "telegram-164"
       },
       {
         "value": "/photo/case-projects/rustaveli-14/03.webp",
+        "alt": "Кофейня в ЖК «Руставели 14» — Рабочая сторона белой Sanremo Café Racer",
         "source": "telegram-164"
       },
       {
         "value": "/photo/case-projects/rustaveli-14/04.webp",
+        "alt": "Кофейня в ЖК «Руставели 14» — Яркие кресла и воздушные шары в зале",
         "source": "telegram-164"
       }
     ],
@@ -1128,18 +1188,22 @@
     "photos": [
       {
         "value": "/photo/case-projects/aeroplan/sanremo-case-967-1.webp",
+        "alt": "Аэроплан — Пролив эспрессо в чашку на Sanremo Café Racer",
         "source": "telegram-967"
       },
       {
         "value": "/photo/case-projects/aeroplan/sanremo-case-967-2.webp",
+        "alt": "Аэроплан — Белая кофемашина на фоне тёмной стены",
         "source": "telegram-967"
       },
       {
         "value": "/photo/case-projects/aeroplan/sanremo-case-967-3.webp",
+        "alt": "Аэроплан — Бариста рисует молоком на поверхности кофе",
         "source": "telegram-967"
       },
       {
         "value": "/photo/case-projects/aeroplan/sanremo-case-967-5.webp",
+        "alt": "Аэроплан — Вид на кофемашину сквозь зелёные листья",
         "source": "telegram-967"
       }
     ],
@@ -1176,14 +1240,17 @@
     "photos": [
       {
         "value": "/photo/case-projects/espresso-bar-trubnaya/sanremo-case-387-1.webp",
+        "alt": "Espresso Bar на Трубной — Зелёная Sanremo Café Racer с чашками на верхней панели",
         "source": "telegram-387"
       },
       {
         "value": "/photo/case-projects/espresso-bar-trubnaya/sanremo-case-387-2.webp",
+        "alt": "Espresso Bar на Трубной — Две чашки и десерты на подносе",
         "source": "telegram-387"
       },
       {
         "value": "/photo/case-projects/espresso-bar-trubnaya/sanremo-case-387-3.webp",
+        "alt": "Espresso Bar на Трубной — Золотистые настенные украшения в кофейне",
         "source": "telegram-387"
       }
     ],
@@ -1215,6 +1282,7 @@
     "photos": [
       {
         "value": "/photo/case-projects/safe-coffee/video-frame.webp",
+        "alt": "Сейф Coffee — Белая кофемашина Sanremo на мраморной стойке",
         "source": "telegram-358"
       }
     ],
@@ -1246,22 +1314,27 @@
     "photos": [
       {
         "value": "/photo/case-projects/muzey-transporta/brik-2.webp",
+        "alt": "Музей транспорта Москвы — Чёрная Sanremo D8 и кофемолка на стойке",
         "source": "manager-2026-11-16"
       },
       {
         "value": "/photo/case-projects/muzey-transporta/brik-1.webp",
+        "alt": "Музей транспорта Москвы — Бариста у кофемашины за стойкой",
         "source": "manager-2026-11-16"
       },
       {
         "value": "/photo/case-projects/muzey-transporta/brik-3.webp",
+        "alt": "Музей транспорта Москвы — Вид вдоль рабочей поверхности бара",
         "source": "manager-2026-11-16"
       },
       {
         "value": "/photo/case-projects/muzey-transporta/kafe-1-etazh-1.webp",
+        "alt": "Музей транспорта Москвы — Кофейная станция на фоне панно с автомобилями",
         "source": "manager-2026-11-16"
       },
       {
         "value": "/photo/case-projects/muzey-transporta/kafe-1-etazh-2.webp",
+        "alt": "Музей транспорта Москвы — Стаканы и оборудование на рабочем месте бариста",
         "source": "manager-2026-11-16"
       }
     ],

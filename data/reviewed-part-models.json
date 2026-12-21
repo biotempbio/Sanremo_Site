@@ -38,6 +38,7 @@
   {"code": "201268", "article": "10455031А", "models": ["zoe-competition"]},
   {"code": "201270", "article": "10122050А", "models": ["f18-mb", "zoe-compact", "zoe-competition"]},
   {"code": "201533", "article": "10403101T", "models": ["f18-sb"]},
+  {"code": "202182", "article": "KITPOMPAINT", "models": ["f18-mb"]},
   {"code": "202107", "article": "10042070", "models": ["f18-sb", "zoe-competition"]},
   {"code": "202109", "article": "10402143B", "models": ["zoe-compact", "zoe-competition"]},
   {"code": "202110", "article": "KITTRASDUTMA", "models": ["cafe-racer"]},
