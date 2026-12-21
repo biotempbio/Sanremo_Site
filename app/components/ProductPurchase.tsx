@@ -1,5 +1,6 @@
 "use client";
 
+import { OfferLink } from "./OfferLink";
 import { useEffect, useState } from "react";
 import type { ShopProduct } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
@@ -43,8 +44,9 @@ export function ProductPurchase({ code, price, status, article, request }: Props
     <div className="product-options">
       {code ? <AddToCart key={code} code={code} /> : <a className="btn btn-solid" href={request}>Узнать цену</a>}
       <a className="btn" href={code ? `/dealers/?sku=${encodeURIComponent(code)}#partners` : "/dealers/"} data-analytics-action="dealer-buy">Где купить</a>
-      {code && <a className="product-question" href={request}>Уточнить наличие →</a>}
+      {code && <a className="product-question" href={request}>{request === "#product-request" ? "Запросить цену с доставкой" : "Уточнить наличие"} →</a>}
     </div>
+    {code && <OfferLink key={code} code={code} />}
     {code && status === "Под заказ" && <AvailableChoice code={code} />}
   </div>;
 }

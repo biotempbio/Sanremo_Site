@@ -5,3 +5,7 @@
 .quote :is(p,h2) { margin:0; overflow-wrap:anywhere }
 .quote a { min-height:44px; white-space:normal }
 @media(max-width:760px){.quote{grid-template-columns:minmax(0,1fr)}}
+
+.cities {display:flex;flex-wrap:wrap;gap:0 16px}
+.cities button {padding:0;min-height:44px;background:none;border:0;color:var(--forest);font:inherit;cursor:pointer}
+.cities button:is(:hover,[aria-pressed=true]) {text-decoration:underline;text-underline-offset:4px}

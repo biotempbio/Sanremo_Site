@@ -5,6 +5,10 @@ import { seoUpgradeContent } from "./seo-upgrade-content";
 
 const covers: Record<string, string> = {
   "/": "/photo/home-hero-cafe-racer-v2.jpg",
+  "/solutions/kofejnya/": "/photo/home-hero-cafe-racer-v2.jpg",
+  "/products/cafe-racer/": "/photo/official/cafe-racer.jpg",
+  "/choose/": "/photo/official/d8-pro.jpg",
+  "/prices/": "/photo/official/zoe-competition.jpg",
   "/products/": "/photo/official/zoe-competition.jpg",
   "/products/grinders/": "/photo/official/x-one.webp",
   "/products/x-one/": "/photo/official/x-one.webp",

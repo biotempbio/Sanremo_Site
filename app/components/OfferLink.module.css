@@ -1,0 +1,5 @@
+.share { display:flex; align-items:center; flex-wrap:wrap; gap:0 12px; font-size:14px; color:var(--ink-2); }
+.share button { background:none; border:0; cursor:pointer; padding:0; font:inherit; min-height:44px; color:var(--forest); text-decoration:underline; text-underline-offset:4px; }
+.share span { min-width:0; }
+.share input { max-width:100%; min-height:44px; font-size:16px; }
+@media (max-width:700px) { :global(.product-purchase) .share { justify-content:center; } }

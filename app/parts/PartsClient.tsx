@@ -6,6 +6,7 @@ import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
 import { ARCHIVE_MODELS } from "@/lib/archive-models";
 import { LeadForm } from "@/app/components/LeadForm";
+import { OfferLink } from "../components/OfferLink";
 import { exactPartCode, matchesPart, detailForRequest } from "./part-search.mjs";
 import { normalizeCatalogSearch } from "@/lib/search-normalization.mjs";
 
@@ -225,6 +226,7 @@ export default function PartsClient({
               <>
                 <div>
                   <strong>{exact[0].name}</strong>
+                  <OfferLink key={exact[0].code} code={exact[0].code} part />
                   <p className="small">Код {exact[0].code} · {exact[0].rrp ? formatPrice(exact[0].rrp) : "Цена по запросу"} · {LABEL[exact[0].availability]}</p>
                 </div>
                 <button className="btn btn-solid" type="button" aria-haspopup="dialog" onClick={() => ask(exact[0])}>Уточнить совместимость и срок</button>

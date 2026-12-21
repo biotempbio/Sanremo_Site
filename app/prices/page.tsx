@@ -9,7 +9,7 @@ import { ModelCommercialSummary } from "../components/ModelCommercialSummary";
 import { models, modelPath, skuByCode } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
-  title: "Цены и наличие кофемашин Sanremo",
+  title: "Купить кофемашину Sanremo — цены, наличие и доставка по России",
   description: "Цены на кофемашины Sanremo в России: сравните конфигурации, проверьте наличие по артикулу и откройте карточку модели Sanremo.",
 });
 

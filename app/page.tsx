@@ -61,7 +61,7 @@ export default function HomePage() {
           <h1>Профессиональные кофемашины Sanremo в России</h1>
           <p className="home-subtitle">Подбор по потоку и размерам стойки</p>
           <p className="lead">{lineup.length} {pluralize(lineup.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} для кофеен, ресторанов, сетей и лабораторий. В каталоге — исполнения, характеристики, цены и наличие; поставку и запуск обеспечивают официальные дилеры Sanremo в России.</p>
-          <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Открыть каталог</a></div>
+          <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Каталог и цены</a></div>
         </div>
         <figure className="home-hero-image">
           <ResponsiveImage src="/photo/home-hero-cafe-racer-v2.jpg" alt="Кофемашина Sanremo в кофейном пространстве" width={1600} height={1067} priority sizes="(max-width: 900px) 100vw, 50vw" />

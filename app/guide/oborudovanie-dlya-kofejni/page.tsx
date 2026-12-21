@@ -1,3 +1,4 @@
+import { GuideRequest } from "../GuideRequest";
 import { CounterPlan } from "../CounterPlan";
 import { OpeningBudget } from "../CafePlanning";
 import { editorialOffer } from "@/lib/editorial-offers";
@@ -87,6 +88,7 @@ export default function EquipmentGuide() {
       <div className="editorial-product-grid"><GuideProductCard slug="d8" /><GuideProductCard slug="x-one" /></div>
       <p>Кофемолку к Sanremo подбирают по потоку заказов, количеству сортов и способу дозирования. Стоимость открытия кофейни в целом зависит также от помещения, ремонта и города.</p></section>
     <section id="priorities"><h2>Где экономить, а где проверить дважды</h2><ul><li><strong>Кофемашина и кофемолка.</strong> Сравните нужный поток, рецепты, питание и удобство работы в часы пик.</li><li><strong>Вода.</strong> Не выбирайте фильтрацию только по цене: её параметры должны соответствовать воде на площадке.</li><li><strong>То, что можно докупить.</strong> Второй помол, фильтр-кофе и витрину можно планировать по мере расширения меню.</li></ul><p>Если важно распределить оплату машины и кофемолки, посмотрите <a href="/leasing/">лизинг через Арензу</a> и <a href="/guide/kupit-lizing-ili-arenda-kofemashiny/">сравнение способов покупки</a>.</p></section>
+    <GuideRequest topic="equipment" />
     <section id="visit"><h2>Где посмотреть и купить</h2><p>Кофемашины Sanremo можно увидеть в <a href="/dealers/?filter=showroom">официальных шоурумах</a> в <a href="/dealers/moskva/">Москве</a> и <a href="/dealers/sankt-peterburg/">Санкт-Петербурге</a>. Для поставки, монтажа и сервиса найдите <a href="/dealers/">дилера</a> в своём регионе.</p><p>Выбранное исполнение можно добавить в корзину из <a href="/products/">каталога</a> и оформить заказ по опубликованной цене. Онлайн-оплаты пока нет: менеджер уточнит поставку и подготовит счёт. <a href="/order-terms/">Порядок заказа</a> и <a href="/delivery/">условия доставки</a>.</p></section>
     <SeoUpgradeBlock path="/guide/oborudovanie-dlya-kofejni/" includeIntro={false} includeFaq={false} />
   </EditorialGuide>;

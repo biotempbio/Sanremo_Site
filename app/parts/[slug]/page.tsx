@@ -1,3 +1,4 @@
+import { documentsForModel, fileSizeMb } from "@/lib/documents";
 import { quickCounts } from "../quickCounts";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "@/app/components/Chrome";
@@ -18,12 +19,16 @@ async function lookup({params}: Props) {
   return { ...section, heading };
 }
 export async function generateMetadata(props: Props) {
-  const {slug, heading, intro} = await lookup(props);
+  const {slug, heading, intro, model, items} = await lookup(props);
   const path = partPath(slug);
-  return pageMetadata(path, { title: heading + " — цены и наличие", description: heading + ". " + intro });
+  const description = model
+    ? `${heading}. В каталоге ${items.length} поз. Сверьте артикул по взрыв-схеме, проверьте цену и наличие, запросите совместимость по серийному номеру.`
+    : heading + ". " + intro;
+  return pageMetadata(path, { title: heading + " — цены и наличие", description });
 }
 export default async function Page(props: Props) {
   const {model, name, intro, items, heading} = await lookup(props);
+  const drawings = model ? documentsForModel(model.slug).filter(doc => doc.type === "Взрыв-схема") : [];
   const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
   const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
   const related = (model ? byType : byModel).filter(section => section.items.some(row => items.includes(row)));
@@ -40,6 +45,11 @@ export default async function Page(props: Props) {
           <a className="btn" href={model ? `/documents/?model=${model.slug}` : "/documents/"}>Инструкции и схемы</a>
           <a className="btn" href={model ? `/service/?model=${model.slug}#request` : "/service/#request"}>Запросить ремонт</a>
         </nav>
+        {drawings.length > 0 && <details className="part-drawings">
+          <summary>Сверить артикул по схеме Sanremo {name}</summary>
+          <p>Проверьте исполнение и год выпуска на табличке машины. Найдите узел на рисунке, затем по номеру позиции найдите артикул в таблице и введите его в поиск. Если схема отличается, укажите серийный номер в заявке.</p>
+          {drawings.map(doc => <a key={doc.id} href={doc.href} target="_blank" rel="noopener noreferrer">{doc.name} · PDF, {fileSizeMb(doc.bytes)}</a>)}
+        </details>}
         <PartsClient parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">

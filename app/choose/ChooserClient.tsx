@@ -127,7 +127,7 @@ export default function ChooserClient({ models }: { models: ChooserModel[] }) {
     !main ? "Нужна помощь с ограничениями." : complete && "Сравнить: " +
       selection.recommendations.map(({ m }) => m.name + " (" + m.variants[0].code + ")").join(", "),
   ].filter(Boolean).join(". ");
-  const request = <RequestLink task={task} format={formatLabel} model={complete ? main?.name : undefined}
+  const request = <RequestLink origin="selection" task={task} format={formatLabel} model={complete ? main?.name : undefined}
     className="btn btn-amber">Запросить предложение</RequestLink>;
 
   return (

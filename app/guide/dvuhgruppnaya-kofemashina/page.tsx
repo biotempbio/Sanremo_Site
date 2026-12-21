@@ -1,3 +1,4 @@
+import { GuideRequest } from "../GuideRequest";
 import { imageSize } from "@/lib/responsive-images";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
@@ -80,7 +81,8 @@ export default function TwoGroupGuide() {
       <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <img src={offer.image} {...imageSize(offer.image)} alt={`Sanremo ${model.name} · 2 группы`} loading="lazy" />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <p className="guide-note">Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
-      <FaqBlock questions={faq} />
+      <GuideRequest topic="two" />
+    <FaqBlock questions={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-13" })) }} />
     </article></main><Footer /></>;
 }

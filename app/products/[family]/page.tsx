@@ -1,3 +1,4 @@
+import { RequestLink } from "@/app/components/RequestLink";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { FamilyCare } from "@/app/components/ModelCare";
 import FamilyChoice from "@/app/components/FamilyChoice";
@@ -99,6 +100,8 @@ export default async function FamilyPage({ params }: Props) {
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a className="btn btn-solid" href="#family-models">Смотреть цены и исполнения</a>
+                <RequestLink className="btn" origin="family" model={fmodels.length === 1 ? fmodels[0].name : undefined}
+                  task={`Интересует Sanremo ${f.name}. Прошу предложить доступные исполнения, указать стоимость, требования к подключению и срок доставки.`}>Запросить предложение</RequestLink>
                 <a className="btn" href="/dealers/">Где купить</a>
                 <a className="btn" href={`/leasing/?model=${encodeURIComponent(f.name)}#leasing-request`}>Купить в лизинг</a>
               </div>
@@ -109,7 +112,7 @@ export default async function FamilyPage({ params }: Props) {
 
 
         <FamilyChoice family={family} />
-        {d8Copy ? <SeoPackageD8Family /> : !["f18", "opera", "you"].includes(family) && <section className="wrap section-tight guide-decision">
+        {d8Copy ? <SeoPackageD8Family /> : !["f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
             <p>{f.scenarios.join(", ")}. Проверьте число групп, архитектуру и условия вашей площадки по выбранной версии.</p></div>
           <div><p className="eyebrow">Выбор исполнения</p><h2>Как выбрать {f.name}</h2>

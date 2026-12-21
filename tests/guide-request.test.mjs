@@ -5,6 +5,9 @@ import { readFileSync } from "node:fs";
 for (const [slug, topic, destination] of [
   ["kofemashina-dlya-restorana", "restaurant", "/solutions/restoran/#station-quote"],
   ["kofemolka-dlya-kofejni", "grinder", "/products/grinders/"],
+  ["dvuhgruppnaya-kofemashina", "two", "/products/zoe/"],
+  ["oborudovanie-dlya-kofejni", "equipment", "/prices/"],
+  ["kupit-lizing-ili-arenda-kofemashiny", "finance", "/leasing/"],
   ["linejki-sanremo", "lineup", "/prices/"],
 ]) {
   test("Guide gives a direct fallback and a relevant next step: " + slug, () => {
