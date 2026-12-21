@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { compareParts } from "./compare";
 import { quickCounts } from "./quickCounts";
 import { documents } from "@/lib/documents";
 import { formatPrice } from "@/lib/format";
@@ -50,8 +51,9 @@ function measureSearch(stage: SearchStage, miss?: SearchMiss) {
 }
 
 export default function PartsClient({
-  parts, nodes, models, sectionName, fixedModel, initialFilters, example,
+  parts, nodes, models, sectionName, fixedModel, initialFilters, example, comparison,
 }: {
+  comparison?: ReturnType<typeof compareParts>;
   example?: { article: string; label: string; tip: string };
   initialFilters: ReturnType<typeof quickCounts>;
   sectionName?: string;
@@ -216,6 +218,17 @@ export default function PartsClient({
           </button>
         ))}
       </div>}
+      {comparison && !q && !node && (!model || fixedModel) && (
+        <details className="part-comparison">
+          <summary>{comparison.question}</summary>
+          <p>{comparison.hint}</p>
+          <nav aria-label="Перейти к детали в каталоге">
+            {comparison.links.map(item => (
+              <a key={item.code} href={`#part-${item.code}`}>{item.label} · {item.article}</a>
+            ))}
+          </nav>
+        </details>
+      )}
       <div id="part-options" hidden={!expanded}>
         <label className="field"><span>Узел</span>
           <select onKeyDown={e => { if (e.key === "Escape") { setExpanded(false); document.querySelector<HTMLButtonElement>('[aria-controls="part-options"]')?.focus(); } }} value={node} onChange={e => { setNode(e.target.value); setLimit(PAGE); }}>
@@ -407,6 +420,13 @@ export default function PartsClient({
         .part-help[open] summary::after { content:"−" }
         .part-help p { max-width:76ch; margin-bottom:14px }
         .part-help .part-shortcuts { padding-bottom:18px }
+        .part-comparison { padding:0 16px; margin:16px 0; background:var(--gray-bg) }
+        .part-comparison summary { cursor:pointer; padding:14px 0; font-weight:600 }
+        .part-comparison p { margin:0; max-width:76ch }
+        .part-comparison nav { display:flex; flex-wrap:wrap; gap:0 24px; padding:6px 0 10px }
+        .part-comparison a { display:flex; align-items:center; min-height:44px; overflow-wrap:anywhere; color:var(--forest); font-weight:600 }
+        .part-list tr[id] { scroll-margin-top:155px }
+        .part-list tr:target { outline:2px solid var(--forest); outline-offset:-2px }
         .part-toolbar { display:grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap:14px; align-items:end; margin:24px 0 16px }
         .part-toolbar .field, .parts select { min-width:0; width:100% }
         .part-summary { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; font-size:14px }

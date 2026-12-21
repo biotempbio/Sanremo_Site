@@ -1,4 +1,6 @@
 "use client";
+import { ShareProposal } from "./ShareProposal";
+import { proposalPath, proposalEvent, type LeaseTerms } from "@/lib/shared-quote";
 import { useState } from "react";
 import { resolveQuote, type QuoteItem, type QuoteSource } from "@/lib/quote";
 import styles from "./QuoteDownload.module.css";
@@ -10,7 +12,8 @@ function track(source: QuoteSource, stage: "start" | "generated" | "error") {
   catch { /* Metrics must not affect the download. */ }
 }
 
-export function QuoteDownload({ items, source, wishes }: { wishes?: string; items: QuoteItem[]; source: QuoteSource }) {
+export function QuoteDownload({ items, source, wishes, terms }: { terms?: LeaseTerms; wishes?: string; items: QuoteItem[]; source: QuoteSource }) {
+  const path = proposalPath(items, terms);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   async function download() {
@@ -26,7 +29,7 @@ export function QuoteDownload({ items, source, wishes }: { wishes?: string; item
       if (!response.ok) throw Error("catalog");
       const catalog = await response.json();
       const quote = resolveQuote(items, catalog);
-      const file = await createQuote(quote, catalog, source, wishes);
+      const file = await createQuote(quote, catalog, source, wishes, path);
       const url = URL.createObjectURL(file);
       const link = document.createElement("a");
       link.download = "Sanremo-KP-" + items[0].code + ".pdf";
@@ -34,6 +37,7 @@ export function QuoteDownload({ items, source, wishes }: { wishes?: string; item
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       link.click();
       track(source, "generated");
+      proposalEvent(source,"pdf");
     } catch { setFailed(true); track(source, "error"); }
     finally { setBusy(false); }
   }
@@ -44,6 +48,7 @@ export function QuoteDownload({ items, source, wishes }: { wishes?: string; item
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
       </svg>{busy ? "Готовим PDF…" : "Скачать КП в PDF"}
     </button>
+    <ShareProposal path={path} key={path} source={source} />
     {failed && <p role="alert">Не удалось подготовить PDF. Обновите страницу и проверьте выбранное оборудование.</p>}
   </div>;
 }

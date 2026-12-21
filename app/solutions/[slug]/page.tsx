@@ -137,8 +137,16 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         <div className="solution-heading"><h2>Как организована подача кофе в ресторане?</h2></div>
         <div className="solution-priorities">
           <article><h3>Завтраки</h3><p>Если заказы на капучино приходят вместе с горячими блюдами, проверьте, удобно ли взбивать молоко и одновременно отдавать готовые чашки.</p></article>
-          <article><h3>Кофе к десертам</h3><p>Проверьте, сможет ли бариста приготовить заказ на весь стол к одной подаче. <a href="/guide/kofemashina-dlya-restorana/">Посмотреть пример на шесть чашек</a>.</p></article>
+          <article><h3>Кофе к десертам</h3><p>Чтобы подать шесть чашек за три минуты, команде нужно выдавать в среднем одну каждые 30 секунд. Проверьте темп на реальном заказе с молоком. <a href="/guide/kofemashina-dlya-restorana/">Посмотреть пример на шесть чашек</a>.</p></article>
           <article><h3>Бар и кофе за одной стойкой</h3><p>Оставьте отдельное место для чистой посуды. <a href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитайте длину кофейной зоны</a>.</p></article>
+        </div>
+      </section>}
+      {entry.slug === "otel" && <section className="wrap section-tight solution-section">
+        <div className="solution-heading"><h2>Одна кофемашина на завтрак и лобби или две?</h2></div>
+        <div className="solution-priorities">
+          <article><h3>Одна стойка</h3><p>Если за четверть часа гости заказали 18 чашек на завтраке и 6 в лобби, введите в расчёт 24 напитка за 15 минут. На выдачу одной чашки у команды в среднем 37,5 секунды.</p></article>
+          <article><h3>Две стойки</h3><p>Когда заказы готовят в разных залах, рассчитайте каждую точку отдельно. Для завтрака с двумя бариста <a href="/guide/dvuhgruppnaya-kofemashina/#power-choice">проверьте подключение машины на две группы</a>. Для лобби сравните время ожидания и место на стойке.</p></article>
+          <article><h3>Кофе без бариста</h3><p>Если гости сами готовят напитки за шведским столом, <a href="/guide/rozhkovaya-kofemashina-ili-superavtomat/">сравните рожковую машину и суперавтомат</a>. Уточните, кто будет пополнять запас молока и промывать систему.</p></article>
         </div>
       </section>}
       {stationBlock}

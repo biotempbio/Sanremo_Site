@@ -1,7 +1,7 @@
 import type { ShopProduct } from "./shop-catalog";
 
 export type QuoteItem = { code: string; quantity: number; expectedPrice?: number };
-export type QuoteSource = "leasing" | "cart" | "product" | "station";
+export type QuoteSource = "leasing" | "cart" | "product" | "station" | "shared";
 export type QuoteCatalog = { currency: string; priceDate: string; stockDate: string; products: (ShopProduct & { specs?: string })[] };
 
 export function resolveQuote(items: QuoteItem[], catalog: QuoteCatalog) {

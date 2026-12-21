@@ -129,7 +129,7 @@ export function LeasingRequest({ options, prices, machineCodes, examples }: Prop
           <span>Пожелания сохранятся в заявке. Аренза уточнит доступные условия после рассмотрения.</span>
           <div className={styles.actions}>
             {!inForm && <a className="btn btn-solid" href="#leasing-request">Запросить график платежей</a>}
-            <QuoteDownload items={items.map(item => ({ code: item.code, expectedPrice: item.price, quantity: Number(item.quantity) }))} source="leasing" wishes={wishes} />
+            <QuoteDownload items={items.map(item => ({ code: item.code, expectedPrice: item.price, quantity: Number(item.quantity) }))} source="leasing" wishes={wishes} terms={{advance, months}} />
           </div>
         </> : "Укажите контакты в заявке, чтобы узнать цену этого исполнения."}
     </div>

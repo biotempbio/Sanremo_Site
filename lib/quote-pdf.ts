@@ -41,7 +41,7 @@ function link(doc: PDFDocument, page: PDFPage, uri: string, rect: number[]) {
   page.node.addAnnot(doc.context.register(annotation));
 }
 
-export async function createQuote(quote: ReturnType<typeof resolveQuote>, catalog: QuoteCatalog, source: QuoteSource, wishes?: string) {
+export async function createQuote(quote: ReturnType<typeof resolveQuote>, catalog: QuoteCatalog, source: QuoteSource, wishes?: string, path?: string) {
   const doc = await PDFDocument.create();
   doc.setTitle("Sanremo — коммерческое предложение");
   doc.setAuthor("Sanremo Coffee Machines");
@@ -66,7 +66,7 @@ export async function createQuote(quote: ReturnType<typeof resolveQuote>, catalo
     text("Лист " + (i+1) + " из " + pages,555,774,9,false,muted,true);
     rule(753);
     text("Коммерческое предложение",40,710,29,true);
-    text(source==="leasing" ? "Оборудование для расчёта лизинга" : "Оборудование Sanremo",40,686,13,false,green);
+    text((source==="leasing" || path?.includes("~")) ? "Оборудование для расчёта лизинга" : "Оборудование Sanremo",40,686,13,false,green);
     text("Цены на " + date(catalog.priceDate) + "   /   Наличие на " + date(catalog.stockDate),555,686,9,false,muted,true);
     rule(666);
     const rows = quote.rows.slice(i*3,i*3+3);
@@ -97,9 +97,13 @@ export async function createQuote(quote: ReturnType<typeof resolveQuote>, catalo
       text("Итого за оборудование",54,y-34,13,true,green);
       text(money(quote.total),540,y-36,20,true,green,true,270);
       text("Доставка и монтаж рассчитываются отдельно. Наличие и срок поставки подтвердит менеджер.",40,y-82,10,false,muted);
-      if(source==="leasing") text("Указана стоимость оборудования. График и сумму платежей рассчитывает лизинговая компания.",40,y-99,10,false,muted);
-      if (source === "leasing" && wishes) text(wishes.replace("≈","около").replace("₽","руб.").replace(/\s/g," "),40,y-119,10,true,green);
+      if((source==="leasing" || path?.includes("~"))) text("Указана стоимость оборудования. График и сумму платежей рассчитывает лизинговая компания.",40,y-99,10,false,muted);
+      if (wishes) text(wishes.replace("≈","около").replace("₽","руб.").replace(/\s/g," "),40,y-119,10,true,green);
     } else text("Продолжение на следующем листе",555,y-10,10,false,muted,true);
+    if (path) {
+      text("Открыть комплект и запросить счёт или лизинг",40,122,11,true,green);
+      link(doc,page,origin+path,[40,114,335,138]);
+    }
     rule(105);
     text("Обсудить комплектацию и поставку",40,81,13,true);
     text("+7 (495) 363-38-01",40,57,11,true,green);

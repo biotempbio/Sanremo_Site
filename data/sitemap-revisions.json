@@ -2,7 +2,7 @@
   {
     "path": "app/parts/[slug]/page.tsx",
     "date": "2026-12-21",
-    "sha256": "69817fb625587b5c0f978cea0acf1eb2bf6818ee152470f37afff982359e9327"
+    "sha256": "74240a1a2d2ee8237301c1f3bfbbddcac1dc45a802dfb1ee0341ed7c57b17b41"
   },
   {
     "path": "app/products/[family]/page.tsx",
@@ -27,7 +27,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-21",
-    "sha256": "98b2a9a853a6368e1a347a8d3a7e2c783e20bf2054755eeb26d3f5577056a517"
+    "sha256": "a8c0d99ddc1d11b362d4edcd3fdac45508c648ee7ad3eb70068edda4b91cbee0"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -47,7 +47,7 @@
   {
     "path": "app/components/FamilyChoice.tsx",
     "date": "2026-12-21",
-    "sha256": "511b555810d8f3411349ae045de828049967287384b910a79b3b6987be927cad"
+    "sha256": "a05348ed2e62b5baa5206b411ef0e9576ef6101394ae1f4fc3884aabba3bdc0c"
   },
   {
     "path": "app/components/ArchiveModelPage.tsx",
@@ -82,7 +82,7 @@
   {
     "path": "app/leasing/LeasingRequest.tsx",
     "date": "2026-12-21",
-    "sha256": "a02d242605fbaac385a218143490efef755d67de3a34c6ad136e7865f5389e67"
+    "sha256": "8de89c25d0866d636f567692bb4bc3321c34003231f07fbc05d76bac6fd883ba"
   },
   {
     "path": "app/leasing/page.tsx",
@@ -92,11 +92,21 @@
   {
     "path": "app/parts/PartsClient.tsx",
     "date": "2026-12-21",
-    "sha256": "4dbd5e289e919e7b6bf58747427a16555df34e089340cd1810ab4e3886f17682"
+    "sha256": "7b26b66c331802db65302d18618ffa1807906d772b4cb3fbc983a3431487a4a2"
   },
   {
     "path": "app/solutions/StationQuote.tsx",
     "date": "2026-12-21",
     "sha256": "5f38a62a2f0c313c3df4103fe875ea1a796247f8fa813db5354edb209320e3bf"
+  },
+  {
+    "path": "app/parts/compare.ts",
+    "date": "2026-12-21",
+    "sha256": "79eb929b3b36e3d9bab9c01031229f5bec57a804cc3e84ec39e0ba52d2fc29ce"
+  },
+  {
+    "path": "app/solutions/[slug]/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "2c08dd0bec1f32798c2d787df37397f674c52ed7509fd7e4c362fbd3a404ff5b"
   }
 ]

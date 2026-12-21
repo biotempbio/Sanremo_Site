@@ -12,7 +12,7 @@ const choices: Partial<Record<string, Choice[]>> = {
     { title: "Café Racer на три группы", text: "Если в часы пик оба бариста ждут свободную группу, сравните трёхгруппное исполнение. До заказа сверьте ширину корпуса и мощность выбранной версии с проектом стойки.", options: [["cafe-racer", "Выбрать три группы", 3]] },
   ],
   zoe: [
-    { title: "Zoe Compact или Competition", text: "У Zoe Compact и Competition две группы. Если рядом с машиной нужно поставить кофемолку, сравните ширину корпусов. Для контроля времени пролива обратите внимание на таймер Competition.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
+    { title: "Zoe Compact или Competition", text: "У Zoe Compact и Competition две группы. Для контроля времени пролива обратите внимание на таймер Competition.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
     { title: "Zoe SAP или SED", text: "У Zoe SAP бариста сам останавливает подачу воды. В Zoe SED можно задать объём порции, чтобы во время пролива заняться молоком.", options: [["zoe-sap", "Ручной пролив SAP", 2], ["zoe-sed", "Дозирование SED", 2]] },
   ],
   d8: [
@@ -39,15 +39,22 @@ function PricedOptions({ options, family }: { options: Option[]; family: string 
     return offer ? [offer] : [];
   });
   if (!pair.length) return null;
+  const widths = family === "zoe" && options[0][0] === "zoe-compact"
+    ? pair.map(({ sku }) => sku.sizeNet?.w) : [];
+  const [compact, competition] = widths;
   const names = pair.map(({ sku }) => `${sku.modelName}, ${sku.groups} гр. (код ${sku.code})`).join(" и ");
   const task = pair.length > 1
     ? `Сравниваю двухгруппные Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`
     : `Прошу прислать КП на Sanremo ${names}. Укажите габариты, требования к подключению и срок поставки.`;
   return <div className={styles.pair}>
+    {compact && competition && competition > compact ? (
+      <p>Под корпус Compact нужно {compact} мм, под Competition — {competition} мм. Разница в {competition - compact} мм может освободить место для кофемолки. Отдельно учтите зазоры для подключения и обслуживания.</p>
+    ) : null}
     {pair.map(({ sku, href }) => (
       <a key={sku.code} href={href} data-quoted-sku={sku.code} data-zoe-option={family === "zoe" ? sku.code : undefined}>
         <strong>{sku.modelName}{family !== "zoe" && ` · ${sku.groups} гр.`}</strong>
         <b className="num">{money(sku.rrp)}</b>
+        {family === "zoe" && <span>{[sku.vendorCode && "Арт. " + sku.vendorCode, sku.groupHeight && sku.groupHeight + " группа"].filter(Boolean).join(" · ") || "Код " + sku.code}</span>}
         <span>{[sku.color, sku.voltage && `${sku.voltage} В`, sku.power && `${kw(sku.power)} кВт`, AVAILABILITY_LABEL[sku.availability]].filter(Boolean).join(" · ")}</span>
       </a>
     ))}

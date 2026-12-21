@@ -1,4 +1,5 @@
 'use client';
+import { ProposalView } from "./ProposalView";
 import { QuoteDownload } from "@/app/components/QuoteDownload";
 import { useEffect,useRef,useState,type FormEvent } from 'react';
 import { useCart,writeCart } from '../components/CartControls';
@@ -12,6 +13,17 @@ import SkuImage from '../components/SkuImage';
 declare global { interface Window { ym?: (...args: unknown[]) => void } }
 
 export default function CartClient({initialProducts}:{initialProducts:ShopProduct[]}){
+ const [hash,setHash]=useState("");
+ useEffect(()=>{
+   function update(){setHash(location.hash.startsWith("#kp=")?location.hash:"");}
+   update();
+   window.addEventListener("hashchange",update);
+   return ()=>window.removeEventListener("hashchange",update);
+ },[]);
+ return <><h1>{hash?"Коммерческое предложение":"Корзина"}</h1>
+   {hash?<ProposalView key={hash} hash={hash}/>:<Basket initialProducts={initialProducts}/>}</>;
+}
+function Basket({initialProducts}:{initialProducts:ShopProduct[]}){
  const{items,ready}=useCart();const[products,setProducts]=useState(initialProducts);const[error,setError]=useState('');const[sending,setSending]=useState(false);const[receipt,setReceipt]=useState<{id:string;total:number}|null>(null);const[method,setMethod]=useState('pickup');const key=useRef('');const checkoutStarted=useRef(false);
  async function refresh(){const response=await fetch('/shop/catalog.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!response.ok)throw new Error('Не удалось обновить цены. Попробуйте ещё раз.');const data=await response.json();if(!Array.isArray(data.products)||!data.products.length)throw new Error('Каталог временно недоступен.');setProducts(data.products);return data.products as ShopProduct[];}
  useEffect(()=>{refresh().catch(()=>{});},[]);

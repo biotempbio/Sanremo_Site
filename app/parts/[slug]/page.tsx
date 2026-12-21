@@ -1,3 +1,4 @@
+import { compareParts } from "../compare";
 import styles from "./Route.module.css";
 import { selection } from "../selection";
 import { documentsForModel, fileSizeMb } from "@/lib/documents";
@@ -81,7 +82,7 @@ export default async function Page(props: Props) {
             </form>
           </div>)}
         </details>}
-        <PartsClient example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+        <PartsClient comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">
         <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>
