@@ -56,15 +56,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = modelBySlug(model);
   if (!m) return {};
   const groups = m.groupsAvailable.length ? `, ${groupsLabel(m.groupsAvailable)}` : "";
-  const title = `Sanremo ${m.name}${groups} — цена, характеристики, наличие`;
+  const title = `Sanremo ${m.name}${groups} — купить, цены и наличие`;
   const d8Description = m.slug === "d8"
     ? "Профессиональная рожковая кофемашина с общей настройкой температуры групп и цифровым таймером пролива."
     : m.slug === "d8-pro"
       ? "Профессиональная рожковая кофемашина с отдельной настройкой температуры каждой группы и цветными LCD-дисплеями."
       : undefined;
-  const withDistributor = `${title} — купить у официального дистрибьютора`;
   return pageMetadata(`/products/${m.family}/${m.slug}/`, {
-    title: withDistributor.length <= 70 ? withDistributor : title,
+    title,
     description: `Sanremo ${m.name}${groups}. ${m.slug === "you" ? "Одногруппная кофемашина с профилированием экстракции. Характеристики, инструкция в PDF и схемы." : d8Description ?? modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
   }, modelSearchImage(m) ?? undefined);
 }

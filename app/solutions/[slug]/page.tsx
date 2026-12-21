@@ -1,3 +1,4 @@
+import { RequestLink } from "../../components/RequestLink";
 import { StationQuote } from "../StationQuote";
 import { shopProducts } from "@/lib/shop-catalog";
 import SeoPackageProfessional from "@/app/components/SeoPackageProfessional";
@@ -12,7 +13,7 @@ import { Header, Footer } from "../../components/Chrome";
 import { Crumbs, Stock } from "../../components/Bits";
 import { FaqBlock } from "../../components/GuideBlocks";
 import { LeadForm } from "../../components/LeadForm";
-import { architectureForModel, catalogModels, grinders, modelBySlug, money, officialImageForModel, type Model } from "@/lib/catalog";
+import { architectureForModel, catalogModels, modelBySlug, money, officialImageForModel, type Model } from "@/lib/catalog";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { caseHref, sanremoCases } from "@/lib/cases";
 import { faqSchema, jsonLd } from "@/lib/seo";
@@ -51,7 +52,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const photo = officialImageForModel(entry.photoModel);
   const selected = entry.models.map((item) => ({ ...item, model: modelBySlug(item.slug) })).filter((item): item is { slug: string; groups?: 1 | 2; reason: string; model: Model } => item.model !== undefined);
   const station = stationFormats[entry.slug];
-  const products = station ? shopProducts() : [];
+  const products = shopProducts();
   const byAvailability = (a: typeof products[number], b: typeof products[number]) =>
     Number(b.free > 0) - Number(a.free > 0) || a.price - b.price;
   const mill = products.filter(item => item.url.startsWith("/products/x-one/")).sort(byAvailability)[0];
@@ -73,7 +74,20 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const entryOffer = editorialOffer("zoe-competition");
   const questions = commercial ? [...entry.questions, ...(entryOffer ? [{ question: entry.slug === "kofejnya" ? "Сколько стоит кофемашина для кофейни?" : "Сколько стоит двухгруппная профессиональная кофемашина?", answer: `Двухгруппная Sanremo Zoe Competition в выбранном исполнении стоит ${money(entryOffer.sku.rrp)}. Цена зависит от модели и комплектации: сравните конкретные исполнения в таблице и карточках.` }] : []), { question: "Можно ли оформить заказ на сайте?", answer: "Да. Выберите исполнение, добавьте его в корзину и оформите заказ по указанной РРЦ. Оплата — по счёту. Поставку и монтаж также можно согласовать с дилером в своём городе." }] : entry.questions;
   const packageQuestions = professional ? approvedQuestions(professionalCopy.path) : [];
-  const grinder = grinders.filter((item) => /x.one/i.test(item.name) && item.rrp > 0).sort((a, b) => a.rrp - b.rrp)[0];
+  const quoteLink = (code: string, withMill = false) => {
+    const machine = products.find(item => item.code === code);
+    if (!machine || (withMill && !mill)) return null;
+    const items = withMill ? [machine, mill] : [machine];
+    const task = [
+      entry.h1,
+      ...items.map(item => item.name + ", код " + item.code + " — 1 шт."),
+      "Стоимость по каталогу — " + money(items.reduce((sum, item) => sum + item.price, 0)) + ".",
+      "Прошу подтвердить наличие, срок поставки и стоимость доставки.",
+    ].join("\n");
+    return <RequestLink origin={withMill ? "station" : "selection"} task={task} className="btn">
+      {withMill ? "Запросить комплект" : "Запросить предложение"}
+    </RequestLink>;
+  };
   const cafeScenarios = [
     { id: "compact", scenario: "Мало места на стойке", check: "Сопоставьте ширину и глубину машины с местом под кофемолку, питчеры и работу бариста. Проверьте подвод воды, слив и питание.", models: ["zoe-compact"] },
     { id: "daily", scenario: "Базовое сравнение для кофейни", check: "Начните с меню, пикового часа и числа бариста. Сравните выбранные двухгруппные исполнения по управлению, цене и требованиям к подключению.", models: ["zoe-competition", "d8"] },
@@ -95,7 +109,10 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           height={900}
           style={{ width: "auto", height: "auto" }}
           sizes="(max-width: 310px) calc(100vw - 64px), (max-width: 620px) 270px, (max-width: 900px) 30vw, 270px"
-        />}</a><div><h3><a href={offer.href}>{model.name}</a></h3><p>{offer.sku.groups === 1 ? "1 группа" : "2 группы"}</p><p>{reason}</p><p className="solution-model-price">{money(offer.sku.rrp)}</p><p className="small">РРЦ · {[offer.sku.color, offer.sku.edition !== "Base" ? offer.sku.edition : null].filter(Boolean).join(" · ")}</p><Stock status={offer.sku.availability} free={offer.sku.free} /><p><a href={offer.href}>Выбрать исполнение</a></p></div></article>; })}</div>}
+        />}</a><div><h3><a href={offer.href}>{model.name}</a></h3><p>{offer.sku.groups === 1 ? "1 группа" : "2 группы"}</p><p>{reason}</p><p className="solution-model-price">{money(offer.sku.rrp)}</p><p className="small">РРЦ · {[offer.sku.color, offer.sku.edition !== "Base" ? offer.sku.edition : null].filter(Boolean).join(" · ")}</p><Stock status={offer.sku.availability} free={offer.sku.free} /><div className="solution-actions">
+          <a href={offer.href} className="btn btn-solid">Выбрать исполнение</a>
+          {quoteLink(offer.sku.code)}
+        </div></div></article>; })}</div>}
       </section>);
   return <><Header active="/solutions/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/solutions/", label: "Решения" }, { label: entry.label }]} />
     <main className="solution-landing">
@@ -110,6 +127,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       />}</div></section>
       {entry.slug === "kofejnya" && <CafeDecisionGuide rows={cafeRows} />}
       {entry.slug === "kofejnya" && <nav className="wrap solution-actions" aria-label="Расчёты для кофейни">
+        {mill && <a className="btn" href="#coffee-sets">Комплекты с кофемолкой</a>}
         <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
         <a className="btn" href="/guide/kofemashina-dlya-kofejni/#peak-load">Оценить поток по чекам</a>
         <a className="btn" href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Рассчитать бюджет открытия</a>
@@ -158,12 +176,34 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {entry.slug === "odnogruppnye-kofemashiny" && <div className="wrap solution-actions">
         <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/">Когда нужны две группы</a>
         <a className="btn" href="/products/#group-choice">Сравнить размеры машин с одной, двумя и тремя группами</a>
+        {mill && <a className="btn" href="/solutions/kofejnya/#coffee-sets">Комплекты с кофемолкой</a>}
         <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Рассчитать место на стойке</a>
       </div>}
       {!professional && entry.slug !== "ofis" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Что проверить</p><h2>{entry.focus}</h2></div><div className="solution-priorities">{entry.priorities.map((point, index) => <article key={point.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{point.title}</h3><p>{point.text}</p></article>)}</div></section>}
 
 
-      {entry.slug === "kofejnya" && grinder && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Машина и кофемолка</p><h2>Три комплекта для сравнения</h2><p>В каждом комплекте — двухгруппная машина и кофемолка X-One из текущего каталога. Варианты исполнения и наличие смотрите в карточках.</p></div><div className="solution-sets">{coffeeSets.map((set) => { const offer = editorialOffer(set.slug); if (!offer) return null; const { model } = offer; return <article key={set.slug}><p className="eyebrow">{set.title}</p><h3>{model.name} · 2 группы + X-One</h3><p>{set.text}</p><strong>от {money(offer.sku.rrp + grinder.rrp)}</strong><div><a href={offer.href}>Кофемашина</a><a href="/products/x-one/">Кофемолка</a></div></article>; })}</div></section>}
+      {entry.slug === "kofejnya" && mill && <section id="coffee-sets" className="wrap section-tight solution-section">
+        <div className="solution-heading">
+          <p className="eyebrow">Машина и кофемолка</p>
+          <h2>Сколько стоит комплект для кофейни?</h2>
+          <p>В каждом комплекте двухгруппная кофемашина и отдельная кофемолка X-One. В сумму входят только эти две позиции.</p>
+        </div>
+        <div className="solution-sets">{coffeeSets.map(set => {
+          const offer = editorialOffer(set.slug);
+          if (!offer) return null;
+          const { model, sku } = offer;
+          return <article key={set.slug}>
+            <p className="eyebrow">{set.title}</p>
+            <h3>{model.name} · 2 группы + X-One</h3>
+            <p>{set.text}</p>
+            <p><a href={offer.href}>{model.name} · {sku.color}</a> — {money(sku.rrp)}</p>
+            <p><a href={mill.url}>{mill.name}</a> — {money(mill.price)}</p>
+            <strong>{money(sku.rrp + mill.price)}</strong>
+            <p>{sku.free > 0 && mill.free > 0 ? "Обе позиции в наличии" : sku.free <= 0 && mill.free <= 0 ? "Комплект под заказ" : sku.free > 0 ? "Кофемолка под заказ" : "Кофемашина под заказ"}</p>
+            {quoteLink(sku.code, true)}
+          </article>;
+        })}</div>
+      </section>}
       {entry.slug === "kofejnya" && <section className="wrap section-tight solution-section"><div className="solution-heading"><p className="eyebrow">Выбор модели</p><h2>Сопоставьте исполнения Sanremo</h2></div><p>Для базовой кофейной стойки сравните цены, наличие и рабочую архитектуру в карточках <a href="/products/d8/">D8 и D8 PRO</a>. Если важно рассмотреть другую схему бойлеров, откройте семейство <a href="/products/f18/">F18</a>.</p><p>Перед выбором сверьте число групп, управление, габариты, питание и подключение с планом стойки. Общее <a href="/compare/">сравнение линеек Sanremo</a> поможет собрать различия в одном месте, а <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a> — учесть помол, воду и запуск.</p></section>}
       {professional && <><nav className="wrap solution-actions" aria-label="Выбор по числу групп">
         <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#power-choice">Сравнить две группы на 220 и 380 В</a>

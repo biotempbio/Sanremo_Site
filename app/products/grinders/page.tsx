@@ -58,7 +58,7 @@ export default function GrindersPage() {
                   <span className="price-from">от</span>
                   <span className="price num">{money(priceFrom)}</span>
                   <p className="small" style={{ marginTop: 12 }}>{xOneStockLabel(selected)}</p>
-                  <a className="btn btn-solid" href="/contacts/?type=model" style={{ marginTop: 18 }}>Запросить поставку</a>
+                  <a className="btn btn-solid" href="/products/x-one/#xone-request" style={{ marginTop: 18 }}>Запросить поставку</a>
                 </div>
               </div>
               <a className="link-arrow" href="/products/x-one/" style={{ display: "inline-block", marginTop: 22 }}>Открыть карточку X-One</a>

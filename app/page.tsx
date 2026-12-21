@@ -60,7 +60,7 @@ export default function HomePage() {
           <p className="eyebrow">Sanremo Coffee Machines · Россия</p>
           <h1>Профессиональные кофемашины Sanremo в России</h1>
           <p className="home-subtitle">Подбор по потоку и размерам стойки</p>
-          <p className="lead">{lineup.length} {pluralize(lineup.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} для кофеен, ресторанов, сетей и лабораторий. В каталоге — исполнения, характеристики, цены и наличие; поставку и запуск обеспечивают официальные дилеры Sanremo в России.</p>
+          <p className="lead">{lineup.length} {pluralize(lineup.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} для кофеен, ресторанов, сетей и лабораторий. Сравните <a href="/prices/">цены и наличие</a> или запросите предложение на кофемашину с доставкой в ваш город.</p>
           <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Каталог и цены</a></div>
         </div>
         <figure className="home-hero-image">
@@ -79,11 +79,11 @@ export default function HomePage() {
       <section className="wrap section">
         <div className="sec-head"><div><p className="eyebrow">Начните с задачи</p><h2>Выберите путь к подходящей машине</h2></div><p className="lead">Не нужно искать данные в PDF: ключевые параметры, исполнения и статусы собраны в каталоге.</p></div>
         <div className="home-tasks">{tasks.map((task, index) => <a className="home-task" href={task.href} key={task.href}><span>0{index + 1}</span><h3>{task.title}</h3><p>{task.text}</p><CardAction>Открыть</CardAction></a>)}</div>
-        <nav className="home-solution-links" aria-label="Кофемашины по формату"><span>Выбор машины:</span><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины</a><a href="/solutions/kofejnya/">Для кофейни</a><a href="/solutions/restoran/">Для ресторана</a><a href="/solutions/otel/">Для отеля</a><a href="/solutions/kofe-s-soboj/">Кофе с собой</a><a href="/leasing/">В лизинг</a><a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Бюджет открытия кофейни</a></nav>
+        <nav className="home-solution-links" aria-label="Кофемашины по формату"><span>Выбор машины:</span><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины</a><a href="/solutions/kofejnya/">Для кофейни</a><a href="/solutions/restoran/">Для ресторана</a><a href="/solutions/pekarnya/">Для пекарни</a><a href="/solutions/odnogruppnye-kofemashiny/">На одну группу</a><a href="/solutions/otel/">Для отеля</a><a href="/solutions/kofe-s-soboj/">Кофе с собой</a><a href="/leasing/">В лизинг</a><a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Бюджет открытия кофейни</a></nav>
       </section>
 
       <section className="bg-gray"><div className="wrap section">
-        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Каждая карточка ведёт к точным характеристикам, исполнениям и актуальным данным по модели.</p></div>
+        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Для разных сортов зерна сравните <a href="/products/d8/d8-pro/">D8 PRO</a> с обычной D8. Для открытой стойки посмотрите <a href="/products/cafe-racer/">Café Racer на две и три группы</a>.</p></div>
         <div className="home-products">{lineup.map(({ label, image, model, family }) => <a className="card home-product-card" href={modelPath(model)} key={model.slug}>
           <span className="home-product-image"><ResponsiveImage src={image} alt={`Sanremo ${label}`} width={960} height={640} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" /></span>
           <span className="card-body"><span className="eyebrow">{family?.tagline ?? "Профессиональная кофемашина"}</span><h3 className="home-product-title">{label}</h3><span className="small">{lineupDescriptions[model.slug]}</span><span className="card-foot"><ModelCommercialSummary slug={model.slug} /><CardAction>Открыть модель</CardAction></span></span>
@@ -111,7 +111,7 @@ export default function HomePage() {
 
       <WorldTeasers />
 
-      <section className="home-service bg-forest"><div className="wrap section"><div><p className="eyebrow">После выбора машины</p><h2>Поставка, сервис и запчасти у официального дистрибьютора</h2></div><div><p className="lead">Компания BIO — официальный дистрибьютор Sanremo в России. Для покупки и запуска оборудования обратитесь к официальному дилеру.</p><div className="home-actions"><a className="btn" href="/dealers/">Найти дилера</a><a className="btn" href="/service/">Сервис и запчасти</a></div></div></div></section>
+      <section className="home-service bg-forest"><div className="wrap section"><div><p className="eyebrow">После выбора машины</p><h2>Поставка, сервис и запчасти у официального дистрибьютора</h2></div><div><p className="lead">Компания BIO — официальный дистрибьютор Sanremo в России. Укажите модель и город, чтобы получить предложение на поставку и запуск.</p><div className="home-actions"><a className="btn" href="/contacts/#request">Запросить предложение</a><a className="btn" href="/service/">Сервис и запчасти</a></div></div></div></section>
     <SeoUpgradeBlock path="/" />
       </main>
     <Footer />

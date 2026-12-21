@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { requestOrigin } from "./RequestLink";
 import { BaristaAccessories } from "./BaristaAccessories";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
@@ -21,7 +21,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   useEffect(() => {
     if (state === "sent") resultRef.current?.focus();
   }, [state]);
-  function measure(stage: "start" | "submit" | "invalid" | "error" | "accepted") {
+  const measure = useCallback((stage: "view" | "start" | "submit" | "invalid" | "error" | "accepted") => {
     const id = process.env.NEXT_PUBLIC_METRIKA_ID;
     if (!id || location.hostname !== "sanremomachines.ru") return;
     // Fixed funnel labels only. No form values, query strings or tickets.
@@ -33,7 +33,20 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       : location.pathname === "/contacts/" ? requestOrigin() || "contacts" : form;
     try { window.ym?.(Number(id), "params", { lead_form: { [source]: { [stage]: 1 } } }); }
     catch { /* Measurement must not interrupt the request. */ }
-  }
+  }, [form]);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    // Count exposure when the actual response field enters the viewport.
+    const contact = formRef.current?.querySelector('input[name="contact"]');
+    if (!contact || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5) return;
+      observer.disconnect();
+      measure("view");
+    }, { threshold: 0.5 });
+    observer.observe(contact);
+    return () => observer.disconnect();
+  }, [measure]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -78,7 +91,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     finally { pending.current = false; }
   }
   if (state === "sent") return <div className="form-result" ref={resultRef} tabIndex={-1} role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
-  return <form method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
+  return <form ref={formRef} method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
     onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

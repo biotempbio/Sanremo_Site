@@ -22,6 +22,8 @@ export function GET() {
         <name>${xml(product.title)}</name>
         ${product.vendorCode ? `<vendorCode>${xml(product.vendorCode)}</vendorCode>` : ""}
         <description>${xml(product.description)}</description>
+        ${product.color ? `<param name="Цвет">${xml(product.color)}</param>` : ""}
+        ${product.groups ? `<param name="Количество групп">${xml(product.groups)}</param>` : ""}
       </offer>`;
   });
   const feed = `<?xml version="1.0" encoding="UTF-8"?>

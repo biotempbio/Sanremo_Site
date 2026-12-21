@@ -48,8 +48,9 @@ function measureSearch(stage: SearchStage) {
 }
 
 export default function PartsClient({
-  parts, nodes, models, sectionName, fixedModel, initialFilters,
+  parts, nodes, models, sectionName, fixedModel, initialFilters, example,
 }: {
+  example?: { article: string; label: string; tip: string };
   initialFilters: ReturnType<typeof quickCounts>;
   sectionName?: string;
   fixedModel?: string;
@@ -184,6 +185,14 @@ export default function PartsClient({
           </select></label>
         <button type="button" className="btn" aria-expanded={expanded} aria-controls="part-options" onClick={() => setExpanded(!expanded)}>Фильтры{node ? " (1)" : ""}</button>
       </div>
+      {example && !node && !archive && (!model || fixedModel) && (
+        <div className="part-shortcuts" data-example-article={example.article}>
+          <span className="small">{fixedModel ? "Пример поиска" : example.tip}</span>
+          <button type="button" aria-pressed={q === example.article} onClick={() => search(q === example.article ? "" : example.article)}>
+            {example.label} · {example.article}
+          </button>
+        </div>
+      )}
       {!archive && quickFilters.length > 0 && <div className="part-shortcuts" role="group" aria-label="Быстрый поиск по типу детали">
         {quickFilters.map(({label, term, count}) => (
           <button type="button" key={term} aria-pressed={q === term} onClick={() => search(q === term ? "" : term)}>
@@ -352,6 +361,7 @@ export default function PartsClient({
         .part-match > :first-child { flex:1 1 32ch; min-width:0 }
         .part-match .btn { min-height:44px; height:auto; white-space:normal; max-width:100%; text-align:center }
         .part-shortcuts { display:flex; flex-wrap:wrap; gap:8px }
+        .part-shortcuts[data-example-article] { align-items:center; gap:12px; margin-bottom:12px }
         .part-shortcuts button { min-height:44px; padding:8px 14px; border:1px solid var(--line); background:white; color:var(--ink); cursor:pointer; font:600 14px/1.35 var(--sans) }
         .part-shortcuts button span { margin-left:6px; font-weight:400 }
         .part-shortcuts button:is(:hover,[aria-pressed=true]) { background:var(--ink); color:white }

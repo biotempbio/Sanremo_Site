@@ -1,3 +1,4 @@
+import { selection } from "../selection";
 import { documentsForModel, fileSizeMb } from "@/lib/documents";
 import { quickCounts } from "../quickCounts";
 import { notFound } from "next/navigation";
@@ -21,13 +22,17 @@ async function lookup({params}: Props) {
 export async function generateMetadata(props: Props) {
   const {slug, heading, intro, model, items} = await lookup(props);
   const path = partPath(slug);
-  const description = model
+  const example = selection(slug, items);
+  const description = model && example
+    ? `${heading}. ${example.label} (арт. ${example.article}) и другие детали. Цены, наличие, взрыв-схемы и подбор по серийному номеру.`
+    : model
     ? `${heading}. В каталоге ${items.length} поз. Сверьте артикул по взрыв-схеме, проверьте цену и наличие, запросите совместимость по серийному номеру.`
     : heading + ". " + intro;
   return pageMetadata(path, { title: heading + " — цены и наличие", description });
 }
 export default async function Page(props: Props) {
-  const {model, name, intro, items, heading} = await lookup(props);
+  const {slug, model, name, intro, items, heading} = await lookup(props);
+  const example = selection(slug, items);
   const drawings = model ? documentsForModel(model.slug).filter(doc => doc.type === "Взрыв-схема") : [];
   const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
   const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
@@ -38,7 +43,7 @@ export default async function Page(props: Props) {
     <main>
       <section className="wrap section-tight">
         <h1>{heading}</h1>
-        <p className="lead">{intro}</p>
+        <p className="lead">{model && example ? example.tip : intro}</p>
         <nav className="solution-actions" aria-label="Подбор и обслуживание">
           <a className="btn" href="/parts/">Все запчасти</a>
           {model && <a className="btn" href={modelPath(model)}>О модели {name}</a>}
@@ -50,7 +55,7 @@ export default async function Page(props: Props) {
           <p>Проверьте исполнение и год выпуска на табличке машины. Найдите узел на рисунке, затем по номеру позиции найдите артикул в таблице и введите его в поиск. Если схема отличается, укажите серийный номер в заявке.</p>
           {drawings.map(doc => <a key={doc.id} href={doc.href} target="_blank" rel="noopener noreferrer">{doc.name} · PDF, {fileSizeMb(doc.bytes)}</a>)}
         </details>}
-        <PartsClient parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+        <PartsClient example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">
         <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>
