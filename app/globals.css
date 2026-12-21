@@ -1918,6 +1918,15 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
 .family-actions .family-offer-action { margin: 0; }
 .family-actions .family-quote { min-height: 44px; }
 
+#family-prices .sec-head .small a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:4px;
+  color:var(--forest);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
 #family-prices, #price-models { scroll-margin-top: 144px; }
 main .price-quote { display: flex; width: fit-content; min-height: 44px; margin-top: 10px; white-space: nowrap; padding: 8px 14px; }
 @media (max-width: 1050px) {

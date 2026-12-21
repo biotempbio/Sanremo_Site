@@ -21,19 +21,19 @@ const ARCHIVE_COPY: Record<ArchiveModelSlug, { intro: string; heading: string; d
   capri: { intro: "Sanremo Capri снята с производства. Владельцам доступны каталог деталей, поиск по артикулу и запрос на обслуживание по серийному номеру.", heading: "", detail: "", service: "" },
 };
 
-const REPLACEMENT: Record<ArchiveModelSlug,string> = {
+const REPLACEMENT: Partial<Record<ArchiveModelSlug,string>> = {
   napoli: "Если меняете рычажную Napoli, укажите, как бариста управляет проливом и какие этапы приготовления важно сохранить. Для расчёта нужны число групп и количество чашек за 15 минут в час пик.",
   cube: "Замерьте свободную ширину и глубину столешницы, высоту до полки и укажите, как сейчас подаётся вода. Для одногруппной машины учитывайте место для кофемолки.",
   torino: "Укажите число групп Torino, напряжение на табличке и доступную мощность на стойке. Для подбора по загрузке посчитайте заказы на эспрессо и молочные напитки за самые загруженные 15 минут.",
   capri: "Снимите размеры места под Capri и проверьте высоту самой большой чашки. Если рассматриваете две группы, сравните габариты Zoe Compact и Competition.",
-  verona: "Укажите ширину свободного места на стойке, число групп и доступную мощность. Менеджер подберёт машину под вашу кофейню.",
-  "verona-rs": "Укажите число групп Verona RS, размеры стойки и какие настройки приготовления важны для бариста. Менеджер уточнит требования к подключению.",
 };
 
 export function archiveMetadata(slug: ArchiveModelSlug): Metadata {
   const { name } = ARCHIVE_MODELS[slug];
   return pageMetadata(`/products/${slug}/`, {
-    title: `Sanremo ${name} — архив: сервис и запчасти`,
+    title: slug === "verona" || slug === "verona-rs"
+      ? `Кофемашина Sanremo ${name} — запчасти, сервис и замена`
+      : `Sanremo ${name} — архив: сервис и запчасти`,
     description: slug === "verona" || slug === "verona-rs"
       ? `Sanremo ${name} снята с поставки в Россию. Сверьте маркировку, найдите запчасти или запросите подбор замены по размерам стойки и мощности.`
       : `Sanremo ${name} снята с поставки в Россию. Для владельцев: сервис в России, поиск совместимых запчастей по модели и помощь в выборе актуальной машины Sanremo.`,
@@ -73,7 +73,9 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
           <p>Если нужны две группы, сравните <a href="/products/zoe/#family-prices">цены и подключение Zoe</a> и <a href="/products/d8/#family-prices">исполнения D8 и D8 PRO</a>.</p>
         </div>
         <div>
-          <p>{REPLACEMENT[slug]}</p>
+          {slug === "verona"
+            ? <p>Если сохраняете стойку от Verona, сравните глубину корпуса двухгруппных машин. У Zoe Competition Tall это 524 мм, у D8 — 555 мм. <a href="/guide/oborudovanie-dlya-kofejni/#counter">Проверьте место под D8</a> с учётом кофемолки.</p>
+            : <p>Если вместо Verona RS нужна машина для двух сортов кофе с разными температурами пролива, <a href="/guide/multiboylernaya-kofemashina/">сравните способы управления температурой групп</a> у D8 PRO и F18 MB.</p>}
           {replacement}
         </div>
       </section>}

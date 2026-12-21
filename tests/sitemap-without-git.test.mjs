@@ -11,6 +11,7 @@ test("Static export without Git uses verified dates only, never today's date by 
    const details=pages.filter(page=>new URL(page.url).pathname.match(/^\/parts\/[^/]+\/$/));
    assert.equal(details.length,21);
    for (const page of details) assert.ok(page.lastModified instanceof Date);
-   assert.equal(pages.find(page=>new URL(page.url).pathname==="/about/").lastModified, undefined);
+   assert.ok(pages.find(page=>new URL(page.url).pathname==="/about/").lastModified instanceof Date);
+   assert.equal(pages.find(page=>new URL(page.url).pathname==="/privacy/").lastModified, undefined);
  } finally { process.env.PATH=original; }
 });

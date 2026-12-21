@@ -42,6 +42,25 @@ export function generateStaticParams() {
   return families.map((f) => ({ family: f.slug }));
 }
 
+// Two-group drawings in lib/comparison-specifications.ts, D8 and YOU in
+// lib/counter-machines.ts, F18 SB brochure p. 4, Café Racer widths in FamilyChoice.
+function CounterFit({ family }: { family: string }) {
+  switch (family) {
+    case "zoe":
+      return <p className="small">У двухгруппной Zoe Competition Tall корпус шириной 720 мм, глубиной 524 мм и высотой 570 мм. Если над машиной полка, оставьте место для чашек. <a href="/guide/dvuhgruppnaya-kofemashina/">Как выбрать машину на две группы</a></p>;
+    case "d8":
+      return <p className="small">У D8 переход с двух групп на три добавляет 228 мм к ширине корпуса (808 и 1036 мм). Глубина обеих версий — 555 мм. <a href="/guide/oborudovanie-dlya-kofejni/#counter">Сколько места останется на стойке</a></p>;
+    case "f18":
+      return <p className="small">Двухгруппные F18 SB и F18 MB отличаются по ширине всего на 1 мм (901 и 902 мм). Глубина обеих машин — 646,5 мм. <a href="/guide/multiboylernaya-kofemashina/">Когда нужны разные температуры пролива</a></p>;
+    case "cafe-racer":
+      return <p className="small">Трёхгруппная Café Racer шире двухгруппной на 180 мм. Проверьте, останется ли место для весов и питчера. <a href="/guide/dvuhgruppnaya-kofemashina/">Как проверить, хватит ли двух групп в час пик</a></p>;
+    case "you":
+      return <p className="small">Корпус Sanremo YOU занимает 328 мм по ширине и 503 мм в глубину. Разметьте этот прямоугольник на столешнице и проверьте, где будете наполнять рожок. <a href="/guide/oborudovanie-dlya-kofejni/#counter">Рассчитать место для машины и кофемолки</a></p>;
+    default:
+      return null;
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { family } = await params;
   const f = familyBySlug(family);
@@ -178,6 +197,7 @@ export default async function FamilyPage({ params }: Props) {
                 <p className="eyebrow">Все исполнения</p>
                 <h2>Sanremo {f.name} — цены и подключение</h2>
               </div>
+              <CounterFit family={family} />
             </div>
             <div className="table-scroll family-matrix">
               <table className="data">

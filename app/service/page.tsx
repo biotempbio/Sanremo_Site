@@ -67,7 +67,7 @@ export default function ServicePage() {
             <div><h3>Нужна замена панели</h3><p>Для <a href="/parts/korpus/">облицовки</a> важны цвет и сторона установки. Для <a href="/parts/elektronika/">клавиатуры и платы</a> укажите маркировку со схемы.</p></div>
             <div><h3>На схеме несколько позиций</h3><p>Запишите номера с рисунка. Проверьте, есть ли нужный <a href="/parts/prochee/">комплект или крепёж</a>. Для проверки совместимости укажите в запросе серийный номер.</p></div>
           </div>
-          <p className="small">Для владельцев архивной кофемашины Capri: <a href="/products/capri/">сервис, запчасти и подбор замены</a>.</p>
+          <p className="small">Для архивных моделей сверьте название на шильдике. У <a href="/products/verona/">Sanremo Verona</a> и <a href="/products/verona-rs/">Verona RS</a> разные страницы обслуживания. Для <a href="/products/capri/">Capri</a> доступен отдельный список запчастей.</p>
           <div className="sec-head">
             <div>
               <p className="eyebrow">Кто за что отвечает</p>

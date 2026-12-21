@@ -2,12 +2,12 @@
   {
     "path": "app/parts/[slug]/page.tsx",
     "date": "2026-12-21",
-    "sha256": "74240a1a2d2ee8237301c1f3bfbbddcac1dc45a802dfb1ee0341ed7c57b17b41"
+    "sha256": "c897641d3995bd431e06a69d41bd7a687a3d6f325745dfe2322ef098d0b6808b"
   },
   {
     "path": "app/products/[family]/page.tsx",
     "date": "2026-12-21",
-    "sha256": "709269c2bef6c0a34978593bfb7aa366f5cf8437471f161774f94ccd6e0a5d79"
+    "sha256": "f360a0a548c8e6c81728be473374428d6f2d5374be78d0148700d88cb5cf5b76"
   },
   {
     "path": "app/prices/page.tsx",
@@ -17,17 +17,17 @@
   {
     "path": "app/service/page.tsx",
     "date": "2026-12-21",
-    "sha256": "e69406cda0d5e173362b1d4634378fd87d00044a73930cf3727a226c96ea1479"
+    "sha256": "20c7eba318f820b450648ab2c24489d51f82d11b7ecb6f8a417a1bca0d64644a"
   },
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
     "date": "2026-12-21",
-    "sha256": "c3f4436ecf9e1ae57b4f53bcb4490a6e9e784cf1d99526747abd4e85846b007c"
+    "sha256": "eec9531300e9c4e11224497b5ec900b1a1408a20b3584c68790287af181e94a1"
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-21",
-    "sha256": "210e6887d2f884c483e5fdbf27cdfb41dc7060464dfc59279dd9458bbd141ada"
+    "sha256": "6e4eedee661009e310a0a7bd14eb36cdcfb6952548293a2085211e80bf838755"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -52,7 +52,7 @@
   {
     "path": "app/components/ArchiveModelPage.tsx",
     "date": "2026-12-21",
-    "sha256": "3eba0528c1a85b65a6957a7110496dce4c197a90b8d9af231ad7223e5642690e"
+    "sha256": "20dc48f9638f5395c6e749da1914b5e7a55e902243a44d2084d1c4ca52d0152c"
   },
   {
     "path": "app/components/ProductPurchase.tsx",
@@ -92,7 +92,7 @@
   {
     "path": "app/parts/PartsClient.tsx",
     "date": "2026-12-21",
-    "sha256": "bb4333f503cb30f4d7b5734c7dff0883eb522b3eff959a8ac1594b537612fce4"
+    "sha256": "b4127bf53d284199725b0a5bb1971fd5220c29702b3aeb9f6197e852c76a0f70"
   },
   {
     "path": "app/solutions/StationQuote.tsx",
@@ -163,5 +163,20 @@
     "path": "lib/comparison-quote.ts",
     "date": "2026-12-21",
     "sha256": "24d847210cf64ba0df4c297dd186151d478c3d51f4550d4955df0abf7ca25c5a"
+  },
+  {
+    "path": "app/about/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "b6ed0b650642c673dcdf5f98db83b94f99465618851e560673cec663e8606179"
+  },
+  {
+    "path": "app/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "8151df958bbfbf5100d8c06773e4dc13155209e08696be2b9df3884dfc0eadcd"
+  },
+  {
+    "path": "lib/seo-upgrade-content.ts",
+    "date": "2026-12-21",
+    "sha256": "f42c075900a8e8f4670e169c578bdace6c02f6f33745eae1357285ec6e5fc9d2"
   }
 ]

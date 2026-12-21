@@ -46,6 +46,12 @@ export default async function Page(props: Props) {
     const machine = model?.slug ?? section.slug;
     return [{ ...section, count, target, machine }];
   });
+  // Cross-link only rows actually published in both static catalogues.
+  const nodePaths = Object.fromEntries((model ? related : byType).flatMap(section =>
+    section.items.filter(row => items.includes(row)).map(row =>
+      [row.code, { name: section.name, href: model ? partPath(section.slug) : "" }])
+  ));
+  const machinePaths = model ? undefined : Object.fromEntries(byModel.map(section => [section.name, partPath(section.slug)]));
   return <>
     <Header active="/service" />
     <Crumbs items={[{href:"/",label:"Главная"},{href:"/parts/",label:"Запчасти"},{label:name}]} />
@@ -82,7 +88,7 @@ export default async function Page(props: Props) {
             </form>
           </div>)}
         </details>}
-        <PartsClient comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+        <PartsClient nodePaths={nodePaths} machinePaths={machinePaths} comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">
         <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>

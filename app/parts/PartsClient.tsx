@@ -51,8 +51,10 @@ function measureSearch(stage: SearchStage, miss?: SearchMiss) {
 }
 
 export default function PartsClient({
-  parts, nodes, models, sectionName, fixedModel, initialFilters, example, comparison,
+  parts, nodes, models, nodePaths, machinePaths, sectionName, fixedModel, initialFilters, example, comparison,
 }: {
+  nodePaths?: Record<string, { name: string; href: string }>;
+  machinePaths?: Record<string, string>;
   comparison?: ReturnType<typeof compareParts>;
   example?: { article: string; label: string; tip: string };
   initialFilters: ReturnType<typeof quickCounts>;
@@ -159,6 +161,21 @@ export default function PartsClient({
     return sectionName ? rows : rows.slice(0, limit);
   }, [filtered, sort, limit, sectionName]);
   const selected = models.find(m => m.slug === model);
+  function machineList(part: PartRow) {
+    if (!part.models.length) return "уточняется";
+    const names = selected ? [selected.name, ...part.models.filter(name => name !== selected.name)] : part.models;
+    const links = names.map(name => {
+      const path = machinePaths?.[name];
+      return path
+        ? <a key={name} href={path + "#part-" + part.code} aria-label={name + " · " + (part.article || part.code)}>{name}</a>
+        : <span key={name}>{name}</span>;
+    });
+    return <div className="part-machines">
+      {links.slice(0, 2)}
+      {links.length > 2 && <details><summary>Ещё {links.length - 2}</summary>{links.slice(2)}</details>}
+    </div>;
+  }
+
   const archive = model ? undefined : Object.values(ARCHIVE_MODELS).find((item) => normalized(item.name) === normalized(q.trim()));
   useEffect(() => {
     if (!archive || location.hash !== "#archive-request" ||
@@ -339,11 +356,12 @@ export default function PartsClient({
                         {p.article && p.code !== p.article && <small style={{display:"block",fontWeight:400}}>Код {p.code}</small>}</span>
                       </td>
                       <td data-label="Деталь">{p.name}</td>
-                      <td data-label="Узел" className="tiny">{p.node}</td>
-                      <td data-label="Модели" className="tiny">
-                        {p.models.length ? (selected ? [selected.name, ...p.models.filter(name => name !== selected.name)] : p.models).slice(0, 4).join(", ") : "уточняется"}
-                        {p.models.length > 4 ? ` +${p.models.length - 4}` : ""}
+                      <td data-label="Узел" className="tiny">
+                        {nodePaths?.[p.code]?.href
+                          ? <a className="part-node" href={nodePaths[p.code].href + "#part-" + p.code} aria-label={nodePaths[p.code].name + " · " + (p.article || p.code)}>{nodePaths[p.code].name}</a>
+                          : nodePaths?.[p.code]?.name ?? p.node}
                       </td>
+                      <td data-label="Модели" className="tiny">{machineList(p)}</td>
                       <td data-label="Цена" className="num">
                         {p.rrp ? formatPrice(p.rrp) : "по запросу"}
                       </td>
@@ -431,6 +449,10 @@ export default function PartsClient({
         .part-comparison p { margin:0; max-width:76ch }
         .part-comparison nav { display:flex; flex-wrap:wrap; gap:0 24px; padding:6px 0 10px }
         .part-comparison a { display:flex; align-items:center; min-height:44px; overflow-wrap:anywhere; color:var(--forest); font-weight:600 }
+        .part-machines span { display:block }
+        .part-machines summary { cursor:pointer; padding:6px 0 }
+        .part-machines a,.part-node { display:flex; align-items:center; color:var(--forest); text-decoration:underline; text-underline-offset:3px; padding-block:4px }
+        @media(max-width:980px) { .part-machines a,.part-machines summary,.part-node { min-height:44px } }
         .part-list tr[id] { scroll-margin-top:155px }
         .part-list tr:target { outline:2px solid var(--forest); outline-offset:-2px }
         .part-toolbar { display:grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap:14px; align-items:end; margin:24px 0 16px }
