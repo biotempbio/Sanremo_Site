@@ -1,3 +1,5 @@
+import { RequestLink } from "../components/RequestLink";
+import { compareEditorialSkus } from "@/lib/editorial-offers";
 import DeliveryQuote from "./DeliveryQuote";
 import { PriceChooser } from "./PriceChooser";
 import { shopProducts } from "@/lib/shop-catalog";
@@ -6,7 +8,7 @@ import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import { ModelCommercialSummary } from "../components/ModelCommercialSummary";
-import { models, modelPath, skuByCode } from "@/lib/catalog";
+import { models, modelPath, skuByCode, skusOfModel } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
   title: "Купить кофемашину Sanremo — цены, наличие и доставка по России",
@@ -16,22 +18,27 @@ export const metadata: Metadata = pageMetadata("/prices/", {
 export default function PricesPage() {
   return <><Header /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Цены и наличие" }]} />
     <main><section className="section wrap">
-      <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены и наличие</h1></div>
-        <div><p className="lead">Сравните версии, цены и наличие. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. Для своего города <a href="#delivery-quote">запросите расчёт доставки</a>.</p></div></div>
+      <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены на кофемашины Sanremo и наличие</h1></div>
+        <div><p className="lead">Если модель уже выбрана, <a href="#price-models">перейдите к ценам по моделям</a>. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. Для своего города <a href="#delivery-quote">запросите расчёт доставки</a>.</p></div></div>
       <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
-        .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null}))} />
-      <h2>Все модели и исполнения</h2>
+        .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null,model:skuByCode(code)?.modelName ?? ""}))} />
+      <h2 id="price-models">Все модели и исполнения</h2>
       <div className="table-scroll">
         <table className="data prices-table">
           <thead><tr><th>Модель</th><th>Конфигурации</th><th>Цена и наличие</th><th></th></tr></thead>
-          <tbody>{models.map(model => (
+          <tbody>{models.map(model => {
+            const first = skusOfModel(model.slug).filter(s=>s.rrp>0).sort(compareEditorialSkus)[0];
+            return (
             <tr key={model.slug}>
               <td><b><a href={modelPath(model)}>{model.name}</a></b><small className="prices-mobile-config">Конфигураций: {model.skuCount}</small></td>
               <td>{model.skuCount}</td>
-              <td><ModelCommercialSummary slug={model.slug} /></td>
-              <td><a className="link-arrow" href={modelPath(model)}>Карточка модели</a></td>
+              <td><ModelCommercialSummary slug={model.slug} />
+                {first && <><small className="quote-reference">Код для КП · {first.code} · {first.groups} гр. · {first.free > 0 ? "со склада" : "под заказ"}</small>
+                <RequestLink origin="budget" className="btn price-quote" model={model.name}
+                  task={`Прошу КП на Sanremo ${model.name}. Рассматриваю ${first.groups} гр., код ${first.code}${first.vendorCode ? " (" + first.vendorCode + ")" : ""}. Цена на сайте ${first.rrp.toLocaleString("ru-RU")} ₽. Прошу подтвердить срок поставки и стоимость доставки.`}>Запросить КП</RequestLink></>}</td>
+              <td><a href={modelPath(model)}>Карточка модели</a></td>
             </tr>
-          ))}</tbody>
+          );})}</tbody>
         </table>
       </div>
       <DeliveryQuote items={shopProducts().map(({code,name,free}) => ({code,name,free}))} />

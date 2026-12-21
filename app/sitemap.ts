@@ -1,5 +1,8 @@
 import { sections, partPath } from "./parts/sections";
 import type { MetadataRoute } from "next";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import revisions from "../data/sitemap-revisions.json";
 import { execFileSync } from "node:child_process";
 import { families, models, officialImageForFamily, skuHeroMedia, skusOfModel } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/seo";
@@ -11,16 +14,28 @@ import { solutionLandings } from "@/lib/solution-landings";
 
 export const dynamic = "force-static";
 
+// The static builder can omit .git. Only use a reviewed editorial date for
+// the exact source revision. Never substitute deployment time or file mtime.
+const verified = new Map(revisions.map(row => [row.path, row]));
+function reviewedDate(path: string) {
+  const row = verified.get(path);
+  if (!row) return;
+  try {
+    const hash = createHash("sha256").update(readFileSync(path)).digest("hex");
+    return hash === row.sha256 ? row.date : undefined;
+  } catch { return; }
+}
+
 const modifiedCache = new Map<string, string | undefined>();
 function lastModified(paths: string[]): Date | undefined {
   const dates = paths.map((path) => {
     if (!modifiedCache.has(path)) {
       let date: string | undefined;
       try {
-        const recorded = execFileSync("git", ["log", "-1", "--format=%cs", "--", path], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+        const recorded = execFileSync("git", ["--literal-pathspecs", "log", "-1", "--format=%cs", "--", path], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
         if (recorded) date = recorded;
       } catch { /* Без истории Git достоверная дата изменения неизвестна. */ }
-      modifiedCache.set(path, date);
+      modifiedCache.set(path, date ?? reviewedDate(path));
     }
     return modifiedCache.get(path);
   });

@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import styles from "./LeadValidation.module.css";
 import { requestOrigin } from "./RequestLink";
 import { BaristaAccessories } from "./BaristaAccessories";
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
@@ -14,7 +16,18 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
   const reportingInvalid = useRef(false);
-  const [invalidHint, setInvalidHint] = useState("");
+  const hintId = useId();
+  const [invalidHint, setInvalidHint] = useState<{ field: HTMLElement; message: string } | null>(null);
+  useEffect(() => {
+    if (!invalidHint) return;
+    const { field } = invalidHint;
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-errormessage", hintId);
+    return () => {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-errormessage");
+    };
+  }, [invalidHint, hintId]);
   const started = useRef(false);
   const pending = useRef(false);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -58,13 +71,15 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     if (contact instanceof HTMLInputElement && contact.value.trim()) {
       const value = contact.value.trim();
       const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-      const phone = !value.includes("@") && value.replace(/\D/g, "").length >= 7;
+      const number = value.replace(/\s*(?:доб\.?|доп\.?|ext\.?|#)\s*\d+$/iu, "");
+      const digits = number.replace(/\D/g, "");
+      const phone = /^\+?[\d\s().‐‑–—-]+$/.test(number) && digits.length >= 7 && digits.length <= 15;
       if (!phone && !(email && contact.type !== "tel")) {
         contact.setCustomValidity(contact.type === "tel" ? "Проверьте номер телефона." : "Укажите телефон с кодом города или e-mail, например name@example.ru.");
       }
     }
     if (!element.reportValidity()) return;
-    setInvalidHint("");
+    setInvalidHint(null);
     pending.current = true;
     measure("submit");
     const data = Object.fromEntries(new FormData(element).entries());
@@ -91,6 +106,8 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     finally { pending.current = false; }
   }
   if (state === "sent") return <div className="form-result" ref={resultRef} tabIndex={-1} role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
+  const hint = invalidHint && <span role="alert" id={hintId} className={styles.hint}>{invalidHint.message}</span>;
+  const label = invalidHint?.field.closest("label");
   return <form ref={formRef} method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
     onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
@@ -99,9 +116,10 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
       // A single submit can invalidate several fields. Report the first only.
       if (!reportingInvalid.current) {
         reportingInvalid.current = true;
-        queueMicrotask(() => { reportingInvalid.current = false; });
+        // Native validation may run microtasks between individual invalid events.
+        setTimeout(() => { reportingInvalid.current = false; }, 0);
         measure("invalid");
-        setInvalidHint(field.validationMessage);
+        setInvalidHint({ field, message: field.validationMessage });
         const reason = field.name === "contact" ? "contact" : field.name === "consent" ? "consent" : "other";
         const id = process.env.NEXT_PUBLIC_METRIKA_ID;
         if (id && location.hostname === "sanremomachines.ru") {
@@ -110,7 +128,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
         }
       }
     }}
-    onInput={(event) => { setInvalidHint(""); (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity(""); }}
+    onInput={(event) => { if ((event.target as HTMLElement) === invalidHint?.field) setInvalidHint(null); (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity(""); }}
     onChange={(event) => (event.target as unknown as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
-  >{children}{invalidHint && <p className="small" role="alert" style={{ gridColumn: "1 / -1" }}>{invalidHint}</p>}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
+  >{children}{label ? createPortal(hint, label) : hint}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
 }

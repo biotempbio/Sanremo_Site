@@ -11,6 +11,7 @@ export function StationQuote({ format, title, hint, machines, mill }: {
   format: string; title: string; hint: string; machines: ShopProduct[]; mill: ShopProduct;
 }) {
   const [code, setCode] = useState("");
+  const [counter, setCounter] = useState("");
   const [ownMill, setOwnMill] = useState(false);
   const [cups, setCups] = useState("");
   const [minutes, setMinutes] = useState("");
@@ -23,6 +24,7 @@ export function StationQuote({ format, title, hint, machines, mill }: {
   if (sum.state !== "ready") return null;
   const task = [
     title,
+    format === "otel" && counter && "Стойка в отеле — " + counter + ".",
     peak && "Пиковая нагрузка — " + peak,
     ...items.map(item => item.name + ", артикул " + item.article + ", код " + item.code + " — 1 шт."),
     ownMill && "Кофемолка уже есть.",
@@ -33,10 +35,19 @@ export function StationQuote({ format, title, hint, machines, mill }: {
     <div>
       <h2>{title}</h2>
       <p>{hint}</p>
+      {format === "otel" && <>
+        <fieldset className={styles.zones}>
+          <legend>Где будет работать бариста?</legend>
+          {["Завтрак", "Лобби-бар", "Общая стойка"].map(zone =>
+            <label key={zone}><input type="radio" name="hotel-counter" value={zone} checked={counter === zone} onChange={() => setCounter(zone)} />{zone}</label>
+          )}
+        </fieldset>
+        <p className="small">Для завтрака посчитайте напитки за самые загруженные 15 минут. На общей стойке добавьте заказы из бара за те же минуты. Для лобби с редкими заказами сравните также <a href="/solutions/odnogruppnye-kofemashiny/">машины на одну группу</a>.</p>
+      </>}
       {format === "ofis" && <p><a className="link-arrow" href="/guide/rozhkovaya-kofemashina-ili-superavtomat/">Сравнить два способа приготовления →</a></p>}
       <details className={styles.peak}>
         <summary>Сколько напитков нужно в час?</summary>
-        <p className="small">{format === "otel" ? "Возьмите самый загруженный отрезок завтрака на одной стойке." : "Возьмите самый загруженный отрезок смены."} Например, 30 напитков за 15 минут — это темп 120 напитков в час.</p>
+        <p className="small">{format === "otel" ? "Укажите нагрузку на выбранную стойку." : "Возьмите самый загруженный отрезок смены."} Например, 30 напитков за 15 минут — это темп 120 напитков в час.</p>
         <div>
           <label className="field"><span>Напитков</span><input inputMode="numeric" maxLength={4} value={cups} onChange={e => setCups(e.target.value)} /></label>
           <label className="field"><span>За сколько минут</span><input inputMode="numeric" maxLength={3} value={minutes} onChange={e => setMinutes(e.target.value)} /></label>

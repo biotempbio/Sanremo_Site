@@ -1,0 +1,21 @@
+form label > span.hint, form > span.hint {
+  display: block;
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: var(--err);
+  font: 600 14px/1.45 var(--text);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+form label:has(> input[type="checkbox"]) > span.hint {
+  flex-basis: 100%;
+}
+form label:has(> input[type="checkbox"]):has(> span.hint) {
+  flex-wrap: wrap;
+}
+form label:has(> span.hint) > input[type="checkbox"] + span {
+  flex: 1 1 0;
+  min-width: 0;
+}

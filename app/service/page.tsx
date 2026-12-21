@@ -62,6 +62,11 @@ export default function ServicePage() {
         <section className="section wrap service-parts-entry"><div><p className="eyebrow">Каталог запчастей</p><h2>Запчасти для кофемашин Sanremo</h2><p>Введите артикул или модель, чтобы увидеть совместимые детали и наличие.</p></div><form action="/parts/" method="get" role="search"><label htmlFor="service-parts-search">Артикул или модель</label><div><input id="service-parts-search" name="q" type="search" placeholder="Например, D8 или 10652058B" /><button className="btn btn-solid" type="submit">Найти</button></div><a href="/parts/">Весь каталог запчастей →</a></form></section>
 
         <section className="section wrap">
+          <div className={styles.routes}>
+            <div><h3>Течёт из-под рожка</h3><p>Для обращения укажите модель и место протечки. По схеме можно сверить <a href="/parts/uplotneniya/">уплотнения</a> и <a href="/parts/gruppa/">детали группы</a>.</p></div>
+            <div><h3>Нужна замена панели</h3><p>Для <a href="/parts/korpus/">облицовки</a> важны цвет и сторона установки. Для <a href="/parts/elektronika/">клавиатуры и платы</a> укажите маркировку со схемы.</p></div>
+            <div><h3>На схеме несколько позиций</h3><p>Запишите номера с рисунка. Проверьте, есть ли нужный <a href="/parts/prochee/">комплект или крепёж</a>. Для проверки совместимости укажите в запросе серийный номер.</p></div>
+          </div>
           <p className="small">Для владельцев архивной кофемашины Capri: <a href="/products/capri/">сервис, запчасти и подбор замены</a>.</p>
           <div className="sec-head">
             <div>
@@ -123,6 +128,10 @@ export default function ServicePage() {
         <section className="wrap section-tight">
           <h2>Подключение, настройка и уход</h2>
           <div className={styles.routes}>
+            <div><h3>Уход за D8 и D8 PRO</h3>
+              <p>Перед закрытием смены сверьте порядок очистки группы и паровой трубки с инструкцией своей машины.</p>
+              <a href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка D8 и D8 PRO</a>
+            </div>
             <div><h3>Подключение D8 и D8 PRO</h3>
               <p>Перед монтажом сверьте исполнение по шильдику. Для D8 схема подключения приведена на странице 84, для D8 PRO — на странице 94.</p>
               <a href="/documents/d8/81017010-en-ru-r0.pdf#page=84">Инструкция D8</a> · <a href="/documents/d8-pro/d8-pro-manual-eng-ru.pdf#page=94">Инструкция D8 PRO</a>

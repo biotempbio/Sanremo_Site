@@ -128,8 +128,7 @@ export default async function FamilyPage({ params }: Props) {
               <h2>Модели и версии</h2>
             </div>
             <p className="small" style={{ maxWidth: "56ch" }}>
-              Показаны модели и исполнения, доступные для заказа в России.
-              Актуальное наличие и сроки поставки указаны в карточках версий.
+              Сравните <a href="#family-prices">цены, мощность и напряжение всех исполнений</a>. Выберите строку с нужным цветом и числом групп, чтобы запросить предложение.
             </p>
           </div>
           <div className="grid g3">
@@ -172,15 +171,15 @@ export default async function FamilyPage({ params }: Props) {
         </section>
 
         {/* Матрица конфигураций */}
-        <section className="section bg-gray">
+        <section className="section bg-gray" id="family-prices">
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <p className="eyebrow">Матрица</p>
-                <h2>Модель × группы × исполнение × цена</h2>
+                <p className="eyebrow">Все исполнения</p>
+                <h2>Sanremo {f.name} — цены и подключение</h2>
               </div>
             </div>
-            <div className="table-scroll">
+            <div className="table-scroll family-matrix">
               <table className="data">
                 <thead>
                   <tr>
@@ -198,30 +197,33 @@ export default async function FamilyPage({ params }: Props) {
                 </thead>
                 <tbody>
                   {allSkus
-                    .sort((a, b) => a.rrp - b.rrp)
+                    .sort(compareEditorialSkus)
                     .map((s) => (
                       <tr key={s.code}>
-                        <td>
+                        <td data-label="Модель">
                           <a className="link-arrow" href={skuProductPath(s)} style={{ border: 0 }}>
                             {s.modelName}
                           </a>
                           <div className="tiny sku">{s.vendorCode ?? s.code}</div>
                         </td>
-                        <td className="num">{s.groups ?? "—"}</td>
-                        <td>{s.groupHeight ?? "—"}</td>
-                        <td>
+                        <td data-label="Групп" className="num">{s.groups ?? "—"}</td>
+                        <td data-label="Высота групп">{s.groupHeight ?? "—"}</td>
+                        <td data-label="Цвет и версия">
                           <span className="swatches">
                             {s.colorHex ? <i className="swatch" style={{ background: s.colorHex }} /> : null}
                             {s.color ?? "—"}
                           </span>
                           {s.edition && s.edition !== "Base" ? <div className="tiny">{s.edition}</div> : null}
                         </td>
-                        <td className="tiny">{s.options.length ? s.options.join(", ") : "—"}</td>
-                        <td>{s.boilerTotal ? `${s.boilerTotal}\u00a0л` : architectureForModel({ slug: s.model, family: s.family })}</td>
-                        <td>{s.power ? `${kw(s.power)}\u00a0кВт` : "—"}</td>
-                        <td>{s.voltage ? `${s.voltage}\u00a0В` : "—"}</td>
-                        <td className="num">{money(s.rrp)}</td>
-                        <td><Stock status={s.availability} free={s.free} /></td>
+                        <td data-label="Опции" className="tiny">{s.options.join(", ") || "—"}</td>
+                        <td data-label="Бойлеры">{s.boilerTotal ? `${s.boilerTotal}\u00a0л` : architectureForModel({ slug: s.model, family: s.family })}</td>
+                        <td data-label="Мощность">{s.power ? `${kw(s.power)}\u00a0кВт` : "—"}</td>
+                        <td data-label="Напряжение">{s.voltage ? `${s.voltage}\u00a0В` : "—"}</td>
+                        <td data-label="Цена" className="num">{money(s.rrp)}</td>
+                        <td data-label="Наличие"><Stock status={s.availability} free={s.free} />
+                          <RequestLink className="btn price-quote" origin="family" model={s.modelName}
+                            task={`Прошу КП на Sanremo ${s.modelName}, ${s.groups} гр., код ${s.code}${s.vendorCode ? " ("+s.vendorCode+")" : ""}. ${s.title}. Цена на сайте ${money(s.rrp)}. Уточните наличие, подключение и срок доставки.`}>Запросить КП</RequestLink>
+                        </td>
                       </tr>
                     ))}
                 </tbody>

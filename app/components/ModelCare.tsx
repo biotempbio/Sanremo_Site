@@ -41,7 +41,7 @@ export function FamilyCare({ name, models }: { name: string; models: { slug: str
     <p>Сверьте название модели на шильдике. Для обращения в сервис подготовьте серийный номер и описание неисправности.</p>
     {models.map(m => <div key={m.slug} className={styles.row}>
       <strong>{m.name}</strong>
-      <a href={modelPartsPath(m.slug)} aria-label={`Запчасти для ${m.name}`}>Запчасти →</a>
+      <a href={modelPartsPath(m.slug)} aria-label={`Запчасти для ${m.name}`}>Запчасти {m.name} →</a>
       <a href={`/service/?model=${m.slug}#request`} aria-label={`Обслуживание ${m.name}`}>Заявка на ремонт →</a>
     </div>)}
     {models.some(m => m.slug === "d8") && <p><a className="link-arrow" href="/guide/ezhednevnaya-chistka-sanremo-d8/">Ежедневная чистка D8 и D8 PRO →</a></p>}

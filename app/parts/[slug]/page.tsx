@@ -1,3 +1,4 @@
+import styles from "./Route.module.css";
 import { selection } from "../selection";
 import { documentsForModel, fileSizeMb } from "@/lib/documents";
 import { quickCounts } from "../quickCounts";
@@ -36,7 +37,14 @@ export default async function Page(props: Props) {
   const drawings = model ? documentsForModel(model.slug).filter(doc => doc.type === "Взрыв-схема") : [];
   const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
   const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
-  const related = (model ? byType : byModel).filter(section => section.items.some(row => items.includes(row)));
+  // Count actual intersections. One article may belong to several machines.
+  const related = (model ? byType : byModel).flatMap(section => {
+    const count = section.items.filter(row => items.includes(row)).length;
+    if (!count) return [];
+    const target = model ? section.slug : slug;
+    const machine = model?.slug ?? section.slug;
+    return [{ ...section, count, target, machine }];
+  });
   return <>
     <Header active="/service" />
     <Crumbs items={[{href:"/",label:"Главная"},{href:"/parts/",label:"Запчасти"},{label:name}]} />
@@ -50,10 +58,28 @@ export default async function Page(props: Props) {
           <a className="btn" href={model ? `/documents/?model=${model.slug}` : "/documents/"}>Инструкции и схемы</a>
           <a className="btn" href={model ? `/service/?model=${model.slug}#request` : "/service/#request"}>Запросить ремонт</a>
         </nav>
+        {related.length > 0 && <details className={styles.shortcuts}>
+          <summary>{model ? `Выбрать узел Sanremo ${name}` : "Показать детали для моей модели"}</summary>
+          <nav aria-label={model ? "Узлы модели" : "Детали по моделям"}>
+            {related.map(item => <form key={item.slug} action={partPath(item.target)+"#all-parts"} method="get">
+              <input type="hidden" name="model" value={item.machine} />
+              <button type="submit" data-intersection={item.count}>
+              {item.name}<span aria-label={`Позиций: ${item.count}`}>{item.count}</span>
+              </button>
+            </form>)}
+          </nav>
+        </details>}
         {drawings.length > 0 && <details className="part-drawings">
           <summary>Сверить артикул по схеме Sanremo {name}</summary>
           <p>Проверьте исполнение и год выпуска на табличке машины. Найдите узел на рисунке, затем по номеру позиции найдите артикул в таблице и введите его в поиск. Если схема отличается, укажите серийный номер в заявке.</p>
-          {drawings.map(doc => <a key={doc.id} href={doc.href} target="_blank" rel="noopener noreferrer">{doc.name} · PDF, {fileSizeMb(doc.bytes)}</a>)}
+          {drawings.map(doc => <div className={styles.drawing} key={doc.id}>
+            <a href={doc.href} target="_blank" rel="noopener noreferrer">{doc.name} · PDF, {fileSizeMb(doc.bytes)}</a>
+            <form action="/parts/" method="get">
+              <input type="hidden" name="model" value={slug} />
+              <input type="hidden" name="drawing" value={doc.id} />
+              <button className="btn btn-sm" type="submit" aria-label={`Подобрать деталь по схеме ${doc.name}`}>Подобрать по схеме</button>
+            </form>
+          </div>)}
         </details>}
         <PartsClient example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>

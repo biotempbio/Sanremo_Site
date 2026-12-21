@@ -1917,3 +1917,26 @@ main .reference-table { container: reference / inline-size; margin-inline: 0; pa
 .catalog-card-foot .family-actions { display: grid; gap: 12px; margin-top: 12px; }
 .family-actions .family-offer-action { margin: 0; }
 .family-actions .family-quote { min-height: 44px; }
+
+#family-prices, #price-models { scroll-margin-top: 144px; }
+main .price-quote { display: flex; width: fit-content; min-height: 44px; margin-top: 10px; white-space: nowrap; padding: 8px 14px; }
+@media (max-width: 1050px) {
+  main .family-matrix table.data, main .family-matrix tbody { display:block; min-width:0; width:100%; }
+  main .family-matrix thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  main .family-matrix table.data tbody tr { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:20px 12px; border-top:1px solid var(--line); }
+  main .family-matrix table.data tbody td { display:grid; grid-template-columns: 39% minmax(0,1fr); column-gap:8px; row-gap:4px; padding:0; border:none; white-space:normal; overflow-wrap:anywhere; text-align:left; }
+  main .family-matrix td::before { content:attr(data-label); display:block; color:var(--muted); font:400 14px var(--text); }
+  main .family-matrix td > * { grid-column:2; white-space:normal; }
+  main .family-matrix td > .price-quote { width:100%; grid-column:1/-1; }
+}
+
+.quote-reference { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.4; white-space: normal; }
+@media (max-width: 600px) {
+  main .prices-table .price-quote { white-space: normal; width:100%; padding-inline:4px; }
+  main .prices-table td { overflow-wrap:anywhere; }
+  main table.data.prices-table tbody, main table.data.prices-table tbody tr, main table.data.prices-table tbody tr td:is(:first-child,:nth-child(3)) { display:block; width:100%; }
+  main table.data.prices-table tbody tr td:is(:first-child,:nth-child(3)) { border:0; padding:8px 14px; }
+  main table.data.prices-table tbody tr { padding:8px 0; border-bottom:1px solid var(--line); }
+  main table.data.prices-table tbody tr td:first-child b { font-size:18px; }
+  main .prices-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}

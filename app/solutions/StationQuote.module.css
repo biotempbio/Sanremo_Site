@@ -14,3 +14,8 @@
 .peak > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 .peak input {min-width:0;width:100%;font-size:16px;min-height:44px}
 .quote h2 + p, .peak > div + p {margin-top:12px}
+.zones {margin:18px 0 4px;padding:0;border:0;min-width:0;display:flex;flex-wrap:wrap;column-gap:16px}
+.zones legend {font-weight:600;padding:0}
+.zones label {display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.zones input {margin:0;width:18px;height:18px}
+.zones + p a {text-decoration:underline;text-underline-offset:3px}

@@ -1,0 +1,21 @@
+.drawing {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.drawing a { border: none; overflow-wrap: anywhere; }
+.drawing button { min-height: 44px; }
+.shortcuts { margin: 16px 0; border: 1px solid var(--line); }
+.shortcuts summary { padding: 14px 18px; cursor: pointer; font-weight: 600; }
+.shortcuts nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); column-gap: 24px; padding: 0 18px 12px; }
+.shortcuts button { width:100%; text-align:left; cursor:pointer; font:inherit; background:none; color:inherit; border:0; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding-block: 10px; border-top: 1px solid var(--line); }
+.shortcuts span { font-variant-numeric: tabular-nums; color: var(--forest); }
+@media(max-width: 680px) {
+  .drawing { grid-template-columns: 1fr; gap: 4px; }
+  .drawing button { width: 100%; white-space: normal; }
+}
+
+.shortcuts button:hover { text-decoration: underline; }
