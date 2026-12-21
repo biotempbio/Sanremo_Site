@@ -12,7 +12,7 @@
   {
     "path": "app/prices/page.tsx",
     "date": "2026-12-21",
-    "sha256": "983b4be0394be7191ef80e37ece4f77bf00ee419ec81bcfcee8c541893e7f886"
+    "sha256": "57a023056eff239e55d31a8e71f6979ffa57bd2977d8687c04a93d47e5b9fb63"
   },
   {
     "path": "app/service/page.tsx",
@@ -33,5 +33,25 @@
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
     "date": "2026-12-20",
     "sha256": "54fa6e87ec566e21daab829c3574613399c9897223cffb789b2cfbec545f29a7"
+  },
+  {
+    "path": "app/cases/[slug]/page.tsx",
+    "date": "2026-12-21",
+    "sha256": "be1d6376bff16b7c5826382c8da8c7c2142ba4c8859aba0c4f519a58d328f087"
+  },
+  {
+    "path": "app/cases/CaseCard.tsx",
+    "date": "2026-12-21",
+    "sha256": "11632a7c9941f23f01bdb404ec9058beae4dab71e12c1edcfcc1a5b0c43e6971"
+  },
+  {
+    "path": "app/components/FamilyChoice.tsx",
+    "date": "2026-12-21",
+    "sha256": "85d08a5c3ead27010706f40a09eff7065c1d906542513c1e3db5825dbed64a93"
+  },
+  {
+    "path": "app/components/ArchiveModelPage.tsx",
+    "date": "2026-12-21",
+    "sha256": "4d060e11234cfad5832da32dc08ea5fc5610b1f9acacf09503ce3921d141d4df"
   }
 ]

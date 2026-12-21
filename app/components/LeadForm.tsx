@@ -29,12 +29,15 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     };
   }, [invalidHint, hintId]);
   const started = useRef(false);
+  const edited = useRef(false);
   const pending = useRef(false);
+  const failureRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (state === "sent") resultRef.current?.focus();
+    if (state === "error") failureRef.current?.focus();
   }, [state]);
-  const measure = useCallback((stage: "view" | "start" | "submit" | "invalid" | "error" | "accepted") => {
+  const measure = useCallback((stage: "view" | "start" | "edit" | "submit" | "invalid" | "error" | "accepted") => {
     const id = process.env.NEXT_PUBLIC_METRIKA_ID;
     if (!id || location.hostname !== "sanremomachines.ru") return;
     // Fixed funnel labels only. No form values, query strings or tickets.
@@ -84,10 +87,13 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
     measure("submit");
     const data = Object.fromEntries(new FormData(element).entries());
     setState("sending");
+    let failure: "network" | "http" | "response" = "network";
     try {
       const endpoint = process.env.NEXT_PUBLIC_LEAD_API_URL || "https://api.carbomapro.ru/v1/contact-leads";
       const response = await fetch(endpoint, { signal: AbortSignal.timeout?.(25000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, form, page: location.href }) });
+      failure = "http";
       if (!response.ok) throw new Error("request failed");
+      failure = "response";
       const result = await response.json();
       if (!result || result.ok === false || result.error || !(result.requestId || result.id || result.ok === true)) {
         throw new Error("request rejected");
@@ -102,7 +108,16 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
           if (location.pathname === "/leasing/" || data.task === "Лизинг кофемашины Sanremo") window.ym(Number(id), "reachGoal", "leasing_sent");
         }
       } catch { /* A tracking failure must not prompt a duplicate submission. */ }
-    } catch { setState("error"); measure("error"); }
+    } catch (error) {
+      setState("error");
+      measure("error");
+      const id = process.env.NEXT_PUBLIC_METRIKA_ID;
+      const reason = error instanceof DOMException && error.name === "TimeoutError" ? "timeout" : failure;
+      if (id && location.hostname === "sanremomachines.ru") {
+        try { window.ym?.(Number(id), "params", { lead_failure: { [form]: { [reason]: 1 } } }); }
+        catch { /* Do not transmit server messages or entered values. */ }
+      }
+    }
     finally { pending.current = false; }
   }
   if (state === "sent") return <div className="form-result" ref={resultRef} tabIndex={-1} role="status"><p className="eyebrow">{ticket ? `Обращение № ${ticket}` : "Обращение принято"}</p><h3>Заявка отправлена</h3><p>Ответим в рабочее время. Если вопрос срочный, позвоните: <a href="tel:+74953633801">8 (495) 363-38-01</a>.</p><BaristaAccessories placement="lead-success" inset /></div>;
@@ -128,7 +143,16 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
         }
       }
     }}
-    onInput={(event) => { if ((event.target as HTMLElement) === invalidHint?.field) setInvalidHint(null); (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity(""); }}
+    onInput={(event) => {
+      const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      // Preserve start (focus) for comparison. Track actual entry separately.
+      if (!edited.current && (field.name === "contact" || field.name === "name") && field.value.trim()) {
+        edited.current = true;
+        measure("edit");
+      }
+      if (field === invalidHint?.field) setInvalidHint(null);
+      field.setCustomValidity("");
+    }}
     onChange={(event) => (event.target as unknown as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).setCustomValidity("")}
-  >{children}{label ? createPortal(hint, label) : hint}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
+  >{children}{label ? createPortal(hint, label) : hint}<input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />{state === "error" ? <div className="form-error" ref={failureRef} tabIndex={-1} role="alert">Не удалось подтвердить отправку. Данные остались в форме. Чтобы проверить заявку, позвоните по номеру <a href="tel:+74953633801">8 (495) 363-38-01</a> или напишите на <a href={SITE_MAILTO}>{SITE_EMAIL}</a>. <button type="button" onClick={() => setState("idle")}>Скрыть сообщение</button></div> : null}<button className="btn btn-solid lead-submit" type="submit" disabled={!ready || state === "sending"}>{state === "sending" ? "Отправляем…" : submitLabel ?? (form === "service" ? "Отправить обращение" : "Отправить запрос")}</button></form>;
 }

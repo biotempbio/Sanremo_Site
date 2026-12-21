@@ -1,4 +1,6 @@
 import { editorialOffer } from "@/lib/editorial-offers";
+import { AVAILABILITY_LABEL, kw, money } from "@/lib/catalog";
+import { RequestLink } from "./RequestLink";
 import styles from "./FamilyChoice.module.css";
 
 type Option = [model: string, label: string, groups: number];
@@ -10,8 +12,8 @@ const choices: Partial<Record<string, Choice[]>> = {
     { title: "Café Racer на три группы", text: "Если в часы пик оба бариста ждут свободную группу, сравните трёхгруппное исполнение. До заказа сверьте ширину корпуса и мощность выбранной версии с проектом стойки.", options: [["cafe-racer", "Выбрать три группы", 3]] },
   ],
   zoe: [
-    { title: "Две группы на небольшой стойке", text: "У Zoe Compact и Competition две группы. Если рядом с машиной нужно поставить кофемолку, сравните ширину корпусов. Для контроля времени пролива обратите внимание на таймер Competition.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
-    { title: "Кто останавливает пролив", text: "У Zoe SAP бариста сам останавливает подачу воды. В Zoe SED можно задать объём порции, чтобы во время пролива заняться молоком.", options: [["zoe-sap", "Ручной пролив SAP", 2], ["zoe-sed", "Дозирование SED", 2]] },
+    { title: "Zoe Compact или Competition", text: "У Zoe Compact и Competition две группы. Если рядом с машиной нужно поставить кофемолку, сравните ширину корпусов. Для контроля времени пролива обратите внимание на таймер Competition.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
+    { title: "Zoe SAP или SED", text: "У Zoe SAP бариста сам останавливает подачу воды. В Zoe SED можно задать объём порции, чтобы во время пролива заняться молоком.", options: [["zoe-sap", "Ручной пролив SAP", 2], ["zoe-sed", "Дозирование SED", 2]] },
   ],
   d8: [
     { title: "D8 ONE для компактной стойки", text: "Если бариста готовит эспрессо по очереди, начните с одной группы. Сверьте ширину машины с местом под кофемолку и зону выдачи.", options: [["d8", "D8 ONE · 1 группа", 1]] },
@@ -31,6 +33,28 @@ const choices: Partial<Record<string, Choice[]>> = {
   ],
 };
 
+function ZoePair({ options }: { options: Option[] }) {
+  const pair = options.flatMap(([model, , groups]) => {
+    const offer = editorialOffer(model, groups);
+    return offer ? [offer] : [];
+  });
+  if (!pair.length) return null;
+  const names = pair.map(({ sku }) => `${sku.modelName} (код ${sku.code})`).join(" и ");
+  return <div className={styles.pair}>
+    {pair.map(({ sku, href }) => (
+      <a key={sku.code} href={href} data-zoe-option={sku.code}>
+        <strong>{sku.modelName}</strong>
+        <b className="num">{money(sku.rrp)}</b>
+        <span>{[sku.color, sku.voltage && `${sku.voltage} В`, sku.power && `${kw(sku.power)} кВт`, AVAILABILITY_LABEL[sku.availability]].filter(Boolean).join(" · ")}</span>
+      </a>
+    ))}
+    {pair.length === 2 && <RequestLink origin="comparison" className="btn"
+      task={`Сравниваю двухгруппные Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`}>
+      Сравнить в одном КП
+    </RequestLink>}
+  </div>;
+}
+
 export default function FamilyChoice({ family }: { family: string }) {
   const panels = choices[family];
   if (!panels) return null;
@@ -39,12 +63,12 @@ export default function FamilyChoice({ family }: { family: string }) {
       <div className={styles.panel} key={title}>
         <h2>{title}</h2>
         <p>{text}</p>
-        <div className={styles.links}>
+        {family === "zoe" ? <ZoePair options={options} /> : <div className={styles.links}>
           {options.map(([model, label, groups]) => {
             const offer = editorialOffer(model, groups);
             return offer && <a key={label} href={offer.href}>{label}<span aria-hidden="true"> →</span></a>;
           })}
-        </div>
+        </div>}
       </div>
     ))}
   </section>;

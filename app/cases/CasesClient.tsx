@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import { RequestLink } from "../components/RequestLink";
 import { CaseCard } from "./CaseCard";
 import { sanremoCases } from "@/lib/cases";
@@ -40,9 +41,9 @@ export function CasesClient() {
     window.addEventListener("keydown", onKey);
     return () => { dialog.close(); document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", onKey); returnFocus.current?.focus(); };
   }, [selectedCase]);
-  function openGallery(entry: typeof sanremoCases[number]) {
+  function openGallery(entry: typeof sanremoCases[number], index?: number) {
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setPhotoIndex(Math.max(0, entry.photos.findIndex((photo) => photo.value === entry.cover)));
+    setPhotoIndex(index ?? Math.max(0, entry.photos.findIndex((photo) => photo.value === entry.cover)));
     setGallery(entry.slug);
   }
   function changePhoto(direction: number) {
@@ -94,7 +95,7 @@ export function CasesClient() {
           task={`Ориентир — ${selectedCase.name.value}, ${selectedCase.city.value}. Прошу подобрать ${selectedCase.model ? "исполнение Sanremo " + selectedCase.model.value : "кофемашину Sanremo"} для моей точки и уточнить цену и срок поставки.`}>
           Подобрать оборудование
         </RequestLink>
-        <div className="case-lightbox-bottom"><div className="case-lightbox-actions"><button type="button" onClick={() => changePhoto(-1)} aria-label="Предыдущее фото">←</button><button type="button" onClick={() => changePhoto(1)} aria-label="Следующее фото">→</button></div><div className="case-lightbox-thumbs" role="group" aria-label="Фотографии проекта">{selectedCase.photos.map((photo, index) => <button key={photo.value} type="button" className={index === photoIndex ? "is-active" : ""} onClick={() => setPhotoIndex(index)} aria-label={`Показать фото ${index + 1}`} aria-pressed={index === photoIndex}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.value} alt={`${selectedCase.name.value} — фото ${index + 1}`} loading="lazy" /></button>)}</div></div>
+        <div className="case-lightbox-bottom"><div className="case-lightbox-actions"><button type="button" onClick={() => changePhoto(-1)} aria-label="Предыдущее фото">←</button><button type="button" onClick={() => changePhoto(1)} aria-label="Следующее фото">→</button></div><div className="case-lightbox-thumbs" role="group" aria-label="Фотографии проекта">{selectedCase.photos.map((photo, index) => <button key={photo.value} type="button" className={index === photoIndex ? "is-active" : ""} onClick={() => setPhotoIndex(index)} aria-label={`Показать фото ${index + 1}`} aria-pressed={index === photoIndex}><ResponsiveImage src={photo.value} alt="" width={66} height={54} sizes="66px" /></button>)}</div></div>
       </div>
     </dialog>}
   </>;

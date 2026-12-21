@@ -15,3 +15,20 @@
   color: var(--ink);
 }
 .links a:hover, .links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+.pair { margin-top: auto; display: grid; gap: 12px; }
+.pair [data-zoe-option] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pair [data-zoe-option] span { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+.pair [data-zoe-option]:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.pair > :last-child:not([data-zoe-option]) { justify-self: start; min-height: 44px; }
+@media (max-width: 380px) {
+  .pair [data-zoe-option] { grid-template-columns: minmax(0, 1fr); }
+}

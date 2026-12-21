@@ -616,22 +616,27 @@
     "photos": [
       {
         "value": "/photo/case-projects/combo/photo_2026-08-26_10-12-59.jpg",
+        "alt": "Вывеска Coffee Combo и оборудование за стойкой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/combo/photo_2026-08-26_10-13-21.jpg",
+        "alt": "Белая трёхгруппная Sanremo D8 рядом с кофемолкой",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/combo/photo_2026-08-19_09-00-34.jpg",
+        "alt": "Стойка Coffee Combo у панорамных окон в ТЦ «Косино Парк»",
         "source": "old-site"
       },
       {
         "value": "/photo/case-projects/combo/telegram-299-01.webp",
+        "alt": "Стойка выдачи напитков в Coffee Combo",
         "source": "telegram-299"
       },
       {
         "value": "/photo/case-projects/combo/telegram-299-02.webp",
+        "alt": "Рабочая сторона Sanremo D8 со стопками стаканов на верхней панели",
         "source": "telegram-299"
       }
     ],

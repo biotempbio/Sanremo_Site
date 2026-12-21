@@ -1,8 +1,9 @@
+import styles from "./CaseCard.module.css";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { caseHref, type SanremoCase } from "@/lib/cases";
 import { CardAction } from "@/app/components/ActionArrow";
 
-export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; onOpenGallery?: (entry: SanremoCase) => void }) {
+export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; onOpenGallery?: (entry: SanremoCase, index?: number) => void }) {
   const href = caseHref(entry);
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const portraitCover = Boolean(coverPhoto?.width && coverPhoto?.height && coverPhoto.height > coverPhoto.width);
@@ -11,6 +12,7 @@ export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: San
       sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
       alt={coverPhoto?.alt ?? `${entry.name.value}, ${entry.city.value} — Sanremo${entry.model ? " " + entry.model.value : ""}`} style={portraitCover ? { objectFit: "contain" } : undefined} />;
   if (onOpenGallery && !compact) {
+    const previews = !entry.page && entry.photos.length > 1;
     return <article className="case-card case-card-index" id={entry.slug}>
       <button type="button" className="case-card-photo case-card-photo-button" onClick={() => onOpenGallery(entry)} aria-label={`Смотреть фотографии ${entry.name.value}, ${entry.photos.length}`}>{image}</button>
       <div className="case-card-copy">
@@ -18,9 +20,23 @@ export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: San
         <h3>{entry.page ? <a href={href}>{entry.name.value}</a> : entry.name.value}</h3>
         {entry.address && <p className="case-card-location">{entry.address.value}</p>}
         <p className="case-card-description">{entry.summary.value}</p>
-        <div className="case-card-foot">
+        <div className={previews ? `case-card-foot ${styles.foot}` : "case-card-foot"}>
           {entry.model ? <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}{entry.groups ? ` · ${entry.groups.value} гр.` : ""}</a> : <span>Оборудование Sanremo</span>}
-          <button type="button" className="case-card-gallery-link" onClick={() => onOpenGallery(entry)}>Смотреть фото · {entry.photos.length}</button>
+          {previews ? <details className={styles.gallery}>
+            <summary className="case-card-gallery-link">Все фото · {entry.photos.length}</summary>
+            <div className={styles.frames}>
+              {entry.photos.map((photo, index) => (
+                <a key={photo.value} href={photo.value} onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  onOpenGallery(entry, index);
+                }}>
+                  <ResponsiveImage src={photo.value} width={1200} height={900} sizes="72px"
+                    alt={photo.alt ?? entry.name.value} />
+                </a>
+              ))}
+            </div>
+          </details> : <button type="button" className="case-card-gallery-link" onClick={() => onOpenGallery(entry)}>Смотреть фото · {entry.photos.length}</button>}
         </div>
       </div>
     </article>;

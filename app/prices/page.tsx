@@ -12,7 +12,7 @@ import { models, modelPath, skuByCode, skusOfModel } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
   title: "Купить кофемашину Sanremo — цены, наличие и доставка по России",
-  description: "Цены на кофемашины Sanremo в России: сравните конфигурации, проверьте наличие по артикулу и откройте карточку модели Sanremo.",
+  description: "Сравните цены на кофемашины Sanremo со склада и под заказ. Выберите модель и число групп по бюджету, запросите КП с кодом исполнения и расчёт доставки.",
 });
 
 export default function PricesPage() {
