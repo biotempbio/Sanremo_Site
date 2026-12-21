@@ -32,12 +32,32 @@ function DocumentRequest({ task }: { task: string }) {
   </LeadForm>;
 }
 
-function DrawingRequest({file, selected}: {file: DocumentEntry; selected: string}) {
-  if (file.type !== "Взрыв-схема" && file.type !== "Электросхема") return null;
+type NextStep = "service" | "product" | "drawing";
+
+function trackStep(step: NextStep) {
+  const id = Number(process.env.NEXT_PUBLIC_METRIKA_ID);
+  if (!id || location.hostname !== "sanremomachines.ru") return;
+  try { window.ym?.(id, "params", { document_step: { [step]: 1 } }); }
+  catch { /* Navigation must also work without analytics. */ }
+}
+
+function DocumentAction({file, selected, models}: {file: DocumentEntry; selected: string; models: ModelOption[]}) {
   const model = file.models.includes(selected) ? selected : file.models.length === 1 ? file.models[0] : "";
+  const match = models.find(item => item.slug === model);
+  if (file.type === "Эксплуатационная документация") {
+    return <a className="drawing-request" onClick={() => trackStep("service")}
+      href={match ? `/service/?model=${match.slug}#request` : "/service/#request"}>
+      {match ? `Сервис ${match.name}` : "Обратиться в сервис"}
+    </a>;
+  }
+  if (file.type === "Брошюра" && match) {
+    return <a className="drawing-request" onClick={() => trackStep("product")}
+      href={`/products/${match.family}/${match.slug}/`}>Цены и исполнения</a>;
+  }
+  if (file.type !== "Взрыв-схема" && file.type !== "Электросхема") return null;
   const params = new URLSearchParams({drawing: file.id});
   if (model) params.set("model", model);
-  return <a className="drawing-request" href={`/parts/?${params}`}>Запросить деталь по схеме</a>;
+  return <a className="drawing-request" onClick={() => trackStep("drawing")} href={`/parts/?${params}`}>Запросить деталь по схеме</a>;
 }
 
 export function DocumentLibrary({ models, nodes }: { models: ModelOption[]; nodes: NodeLink[] }) {
@@ -131,13 +151,13 @@ export function DocumentLibrary({ models, nodes }: { models: ModelOption[]; node
             <div className="table-scroll document-desktop"><table className="data"><thead><tr><th>Модель</th><th>Документ</th><th>Тип</th><th>Файл</th></tr></thead><tbody>
               {group.files.map((document) => <tr id={document.id} key={document.id}>
                 <td>{document.models.map(nameOf).join(", ")}</td><td><b>{document.name}</b>{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<DocumentPages href={document.href} /></td><td>{document.type}</td>
-                <td><a className="link-arrow" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} /></td>
+                <td><a className="link-arrow" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DocumentAction file={document} selected={model} models={models} /></td>
               </tr>)}
             </tbody></table></div>
             <div className="document-mobile">
               {group.files.map((document) => <article className="document-card" key={document.id}>
                 <p className="eyebrow">{document.type}</p><h3>{document.name}</h3><DocumentPages href={document.href} />{document.originalName && <small className="document-origin">{document.article && <>Артикул {document.article} · </>}Исходный файл: {document.originalName}</small>}<p className="small">{document.models.map(nameOf).join(", ")}</p>
-                <a className="btn btn-solid" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DrawingRequest file={document} selected={model} />
+                <a className="btn btn-solid" href={document.href} target="_blank" rel="noopener noreferrer">Открыть PDF · {fileSizeMb(document.bytes)}</a><DocumentAction file={document} selected={model} models={models} />
               </article>)}
             </div>
           </> : <div className="document-no-files"><p>Нужен документ для {group.title === "Архивные модели" ? "архивной модели" : group.title}? Укажите название или тип документа и оставьте контакт для ответа.</p>

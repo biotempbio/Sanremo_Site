@@ -1,0 +1,5 @@
+.wrap { display: grid; min-width: 0; gap: 6px; margin-block: 6px; }
+.download { display: inline-flex; gap: 9px; align-items: center; justify-content: center; padding: 8px 14px; min-height: 44px; color: var(--forest); background: #edf2ef; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; cursor: pointer; border: 1px solid transparent; }
+.download:hover, .download:focus-visible { border-color: currentColor; }
+.download:disabled { cursor: progress; opacity: .7; }
+.wrap p { font-size: 14px; margin: 0; }

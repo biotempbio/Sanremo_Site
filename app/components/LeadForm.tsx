@@ -124,7 +124,7 @@ export function LeadForm({ form, children, className, style, submitLabel }: { fo
   const hint = invalidHint && <span role="alert" id={hintId} className={styles.hint}>{invalidHint.message}</span>;
   const label = invalidHint?.field.closest("label");
   return <form ref={formRef} method="post" className={className} style={style} onSubmit={submit} aria-busy={state === "sending"}
-    onFocus={() => { if (!started.current) { started.current = true; measure("start"); } }}
+    onFocus={event => { if (event.target.closest("[data-quote-pdf]")) return; if (!started.current) { started.current = true; measure("start"); } }}
     onInvalid={(event) => {
       const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (field.validity.valueMissing) field.setCustomValidity(field.type === "checkbox" ? "Подтвердите согласие на обработку персональных данных." : `Заполните поле «${field.closest("label")?.querySelector("span")?.textContent || field.name}».`);
