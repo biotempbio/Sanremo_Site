@@ -10,9 +10,9 @@ import { rows, byModel, byType, partPath } from "./sections";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
 
 export const metadata: Metadata = pageMetadata("/parts/", {
-  title: "Запчасти Sanremo — каталог ЗИП с совместимостью и наличием",
+  title: "Запчасти для кофемашин Sanremo — цены, наличие и схемы",
   description:
-    "Запчасти Sanremo в России: поиск по артикулу, названию и модели, совместимость, цена и наличие. Запрос нужной детали через BIO.",
+    "Найдите запчасти Sanremo по артикулу или модели кофемашины. Проверьте цену и наличие, сравните детали по взрыв-схеме и уточните совместимость по серийному номеру.",
 });
 
 export default function PartsPage() {
@@ -40,7 +40,7 @@ export default function PartsPage() {
 
         
         <section className="wrap section-tight">
-          <p className="small">Для архивной модели <a href="/products/capri/">Sanremo Capri</a> откройте <a href="/parts/?q=Capri">запчасти Capri</a>.</p>
+          <p className="small">Для <a href="/products/capri/">Sanremo Capri</a> откройте <a href="/parts/?q=Capri">запчасти Capri</a>. Для серии Milano сверьте надпись на шильдике и выберите <a href="/parts/?q=Milano">Milano</a> или <a href="/parts/?q=Milano%20LX">Milano LX</a>.</p>
           <nav className="part-directory" aria-label="Каталоги запчастей">
             {[byType, byModel].map((group,index) => <details key={index}>
               <summary>{index ? "По модели кофемашины" : "По типу детали"}</summary>
@@ -56,6 +56,24 @@ export default function PartsPage() {
             }))}
           />
         </section>
+
+        {[
+          ["169700", "10122522", "cafe-racer"], ["197467", "10302184B", "f18-mb"],
+          ["202156", "KR11A3600000", "d8"], ["202157", "KR11A3000000", "d8"],
+        ].every(([code, article, model]) => rows.some(row => row.code === code && row.article === article && row.modelSlugs.includes(model))) &&
+        <section className="wrap section-tight">
+          <h2>Как отличить похожие запчасти Sanremo</h2>
+          <div className="grid g3">
+            <div><h3>Панель Café Racer</h3>
+              <p>На позиции 21 в схеме 2021 года указан артикул 10112522, а в схеме 2025 года — 10122522. Перед заказом сверьте год схемы и маркировку на панели.</p>
+              <a href="/parts/cafe-racer/#part-169700">Панель 10122522</a></div>
+            <div><h3>Гайка паровой трубки D8</h3>
+              <p>У гаек <a href="/parts/d8/#part-202157">KR11A3000000</a> и <a href="/parts/d8/#part-202156">KR11A3600000</a> различаются цифры в середине кода. Сравните артикул целиком и проверьте диаметр трубки.</p></div>
+            <div><h3>Клапан F18 MB</h3>
+              <p>Если в поиске несколько вариантов трёхходового клапана, сравните обозначение корпуса и маркировку катушки. Для проверки пригодятся фото и серийный номер кофемашины.</p>
+              <a href="/parts/f18-mb/#part-197467">Клапан 10302184B</a></div>
+          </div>
+        </section>}
 
         <section className="section bg-gray">
           <div className="wrap">

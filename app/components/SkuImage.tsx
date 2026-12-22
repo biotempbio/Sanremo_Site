@@ -1,5 +1,3 @@
-"use client";
-
 import { variantsForImage } from "@/lib/responsive-images";
 import SkuPhoto from "./SkuPhoto";
 

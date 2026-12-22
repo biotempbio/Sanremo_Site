@@ -1,3 +1,4 @@
+import { variantsForImage } from "@/lib/responsive-images";
 import { RequestLink } from "@/app/components/RequestLink";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { FamilyCare } from "@/app/components/ModelCare";
@@ -85,6 +86,9 @@ export default async function FamilyPage({ params }: Props) {
   const d8Copy = family === "d8" ? seoPackageApprovedCopy["/products/d8/"] : undefined;
   const familyFaq = [...familyQuestions(f, fmodels, allSkus), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])];
   const searchCopy = familySearchCopy(f);
+  const hero = variantsForImage(officialImageForFamily(f.slug) ?? "");
+  const candidates = hero?.avif?.length ? hero.avif : hero?.webp;
+  const heroSizes = family === "d8" ? "(max-width: 900px) 800px, 1200px" : "(max-width: 900px) 100vw, 50vw";
   const offerCatalog = machineOfferCatalog(`Кофемашины Sanremo ${f.name}: исполнения`, allSkus, f);
 
 
@@ -103,7 +107,9 @@ export default async function FamilyPage({ params }: Props) {
         <section>
           <div className="module a">
             <div className="module-photo" style={{ minHeight: family === "d8" ? 280 : 420, height: family === "d8" ? "clamp(280px, 30vw, 420px)" : undefined }}>
-              <ResponsiveImage src={officialImageForFamily(f.slug) ?? ""} alt={family === "d8" ? "Семейство Sanremo D8 и D8 PRO" : `Sanremo ${f.name}`} width={family === "d8" ? 1500 : 1536} height={family === "d8" ? 559 : 864} priority sizes={family === "d8" ? "(max-width: 900px) 800px, 1200px" : "(max-width: 900px) 100vw, 50vw"} />
+              {candidates?.length ? <link rel="preload" as="image" type={hero?.avif?.length ? "image/avif" : "image/webp"} fetchPriority="high"
+                imageSrcSet={candidates.map(v => v.src + " " + v.width + "w").join(", ")} imageSizes={heroSizes} /> : null}
+              <ResponsiveImage src={officialImageForFamily(f.slug) ?? ""} alt={family === "d8" ? "Семейство Sanremo D8 и D8 PRO" : `Sanremo ${f.name}`} width={family === "d8" ? 1500 : 1536} height={family === "d8" ? 559 : 864} priority sizes={heroSizes} />
             </div>
             <div className="module-copy">
               <p className="eyebrow">Линейка · {f.architecture}</p>

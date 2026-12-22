@@ -1,3 +1,4 @@
+import { ArchiveParts } from "../products/ArchiveParts";
 import { RequestLink } from "./RequestLink";
 import { rows } from "../parts/sections";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -25,7 +26,7 @@ const REPLACEMENT: Partial<Record<ArchiveModelSlug,string>> = {
   napoli: "Если меняете рычажную Napoli, укажите, как бариста управляет проливом и какие этапы приготовления важно сохранить. Для расчёта нужны число групп и количество чашек за 15 минут в час пик.",
   cube: "Замерьте свободную ширину и глубину столешницы, высоту до полки и укажите, как сейчас подаётся вода. Для одногруппной машины учитывайте место для кофемолки.",
   torino: "Укажите число групп Torino, напряжение на табличке и доступную мощность на стойке. Для подбора по загрузке посчитайте заказы на эспрессо и молочные напитки за самые загруженные 15 минут.",
-  capri: "Снимите размеры места под Capri и проверьте высоту самой большой чашки. Если рассматриваете две группы, сравните габариты Zoe Compact и Competition.",
+  capri: "Снимите размеры места под Capri и проверьте высоту самой большой чашки. Если рассматриваете две группы, проверьте, сколько места останется для кофемолки.",
 };
 
 export function archiveMetadata(slug: ArchiveModelSlug): Metadata {
@@ -74,14 +75,15 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
         </div>
         <div>
           {slug === "verona"
-            ? <p>Если сохраняете стойку от Verona, сравните глубину корпуса двухгруппных машин. У Zoe Competition Tall это 524 мм, у D8 — 555 мм. <a href="/guide/oborudovanie-dlya-kofejni/#counter">Проверьте место под D8</a> с учётом кофемолки.</p>
-            : <p>Если вместо Verona RS нужна машина для двух сортов кофе с разными температурами пролива, <a href="/guide/multiboylernaya-kofemashina/">сравните способы управления температурой групп</a> у D8 PRO и F18 MB.</p>}
+            ? <p>Если сохраняете стойку от Verona, сравните глубину корпуса двухгруппных машин. У <a href="/products/zoe/zoe-competition/">Zoe Competition Tall</a> это 524 мм, у <a href="/products/d8/d8/">D8</a> — 555 мм. <a href="/guide/oborudovanie-dlya-kofejni/#counter">Проверьте место под D8</a> с учётом кофемолки.</p>
+            : <p>Если вместо Verona RS нужна машина для двух сортов кофе с разными температурами пролива, <a href="/guide/multiboylernaya-kofemashina/">сравните способы управления температурой групп</a> у D8 PRO и F18 MB. Откройте характеристики <a href="/products/d8/d8-pro/">D8 PRO с гибридными группами</a> и <a href="/products/f18/f18-mb/">мультибойлерной F18 MB</a>.</p>}
           {replacement}
         </div>
       </section>}
 
       {copy.detail ? <section className="wrap section-tight"><h2>{copy.heading}</h2><p>{copy.detail}</p><p>{copy.service}</p>{copy.source ? <p className="small"><a href={copy.source} target="_blank" rel="noopener noreferrer">Документация Sanremo</a></p> : null}</section> : null}
 
+      <ArchiveParts slug={slug} />
       {cubeParts.length > 0 && <section className="wrap section-tight">
         <h2>Запчасти группы Cube V и Cube R</h2>
         <p>Выберите артикул, чтобы узнать цену и наличие. Для проверки исполнения укажите серийный номер машины.</p>
@@ -105,6 +107,10 @@ export function ArchiveModelPage({ slug }: { slug: ArchiveModelSlug }) {
       {!sibling && <section className="wrap section guide-decision" id="replacement" style={{scrollMarginTop:145}}>
         <div><h2>Чем заменить Sanremo {model.name}</h2><p>{REPLACEMENT[slug]}</p></div>
         <div>
+          {slug === "napoli" && <p>Если готовы перейти с рычага на электронное управление, изучите <a href="/products/opera/opera/">Opera с помпой в каждой группе</a>. Привычный способ работы с рычагом изменится.</p>}
+          {slug === "torino" && <p>Для двух групп сравните <a href="/products/zoe/zoe-sed/">Zoe SED с теплообменником</a> и <a href="/products/d8/d8/">D8 с гибридными группами</a>. Если нужны три группы, проверьте ширину трёхгруппной D8.</p>}
+          {slug === "capri" && <p>Сравните ширину <a href="/products/zoe/zoe-compact/">Zoe Compact</a> и <a href="/products/zoe/zoe-competition/">Zoe Competition</a> с доступным местом на стойке.</p>}
+          {slug === "cube" && <p>Для работы на одной группе сравните <a href="/products/you/you/">YOU</a> и <a href="/products/d8/d8/">D8 в исполнении на одну группу</a>. Сверьте требования к подключению с возможностями кухни.</p>}
           {replacement}
           <p><a className="link-arrow" href="/choose/">Подобрать самостоятельно →</a></p>
           {slug === "capri" && <p><a href="/products/zoe/#family-prices">Сравнить исполнения Zoe</a></p>}

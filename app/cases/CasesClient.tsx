@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { RequestLink } from "../components/RequestLink";
+import styles from "./CaseCard.module.css";
 import { CaseCard } from "./CaseCard";
 import { sanremoCases } from "@/lib/cases";
 
@@ -77,16 +78,18 @@ export function CasesClient() {
       {(city || model) && <button className="btn" type="button" onClick={() => update("", "")}>Сбросить</button>}
     </div>
     <p className="small case-count" role="status">Проектов: {shown.length}</p>
-    {shown.length ? <div className="cases-grid">{shown.map((entry) => <CaseCard key={entry.slug} entry={entry} onOpenGallery={openGallery} />)}</div>
+    {shown.length ? <div className="cases-grid">{shown.map((entry, index) => <CaseCard featured={index === 0} key={entry.slug} entry={entry} onOpenGallery={openGallery} />)}</div>
       : <div className="empty"><p>По этим условиям проектов пока нет.</p><button className="btn" onClick={() => update("", "")}>Показать все проекты</button></div>}
     {selectedCase && <dialog ref={dialogRef} className="case-lightbox" aria-label={`Фотографии ${selectedCase.name.value}`} onCancel={() => setGallery(null)}>
       <div className="case-lightbox-backdrop" aria-hidden="true" onClick={() => setGallery(null)} style={{ backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }} />
       <div className="case-lightbox-panel">
         <button className="case-lightbox-close" type="button" onClick={() => setGallery(null)} aria-label="Закрыть галерею">×</button>
-        <div className="case-lightbox-stage" onTouchStart={(event) => { const point = event.touches[0]; touchStart.current = point ? { x: point.clientX, y: point.clientY } : null; }} onTouchEnd={(event) => endSwipe(event.changedTouches[0]?.clientX ?? 0, event.changedTouches[0]?.clientY ?? 0)}>
+        <div className={`case-lightbox-stage ${styles.stage}`} onTouchStart={(event) => { const point = event.touches[0]; touchStart.current = point ? { x: point.clientX, y: point.clientY } : null; }} onTouchEnd={(event) => endSwipe(event.changedTouches[0]?.clientX ?? 0, event.changedTouches[0]?.clientY ?? 0)}>
           <button className="case-lightbox-side case-lightbox-prev" type="button" onClick={() => changePhoto(-1)} aria-label="Предыдущее фото">←</button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="case-lightbox-image" src={selectedCase.photos[photoIndex].value} alt={selectedCase.photos[photoIndex].alt ?? `${selectedCase.name.value} — фотография ${photoIndex + 1} из ${selectedCase.photos.length}`} />
+          <ResponsiveImage className="case-lightbox-image" priority
+            width={selectedCase.photos[photoIndex].width ?? 1200} height={selectedCase.photos[photoIndex].height ?? 900}
+            sizes="(max-width: 620px) calc(100vw - 44px), (max-width: 1375px) calc(80vw - 36px), 1064px"
+            src={selectedCase.photos[photoIndex].value} alt={selectedCase.photos[photoIndex].alt ?? `${selectedCase.name.value} — фотография ${photoIndex + 1} из ${selectedCase.photos.length}`} />
           <button className="case-lightbox-side case-lightbox-next" type="button" onClick={() => changePhoto(1)} aria-label="Следующее фото">→</button>
         </div>
         <div className="case-lightbox-caption"><div><b>{selectedCase.name.value}</b><span>{selectedCase.city.value} · {selectedCase.model ? `Sanremo ${selectedCase.model.value}` : "Оборудование Sanremo"}</span></div><div className="case-lightbox-caption-side"><span aria-live="polite">{photoIndex + 1} из {selectedCase.photos.length}</span>{selectedCase.page && <a href={`/cases/${selectedCase.slug}/`}>Подробнее о проекте</a>}{selectedTelegramPost && <a href={`https://t.me/sanremofamily/${selectedTelegramPost}`} target="_blank" rel="noopener noreferrer">Пост в Telegram</a>}</div></div>

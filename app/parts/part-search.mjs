@@ -22,7 +22,7 @@ const keys = new Map(Object.entries(aliases).map(([key, terms]) => [normalized(k
 const searchText = new WeakMap();
 function searchable(part) {
   if (!searchText.has(part)) {
-    searchText.set(part, normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" ")));
+    searchText.set(part, normalized([part.name, part.article, part.code, part.node, ...part.models].filter(Boolean).join(" ").replace(/é/gi, "e")));
   }
   return searchText.get(part);
 }
@@ -44,9 +44,25 @@ export function exactPartCode(part, query) {
   return identifiers.get(part).includes(key);
 }
 
+// Model spelling affects search only. Never transliterate manufacturer's codes.
+const modelWords = new Map(Object.entries({
+  "д8":"d8", "про":"pro", "ф18":"f18", "мб":"mb", "сб":"sb",
+  "зое":"zoe", "зои":"zoe", "зоэ":"zoe", "компакт":"compact", "компетишн":"competition",
+  "сед":"sed", "сап":"sap", "кафе":"cafe", "рейсер":"racer", "ю":"you",
+  "опера":"opera", "милано":"milano", "лх":"lx", "капри":"capri", "верона":"verona",
+}));
+function modelQuery(query) {
+  const clean = query.trim().toLowerCase().replace(/^(?:сан[ -]?ремо|san[ -]?remo)\s+/u, "");
+  return clean.split(/\s+/).map(word => modelWords.get(word) ?? word).join(" ");
+}
+
 export function matchesPart(part, query) {
   if (exactPartCode(part, query)) return true;
-  const phrase = normalized(query);
+  const words = modelQuery(query);
+  if (["milano", "milano lx", "d8 pro", "zoe compact", "zoe competition", "zoe sed", "zoe sap", "f18 mb", "f18 sb"].includes(words)) {
+    return part.models.some(name => name.toLowerCase() === words);
+  }
+  const phrase = normalized(words.replace(/é/gi, "e"));
   const source = searchable(part);
   if (source.includes(phrase)) return true;
   if (keys.get(phrase)?.some(term => source.includes(term))) return true;

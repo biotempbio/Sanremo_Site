@@ -3,13 +3,16 @@ import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { caseHref, type SanremoCase } from "@/lib/cases";
 import { CardAction } from "@/app/components/ActionArrow";
 
-export function CaseCard({ entry, compact = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; onOpenGallery?: (entry: SanremoCase, index?: number) => void }) {
+export function CaseCard({ entry, compact = false, featured = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; featured?: boolean; onOpenGallery?: (entry: SanremoCase, index?: number) => void }) {
   const href = caseHref(entry);
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const portraitCover = Boolean(coverPhoto?.width && coverPhoto?.height && coverPhoto.height > coverPhoto.width);
   const image =
     <ResponsiveImage src={entry.cover} width={coverPhoto?.width ?? 1200} height={coverPhoto?.height ?? 900}
-      sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      priority={featured}
+      sizes={featured
+        ? "(max-width: 980px) 92vw, (max-width: 1520px) 61vw, 922px"
+        : "(max-width: 620px) 92vw, (max-width: 980px) 46vw, (max-width: 1520px) 31vw, 450px"}
       alt={coverPhoto?.alt ?? `${entry.name.value}, ${entry.city.value} — Sanremo${entry.model ? " " + entry.model.value : ""}`} style={portraitCover ? { objectFit: "contain" } : undefined} />;
   if (onOpenGallery && !compact) {
     const previews = !entry.page && entry.photos.length > 1;

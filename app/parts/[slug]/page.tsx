@@ -35,6 +35,9 @@ export async function generateMetadata(props: Props) {
 export default async function Page(props: Props) {
   const {slug, model, name, intro, items, heading} = await lookup(props);
   const example = selection(slug, items);
+  const alternatives = model && ["d8","zoe","f18"].includes(slug.split("-")[0])
+    ? byModel.filter(item => item.slug !== slug && item.slug.split("-")[0] === slug.split("-")[0])
+    : [];
   const drawings = model ? documentsForModel(model.slug).filter(doc => doc.type === "Взрыв-схема") : [];
   const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
   const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
@@ -88,6 +91,14 @@ export default async function Page(props: Props) {
             </form>
           </div>)}
         </details>}
+        {alternatives.length > 0 && <p className="small" style={{marginBlock:16}}>
+          {slug.startsWith("zoe") ? "Уточните версию Zoe на шильдике. У других исполнений отличаются панели управления и комплектация."
+            : slug.startsWith("d8") ? "Для замены клавиатуры проверьте обозначение PRO на табличке машины. Если указана другая версия, откройте её каталог."
+            : "Перед подбором деталей бойлера сверьте обозначение SB или MB. Для другой версии откройте отдельный каталог."}
+          {" "}{alternatives.map((item, index) => <span key={item.slug}>
+            {index ? " · " : ""}<a href={partPath(item.slug)}>Запчасти {item.name}</a>
+          </span>)}
+        </p>}
         <PartsClient nodePaths={nodePaths} machinePaths={machinePaths} comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">

@@ -12,7 +12,7 @@ const choices: Partial<Record<string, Choice[]>> = {
     { title: "Café Racer на три группы", text: "Если в часы пик оба бариста ждут свободную группу, сравните трёхгруппное исполнение. До заказа сверьте ширину корпуса и мощность выбранной версии с проектом стойки.", options: [["cafe-racer", "Выбрать три группы", 3]] },
   ],
   zoe: [
-    { title: "Zoe Compact или Competition", text: "У Zoe Compact и Competition две группы. Для контроля времени пролива обратите внимание на таймер Competition.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
+    { title: "Zoe Compact или Competition", text: "Для высоких стаканов проверьте высоту группы в выбранном исполнении. Время пролива у Competition удобно отслеживать по таймеру.", options: [["zoe-compact", "Размеры Compact", 2], ["zoe-competition", "Оснащение Competition", 2]] },
     { title: "Zoe SAP или SED", text: "У Zoe SAP бариста сам останавливает подачу воды. В Zoe SED можно задать объём порции, чтобы во время пролива заняться молоком.", options: [["zoe-sap", "Ручной пролив SAP", 2], ["zoe-sed", "Дозирование SED", 2]] },
   ],
   d8: [

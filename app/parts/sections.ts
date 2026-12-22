@@ -45,6 +45,7 @@ export const rows: PartRow[] = allParts.map((p) => {
     : [...new Set(linked.map(s => s!.model))];
   const other = otherEquipment.get(p.code);
   const names = [...new Set([
+    ...["Milano", "Milano LX"].filter(label => explicitModels.includes(label.toUpperCase())),
     ...slugs.map(slug => modelNames.get(slug)!).filter(Boolean),
     ...(other && other[0] === article ? [other[1]] : []),
     ...(capriCodes.has(p.code) ? ["Capri"] : []),
