@@ -59,7 +59,7 @@ export default function HomePage() {
           <p className="eyebrow">Официальный дистрибьютор Sanremo</p>
           <h1>Профессиональные кофемашины Sanremo в России</h1>
           <p className="home-subtitle">От одной до трёх групп</p>
-          <p className="lead">Для кофеен, ресторанов и отелей. Выберите машину под меню и размеры стойки. Сравните <a href="/prices/">цены и наличие</a>, проверьте требования к подключению.</p>
+          <p className="lead">Для кофеен, ресторанов и отелей. Выберите кофемашину по числу групп и ширине стойки. Проверьте <a href="/prices/">цены и наличие на складе в Москве</a> или рассчитайте доставку в свой город.</p>
           <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Каталог и цены</a></div>
         </div>
         <figure className="home-hero-image">
@@ -76,13 +76,13 @@ export default function HomePage() {
       </div></section>
 
       <section className="wrap section">
-        <div className="sec-head"><div><p className="eyebrow">Начните с задачи</p><h2>Выберите путь к подходящей машине</h2></div><p className="lead">Не нужно искать данные в PDF: ключевые параметры, исполнения и статусы собраны в каталоге.</p></div>
+        <div className="sec-head"><div><p className="eyebrow">Начните с задачи</p><h2>Выберите путь к подходящей машине</h2></div><p className="lead">Для одной группы с настройкой профиля пролива посмотрите <a href="/products/you/">Sanremo YOU</a>. Если нужны две или три группы с одним бойлером, подойдёт <a href="/products/f18/f18-sb/">Sanremo F18 SB</a>.</p></div>
         <div className="home-tasks">{tasks.map((task, index) => <a className="home-task" href={task.href} key={task.href}><span>0{index + 1}</span><h3>{task.title}</h3><p>{task.text}</p><CardAction>Открыть</CardAction></a>)}</div>
         <nav className="home-solution-links" aria-label="Кофемашины по формату"><span>Выбор машины:</span><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины</a><a href="/solutions/kofejnya/">Для кофейни</a><a href="/solutions/restoran/">Для ресторана</a><a href="/solutions/pekarnya/">Для пекарни</a><a href="/solutions/odnogruppnye-kofemashiny/">На одну группу</a><a href="/guide/dvuhgruppnaya-kofemashina/">На две группы</a><a href="/solutions/otel/">Для отеля</a><a href="/solutions/kofe-s-soboj/">Кофе с собой</a><a href="/leasing/">В лизинг</a><a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Бюджет открытия кофейни</a></nav>
       </section>
 
       <section className="bg-gray"><div className="wrap section">
-        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Для узкой стойки сопоставьте <a href="/products/zoe/">Zoe Compact и Competition</a>. Для двух сортов кофе сравните настройку температуры у <a href="/products/d8/">D8</a> и <a href="/products/d8/d8-pro/">D8 PRO</a>.</p></div>
+        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Для узкой стойки сопоставьте <a href="/products/zoe/">Zoe Compact и Competition</a>. Для двух сортов кофе сравните настройку температуры у <a href="/products/d8/">Sanremo D8</a> и <a href="/products/d8/d8-pro/">D8 PRO</a>.</p></div>
         <div className="home-products">{lineup.map(({ label, image, model, family }) => <a className="card home-product-card" href={modelPath(model)} key={model.slug}>
           <span className="home-product-image"><ResponsiveImage src={image} alt={`Sanremo ${label}`} width={960} height={640} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" /></span>
           <span className="card-body"><span className="eyebrow">{family?.tagline ?? "Профессиональная кофемашина"}</span><h3 className="home-product-title">{label}</h3><span className="small">{lineupDescriptions[model.slug]}</span><span className="card-foot"><ModelCommercialSummary slug={model.slug} /><CardAction>Открыть модель</CardAction></span></span>

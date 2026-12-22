@@ -1,3 +1,4 @@
+import { byModel, partPath } from "@/app/parts/sections";
 import { variantsForImage } from "@/lib/responsive-images";
 import { RequestLink } from "@/app/components/RequestLink";
 import { ProjectShelf } from "@/app/components/ProjectPath";
@@ -117,7 +118,11 @@ export default async function FamilyPage({ params }: Props) {
               <span className="plaque plaque-lg">{f.tagline}</span>
               <p className="lead">{d8Copy?.intro ?? searchCopy.intro}</p>
               <div className="chips" style={{ margin: "6px 0 20px" }}>
-                {f.scenarios.map((s) => <span className="tag tag-solid" key={s}>{s}</span>)}
+                {["d8", "f18", "you"].includes(family) ? fmodels.map(model =>
+                  <a key={model.slug} className="btn btn-sm" style={{minHeight:44}} href={`/products/${family}/${model.slug}/`}>
+                    {model.name} · {model.slug === "you" ? "1 группа" : model.slug === "d8" ? "1–3 группы" : "2–3 группы"}
+                  </a>
+                ) : f.scenarios.map((s) => <span className="tag tag-solid" key={s}>{s}</span>)}
               </div>
               <div className="grid g3" style={{ gap: 14, marginBottom: 24 }}>
                 <Fact k="Моделей" v={String(fmodels.length)} />
@@ -150,7 +155,9 @@ export default async function FamilyPage({ params }: Props) {
           <div className="sec-head">
             <div>
               <p className="eyebrow">Что доступно в России</p>
-              <h2>Модели и версии</h2>
+              <h2>{family === "d8" ? "Цены и исполнения Sanremo D8 и D8 PRO" :
+                family === "f18" ? "Цены и исполнения F18 SB и F18 MB" :
+                family === "you" ? "Цены и исполнения Sanremo YOU" : "Модели и версии"}</h2>
             </div>
             <p className="small" style={{ maxWidth: "56ch" }}>
               Сравните <a href="#family-prices">цены, мощность и напряжение всех исполнений</a>. Выберите строку с нужным цветом и числом групп, чтобы запросить предложение.
@@ -184,6 +191,8 @@ export default async function FamilyPage({ params }: Props) {
                       <div className="family-actions">
                         {offer && <p className="small family-offer-action"><a href={href}>Выбрать это исполнение →</a></p>}
                         <a className="small" href={`/products/${family}/${m.slug}/`}>Все исполнения {m.name}</a>
+                        {byModel.some(section => section.slug === m.slug) &&
+                          <a className="small" href={partPath(m.slug)}>Запчасти Sanremo {m.name}</a>}
                         {offer && <RequestLink origin="family" model={m.name} className="btn family-quote"
                           task={`Прошу прислать КП на Sanremo ${m.name}, ${offer.sku.groups} гр. ${[offer.sku.color, offer.sku.edition !== "Base" && offer.sku.edition].filter(Boolean).join(" ")} (код ${offer.sku.code}). Цена на сайте ${money(offer.sku.rrp)}. Уточните срок поставки и условия доставки.`}>Запросить КП</RequestLink>}
                       </div>

@@ -51,8 +51,9 @@ function measureSearch(stage: SearchStage, miss?: SearchMiss) {
 }
 
 export default function PartsClient({
-  parts, nodes, models, nodePaths, machinePaths, sectionName, fixedModel, initialFilters, example, comparison,
+  parts, nodes, models, pageLinks, nodePaths, machinePaths, sectionName, fixedModel, initialFilters, example, comparison,
 }: {
+  pageLinks?: Record<string, { href: string; page: number }>;
   nodePaths?: Record<string, { name: string; href: string }>;
   machinePaths?: Record<string, string>;
   comparison?: ReturnType<typeof compareParts>;
@@ -353,7 +354,13 @@ export default function PartsClient({
                     <tr key={p.code} data-part-code={p.code} id={`part-${p.code}`}>
                       <td data-label="Артикул" className="sku" style={{ fontWeight: 700 }}>
                         <span>{p.article ?? p.code}
-                        {p.article && p.code !== p.article && <small style={{display:"block",fontWeight:400}}>Код {p.code}</small>}</span>
+                        {p.article && p.code !== p.article && <small style={{display:"block",fontWeight:400}}>Код {p.code}</small>}
+                        {pageLinks?.[p.code] && <a style={{display:"flex",alignItems:"center",minHeight:44,fontWeight:500,fontSize:14,fontFamily:"inherit",textDecoration:"underline",textUnderlineOffset:3}} data-drawing-page=""
+                          href={pageLinks[p.code].href + "#page=" + pageLinks[p.code].page}
+                          target="_blank" rel="noopener noreferrer"
+                          aria-label={`Артикул ${p.article} в схеме, страница ${pageLinks[p.code].page} (PDF)`}>
+                          Схема · с. {pageLinks[p.code].page}
+                        </a>}</span>
                       </td>
                       <td data-label="Деталь">{p.name}</td>
                       <td data-label="Узел" className="tiny">

@@ -2,12 +2,12 @@
   {
     "path": "app/parts/[slug]/page.tsx",
     "date": "2026-12-22",
-    "sha256": "016d87c3d5ec635f51192c051e30eb856092b2b5da9bb3e22d3208cdffcbeee7"
+    "sha256": "c4a22ccee7c171ef12a53bf5db27968642de773c35d96b15b4616b3ad9c97062"
   },
   {
     "path": "app/products/[family]/page.tsx",
     "date": "2026-12-22",
-    "sha256": "49fdacc23dae3d3009ce4fbed9def4e47a9d6f99056def0f6a1b8ec4e28396ea"
+    "sha256": "5718917cfbc89786b88ab81b0357d0ae2fe62097435ca554e001462cf7c93435"
   },
   {
     "path": "app/prices/page.tsx",
@@ -91,8 +91,8 @@
   },
   {
     "path": "app/parts/PartsClient.tsx",
-    "date": "2026-12-21",
-    "sha256": "b4127bf53d284199725b0a5bb1971fd5220c29702b3aeb9f6197e852c76a0f70"
+    "date": "2026-12-22",
+    "sha256": "4519effbfc0621d3c4518bb436d9b202b619c95bad04293acbc4c57c2ff5bab6"
   },
   {
     "path": "app/solutions/StationQuote.tsx",
@@ -171,13 +171,13 @@
   },
   {
     "path": "app/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "8151df958bbfbf5100d8c06773e4dc13155209e08696be2b9df3884dfc0eadcd"
+    "date": "2026-12-22",
+    "sha256": "59aedab4a55d18ce51051f6cf8004827cea02d90137b873106b9c52bbf44de52"
   },
   {
     "path": "lib/seo-upgrade-content.ts",
     "date": "2026-12-22",
-    "sha256": "8db01e7465cffaebeaebbd8d1346a9ac2ed0856b618767b6cc3697c8289bcf22"
+    "sha256": "49fd72766e27fb171411ebdb31bc269851650e46911bf07e3420430c3a25b380"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -217,16 +217,31 @@
   {
     "path": "lib/product-search.ts",
     "date": "2026-12-22",
-    "sha256": "d3eab9a24d177bc8bbf9e6b729b0bdd19e9bb9ff8938c1eb2f0c931ac71dcdda"
+    "sha256": "5f04cc14e0bc02ac2b7a6ae3cb731db8f646b2cfa738c3895e1dc26ace79106b"
   },
   {
     "path": "lib/verified-part-names.mjs",
     "date": "2026-12-22",
-    "sha256": "64ba73c0a1e6d7fff5b2afdc73e062481a5f9e4678301cf35a8b2f691bf3ac31"
+    "sha256": "26eeb7d2a904e6fa924f96656e0fdb76d89d2ca3080ba255780a876a6b4934fa"
   },
   {
     "path": "app/components/SkuImage.tsx",
     "date": "2026-12-22",
     "sha256": "a7c67baeb8f94308d785e153ee9c8ee0d5079e1cb058efe3b157682efba27af0"
+  },
+  {
+    "path": "data/part-drawing-pages.json",
+    "date": "2026-12-22",
+    "sha256": "12ea9c13b2846388c3a0387edb96d759ad1a03c9702560fa6080a9eec698fef9"
+  },
+  {
+    "path": "data/reviewed-part-models.json",
+    "date": "2026-12-22",
+    "sha256": "8746fc575c9d3575fb318d8e5e08afb7e685d9120bff29bf6974726e0c6286c2"
+  },
+  {
+    "path": "app/components/SeoPackageApprovedCopy.tsx",
+    "date": "2026-12-22",
+    "sha256": "b8d7c03662fe9c0c3f1bf990f60b9c17b0858ee6f07c58a68953d09fab1f53de"
   }
 ]

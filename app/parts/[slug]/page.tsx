@@ -1,3 +1,4 @@
+import drawingIndex from "@/data/part-drawing-pages.json";
 import { compareParts } from "../compare";
 import styles from "./Route.module.css";
 import { selection } from "../selection";
@@ -39,6 +40,17 @@ export default async function Page(props: Props) {
     ? byModel.filter(item => item.slug !== slug && item.slug.split("-")[0] === slug.split("-")[0])
     : [];
   const drawings = model ? documentsForModel(model.slug).filter(doc => doc.type === "Взрыв-схема") : [];
+  // Only surface exact references inside the already selected model.
+  // Never use a matching number to infer compatibility or an alternate SKU.
+  const pageLinks: Record<string, { href: string; page: number }> = {};
+  for (const doc of drawings) {
+    const pages: Record<string, number | undefined> | undefined = drawingIndex.find(entry => entry.id === doc.id)?.pages;
+    if (!pages) continue;
+    for (const row of items) {
+      const page = row.article && pages[row.article];
+      if (page && !pageLinks[row.code]) pageLinks[row.code] = { href: doc.href, page };
+    }
+  }
   const nodes = Array.from(new Set(items.map(row => row.node)), node => ({node, count: items.filter(row => row.node === node).length}));
   const compatible = models.filter(m => items.some(row => row.modelSlugs.includes(m.slug)));
   // Count actual intersections. One article may belong to several machines.
@@ -99,7 +111,8 @@ export default async function Page(props: Props) {
             {index ? " · " : ""}<a href={partPath(item.slug)}>Запчасти {item.name}</a>
           </span>)}
         </p>}
-        <PartsClient nodePaths={nodePaths} machinePaths={machinePaths} comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
+        {Object.keys(pageLinks).length > 0 && <p className="small">Ссылка «Схема» рядом с артикулом открывает страницу PDF с этим номером. Перед заказом сверьте год выпуска и исполнение машины.</p>}
+        <PartsClient pageLinks={pageLinks} nodePaths={nodePaths} machinePaths={machinePaths} comparison={compareParts(slug, items)} example={example} parts={items} initialFilters={quickCounts(items)} nodes={nodes} models={compatible.map(({slug,name})=>({slug,name}))} sectionName={heading} fixedModel={model?.slug} />
       </section>
       {related.length > 0 && <section className="wrap section-tight">
         <h2>{model ? "Разделы каталога запчастей" : "Каталоги по моделям"}</h2>
