@@ -59,7 +59,7 @@ export default function HomePage() {
           <p className="eyebrow">Официальный дистрибьютор Sanremo</p>
           <h1>Профессиональные кофемашины Sanremo в России</h1>
           <p className="home-subtitle">От одной до трёх групп</p>
-          <p className="lead">Для кофеен, ресторанов и отелей. Выберите кофемашину по числу групп и ширине стойки. Проверьте <a href="/prices/">цены и наличие на складе в Москве</a> или рассчитайте доставку в свой город.</p>
+          <p className="lead">Для кофеен, ресторанов и отелей. Выберите кофемашину по числу групп и ширине стойки. Проверьте <a href="/prices/">цены на кофемашины Sanremo и наличие в Москве</a> или рассчитайте доставку в свой город.</p>
           <div className="home-actions"><a className="btn btn-solid" href="/choose/">Подобрать модель</a><a className="btn" href="/products/">Каталог и цены</a></div>
         </div>
         <figure className="home-hero-image">

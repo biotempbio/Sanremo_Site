@@ -1,3 +1,4 @@
+import { GroupOffers } from "@/app/components/GroupOffers";
 import { NodeLinks } from "@/app/parts/NodeLinks";
 import { partNodes, modelPartsPath, rowsForModel } from "@/app/parts/sections";
 import { ProjectShelf } from "@/app/components/ProjectPath";
@@ -156,6 +157,9 @@ export default async function ModelPage({ params }: Props) {
         <section className="wrap unified-product-shell">
           <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
+
+        {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
+        {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}
 
         {m.slug === "you" && <nav className="wrap solution-actions" aria-label="Документация YOU">
           <a href="/documents/you/you-eng.pdf">Инструкция Sanremo YOU · PDF, 18 МБ</a>

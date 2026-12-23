@@ -20,6 +20,11 @@ export default function PricesPage() {
     <main><section className="section wrap">
       <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены на кофемашины Sanremo и наличие</h1></div>
         <div><p className="lead">Если модель уже выбрана, <a href="#price-models">перейдите к ценам по моделям</a>. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. <a href="#delivery-quote">Скачайте КП на выбранное исполнение или запросите расчёт доставки</a>.</p></div></div>
+      <nav className="solution-actions" aria-label="Цены по моделям и числу групп">
+        <a className="btn" href="/products/d8/d8/#group-offers">Sanremo D8 · 1–3 группы</a>
+        <a className="btn" href="/products/f18/f18-sb/#group-offers">Sanremo F18 SB · 2–3 группы</a>
+        <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#two-group-prices">Все двухгруппные модели</a>
+      </nav>
       <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
         .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null,model:skuByCode(code)?.modelName ?? ""}))} />
       <h2 id="price-models">Все модели и исполнения</h2>
