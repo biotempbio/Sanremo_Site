@@ -7,3 +7,17 @@ export const comparisonSpecifications: Record<string, { dimensions: string; sour
   "f18-mb": { dimensions: "902 × 526 × 646,5 мм (Ш × В × Г)", source: "/documents/f18-mb/81014003a-libro-utente-f18-rus.pdf" },
   "cafe-racer": { dimensions: "877 × 534 × 702 мм (Ш × В × Г)", source: "/documents/cafe-racer/instruktsiya-cafe-racer.pdf" },
 };
+
+// Axes X, Z and Y in the manuals, §3.2.1. Group count selects the drawing column.
+export function verifiedCoreDimensions(model: string, groups: number | null, groupHeight: string | null) {
+  if (groups === 2 && model === "zoe-competition" && groupHeight === "Высокая") {
+    return { w: 720, h: 570, d: 524 };
+  }
+  if ((groups === 2 || groups === 3) && model === "d8") {
+    return { w: groups === 2 ? 808 : 1036, h: 500, d: 555 };
+  }
+  if ((groups === 2 || groups === 3) && model === "d8-pro") {
+    return { w: groups === 2 ? 807 : 1037, h: 496, d: 554 };
+  }
+  return null;
+}

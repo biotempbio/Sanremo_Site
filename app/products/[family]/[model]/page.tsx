@@ -1,3 +1,5 @@
+import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
+import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { GroupOffers } from "@/app/components/GroupOffers";
 import { NodeLinks } from "@/app/parts/NodeLinks";
 import { partNodes, modelPartsPath, rowsForModel } from "@/app/parts/sections";
@@ -104,7 +106,8 @@ export default async function ModelPage({ params }: Props) {
     groupHeight: s.groupHeight, color: s.color, colorHex: s.colorHex, edition: s.edition,
     options: shared(s.options), rrp: s.rrp, free: s.free,
     power: s.power, voltage: s.voltage, boilerTotal: s.boilerTotal,
-    sizeNet: shared(s.sizeNet), weightNet: s.weightNet,
+    sizeNet: shared(verifiedCoreDimensions(s.model, s.groups, s.groupHeight) ??
+      (s.model === "d8" ? null : s.sizeNet)), weightNet: s.weightNet,
     secondaryProps: shared(s.secondaryProps ?? []), descriptionBlocks: shared(showDescription(s.descriptionBlocks ?? [], s.description ?? "", m.name)),
     image: skuHeroMedia(s).image,
     photo: photoSources(skuHeroMedia(s).image),
@@ -158,6 +161,8 @@ export default async function ModelPage({ params }: Props) {
           <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
+        {["zoe-competition", "d8", "d8-pro"].includes(m.slug) &&
+          <StockedTwoGroup offers={stockedTwoGroup(sk)} title={`${m.name} на 2 группы на складе`} />}
         {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
         {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}
 

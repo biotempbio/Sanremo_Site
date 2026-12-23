@@ -1,3 +1,4 @@
+import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { byModel, partPath } from "@/app/parts/sections";
 import { variantsForImage } from "@/lib/responsive-images";
 import { RequestLink } from "@/app/components/RequestLink";
@@ -81,6 +82,10 @@ export default async function FamilyPage({ params }: Props) {
 
   const fmodels = modelsOfFamily(family);
   const allSkus = fmodels.flatMap((m) => skusOfModel(m.slug));
+  const coreOffers = family === "zoe"
+    ? stockedTwoGroup(allSkus.filter(sku => sku.model === "zoe-competition"))
+    : family === "d8" ? stockedTwoGroup(allSkus) : [];
+  const coreTitle = family === "zoe" ? "Zoe Competition на 2 группы со склада" : "D8 и D8 PRO на 2 группы на складе";
   const firstOffer = allSkus.filter(s => s.rrp > 0).sort(compareEditorialSkus)[0];
   const colors = [...new Map(allSkus.filter((s) => s.color).map((s) => [s.color!, s.colorHex!])).entries()];
   const familyCases = casesForFamily(family).sort((a,b) => Number(!!b.page) - Number(!!a.page));
@@ -130,7 +135,10 @@ export default async function FamilyPage({ params }: Props) {
                 {firstOffer && <Fact k={firstOffer.free > 0 ? "Со склада от" : "Под заказ от"} v={money(firstOffer.rrp)} />}
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a className="btn btn-solid" href="#family-models">Смотреть цены и исполнения</a>
+                <a className="btn btn-solid" href={coreOffers.length ? "#stocked-two-group" : "#family-models"}>
+                  {coreOffers.length ? "Двухгрупповые на складе" : "Смотреть цены и исполнения"}
+                </a>
+                {coreOffers.length > 0 && <a className="btn" href="#family-models">Все версии линейки</a>}
                 <RequestLink className="btn" origin="family" model={fmodels.length === 1 ? fmodels[0].name : undefined}
                   task={`Интересует Sanremo ${f.name}. Прошу предложить доступные исполнения, указать стоимость, требования к подключению и срок доставки.`}>Запросить предложение</RequestLink>
                 <a className="btn" href="/dealers/">Где купить</a>
@@ -142,6 +150,7 @@ export default async function FamilyPage({ params }: Props) {
         </section>
 
 
+        <StockedTwoGroup offers={coreOffers} title={coreTitle} />
         <FamilyChoice family={family} />
         {d8Copy ? <SeoPackageD8Family /> : !["zoe", "f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>

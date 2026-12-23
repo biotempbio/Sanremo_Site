@@ -1,5 +1,5 @@
 import { architectureForModel, kw, modelBySlug, type Sku } from "./catalog";
-import { comparisonSpecifications } from "./comparison-specifications";
+import { comparisonSpecifications, verifiedCoreDimensions } from "./comparison-specifications";
 import { counterMachines } from "./counter-machines";
 import { executionModelName } from "./product-execution.mjs";
 
@@ -12,7 +12,9 @@ export function comparisonFacts(s: Sku) {
   // F18 Single Boiler brochure, p. 4, two and three group drawings.
   const sb = s.model === "f18-sb" && (s.groups === 2 || s.groups === 3)
     ? (s.groups === 2 ? "901" : "1071") + " × 512 × 646,5 мм" : undefined;
-  const dimensions = sb ?? drawing?.dimensions.split(" (")[0] ?? (footprint
+  const verified = verifiedCoreDimensions(s.model, s.groups, s.groupHeight);
+  const drawingDimensions = verified ? `${verified.w} × ${verified.h} × ${verified.d} мм` : drawing?.dimensions.split(" (")[0];
+  const dimensions = sb ?? drawingDimensions ?? (footprint
     ? footprint.width+" × "+footprint.depth+" мм (Ш × Г)" : "Уточнить по исполнению");
   return {
     slug:s.model, model:executionModelName(s.model,model.name,s.groups),
