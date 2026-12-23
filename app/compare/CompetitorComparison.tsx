@@ -5,7 +5,7 @@ import { Header, Footer } from "../components/Chrome";
 import { Crumbs } from "../components/Bits";
 import { ActionArrow } from "../components/ActionArrow";
 import { architectureForModel, money } from "@/lib/catalog";
-import { editorialOffer } from "@/lib/editorial-offers";
+import { cafeRacerLeadCode, editorialOffer } from "@/lib/editorial-offers";
 import { comparisonSpecifications } from "@/lib/comparison-specifications";
 import { isStainlessZoe, zoeBrochure } from "@/lib/verified-product-facts.mjs";
 import { stockSummary } from "@/lib/format";
@@ -28,7 +28,7 @@ type Rival = {
 };
 
 function sanremoColumn(slug: string) {
-  const offer = editorialOffer(slug);
+  const offer = editorialOffer(slug, 2, slug === "cafe-racer" ? cafeRacerLeadCode : undefined);
   if (!offer) throw new Error(`Missing 2-group version ${slug}`);
   const { model, sku } = offer;
   const verified = comparisonSpecifications[slug];
@@ -37,9 +37,10 @@ function sanremoColumn(slug: string) {
     : slug === "d8" ? "PID"
     : slug === "f18-mb" ? "Индивидуальная настройка температуры групп"
     : slug === "zoe-competition" ? "Теплообменная система (HX)"
+    : slug === "cafe-racer" ? "PID-управление температурой бойлеров и групп"
     : null;
   return {
-    name: model.name,
+    name: slug === "cafe-racer" && sku.code === cafeRacerLeadCode ? model.name + " Racing" : model.name,
     code: sku.code,
     href: offer.href,
     source: isStainlessZoe(sku) ? zoeBrochure : verified?.source,

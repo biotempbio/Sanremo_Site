@@ -90,6 +90,7 @@ export default function TwoGroupGuide() {
       <p>Сравните двухгруппные исполнения: их комплектацию, цену и доступное количество.</p>
       <div className="table-scroll solution-table-scroll"><table aria-label="Двухгруппные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Система</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stocked, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Система">{architectureForModel(model)}</td><td data-label="РРЦ">{money(price)}</td><td data-label="Москва">{stockSummary(stocked)}</td></tr>)}</tbody></table></div>
       <p>Если решаете между D8 и F18 SB, проверьте ширину корпуса, питание и наличие именно двухгруппной версии. <a href="/products/d8/d8/#group-offers">Исполнения Sanremo D8</a> · <a href="/products/f18/f18-sb/#group-offers">Исполнения Sanremo F18 SB</a>.</p>
+      <p>Для открытой стойки сравните Café Racer по отделке и доступу к коммуникациям. Сначала измерьте полную глубину рабочей поверхности, затем разметьте места подводов по чертежу. <a href="/products/cafe-racer/cafe-racer/#product-availability">Цены и исполнения Café Racer</a> · <a href="/compare/sanremo-vs-victoria-arduino-eagle-one/#counter-fit">Сравнение с Eagle One по месту на стойке</a>.</p>
       <p className="guide-note">У двухгруппных машин с одинаковым питанием может различаться ширина корпуса. <a href="/products/zoe/">Сравните размеры Zoe Compact и Competition</a> перед заказом стойки.</p>
       <p>Для ресторана проверьте, успеет ли команда подать кофе к десертам за один подход. В <a href="/solutions/restoran/#station-quote">расчёте комплекта для ресторана</a> укажите число чашек и время подачи в минутах.</p>
       <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <ResponsiveImage src={offer.image} width={240} height={130} sizes="(max-width:760px) 45vw, 230px" alt={`Sanremo ${model.name} · 2 группы`} />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
@@ -97,6 +98,6 @@ export default function TwoGroupGuide() {
       <p className="guide-note">Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
       <GuideRequest topic="two" />
     <FaqBlock questions={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-21" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-23" })) }} />
     </article></main><Footer /></>;
 }

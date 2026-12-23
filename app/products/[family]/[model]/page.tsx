@@ -161,7 +161,7 @@ export default async function ModelPage({ params }: Props) {
           <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
-        {["zoe-competition", "d8", "d8-pro"].includes(m.slug) &&
+        {["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) &&
           <StockedTwoGroup offers={stockedTwoGroup(sk)} title={`${m.name} на 2 группы на складе`} />}
         {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
         {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}
@@ -170,6 +170,11 @@ export default async function ModelPage({ params }: Props) {
           <a href="/documents/you/you-eng.pdf">Инструкция Sanremo YOU · PDF, 18 МБ</a>
           <a href="/documents/?model=you">Схемы и документы YOU</a>
           <a href="/service/?model=you#request">Обслуживание YOU</a>
+        </nav>}
+        {m.slug === "cafe-racer" && <nav className="wrap solution-actions" aria-label="Выбор Café Racer для кофейни">
+          <a className="btn" href="/compare/sanremo-vs-victoria-arduino-eagle-one/">Сравнить с Eagle One</a>
+          <a className="btn" href="/compare/sanremo-vs-la-marzocco-linea/#racer-linea-pb">Сравнить с Linea PB</a>
+          <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#counter-depth">Проверить место на стойке</a>
         </nav>}
         <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}

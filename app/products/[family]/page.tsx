@@ -84,8 +84,8 @@ export default async function FamilyPage({ params }: Props) {
   const allSkus = fmodels.flatMap((m) => skusOfModel(m.slug));
   const coreOffers = family === "zoe"
     ? stockedTwoGroup(allSkus.filter(sku => sku.model === "zoe-competition"))
-    : family === "d8" ? stockedTwoGroup(allSkus) : [];
-  const coreTitle = family === "zoe" ? "Zoe Competition на 2 группы со склада" : "D8 и D8 PRO на 2 группы на складе";
+    : ["d8", "cafe-racer"].includes(family) ? stockedTwoGroup(allSkus) : [];
+  const coreTitle = family === "zoe" ? "Zoe Competition на 2 группы со склада" : family === "d8" ? "D8 и D8 PRO на 2 группы на складе" : "Café Racer на 2 группы на складе";
   const firstOffer = allSkus.filter(s => s.rrp > 0).sort(compareEditorialSkus)[0];
   const colors = [...new Map(allSkus.filter((s) => s.color).map((s) => [s.color!, s.colorHex!])).entries()];
   const familyCases = casesForFamily(family).sort((a,b) => Number(!!b.page) - Number(!!a.page));

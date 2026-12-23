@@ -10,6 +10,9 @@ export const comparisonSpecifications: Record<string, { dimensions: string; sour
 
 // Axes X, Z and Y in the manuals, §3.2.1. Group count selects the drawing column.
 export function verifiedCoreDimensions(model: string, groups: number | null, groupHeight: string | null) {
+  if (groups === 2 && model === "cafe-racer") {
+    return { w: 877, h: 534, d: 702 };
+  }
   if (groups === 2 && model === "zoe-competition" && groupHeight === "Высокая") {
     return { w: 720, h: 570, d: 524 };
   }

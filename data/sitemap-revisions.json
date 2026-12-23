@@ -6,8 +6,8 @@
   },
   {
     "path": "app/products/[family]/page.tsx",
-    "date": "2026-12-22",
-    "sha256": "5718917cfbc89786b88ab81b0357d0ae2fe62097435ca554e001462cf7c93435"
+    "date": "2026-12-23",
+    "sha256": "bcea2f9c36720351b12fc7026d796b11039495bf472ff035fa75b3f4fe8821db"
   },
   {
     "path": "app/prices/page.tsx",
@@ -26,8 +26,8 @@
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "6e4eedee661009e310a0a7bd14eb36cdcfb6952548293a2085211e80bf838755"
+    "date": "2026-12-23",
+    "sha256": "d200e5784ae6b524869b6ce7a0b9951eaf2988b16ebbb1ef72540f1cce177230"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -243,5 +243,25 @@
     "path": "app/components/SeoPackageApprovedCopy.tsx",
     "date": "2026-12-22",
     "sha256": "b8d7c03662fe9c0c3f1bf990f60b9c17b0858ee6f07c58a68953d09fab1f53de"
+  },
+  {
+    "path": "app/products/[family]/[model]/page.tsx",
+    "date": "2026-12-23",
+    "sha256": "919b1871ba303c02593d913d9a8074c9c8f17c5200dd96cc5076cfb1a47f86ac"
+  },
+  {
+    "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
+    "date": "2026-12-23",
+    "sha256": "4241c83e6331dd7e3f6641505437bb73fe86e9525bff1d5731fea63c8935665d"
+  },
+  {
+    "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
+    "date": "2026-12-23",
+    "sha256": "2871b32cc4916226a9bbf70279e5a797e4ac449640d42b7588bd8d9be9fbf116"
+  },
+  {
+    "path": "app/compare/sanremo-vs-la-marzocco-linea/page.tsx",
+    "date": "2026-12-23",
+    "sha256": "127b4a505bba5da29b808bfb759b15f5bd5f14ebd43df3dc2627c935520cafbc"
   }
 ]

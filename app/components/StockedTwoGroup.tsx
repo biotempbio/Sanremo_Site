@@ -1,13 +1,14 @@
 import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
 import { Stock } from "./Bits";
 import { kw, money, type Sku } from "@/lib/catalog";
-import { compareEditorialSkus } from "@/lib/editorial-offers";
+import { cafeRacerLeadCode, compareEditorialSkus } from "@/lib/editorial-offers";
 import { skuProductPath } from "@/lib/product-search";
 
 export function stockedTwoGroup(skus: Sku[]) {
   return skus
     .filter(sku => sku.groups === 2 && sku.free > 0 && sku.rrp > 0)
-    .sort(compareEditorialSkus);
+    .sort((a, b) => Number(b.code === cafeRacerLeadCode) -
+      Number(a.code === cafeRacerLeadCode) || compareEditorialSkus(a, b));
 }
 
 export function StockedTwoGroup({ offers, title }: { offers: Sku[]; title: string }) {
@@ -24,10 +25,11 @@ export function StockedTwoGroup({ offers, title }: { offers: Sku[]; title: strin
           <tbody>
             {offers.map(sku => {
               const dimensions = verifiedCoreDimensions(sku.model, sku.groups, sku.groupHeight);
+              const finish = [...new Set([sku.color, sku.edition].filter(value => value && value !== "Base"))].join(" · ");
               return (
                 <tr key={sku.code} data-stocked-sku={sku.code}>
                   <td data-label="Исполнение">
-                    <a href={skuProductPath(sku)}>{sku.modelName}{sku.color ? ` · ${sku.color}` : ""}</a><br />
+                    <a href={skuProductPath(sku)}>{sku.modelName}{finish ? ` · ${finish}` : ""}</a><br />
                     <small>{sku.vendorCode || sku.code}</small>
                   </td>
                   <td data-label="Ш×Г, мм">{dimensions ? `${dimensions.w} × ${dimensions.d}` : "Уточнить"}</td>
