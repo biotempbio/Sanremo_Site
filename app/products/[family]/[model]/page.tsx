@@ -59,7 +59,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = modelBySlug(model);
   if (!m) return {};
   const groups = m.groupsAvailable.length ? `, ${groupsLabel(m.groupsAvailable)}` : "";
-  const title = `Sanremo ${m.name}${groups} — купить, цены и наличие`;
+  const title = m.slug === "d8" ? "Кофемашина Sanremo D8 — купить, цены на 1, 2 и 3 группы"
+    : m.slug === "d8-pro" ? "Кофемашина Sanremo D8 PRO — купить, цены на 2 и 3 группы"
+    : m.slug === "zoe-competition" ? "Кофемашина Sanremo Zoe Competition — купить, цена и наличие"
+    : m.slug === "cafe-racer" ? "Sanremo Café Racer — исполнения Racing, Naked, цены по артикулам"
+    : `Sanremo ${m.name}${groups} — купить, цены и наличие`;
   const d8Description = m.slug === "d8"
     ? "Профессиональная рожковая кофемашина с общей настройкой температуры групп и цифровым таймером пролива."
     : m.slug === "d8-pro"
@@ -164,6 +168,17 @@ export default async function ModelPage({ params }: Props) {
         {["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) &&
           <StockedTwoGroup offers={stockedTwoGroup(sk)} title={`${m.name} на 2 группы на складе`} />}
         {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
+        {m.slug === "d8-pro" && <GroupOffers slug={m.slug} name="Sanremo D8 PRO" groups={[2, 3]} />}
+        {family === "d8" && <nav className="wrap solution-actions" aria-label="Сравнение моделей D8">
+          <a className="btn" href="/products/d8/#d8-comparison">Сравнить D8 и D8 PRO</a>
+          {m.slug === "d8" ? <a className="btn" href="/products/d8/d8-pro/#group-offers">Цены Sanremo D8 PRO · 2 и 3 группы</a>
+            : <a className="btn" href="/products/d8/d8/#group-offers">Цены Sanremo D8 · 1–3 группы</a>}
+        </nav>}
+        {m.slug === "zoe-competition" && <nav className="wrap solution-actions" aria-label="Сравнение версий Zoe">
+          <a className="btn" href="/products/zoe/">Все кофемашины Sanremo Zoe</a>
+          <a className="btn" href="/products/zoe/zoe-compact/">Сравнить с Zoe Compact</a>
+          <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Проверить место на стойке</a>
+        </nav>}
         {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}
 
         {m.slug === "you" && <nav className="wrap solution-actions" aria-label="Документация YOU">
@@ -172,6 +187,7 @@ export default async function ModelPage({ params }: Props) {
           <a href="/service/?model=you#request">Обслуживание YOU</a>
         </nav>}
         {m.slug === "cafe-racer" && <nav className="wrap solution-actions" aria-label="Выбор Café Racer для кофейни">
+          <a className="btn" href="/products/cafe-racer/">Sanremo Café Racer · обзор линейки</a>
           <a className="btn" href="/compare/sanremo-vs-victoria-arduino-eagle-one/">Сравнить с Eagle One</a>
           <a className="btn" href="/compare/sanremo-vs-la-marzocco-linea/#racer-linea-pb">Сравнить с Linea PB</a>
           <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#counter-depth">Проверить место на стойке</a>

@@ -8,7 +8,7 @@ export function GroupOffers({ slug, name, groups }: { slug: string; name: string
   const offers = groups.flatMap(count => {
     const offer = editorialOffer(slug, count);
     if (!offer) return [];
-    const dimensions = slug === "d8"
+    const dimensions = slug === "d8" || slug === "d8-pro"
       ? verifiedCoreDimensions(slug, count, offer.sku.groupHeight)
       : offer.sku.sizeNet;
     return [{ ...offer, dimensions }];

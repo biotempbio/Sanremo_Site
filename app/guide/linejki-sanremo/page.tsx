@@ -67,7 +67,7 @@ export default function LinejkiPage() {
       </section>
       <div className="guide-reading"><h2>Что проверить перед покупкой</h2>
         <p>Внутри одной линейки исполнения отличаются числом групп, управлением, опциями, ценой и складским статусом. Например, F18 SB и F18 MB имеют разные бойлерные системы, поэтому их лучше сравнивать как отдельные версии. Цвет и высота группы зависят от исполнения.</p>
-        <p>Сохраните две или три подходящие версии и сопоставьте их в <a href="/compare/">сравнении линеек</a>. Затем проверьте мощность, напряжение и место на стойке по карточке версии. Если точка только проектируется, <a href="/choose/">подборщик</a> поможет сократить список по формату и меню.</p></div>
+        <p>Посмотрите цены и наличие <a href="/products/zoe/zoe-competition/">Zoe Competition</a>, <a href="/products/d8/d8/">D8</a>, <a href="/products/d8/d8-pro/">D8 PRO</a> и <a href="/products/cafe-racer/">Café Racer</a>. Сохраните две или три подходящие версии и сопоставьте их в <a href="/compare/">сравнении линеек</a>. Затем проверьте мощность, напряжение и место на стойке по карточке версии. Если точка только проектируется, <a href="/choose/">подборщик</a> поможет сократить список по формату и меню.</p></div>
       <GuideRequest topic="lineup" />
       <RelatedReading />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Линейки Sanremo: что меняется от модели к модели", metadata.description as string, "/guide/linejki-sanremo/", { modified: "2026-11-23" })) }} />

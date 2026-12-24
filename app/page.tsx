@@ -82,7 +82,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-gray"><div className="wrap section">
-        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Для узкой стойки сопоставьте <a href="/products/zoe/">Zoe Compact и Competition</a>. Для двух сортов кофе сравните настройку температуры у <a href="/products/d8/">Sanremo D8</a> и <a href="/products/d8/d8-pro/">D8 PRO</a>.</p></div>
+        <div className="sec-head"><div><p className="eyebrow">Линейки Sanremo</p><h2>Машины под разные сценарии работы</h2></div><p className="lead">Для кофейни с одним базовым рецептом рассмотрите <a href="/products/zoe/zoe-competition/">Sanremo Zoe Competition</a> и <a href="/products/d8/d8/">Sanremo D8</a>. Для двух сортов с разной температурой — <a href="/products/d8/d8-pro/">Sanremo D8 PRO</a>. Для флагманской открытой стойки — <a href="/products/cafe-racer/">Sanremo Café Racer</a>.</p></div>
         <div className="home-products">{lineup.map(({ label, image, model, family }) => <a className="card home-product-card" href={modelPath(model)} key={model.slug}>
           <span className="home-product-image"><ResponsiveImage src={image} alt={`Sanremo ${label}`} width={960} height={640} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" /></span>
           <span className="card-body"><span className="eyebrow">{family?.tagline ?? "Профессиональная кофемашина"}</span><h3 className="home-product-title">{label}</h3><span className="small">{lineupDescriptions[model.slug]}</span><span className="card-foot"><ModelCommercialSummary slug={model.slug} /><CardAction>Открыть модель</CardAction></span></span>

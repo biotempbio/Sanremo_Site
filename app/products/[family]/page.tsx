@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!f) return {};
   const entries = modelsOfFamily(family).flatMap((model) => skusOfModel(model.slug));
   return pageMetadata(`/products/${family}/`, {
-    title: family === "d8" ? "Кофемашина Sanremo D8 и D8 PRO — цены и наличие" : family === "zoe" ? "Кофемашина Sanremo Zoe — Competition, Compact, SED, SAP: цены" : family === "cafe-racer" ? "Кофемашина Sanremo Café Racer (Cafe Racer) — цены и наличие" : `Кофемашина Sanremo ${f.name} — цены и наличие в России`,
+    title: family === "d8" ? "Sanremo D8 и D8 PRO — сравнение кофемашин и выбор модели" : family === "zoe" ? "Кофемашины Sanremo Zoe — Competition, Compact, SED, SAP" : family === "cafe-racer" ? "Кофемашина Sanremo Café Racer (Cafe Racer) — цены и наличие" : `Кофемашина Sanremo ${f.name} — цены и наличие в России`,
     description: familyPriceDescription(f, entries),
   }, officialImageForFamily(f.slug) ?? undefined);
 }
