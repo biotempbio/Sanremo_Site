@@ -6,6 +6,7 @@ import {
 } from "./catalog";
 import { absoluteUrl } from "./seo";
 import { isStainlessZoe } from "./verified-product-facts.mjs";
+import { verifiedCoreDimensions } from "./comparison-specifications";
 
 const familyCopy: Record<string, { intro: string; selection: string }> = {
   zoe: {
@@ -79,7 +80,8 @@ export function skuAvailability(sku: Pick<Sku, "availability" | "free">) {
 
 export function skuSearchDescription(sku: Sku) {
   const model = modelBySlug(sku.model);
-  const facts = [sku.groups ? `Групп: ${sku.groups}` : null, sku.color, sku.edition && sku.edition !== "Base" ? sku.edition : null, isStainlessZoe(sku) ? `бойлер ${sku.boilerTotal} л из нержавеющей стали AISI 316L` : null].filter(Boolean).join("; ");
+  const dimensions = verifiedCoreDimensions(sku.model, sku.groups, sku.groupHeight);
+  const facts = [sku.groups ? `Групп: ${sku.groups}` : null, dimensions ? `Ш × В × Г: ${dimensions.w} × ${dimensions.h} × ${dimensions.d} мм` : null, sku.color, sku.edition && sku.edition !== "Base" ? sku.edition : null, isStainlessZoe(sku) ? `бойлер ${sku.boilerTotal} л из нержавеющей стали AISI 316L` : null].filter(Boolean).join("; ");
   return `Sanremo ${executionModelName(sku.model,sku.modelName,sku.groups)}. ${facts ? `${facts}. ` : ""}${isD8One(sku.model,sku.groups) ? D8_ONE_INTRO : model ? modelSearchDescription(model) : "Профессиональная рожковая кофемашина."}`;
 }
 

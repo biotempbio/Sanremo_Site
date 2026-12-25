@@ -34,5 +34,7 @@ export default function EagleOneComparisonPage() {
     <h2>Как сравнить бюджет поставки</h2>
     <p>Сравните предложения с одинаковым набором опций. Для Eagle One запросите предложение с тем же числом групп и необходимым оснащением. Включите кофемолку, водоподготовку, монтаж и запуск в <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">расчёт бюджета кофейни</a>.</p>
     <p>Выбирайте Eagle One, если её рабочий процесс, оснащение и сервис отвечают вашим требованиям. Если рассматриваете Sanremo, сравните версии из таблицы и обсудите запуск с <a href="/dealers/">дилером в вашем регионе</a>. Способы приобретения разобраны в <a href="/guide/kupit-lizing-ili-arenda-kofemashiny/">гиде по покупке и лизингу</a>.</p>
+    <h2>Сравнить стоимость Café Racer с Eagle One</h2>
+    <p>Откройте <a href="/products/cafe-racer/">линейку Sanremo Café Racer</a> для выбора числа групп и <a href="/products/cafe-racer/cafe-racer/#product-availability">таблицу цен Racing, Naked и других исполнений</a>. Для сравнения стоимости владения запросите у поставщика Eagle One предложение на то же число групп с монтажом и запуском. Если проекту важна раздельная настройка температуры групп, включите в расчёт <a href="/products/d8/d8-pro/">Sanremo D8 PRO</a>.</p>
   </CompetitorComparison>;
 }

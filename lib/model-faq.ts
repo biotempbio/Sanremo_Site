@@ -4,7 +4,22 @@ import { Question } from "@/lib/seo";
 export function modelQuestions(model: Model): Question[] {
   const groups = model.groupsAvailable.join(" / ");
   const stock = stockUnitsOfModel(model.slug);
+  const specific: Record<string, Question[]> = {
+    "zoe-competition": [
+      { question: "Чем Zoe Competition отличается от Zoe Compact?", answer: "Competition оснащена таймером пролива и электронным дозированием. У двухгруппного исполнения Competition Tall ширина 720 мм, глубина 524 мм. Compact выбирают, когда важно сократить ширину корпуса. Сверьте высоту группы и подключение по артикулу." },
+    ],
+    "d8": [
+      { question: "Что означает D8 ONE, 2GR и 3GR?", answer: "D8 ONE — одногруппное исполнение D8. Обозначения 2GR и 3GR означают две и три группы соответственно. У D8 ширина двухгруппного корпуса 808 мм, трёхгруппного — 1036 мм." },
+    ],
+    "d8-pro": [
+      { question: "Какие размеры Sanremo D8 PRO на две и три группы?", answer: "Ширина и глубина двухгруппного корпуса — 807 × 554 мм, трёхгруппного — 1037 × 554 мм. Для монтажа отдельно учтите место для воды, слива и доступа к обслуживанию." },
+    ],
+    "cafe-racer": [
+      { question: "Как купить Café Racer Racing или Naked?", answer: "Racing и Naked — варианты оформления Café Racer. Выберите число групп, отделку и артикул в таблице исполнений. Цена и наличие указаны для каждого артикула; условия поставки уточните у дилера." },
+    ],
+  };
   return [
+    ...(specific[model.slug] ?? []),
     { question: `Сколько групп у Sanremo ${model.name}?`, answer: `Число групп в исполнениях ${model.name}: ${groups}. Доступные сочетания зависят от артикула.` },
     { question: `Сколько стоит Sanremo ${model.name}?`, answer: `Цена начинается от ${money(model.priceFrom)}. Цена выбранной конфигурации показана рядом с её артикулом и наличием.` },
     { question: `Есть ли Sanremo ${model.name} на складе?`, answer: stock ? `Модель есть на складе в Москве${stock >= 3 ? ` — ${stock} шт.` : ""}. Статус нужного цвета и исполнения смотрите по артикулу.` : `Сейчас свободных единиц модели на складе в Москве нет. Возможность заказа конкретного исполнения уточняйте у дилера.` },

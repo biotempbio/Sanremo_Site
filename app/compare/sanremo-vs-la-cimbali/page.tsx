@@ -42,5 +42,7 @@ export default function CimbaliComparisonPage() {
       <li>Местный сервис, расходники и порядок обращения при остановке бара.</li>
     </ul>
     <p>Собрать полный комплект поможет <a href="/guide/oborudovanie-dlya-kofejni/">гайд по оборудованию для кофейни</a>. Если выбираете базовую машину среди нескольких марок, сопоставьте также <a href="/compare/sanremo-vs-carimali/">Cento и Bubble</a> или <a href="/compare/sanremo-vs-fiamma/">Caravel и Compass</a>.</p>
+    <h2>Какие исполнения Sanremo сравнить по цене и наличию</h2>
+    <p>Перед заменой La Cimbali сопоставьте реальную глубину стойки и высоту посуды. В <a href="/products/zoe/zoe-competition/">Zoe Competition</a> проверьте высоту группы и цвет, в <a href="/products/d8/d8/">D8</a> — управление температурой, а в <a href="/products/d8/d8-pro/">D8 PRO</a> — необходимость раздельной настройки групп. Запрашивайте цену для одного и того же числа групп с учётом монтажа.</p>
   </CompetitorComparison>;
 }

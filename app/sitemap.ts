@@ -63,6 +63,7 @@ function routePhotos(route: string) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const contentFiles: Record<string, string[]> = {
+    "/products": ["lib/seo-upgrade-content.ts"],
     "/compare": ["app/compare/CompareClient.tsx","lib/comparison-quote.ts"],
     "/prices": ["app/prices/DeliveryQuote.tsx","app/prices/PriceChooser.tsx"],
     "/choose": ["app/choose/ChooserClient.tsx","app/choose/PersonalQuote.tsx"],
@@ -78,8 +79,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...routes.map((route) => ({ url: `${SITE_URL}${route}/`, images: routePhotos(route), lastModified: lastModified([`app${route || ""}/page.tsx`, ...(contentFiles[route] ?? []), ...(route === "/cases" ? ["data/cases.json", "app/cases/CaseCard.tsx"] : []), ...(["/products/verona", "/products/verona-rs","/products/cube","/products/napoli","/products/capri","/products/torino"].includes(route) ? ["app/components/ArchiveModelPage.tsx"] : [])]) })),
     ...solutionLandings.map((entry) => ({ url: `${SITE_URL}/solutions/${entry.slug}/`, lastModified: lastModified(["app/solutions/[slug]/page.tsx", "lib/solution-landings.ts", ...(["ofis","otel","restoran","pekarnya","kofe-s-soboj"].includes(entry.slug) ? ["app/solutions/StationQuote.tsx"] : [])]) })),
     ...["moskva", "sankt-peterburg"].map((city) => ({ url: `${SITE_URL}/dealers/${city}/`, lastModified: lastModified(["app/dealers/[city]/page.tsx", "data/catalog.json"]) })),
-    ...families.map((family) => ({ url: `${SITE_URL}/products/${family.slug}/`, images: photos([officialImageForFamily(family.slug)]), lastModified: lastModified(["app/products/[family]/page.tsx", ...(["zoe","d8","you","cafe-racer","opera","f18"].includes(family.slug) ? ["app/components/FamilyChoice.tsx"] : []), "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
-    ...models.map((model) => ({ url: `${SITE_URL}/products/${model.family}/${model.slug}/`, images: modelImages(model.slug), lastModified: lastModified(["app/products/[family]/[model]/page.tsx", "app/components/ProductPurchase.tsx", "lib/product-search.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
+    ...families.map((family) => ({ url: `${SITE_URL}/products/${family.slug}/`, images: photos([officialImageForFamily(family.slug)]), lastModified: lastModified(["app/products/[family]/page.tsx", ...(["zoe","d8","you","cafe-racer","opera","f18"].includes(family.slug) ? ["app/components/FamilyChoice.tsx"] : []), "lib/product-search.ts", "lib/seo-upgrade-content.ts", "lib/model-faq.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
+    ...models.map((model) => ({ url: `${SITE_URL}/products/${model.family}/${model.slug}/`, images: modelImages(model.slug), lastModified: lastModified(["app/products/[family]/[model]/page.tsx", "app/components/ProductPurchase.tsx", "lib/product-search.ts", "lib/seo-upgrade-content.ts", "lib/model-faq.ts", "data/catalog.json", "data/bio-catalog.snapshot.json"]) })),
     ...detailedCases.map((entry) => ({ url: `${SITE_URL}/cases/${entry.slug}/`, images: [...new Set([entry.cover, ...entry.photos.map(photo => photo.value)])].map(src => new URL(src, SITE_URL).href), lastModified: lastModified(["app/cases/[slug]/page.tsx", "data/cases.json"]) })),
     ...worldPosts.map((post) => ({ url: `${SITE_URL}/about/world/${post.slug}/`, images: (post.images.length ? post.images : post.poster ? [post.poster] : []).map(src => SITE_URL + src), lastModified: lastModified(["data/world-posts.json", "app/about/world/[slug]/page.tsx"]) })),
     ...newsPosts.map((post) => ({ url: `${SITE_URL}/news/${post.slug}/`, lastModified: lastModified(["data/news.json", "app/news/[slug]/page.tsx"]) })),

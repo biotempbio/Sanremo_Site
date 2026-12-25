@@ -11,7 +11,11 @@ export function merchantCatalog():MerchantProduct[] {
  const modelBySlug = new Map(models.map(model => [model.slug, model]));
  const machines = liveSkus.map(sku => {
   const media = skuHeroMedia(sku), modelName = executionModelName(sku.model,modelBySlug.get(sku.model)?.name ?? sku.modelName,sku.groups);
-  return {groups:sku.groups,id:sku.code,groupId:sku.model,title:`Кофемашина Sanremo ${modelName}${sku.groups ? `, ${sku.groups} гр.` : ''} — ${sku.title}`,
+  const core = ["d8", "d8-pro", "zoe-competition", "cafe-racer"].includes(sku.model);
+  const title = core
+   ? [`Кофемашина Sanremo ${modelName}`, sku.groups ? `${sku.groups} гр.` : null, sku.edition !== "Base" ? sku.edition : null, sku.color, sku.groupHeight ? `группа: ${sku.groupHeight.toLocaleLowerCase("ru-RU")}` : null, `арт. ${sku.vendorCode ?? sku.code}`].filter(Boolean).join(", ")
+   : `Кофемашина Sanremo ${modelName}${sku.groups ? `, ${sku.groups} гр.` : ''} — ${sku.title}`;
+  return {groups:sku.groups,id:sku.code,groupId:sku.model,title,
    description:skuSearchDescription(sku),url:skuProductPath(sku),image:media.image,imageExact:media.exact,imageWidth:media.width,imageHeight:media.height,
    price:sku.rrp,free:sku.free,reserved:sku.availability==='reserved',vendorCode:sku.vendorCode,mpn:sku.vendorCode && /^[A-Za-z0-9._-]+$/.test(sku.vendorCode) ? sku.vendorCode : null,color:sku.color,size:sku.groups ? `${sku.groups} ${sku.groups===1 ? "группа" : "группы"}` : null,
    category:'Профессиональное кофейное оборудование > Кофемашины',categorySlug:sku.family==='f18' ? sku.model : sku.family,modelName};

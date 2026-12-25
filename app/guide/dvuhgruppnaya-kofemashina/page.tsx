@@ -53,6 +53,10 @@ export default function TwoGroupGuide() {
         <a className="btn btn-solid" href="#two-group-prices">Цены и наличие</a>
         <a className="btn" href="#power-choice">Подобрать по подключению</a>
       </nav>
+      <section className="guide-reading" id="two-group-selection"><h2>Какую двухгруппную рожковую кофемашину купить для кофейни</h2>
+        <p>Если бариста готовят один основной эспрессо-бленд и молочные напитки, начните с <a href="/products/zoe/zoe-competition/">Zoe Competition</a>. Для стойки с одним температурным стандартом и PID рассмотрите <a href="/products/d8/d8/">D8</a>. Если два сорта требуют разных температур, сравните <a href="/products/d8/d8-pro/">D8 PRO</a>. Для открытой стойки с мультибойлерной системой и выразительным корпусом посмотрите <a href="/products/cafe-racer/">Café Racer</a>.</p>
+        <p>Сравните ниже цены двухгруппных исполнений, характеристики питания и реальные размеры. Отдельно предусмотрите кофемолку, водоподготовку и место выдачи.</p></section>
+
       <SeoUpgradeBlock path="/guide/dvuhgruppnaya-kofemashina/" includeFaq={false} />
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать кофемашину для кофейни →</a></p>
       <h2>Двухрожковая и двухгруппная кофемашина — в чём разница?</h2>

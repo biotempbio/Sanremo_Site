@@ -40,5 +40,7 @@ export default function FiammaComparisonPage() {
       <li>Проверьте сроки поставки и обслуживание в своём городе.</li>
     </ul>
     <p>По Sanremo таблица ведёт на конкретные исполнения с опубликованными РРЦ и наличием. Для выбора базовой машины среди других марок откройте также <a href="/compare/sanremo-vs-carimali/">сравнение с Carimali</a> и <a href="/compare/sanremo-vs-la-cimbali/">разбор La Cimbali M26</a>. Полный бюджет удобно собрать по <a href="/guide/oborudovanie-dlya-kofejni/">списку оборудования кофейни</a>.</p>
+    <h2>Какие исполнения Sanremo сравнить по цене и наличию</h2>
+    <p>В предложении на Caravel или Compass проверьте, какой температурный параметр может менять бариста и как программируются дозы. Для сопоставления цены и габаритов двухгруппных исполнений Sanremo откройте <a href="/products/zoe/zoe-competition/">Zoe Competition</a>, <a href="/products/d8/d8/">D8</a> или <a href="/products/d8/d8-pro/">D8 PRO</a>. Для нескольких рецептов заранее определите, нужны ли разные температурные настройки.</p>
   </CompetitorComparison>;
 }

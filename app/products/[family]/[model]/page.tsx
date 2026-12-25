@@ -136,6 +136,7 @@ export default async function ModelPage({ params }: Props) {
       "@type": "Product", name: `Sanremo ${executionModelName(s.model,m.name,s.groups)} — ${s.title}`,
       description: skuSearchDescription(s),
       sku: s.vendorCode ?? s.code,
+      mpn: s.vendorCode && /^[A-Za-z0-9._-]+$/.test(s.vendorCode) ? s.vendorCode : undefined,
       brand: { "@type": "Brand", name: "Sanremo" },
       image: skuHeroMedia(s).exact && skuHeroMedia(s).image ? absoluteUrl(skuHeroMedia(s).image!) : undefined,
       color: s.color ?? undefined,
@@ -171,12 +172,14 @@ export default async function ModelPage({ params }: Props) {
         {m.slug === "d8-pro" && <GroupOffers slug={m.slug} name="Sanremo D8 PRO" groups={[2, 3]} />}
         {family === "d8" && <nav className="wrap solution-actions" aria-label="Сравнение моделей D8">
           <a className="btn" href="/products/d8/#d8-comparison">Сравнить D8 и D8 PRO</a>
+          <a className="btn" href={m.slug === "d8" ? "/compare/sanremo-vs-carimali/" : "/compare/sanremo-vs-la-marzocco-linea/"}>{m.slug === "d8" ? "Сравнить с Carimali" : "Сравнить с La Marzocco"}</a>
           {m.slug === "d8" ? <a className="btn" href="/products/d8/d8-pro/#group-offers">Цены Sanremo D8 PRO · 2 и 3 группы</a>
             : <a className="btn" href="/products/d8/d8/#group-offers">Цены Sanremo D8 · 1–3 группы</a>}
         </nav>}
         {m.slug === "zoe-competition" && <nav className="wrap solution-actions" aria-label="Сравнение версий Zoe">
           <a className="btn" href="/products/zoe/">Все кофемашины Sanremo Zoe</a>
           <a className="btn" href="/products/zoe/zoe-compact/">Сравнить с Zoe Compact</a>
+          <a className="btn" href="/compare/sanremo-vs-nuova-simonelli-appia/">Сравнить с Appia Life</a>
           <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Проверить место на стойке</a>
         </nav>}
         {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}

@@ -38,5 +38,7 @@ export default function CarimaliComparisonPage() {
       <li>Сравните полную комплектацию поставки и срок получения машины.</li>
     </ul>
     <p>Для бюджета используйте <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a>. Если в выборе остаётся ещё и Appia Life, откройте <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравнение с Nuova Simonelli</a>: так все варианты можно оценить по одной задаче.</p>
+    <h2>Какие исполнения Sanremo сравнить по цене и наличию</h2>
+    <p>Если Cento или Bubble уже стоят в проекте, при замене проверьте нагрузку на электрику, высоту стакана и реальные монтажные размеры. Для базовой кофейной станции найдите подходящее исполнение <a href="/products/zoe/zoe-competition/">Zoe Competition</a>; для сравнения управления температурой откройте <a href="/products/d8/d8/">D8</a> и <a href="/products/d8/d8-pro/">D8 PRO</a>. В карточках можно сверить стоимость двухгруппной комплектации по артикулу.</p>
   </CompetitorComparison>;
 }

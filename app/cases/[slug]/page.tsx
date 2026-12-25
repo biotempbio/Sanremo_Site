@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) return {};
-  const topic = projectChoices[slug] && entry.model ? `Sanremo ${entry.model.value}` : "Sanremo";
+  const topic = entry.model ? `Sanremo ${entry.model.value}` : "Sanremo";
   return pageMetadata(`/cases/${slug}/`, { title: `${entry.name.value} — ${entry.city.value}: ${topic} за стойкой`, description: entry.summary.value, openGraph: { images: [entry.cover] } }, entry.cover);
 }
 
@@ -62,10 +62,12 @@ export default async function CasePage({ params }: Props) {
         <div className="case-story-body">{entry.story?.map((paragraph, index) => <p key={index}>{paragraph.value}</p>)}
           {slug === "coffee-combo" && <section><h2>Как проверить, нужна ли третья группа</h2>
             <p>В Coffee Combo за стойкой работают три бариста. Чтобы оценить свою точку, отметьте в часы пик каждый случай, когда две группы заняты, а третий холдер уже готов к проливу. Отдельно запишите ожидание у кофемолки и на выдаче.</p>
-            <p><a href="/products/#group-choice">Сравнить две версии D8</a> · <a href="/solutions/kofe-s-soboj/">Подобрать оборудование для кофе с собой</a></p></section>}
+            <p><a href="/products/d8/#d8-comparison">Сравнить D8 и D8 PRO</a> · <a href="/products/d8/d8/#group-offers">Исполнения D8 на 1–3 группы</a> · <a href="/solutions/kofe-s-soboj/">Подобрать оборудование для кофе с собой</a></p></section>}
           {slug === "sibaristica-moskva" && <section><h2>Что проверить на дегустации перед покупкой</h2>
             <p>Возьмите зерно из своего меню. Приготовьте эспрессо и молочный напиток с одинаковой закладкой. Попросите второго бариста повторить рецепт и запишите, какие настройки пришлось менять. Так можно оценить, насколько легко передать рецепт следующей смене.</p>
             <p><a href="/guide/kofemolka-dlya-kofejni/#standards">Проверить темп помола</a> · <a href="/solutions/kofejnya/">Выбрать машину для кофейни</a></p></section>}
+          {slug === "utk-xsai" && <section><h2>Выбор Zoe для стойки с окном выдачи</h2><p>Измерьте свободное место для машины, кофемолки и выдачи заказов. Сопоставьте <a href="/products/zoe/zoe-competition/">Zoe Competition</a> и <a href="/products/zoe/zoe-compact/">Zoe Compact</a> по ширине и высоте группы. Условия установки проверьте по конкретному исполнению.</p></section>}
+          {slug === "litsey" && <section><h2>Открытая стойка с Café Racer</h2><p>При выборе машины для кафе с посадкой и выпечкой проверьте глубину рабочей поверхности, место для молочной станции и порядок выдачи. В <a href="/products/cafe-racer/">линейке Café Racer</a> можно сравнить число групп, а в <a href="/products/cafe-racer/cafe-racer/#product-availability">таблице исполнений</a> — отделки, цены и наличие.</p></section>}
           {entry.quote && <blockquote>«{entry.quote.value}»</blockquote>}
           {entry.model ? <p>Характеристики и доступные версии — на странице <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
         </div>
