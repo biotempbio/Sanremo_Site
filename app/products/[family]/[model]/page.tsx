@@ -1,3 +1,4 @@
+import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
 import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
 import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { GroupOffers } from "@/app/components/GroupOffers";
@@ -141,6 +142,10 @@ export default async function ModelPage({ params }: Props) {
       image: skuHeroMedia(s).exact && skuHeroMedia(s).image ? absoluteUrl(skuHeroMedia(s).image!) : undefined,
       color: s.color ?? undefined,
       size: s.groups ? `${s.groups} ${pluralize(s.groups, "группа", "группы", "групп")}` : undefined,
+      additionalProperty: m.slug === "zoe-competition" && (isStainlessZoe(s) || s.groups === 2 && s.boilerTotal === "9") ? [
+        { "@type": "PropertyValue", name: "Объём бойлера", value: s.boilerTotal, unitText: "л" },
+        ...(isStainlessZoe(s) ? [{ "@type": "PropertyValue", name: "Материал бойлера", value: "AISI 316L" }] : []),
+      ] : undefined,
       url: absoluteUrl(skuProductPath(s)),
       offers: s.rrp > 0 ? { "@type": "Offer", price: s.rrp, priceCurrency: "RUB",
         url: absoluteUrl(skuProductPath(s)),
@@ -168,6 +173,12 @@ export default async function ModelPage({ params }: Props) {
 
         {["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) &&
           <StockedTwoGroup offers={stockedTwoGroup(sk)} title={`${m.name} на 2 группы на складе`} />}
+        {m.slug === "zoe-competition" && <section className="wrap section-tight" id="zoe-boilers" style={{ scrollMarginTop: 120 }}>
+          <h2>Sanremo Zoe Competition 2GR: бойлеры 7 и 9 литров</h2>
+          <p>Исполнения на платформе ZRC414 оснащены бойлером 7 л из нержавеющей стали AISI 316L. У ряда предшествующих двухгрупповых версий объём 9 л. Выбирайте по артикулу, высоте группы и параметрам электропитания.</p>
+          <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Артикул</th><th>Бойлер, л</th><th>Цена</th><th>Наличие</th></tr></thead><tbody>{sk.filter(s => s.groups === 2 && s.boilerTotal && (isStainlessZoe(s) || s.boilerTotal === "9")).map(s => <tr key={s.code}><td data-label="Артикул"><a href={skuProductPath(s)}>{s.vendorCode || s.code}</a></td><td data-label="Бойлер">{s.boilerTotal} л{isStainlessZoe(s) ? " · AISI 316L" : ""}</td><td data-label="Цена">{s.rrp > 0 ? money(s.rrp) : "По запросу"}</td><td data-label="Наличие"><Stock status={s.availability} free={s.free} /></td></tr>)}</tbody></table></div>
+          <p><a href="/guide/kofemashina-dlya-kofejni/#100-cups">Выбор кофемашины на 100 чашек в день</a></p>
+        </section>}
         {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
         {m.slug === "d8-pro" && <GroupOffers slug={m.slug} name="Sanremo D8 PRO" groups={[2, 3]} />}
         {family === "d8" && <nav className="wrap solution-actions" aria-label="Сравнение моделей D8">

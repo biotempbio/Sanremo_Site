@@ -7,7 +7,7 @@ test("Family purchase options quote exact variants and retain control of group c
   for(const family of ["f18","d8","cafe-racer","opera","you"]){
     const block=html('products/'+family).split('aria-label="Выбор исполнения"')[1].split('</section>')[0];
     const rows=block.split('data-quoted-sku="').slice(1);
-    assert.equal(rows.length,{"f18":4,"d8":3}[family]??2);
+    assert.equal(rows.length,{"f18":4,"d8":5}[family]??2);
     for(const row of rows){
       const id=row.split('"')[0];
       const offer=products.find(x=>x.code===id);

@@ -6,6 +6,7 @@ export function modelQuestions(model: Model): Question[] {
   const stock = stockUnitsOfModel(model.slug);
   const specific: Record<string, Question[]> = {
     "zoe-competition": [
+      { question: "Почему у двухгрупповой Zoe Competition есть бойлеры 7 и 9 литров?", answer: "У исполнений ZRC414000000, ZRC414010200 и ZRC414A10200 бойлер объёмом 7 л из нержавеющей стали AISI 316L. У ряда прежних двухгрупповых исполнений объём 9 л. При выборе сверяйте артикул, мощность и высоту группы." },
       { question: "Чем Zoe Competition отличается от Zoe Compact?", answer: "Competition оснащена таймером пролива и электронным дозированием. У двухгруппного исполнения Competition Tall ширина 720 мм, глубина 524 мм. Compact выбирают, когда важно сократить ширину корпуса. Сверьте высоту группы и подключение по артикулу." },
     ],
     "d8": [

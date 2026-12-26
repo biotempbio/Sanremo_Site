@@ -7,7 +7,7 @@ test('family shortcuts select a priced execution with matching model and group c
   const { products } = JSON.parse(read('shop/catalog.json'));
   for (const [family, expected] of Object.entries({
     'cafe-racer': ['cafe-racer:2', 'cafe-racer:3'],
-    d8: ['d8:1', 'd8:2', 'd8-pro:2'],
+    d8: ['d8:1', 'd8:2', 'd8-pro:2', 'd8:3', 'd8-pro:3'],
     f18: ['f18-sb:2', 'f18-sb:3', 'f18-mb:2', 'f18-mb:3'],
     opera: ['opera:2', 'you:1'],
     you: ['you:1', 'opera:2'],
@@ -18,7 +18,7 @@ test('family shortcuts select a priced execution with matching model and group c
     const quotes = links.filter(link => link === '/contacts/#request');
     const productLinks = links.filter(link => link !== '/contacts/#request');
     if (['cafe-racer', 'you', 'd8'].includes(family)) {
-      assert.equal(quotes.length, 2, family);
+      assert.equal(quotes.length, family === 'd8' ? 3 : 2, family);
       const codes = [...section[1].matchAll(/data-quoted-sku="([^"]+)"/g)].map(m => m[1]);
       assert.deepEqual(codes, productLinks.map(link => new URL(link, 'https://sanremomachines.ru').searchParams.get('sku')));
     }
