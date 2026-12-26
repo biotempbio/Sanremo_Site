@@ -131,12 +131,14 @@ export default async function ModelPage({ params }: Props) {
     description: `Sanremo ${m.name}. ${modelSearchDescription(m)}`,
     image: modelSearchImage(m) ? absoluteUrl(modelSearchImage(m)!) : undefined,
     url: absoluteUrl(`/products/${family}/${m.slug}/`),
+    "@id": absoluteUrl(`/products/${family}/${m.slug}/#product-group`),
     productGroupID: m.slug,
     variesBy: ["https://schema.org/color", "https://schema.org/size"],
     hasVariant: sk.map((s) => ({
       "@type": "Product", name: `Sanremo ${executionModelName(s.model,m.name,s.groups)} — ${s.title}`,
       description: skuSearchDescription(s),
-      sku: s.vendorCode ?? s.code,
+      "@id": absoluteUrl(skuProductPath(s)) + "#product",
+      sku: s.code,
       mpn: s.vendorCode && /^[A-Za-z0-9._-]+$/.test(s.vendorCode) ? s.vendorCode : undefined,
       brand: { "@type": "Brand", name: "Sanremo" },
       image: skuHeroMedia(s).exact && skuHeroMedia(s).image ? absoluteUrl(skuHeroMedia(s).image!) : undefined,
@@ -181,6 +183,12 @@ export default async function ModelPage({ params }: Props) {
         </section>}
         {m.slug === "d8" && <GroupOffers slug={m.slug} name="Sanremo D8" groups={[1, 2, 3]} />}
         {m.slug === "d8-pro" && <GroupOffers slug={m.slug} name="Sanremo D8 PRO" groups={[2, 3]} />}
+        {m.slug === "d8-pro" && <section className="wrap section-tight" id="d8-pro-recipes" style={{ scrollMarginTop: 120 }}>
+          <h2>Зачем D8 PRO независимая настройка температуры групп</h2>
+          <p>В кофейне, где одновременно готовят эспрессо на основной смеси и другом зерне, каждый рецепт может требовать своей температуры. У D8 PRO бариста может задать температуру отдельно на каждой группе и видеть настройки на LCD-дисплеях. На обычной D8 температура групп задаётся вместе.</p>
+          <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Исполнение</th><th>Рабочая задача</th><th>Размер корпуса</th></tr></thead><tbody><tr><td data-label="Исполнение"><a href="#group-offers">D8 PRO 2GR</a></td><td data-label="Задача">Два рецепта на соседних группах</td><td data-label="Размер">807 × 554 мм (Ш × Г)</td></tr><tr><td data-label="Исполнение"><a href="#group-offers">D8 PRO 3GR</a></td><td data-label="Задача">Дополнительное рабочее место при плотной очереди</td><td data-label="Размер">1037 × 554 мм (Ш × Г)</td></tr></tbody></table></div>
+          <p>Перед покупкой подготовьте на своём зерне две серии заказов и проверьте, удобно ли менять настройки, ставить чашки и взбивать молоко. <a href="/documents/d8-pro/d8-pro-manual-eng-ru.pdf">Инструкция D8 PRO</a> · <a href="/products/d8/d8/">Сравнить с D8</a> · <a href="/guide/kofemashina-dlya-kofejni/#200-300-cups">Рассчитать пиковую нагрузку</a>.</p>
+        </section>}
         {family === "d8" && <nav className="wrap solution-actions" aria-label="Сравнение моделей D8">
           <a className="btn" href="/products/d8/#d8-comparison">Сравнить D8 и D8 PRO</a>
           <a className="btn" href={m.slug === "d8" ? "/compare/sanremo-vs-carimali/" : "/compare/sanremo-vs-la-marzocco-linea/"}>{m.slug === "d8" ? "Сравнить с Carimali" : "Сравнить с La Marzocco"}</a>
@@ -192,6 +200,7 @@ export default async function ModelPage({ params }: Props) {
           <a className="btn" href="/products/zoe/zoe-compact/">Сравнить с Zoe Compact</a>
           <a className="btn" href="/compare/sanremo-vs-nuova-simonelli-appia/">Сравнить с Appia Life</a>
           <a className="btn" href="/guide/kofemashina-dlya-malenkoj-kofejni/#counter-space">Проверить место на стойке</a>
+          <a className="btn" href="/compare/sanremo-vs-rancilio-classe-5/">Сравнить с Rancilio Classe 5</a>
         </nav>}
         {m.slug === "f18-sb" && <GroupOffers slug={m.slug} name="Sanremo F18 SB" groups={[2, 3]} />}
 

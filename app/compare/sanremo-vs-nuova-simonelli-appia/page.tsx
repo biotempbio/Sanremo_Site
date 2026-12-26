@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata("/compare/sanremo-vs-nuova-simone
 export default function AppiaComparisonPage() {
   return <CompetitorComparison
     path="/compare/sanremo-vs-nuova-simonelli-appia/"
-    published="2026-11-16" modified="2026-12-20" checkCounter
+    published="2026-11-16" modified="2026-12-26" checkCounter
     title="Sanremo или Nuova Simonelli Appia Life"
     lead="Для стойки на две группы сравните Sanremo Zoe Competition и D8 с Nuova Simonelli Appia Life XT. Если в смете указана Appia Life Standard или Timer, запросите характеристики именно этой версии."
     sanremoSlugs={["zoe-competition", "d8"]}
@@ -29,6 +29,7 @@ export default function AppiaComparisonPage() {
     <h2>Какая машина поместится вместо Appia Life XT</h2>
     <p>Если под машину отведено 800 мм, после установки корпуса Appia Life XT шириной 784 мм останется всего 16 мм на обе стороны. У Zoe Competition Tall шириной 720 мм останется 80 мм. Корпус D8 шириной 808 мм уже выходит за пределы этого места. Перед заказом прибавьте к габаритам зазоры из монтажной схемы и проверьте, где окажется паровая трубка.</p>
     <p>Для высокой посуды сравните также <a href="/compare/sanremo-vs-carimali/">Carimali Cento и Bubble</a>. Если выбираете управление температурой, посмотрите, чем отличаются <a href="/compare/sanremo-vs-fiamma/">Fiamma Caravel и Compass</a>.</p>
+    <p>Если в смете есть Rancilio Classe 5 USB Tall, <a href="/compare/sanremo-vs-rancilio-classe-5/">сопоставьте корпус, мощность и управление с Zoe и D8</a>.</p>
     <h2>Что запросить перед покупкой двухгруппной машины</h2>
     <ul><li>Полное обозначение версии, число групп и управление проливом.</li><li>Питание, выделенную мощность, воду, слив и размеры с доступом для обслуживания.</li><li>Что входит в цену: поставка, установка, запуск и обучение.</li><li>Кто обслуживает машину в вашем городе и как заказывать расходники.</li></ul>
     <p>Appia Life стоит оставить в выборе, если её конкретное исполнение и местный сервис подходят вашему проекту. Чтобы проверить альтернативу Sanremo, откройте карточки Zoe и D8 из таблицы: там можно сменить исполнение и оформить заказ по опубликованной цене. Для более подробного расчёта используйте <a href="/guide/oborudovanie-dlya-kofejni/">список оборудования для кофейни</a>.</p>

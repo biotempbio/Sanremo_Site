@@ -7,6 +7,7 @@ const links = {
   single: ["/solutions/odnogruppnye-kofemashiny/", "Машины с одной группой"],
   linea: ["/compare/sanremo-vs-la-marzocco-linea/", "Сравнение с La Marzocco Linea"],
   eagle: ["/compare/sanremo-vs-victoria-arduino-eagle-one/", "Сравнение с Victoria Arduino Eagle One"],
+  rancilio: ["/compare/sanremo-vs-rancilio-classe-5/", "Сравнение с Rancilio Classe 5 USB"],
   appia: ["/compare/sanremo-vs-nuova-simonelli-appia/", "Сравнение с Nuova Simonelli Appia Life"],
   carimali: ["/compare/sanremo-vs-carimali/", "Сравнение с Carimali"],
   fiamma: ["/compare/sanremo-vs-fiamma/", "Сравнение с Fiamma"],
@@ -17,9 +18,9 @@ const links = {
 
 // Only point to comparisons featuring the selected model.
 const selection: Record<string, (keyof typeof links)[]> = {
-  "d8": ["single", "appia", "carimali"],
+  "d8": ["single", "appia", "rancilio", "carimali"],
   "d8-pro": ["network", "linea"],
-  "zoe-competition": ["network", "bakery", "cimbali", "fiamma"],
+  "zoe-competition": ["network", "bakery", "rancilio", "cimbali", "fiamma"],
   "zoe-compact": ["bakery", "flow"],
   "f18-mb": ["network", "eagle", "linea"],
   "f18-sb": ["bakery", "flow"],

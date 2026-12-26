@@ -27,6 +27,7 @@ const articles = [
   { name: "Водоподготовка для кофемашины", path: "/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/", summary: "Где взять пробу воды, как подготовить подключение и что проверить после монтажа.", image: optimizedImage("/photo/official/you.png"), alt: "Кофемашина Sanremo YOU", time: "≈ 3 мин", number: "10" },
 ];
 const comparisons = [
+  { name: "Sanremo или Rancilio Classe 5 USB", path: "/compare/sanremo-vs-rancilio-classe-5/", summary: "Zoe Competition, D8 и Classe 5 USB Tall: бойлер, рабочая стойка, управление и питание." },
   { name: "Sanremo или La Marzocco Linea", path: "/compare/sanremo-vs-la-marzocco-linea/", summary: "D8 PRO и F18 MB в сравнении с Linea Classic S и Linea PB. Как различаются нагрев, питание и управление." },
   { name: "Sanremo или Nuova Simonelli Appia Life", path: "/compare/sanremo-vs-nuova-simonelli-appia/", summary: "Zoe Competition, D8 и Appia Life XT на две группы. Сравните размеры, подключение и стоимость." },
   { name: "Sanremo и Carimali", path: "/compare/sanremo-vs-carimali/", summary: "Cento и Bubble рядом с Zoe и D8: управление, подключение и полный комплект." },

@@ -26,8 +26,8 @@
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "d200e5784ae6b524869b6ce7a0b9951eaf2988b16ebbb1ef72540f1cce177230"
+    "date": "2026-12-26",
+    "sha256": "10c5434cbc1f87e35b389ebdc3ed6e3ae29aa3b0f567ac249245ea31f92340b0"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -36,8 +36,8 @@
   },
   {
     "path": "app/cases/[slug]/page.tsx",
-    "date": "2026-12-22",
-    "sha256": "54f5abed5cfe810e19cc436c13a84df9682e806af4f13ac8290d9f3cea95bf29"
+    "date": "2026-12-26",
+    "sha256": "8fcace9e669a424c15943ba7cfffc4d4338fcaf17eac8250a0a1d1d672dc098e"
   },
   {
     "path": "app/cases/CaseCard.tsx",
@@ -106,8 +106,8 @@
   },
   {
     "path": "app/solutions/[slug]/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "2c08dd0bec1f32798c2d787df37397f674c52ed7509fd7e4c362fbd3a404ff5b"
+    "date": "2026-12-26",
+    "sha256": "bf6e038948e0c44113a04d29c55e416dcb6bad0ef4fa9acd3553f3209a34bbe0"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -176,8 +176,8 @@
   },
   {
     "path": "lib/seo-upgrade-content.ts",
-    "date": "2026-12-22",
-    "sha256": "49fd72766e27fb171411ebdb31bc269851650e46911bf07e3420430c3a25b380"
+    "date": "2026-12-26",
+    "sha256": "2f2d7bf40122be25af09dec657ad751e20f64e5d320b5606b457e1f309037818"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -216,8 +216,8 @@
   },
   {
     "path": "lib/product-search.ts",
-    "date": "2026-12-22",
-    "sha256": "5f04cc14e0bc02ac2b7a6ae3cb731db8f646b2cfa738c3895e1dc26ace79106b"
+    "date": "2026-12-26",
+    "sha256": "3d99d67b9c9673745254467a545f2dff0c9cd30fdace7f80665d90175dfd5496"
   },
   {
     "path": "lib/verified-part-names.mjs",
@@ -246,13 +246,13 @@
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "919b1871ba303c02593d913d9a8074c9c8f17c5200dd96cc5076cfb1a47f86ac"
+    "date": "2026-12-26",
+    "sha256": "dac60e6cb66e8b880e238f0d6b23cf7c3abb75f996c21630c0d0c67c2986204b"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "4241c83e6331dd7e3f6641505437bb73fe86e9525bff1d5731fea63c8935665d"
+    "date": "2026-12-26",
+    "sha256": "07a2f9c9cec7df7c1e662c7cb361695bfacf8c6e92764226b3e928b9bbc0f362"
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
@@ -261,7 +261,47 @@
   },
   {
     "path": "app/compare/sanremo-vs-la-marzocco-linea/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "127b4a505bba5da29b808bfb759b15f5bd5f14ebd43df3dc2627c935520cafbc"
+    "date": "2026-12-26",
+    "sha256": "098e21bc49bc26cd808ff86505e84926e0feca1ceee5c3495895392a3da7a343"
+  },
+  {
+    "path": "app/compare/sanremo-vs-nuova-simonelli-appia/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "6d264f488c59047455417a9a7a1c068fc7f6f4a8ea0565e83538127bc69a6ef3"
+  },
+  {
+    "path": "app/components/ModelCare.tsx",
+    "date": "2026-12-26",
+    "sha256": "999c0645961cb73091d6cdc15d6bcbcb7ddaafeb75a46c3c27511938a6716d5b"
+  },
+  {
+    "path": "app/documents/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "ed68e05a597b58e427922fcd1ce58bc69c1eac5ac8806be64c54868a38f22849"
+  },
+  {
+    "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "05814c87641ac88fece0a0d39939fe9ad6c7244579d383580180af913849cebd"
+  },
+  {
+    "path": "app/guide/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "9640003e5263627d45cb194d2c4841afac0721cadce1cc6b9345293e9e3eb591"
+  },
+  {
+    "path": "app/sitemap.ts",
+    "date": "2026-12-26",
+    "sha256": "7fcfe88df67ddb1a557fffd8b8446c2879216b644edd22caf943a05186057857"
+  },
+  {
+    "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "e112cbbf709bfac498f34f0e2e2d27e7bf0bf3c1159f6a63bc7da557c281288a"
+  },
+  {
+    "path": "app/products/x-one/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "5f1132c27b4c63900b92d07e2ddba06fe8ef261a3aac201e6d1f904d69d811e3"
   }
 ]

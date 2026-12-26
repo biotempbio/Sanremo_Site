@@ -86,6 +86,9 @@ export default function TwoGroupGuide() {
       <h2>Как сравнить бойлеры и температуру</h2>
       <p>Zoe использует теплообменную схему: вода для эспрессо проходит собственным контуром, пар формируется в бойлере. D8 относится к гибридной платформе и использует PID; в D8 PRO температуру групп можно настраивать раздельно. F18 SB — версия с одним бойлером, F18 MB — мультибойлерная. Café Racer и Opera также представлены в мультибойлерном сегменте. Если вы работаете с несколькими сортами и рецептами, сравните возможность отдельной температурной настройки каждой группы.</p>
       <p>Объём бойлера и мощность различаются между исполнениями. Число в таблице конкретной машины относится именно к выбранной версии. Для двух сортов <a href="/guide/multiboylernaya-kofemashina/#recipe-test">проверьте смену рецептов на двух группах</a>. Сравнивайте паровой кран и расположение рабочих зон вместе с бойлерной схемой: для молочного меню это ежедневная часть работы.</p>
+      <h2>Как выбрать двухгруппную машину по меню</h2>
+      <p>Для постоянного эспрессо и молочных напитков сравните <a href="/products/zoe/zoe-competition/">Zoe Competition</a> и <a href="/products/d8/d8/">D8</a>. На D8 обе группы работают с общей заданной температурой. Для двух сортов с разными температурными настройками откройте <a href="/products/d8/d8-pro/">D8 PRO</a>. Если стойка открыта в зал и важны отдельные кофейные и паровой бойлеры, сравните <a href="/products/cafe-racer/cafe-racer/">Café Racer</a>.</p>
+      <p>Подготовьте один эспрессо и два молочных напитка одновременно, затем повторите серию на другом зерне. Оцените время выдачи, доступ к пару и удобство работы двух сотрудников. <a href="/guide/kofemashina-dlya-kofejni/#200-300-cups">Расчёт пиков на 200 и 300 чашек</a>.</p>
       <h2>Управление, высота групп и питание</h2>
       <p>Волюметрика останавливает пролив после заданного объёма воды и помогает повторять базовые напитки в смене. Полуавтомат оставляет момент остановки за бариста. В линейке Zoe есть оба подхода — SAP и SED. Решение зависит от того, как команда ведёт рецепты и обучает новых сотрудников.</p>
       <p>Высокая группа оставляет место под стакан; проверьте высоту именно у нужной версии. До заказа сопоставьте мощность, напряжение и габариты с проектом стойки. Подготовьте линию питания, водоподвод, слив и место для фильтрации. На одной стойке рядом с кофемашиной должны разместиться кофемолка, питчеры и зона выдачи.</p>
@@ -99,9 +102,9 @@ export default function TwoGroupGuide() {
       <p>Для ресторана проверьте, успеет ли команда подать кофе к десертам за один подход. В <a href="/solutions/restoran/#station-quote">расчёте комплекта для ресторана</a> укажите число чашек и время подачи в минутах.</p>
       <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <ResponsiveImage src={offer.image} width={240} height={130} sizes="(max-width:760px) 45vw, 230px" alt={`Sanremo ${model.name} · 2 группы`} />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
-      <p className="guide-note">Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
+      <p className="guide-note"><a href="/compare/sanremo-vs-rancilio-classe-5/">Сравнить Zoe и D8 с Rancilio Classe 5 USB Tall</a>. Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
       <GuideRequest topic="two" />
     <FaqBlock questions={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-23" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-26" })) }} />
     </article></main><Footer /></>;
 }

@@ -16,11 +16,12 @@ export const metadata: Metadata = pageMetadata("/products/x-one/", {
 export default function XOnePage() {
   const spares = rows.filter(row => row.models.includes("X-One"));
   const product = {
-    "@context": "https://schema.org", "@type": "ProductGroup", productGroupID: "x-one", variesBy: ["https://schema.org/color"], name: "Кофемолка Sanremo X-One",
+    "@context": "https://schema.org", "@type": "ProductGroup", "@id": absoluteUrl("/products/x-one/#product-group"), productGroupID: "x-one", variesBy: ["https://schema.org/color"], name: "Кофемолка Sanremo X-One",
     description: X_ONE_SEARCH_DESCRIPTION, brand: { "@type": "Brand", name: "Sanremo" },
     image: absoluteUrl("/photo/official/x-one.webp"), url: absoluteUrl("/products/x-one/"),
     hasVariant: xOneEntries.filter((item) => item.rrp > 0).map((item) => ({
       "@type": "Product", name: `Sanremo X-One ${xOneEntryColor(item)}`,
+      "@id": absoluteUrl(xOneProductPath(item)) + "#product",
       sku: item.code, color: xOneEntryColor(item), description: X_ONE_SEARCH_DESCRIPTION,
       brand: { "@type": "Brand", name: "Sanremo" },
       image: xOneProductImage(item) ? absoluteUrl(xOneProductImage(item)!) : undefined,

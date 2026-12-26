@@ -45,11 +45,12 @@ export default async function CasePage({ params }: Props) {
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) notFound();
   const choice = projectChoices[slug];
+  const exactModelPath = slug === "coffee-combo" ? "/products/d8/d8/" : slug === "litsey" ? "/products/cafe-racer/cafe-racer/" : null;
   const title = `${entry.name.value} — ${entry.city.value}`;
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const gallery = entry.photos.filter((photo) => photo.value !== entry.cover);
   const hasPhotoDimensions = gallery.every((photo) => photo.width && photo.height);
-  const schema = { ...articleSchema(title, entry.summary.value, `/cases/${slug}/`), image: [entry.cover, ...entry.photos.map((photo) => photo.value).filter((photo) => photo !== entry.cover)].map(absoluteUrl), about: entry.model ? { "@type": "Thing", name: `Sanremo ${entry.model.value}`, url: absoluteUrl(`/products/${entry.model.family}/`) } : undefined };
+  const schema = { ...articleSchema(`${title}${entry.model ? ` — Sanremo ${entry.model.value}` : ""}`, entry.summary.value, `/cases/${slug}/`), image: [entry.cover, ...entry.photos.map((photo) => photo.value).filter((photo) => photo !== entry.cover)].map(absoluteUrl), about: entry.model ? { "@type": "Thing", name: `Sanremo ${entry.model.value}`, url: absoluteUrl(`/products/${entry.model.family}/`) } : undefined };
   return <><Header active="/cases" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/cases/", label: "Кейсы" }, { label: entry.name.value }]} />
     <main>
       <article className="wrap case-story">
@@ -69,7 +70,7 @@ export default async function CasePage({ params }: Props) {
           {slug === "utk-xsai" && <section><h2>Выбор Zoe для стойки с окном выдачи</h2><p>Измерьте свободное место для машины, кофемолки и выдачи заказов. Сопоставьте <a href="/products/zoe/zoe-competition/">Zoe Competition</a> и <a href="/products/zoe/zoe-compact/">Zoe Compact</a> по ширине и высоте группы. Условия установки проверьте по конкретному исполнению.</p></section>}
           {slug === "litsey" && <section><h2>Открытая стойка с Café Racer</h2><p>При выборе машины для кафе с посадкой и выпечкой проверьте глубину рабочей поверхности, место для молочной станции и порядок выдачи. В <a href="/products/cafe-racer/">линейке Café Racer</a> можно сравнить число групп, а в <a href="/products/cafe-racer/cafe-racer/#product-availability">таблице исполнений</a> — отделки, цены и наличие.</p></section>}
           {entry.quote && <blockquote>«{entry.quote.value}»</blockquote>}
-          {entry.model ? <p>Характеристики и доступные версии — на странице <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
+          {entry.model ? <p>Характеристики и доступные версии — на странице <a href={exactModelPath ?? `/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
         </div>
         <div className={`case-gallery${hasPhotoDimensions ? " case-gallery-proportional" : ""}`} aria-label="Фотографии проекта">{gallery.map((photo, index) => <figure key={photo.value} className={photo.width && photo.height && photo.width > photo.height ? "case-photo-landscape" : undefined} style={hasPhotoDimensions && photo.width && photo.height ? { aspectRatio: `${photo.width}/${photo.height}` } : undefined}><ResponsiveImage src={photo.value} alt={photo.alt ?? `${entry.name.value} — фото ${index + 2}`} width={photo.width ?? 1536} height={photo.height ?? 1024} sizes={photo.width && photo.height && photo.width > photo.height && hasPhotoDimensions ? "90vw" : hasPhotoDimensions ? "(max-width: 620px) 100vw, (max-width: 980px) 50vw, 33vw" : "(max-width: 620px) 100vw, 50vw"} /></figure>)}</div>
         <aside className={styles.next}>

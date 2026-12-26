@@ -36,7 +36,7 @@ const familyCopy: Record<string, { intro: string; selection: string }> = {
 };
 
 const modelCopy: Record<string, string> = {
-  "zoe-competition": "Двухгруппная профессиональная рожковая кофемашина для кофейни, пекарни или ресторана. Электронное дозирование и таймер пролива помогают повторять рецепт. У исполнения Tall с высокими группами корпус шириной 720 мм и глубиной 524 мм.",
+  "zoe-competition": "Две группы, электронное дозирование и таймер пролива для постоянного меню. У Competition Tall ширина 720 мм и глубина 524 мм. Выберите конкретный артикул по высоте группы, объёму бойлера и подключению.",
   "zoe-compact": "Компактная версия Zoe для небольшой кофейной стойки. Сравните размеры и подключение с другими версиями линейки.",
   "zoe-sed": "Автоматическая версия Zoe с электронной системой дозирования для приготовления эспрессо в кафе, ресторане или баре.",
   "zoe-sap": "Полуавтоматическая версия Zoe для кафе, ресторанов и баров с ручным управлением продолжительностью пролива.",
@@ -60,7 +60,9 @@ export function modelSearchDescription(model: Model) {
 export function modelSearchImage(model: Model) {
   const entries = skusOfModel(model.slug);
   const pictured = entries.filter((sku) => skuHeroMedia(sku).exact && skuHeroMedia(sku).image);
-  const hero = pictured.find((sku) => sku.code === model.heroSku) ?? pictured[0];
+  const stocked = pictured.filter((sku) => sku.free > 0);
+  const candidates = stocked.length ? stocked : pictured;
+  const hero = candidates.find((sku) => sku.code === model.heroSku) ?? candidates[0];
   if (hero) return skuHeroMedia(hero).image;
   // The Competition illustration must not stand in for Compact, SED or SAP.
   return ["zoe-compact", "zoe-sed", "zoe-sap"].includes(model.slug) ? null : officialImageForModel(model.slug);

@@ -223,7 +223,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         <h2>Как выбрать профессиональную кофемашину для бизнеса</h2>
         <p>Сравните две точки с одинаковыми продажами. В кофейне за утренние 15 минут заказали 20 чашек, в ресторане за те же 15 минут после обеда — 10. У бариста в первом случае в среднем 45 секунд на выдачу, во втором — 90. Если большая часть заказов приходится на капучино, на пробной смене проверьте ещё и скорость взбивания молока.</p>
         <p>Для кофейни с постоянным меню сравните <a href="/products/zoe/zoe-competition/">Zoe Competition</a> и <a href="/products/d8/d8/">D8</a> на две группы. Если требуется разная температура эспрессо на соседних группах, посмотрите <a href="/products/d8/d8-pro/">D8 PRO</a>. Для точки на 100 чашек в день используйте <a href="/guide/kofemashina-dlya-kofejni/#100-cups">сценарий выбора и расчёт пикового потока</a>.</p>
-        <p><a href="/guide/kofemashina-dlya-kofejni/#peak-load">Рассчитать свой темп выдачи</a> · <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Оценить затраты на комплект с кофемолкой</a></p>
+        <p><a href="/compare/sanremo-vs-rancilio-classe-5/">Сравнить Zoe и D8 с Classe 5 USB</a> · <a href="/guide/kofemashina-dlya-kofejni/#200-300-cups">Кофемашина на 200–300 чашек</a> · <a href="/guide/kofemashina-dlya-kofejni/#peak-load">Рассчитать свой темп выдачи</a> · <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Оценить затраты на комплект с кофемолкой</a></p>
       </section><SeoPackageProfessional /></>}
       {!showModelsFirst && modelSection}
       {!commercial && usesSeoUpgrade && <SeoUpgradeBlock path={seoUpgradePath} includeIntro={false} includeFaq={false} />}
