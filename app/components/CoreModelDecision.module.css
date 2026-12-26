@@ -1,0 +1,20 @@
+.root { margin-block: clamp(24px, 4vw, 56px); scroll-margin-top: 120px; min-width: 0; }
+.heading { max-width: 78ch; margin-bottom: 20px; }
+.root h2 { margin-bottom: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
+.check, .card, .option { border: 1px solid #dedbd5; border-radius: 4px; padding: 20px; min-width: 0; }
+.check nav { display: grid; margin-top: 18px; gap: 12px; }
+.options { display: grid; gap: 12px; }
+.option { display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.option > div:only-child { grid-column: 1 / -1; }
+.option img, .card img { width: 100%; height: auto; max-height: 180px; object-fit: contain; }
+.option h3, .card h3 { font-size: 18px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.option p, .card p { margin: 0 0 8px; line-height: 1.45; }
+.option strong, .price strong { display: block; margin-block: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 20px; }
+.card { display: flex; flex-direction: column; align-items: flex-start; }
+.card > picture { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.card > picture img { width: 100%; height: 100%; object-fit: contain; }
+.card > a { padding-top: 8px; overflow-wrap: anywhere; }
+.card .price { margin-top: auto; }
+@media (max-width: 760px) { .layout, .grid { grid-template-columns: minmax(0, 1fr); } .check,.card,.option { padding: 16px; } .option { grid-template-columns: minmax(0, 80px) minmax(0, 1fr); gap: 12px; } }

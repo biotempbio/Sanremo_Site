@@ -1,3 +1,4 @@
+import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import { GuideRequest } from "../GuideRequest";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -92,6 +93,7 @@ export default function TwoGroupGuide() {
       <h2>Управление, высота групп и питание</h2>
       <p>Волюметрика останавливает пролив после заданного объёма воды и помогает повторять базовые напитки в смене. Полуавтомат оставляет момент остановки за бариста. В линейке Zoe есть оба подхода — SAP и SED. Решение зависит от того, как команда ведёт рецепты и обучает новых сотрудников.</p>
       <p>Высокая группа оставляет место под стакан; проверьте высоту именно у нужной версии. До заказа сопоставьте мощность, напряжение и габариты с проектом стойки. Подготовьте линию питания, водоподвод, слив и место для фильтрации. На одной стойке рядом с кофемашиной должны разместиться кофемолка, питчеры и зона выдачи.</p>
+      <CoreModelSelection />
       <PowerChoice options={options} />
       <h2 id="two-group-prices" style={{ scrollMarginTop: 135 }}>Двухгруппные модели Sanremo</h2>
       <p>Сравните двухгруппные исполнения: их комплектацию, цену и доступное количество.</p>

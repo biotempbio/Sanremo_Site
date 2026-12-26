@@ -1,3 +1,4 @@
+import { CoreModelDecision } from "@/app/components/CoreModelDecision";
 import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
 import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
 import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
@@ -62,8 +63,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const groups = m.groupsAvailable.length ? `, ${groupsLabel(m.groupsAvailable)}` : "";
   const title = m.slug === "d8" ? "Кофемашина Sanremo D8 — купить, цены на 1, 2 и 3 группы"
     : m.slug === "d8-pro" ? "Кофемашина Sanremo D8 PRO — купить, цены на 2 и 3 группы"
-    : m.slug === "zoe-competition" ? "Кофемашина Sanremo Zoe Competition — купить, цена и наличие"
-    : m.slug === "cafe-racer" ? "Sanremo Café Racer — исполнения Racing, Naked, цены по артикулам"
+    : m.slug === "zoe-competition" ? "Кофемашина Sanremo Zoe Competition 2GR — купить, цена и наличие"
+    : m.slug === "cafe-racer" ? "Кофемашина Sanremo Café Racer — купить, Racing, Naked, цены"
     : `Sanremo ${m.name}${groups} — купить, цены и наличие`;
   const d8Description = m.slug === "d8"
     ? "Профессиональная рожковая кофемашина с общей настройкой температуры групп и цифровым таймером пролива."
@@ -215,6 +216,7 @@ export default async function ModelPage({ params }: Props) {
           <a className="btn" href="/compare/sanremo-vs-la-marzocco-linea/#racer-linea-pb">Сравнить с Linea PB</a>
           <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#counter-depth">Проверить место на стойке</a>
         </nav>}
+        <CoreModelDecision slug={m.slug} />
         <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}

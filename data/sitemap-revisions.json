@@ -21,13 +21,13 @@
   },
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "eec9531300e9c4e11224497b5ec900b1a1408a20b3584c68790287af181e94a1"
+    "date": "2026-12-26",
+    "sha256": "3510169a90d9e6371a3e86fc7ff483b45232190e031fd745d17f5265aa3d7d33"
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-26",
-    "sha256": "10c5434cbc1f87e35b389ebdc3ed6e3ae29aa3b0f567ac249245ea31f92340b0"
+    "sha256": "faf0dd937828b4d04a864bb28d41afaf9ac23d044bd9759952e43adaa3eb3032"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -177,7 +177,7 @@
   {
     "path": "lib/seo-upgrade-content.ts",
     "date": "2026-12-26",
-    "sha256": "2f2d7bf40122be25af09dec657ad751e20f64e5d320b5606b457e1f309037818"
+    "sha256": "96dd57bd761ab69840ec44dd14687811c5c13267d32c4ca6485b2e0bce7b776a"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -217,7 +217,7 @@
   {
     "path": "lib/product-search.ts",
     "date": "2026-12-26",
-    "sha256": "3d99d67b9c9673745254467a545f2dff0c9cd30fdace7f80665d90175dfd5496"
+    "sha256": "d9da29991ec96c6292029f112d80b9ad1dd3f39f7f00cabed5b873c8cbb84742"
   },
   {
     "path": "lib/verified-part-names.mjs",
@@ -247,7 +247,7 @@
   {
     "path": "app/products/[family]/[model]/page.tsx",
     "date": "2026-12-26",
-    "sha256": "dac60e6cb66e8b880e238f0d6b23cf7c3abb75f996c21630c0d0c67c2986204b"
+    "sha256": "5b8b695aef685531186014df89433a5c52e36a687388dc083f59b711ea02fd86"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
@@ -256,18 +256,18 @@
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "2871b32cc4916226a9bbf70279e5a797e4ac449640d42b7588bd8d9be9fbf116"
+    "date": "2026-12-26",
+    "sha256": "c0f5cdbc7fce2599a5959311d1ee24eedf64e7e321a6cace17db3a10b4a6c09a"
   },
   {
     "path": "app/compare/sanremo-vs-la-marzocco-linea/page.tsx",
     "date": "2026-12-26",
-    "sha256": "098e21bc49bc26cd808ff86505e84926e0feca1ceee5c3495895392a3da7a343"
+    "sha256": "85d07cbfed041882a5fb809ab218792ce7b1e2edd058e69c35003f285610684c"
   },
   {
     "path": "app/compare/sanremo-vs-nuova-simonelli-appia/page.tsx",
     "date": "2026-12-26",
-    "sha256": "6d264f488c59047455417a9a7a1c068fc7f6f4a8ea0565e83538127bc69a6ef3"
+    "sha256": "18591f3ffb343aeddf7baf4a18f0346f1f2372fa042f94ff7a9f20c2e916ca4c"
   },
   {
     "path": "app/components/ModelCare.tsx",
@@ -282,7 +282,7 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-26",
-    "sha256": "05814c87641ac88fece0a0d39939fe9ad6c7244579d383580180af913849cebd"
+    "sha256": "ea8350a783396bdb6d32253b2185d52c1eb1a56fe6dc7bbf8cab505056ea7f88"
   },
   {
     "path": "app/guide/page.tsx",
@@ -292,16 +292,41 @@
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-26",
-    "sha256": "7fcfe88df67ddb1a557fffd8b8446c2879216b644edd22caf943a05186057857"
+    "sha256": "d6b45ebd37e80cff7273553b241d6aec35457e36c35eff15203051c963fb3412"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
     "date": "2026-12-26",
-    "sha256": "e112cbbf709bfac498f34f0e2e2d27e7bf0bf3c1159f6a63bc7da557c281288a"
+    "sha256": "cc596b66f07057a9b80d49a70903d072c7bc7810d845b7ae595323a926e63829"
   },
   {
     "path": "app/products/x-one/page.tsx",
     "date": "2026-12-26",
     "sha256": "5f1132c27b4c63900b92d07e2ddba06fe8ef261a3aac201e6d1f904d69d811e3"
+  },
+  {
+    "path": "app/compare/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "0b7ac8f2c397236dd63fc71f7b4d6fca730570f970d593c39b0ae3645d122dcc"
+  },
+  {
+    "path": "app/compare/sanremo-vs-la-cimbali/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "c2cdb849f57ea995a5fdc243dc3bc05871ba18cea527b81bd146c7170d19d65b"
+  },
+  {
+    "path": "app/products/[family]/[model]/UnifiedProductCard.tsx",
+    "date": "2026-12-26",
+    "sha256": "6abb86a10d75e69a7983c112463f84a5c48cf54415126550e38ed94f6395b974"
+  },
+  {
+    "path": "lib/model-faq.ts",
+    "date": "2026-12-26",
+    "sha256": "ea704533bf6b251e32fb7423794223561f2ae51fc9234d2bbf338c4f520ac0d3"
+  },
+  {
+    "path": "app/components/CoreModelDecision.tsx",
+    "date": "2026-12-26",
+    "sha256": "f7e68b352cc0f660914c304add0be99d7d3d3e065a333f44cba1f4b8f4a1c82b"
   }
 ]

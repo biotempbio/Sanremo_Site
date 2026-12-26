@@ -1,3 +1,4 @@
+import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import { PeakLoad } from "../CafePlanning";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMetadata("/guide/kofemashina-dlya-kofejni/
 export default function CafeGuide() {
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: "Для кофейни" }]} />
     <main className="wrap section guide-page guide-long"><article className="prose">
-      <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1><SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />
+      <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1>
       <p className="lead">Опишите пиковую смену, меню, число бариста и технические условия бара. Затем выберите версии Sanremo под ваш формат.</p>
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать модель для кофейни и кафе →</a></p>
       <p><a href="#peak-load">Рассчитать темп выдачи напитков →</a></p>
@@ -24,12 +25,13 @@ export default function CafeGuide() {
         <h2 id="100-cups-title">Какую кофемашину выбрать для кофейни на 100 чашек в день?</h2>
         <p>Для кофейни на 100 чашек в день с капучино, латте и эспрессо начните с двухгрупповой Sanremo Zoe Competition. Если заказы приходят плотными сериями и требуется управление температурой приготовления, сравните Sanremo D8 и D8 PRO на две группы. Для маленькой стойки с равномерным потоком подойдет D8 ONE, если демонстрация подтверждает требуемый темп.</p>
         <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Модель</th><th>Когда выбирать</th><th>Что проверить</th></tr></thead><tbody>
-          <tr><td data-label="Модель"><a href="/products/zoe/zoe-competition/">Zoe Competition 2GR</a></td><td data-label="Когда выбирать">Постоянное меню, электронное дозирование, работа с молоком</td><td data-label="Что проверить">Исполнение Tall, бойлер 7 или 9 л, питание</td></tr>
-          <tr><td data-label="Модель"><a href="/products/d8/d8/">D8 2GR</a></td><td data-label="Когда выбирать">Две рабочие группы, один температурный режим эспрессо</td><td data-label="Что проверить">Ширина 808 мм, пар и темп выдачи</td></tr>
-          <tr><td data-label="Модель"><a href="/products/d8/d8-pro/">D8 PRO 2GR</a></td><td data-label="Когда выбирать">Два рецепта с разными температурами на соседних группах</td><td data-label="Что проверить">Ширина 807 мм, параметры обоих рецептов</td></tr>
+          <tr><td data-label="Модель"><a href="/products/zoe/zoe-competition/">Zoe Competition 2GR</a></td><td data-label="Когда выбирать">Постоянное меню, электронное дозирование, работа с молоком</td><td data-label="Что проверить">Исполнение Tall, бойлер 7 л AISI 316L (ZRC414000000, ZRC414010200, ZRC414A10200) или 9 л у ряда прежних версий</td></tr>
+          <tr><td data-label="Модель"><a href="/products/d8/d8/">D8 2GR</a></td><td data-label="Когда выбирать">Две рабочие группы, один бойлер, общая PID-настройка температуры</td><td data-label="Что проверить">Ширина 808 мм, пар и темп выдачи</td></tr>
+          <tr><td data-label="Модель"><a href="/products/d8/d8-pro/">D8 PRO 2GR</a></td><td data-label="Когда выбирать">Один бойлер, раздельная настройка температуры гибридных групп для двух рецептов</td><td data-label="Что проверить">Ширина 807 мм, параметры обоих рецептов</td></tr>
         </tbody></table></div>
         <p>Пример расчёта: при 100 чашках за день и 20% заказов в пиковый час нужно выдать 20 напитков за час. Если половина этих заказов приходит за 15 минут, темп составит один напиток каждые 90 секунд. Воспроизведите эту серию с вашим молочным меню, кофемолкой и количеством бариста. Так можно проверить подходящую конфигурацию до покупки.</p>
         <p><a href="/products/d8/#d8-comparison">Сравнить D8 и D8 PRO</a> · <a href="/products/zoe/">Посмотреть исполнения Zoe и цены</a></p>
+        <p>Если уже рассматриваете <a href="/compare/sanremo-vs-nuova-simonelli-appia/">Nuova Simonelli Appia Life</a> или <a href="/compare/sanremo-vs-rancilio-classe-5/">Rancilio Classe 5 USB</a>, сравните их с Zoe и D8 по одинаковому числу групп, дозированию, подключению и размерам.</p>
       </section>
 
       <h2>1. Сколько чашек нужно готовить в пиковую смену?</h2>
@@ -54,7 +56,9 @@ export default function CafeGuide() {
         </tbody></table></div>
         <p>Если две группы свободны, а заказ задерживается из-за молока или помола, сначала меняйте организацию стойки. Если обе группы заняты, а подготовленные рожки ждут пролива, проверьте третью группу. <a href="/cases/coffee-combo/">Посмотреть реальный проект Coffee Combo с D8 на три группы</a>.</p>
       </section>
+      <CoreModelSelection />
       <PeakLoad />
+      <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />
       <h3>Как связать поток и число групп?</h3>
       <p>Группа — рабочее место для приготовления через рожок. Одна группа может быть достаточной при небольшом потоке и одном бариста; две группы дают возможность готовить напитки параллельно. Третья группа имеет смысл там, где план стойки и число сотрудников позволяют её использовать. Покупка дополнительной группы без места для второго бариста, кофемолки и зоны выдачи не ускорит процесс сама по себе.</p>
       <p>Начните с числа рабочих мест: Zoe предлагает двухгруппные версии, D8 — от одной до трёх групп. Для высокого потока сравните двух- и трёхгруппные версии F18 MB. Цвет и опции выбирайте после числа групп.</p>
