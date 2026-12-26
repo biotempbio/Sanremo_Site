@@ -1,3 +1,5 @@
+import { replacementQuestions } from "@/lib/business-buyer-questions";
+import { FaqBlock } from "@/app/components/GuideBlocks";
 import type { Metadata } from 'next';
 import { Header, Footer } from '@/app/components/Chrome';
 import { Crumbs } from '@/app/components/Bits';
@@ -23,7 +25,9 @@ export default function NewOrUsedGuide(){
      </ol>
      <p><a href="/guide/kupit-lizing-ili-arenda-kofemashiny/#ownership">Сравнить расходы на три года</a> · <a href="/service/#request">Запросить диагностику</a></p>
     </section>
-    <SeoUpgradeBlock path={path} includeIntro={false}/>
+    <section id="model-replacement"><h2>Как выбрать замену старой профессиональной кофемашины</h2><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Текущая задача</th><th>Модель для сравнения</th><th>Проверка перед заменой</th></tr></thead><tbody><tr><td>Теплообменная машина для классического меню</td><td><a href="/products/zoe/zoe-competition/">Zoe Competition</a></td><td>Артикул, высота групп, бойлер, схема подключения</td></tr><tr><td>Одна температура для общего рецепта</td><td><a href="/products/d8/d8/">D8</a></td><td>PID, число групп, ширина стойки и мощность</td></tr><tr><td>Два зерна с разной температурой</td><td><a href="/products/d8/d8-pro/">D8 PRO</a></td><td>Раздельная настройка групп и работа с паром</td></tr><tr><td>Мультибойлерная specialty-станция</td><td><a href="/products/cafe-racer/cafe-racer/">Café Racer</a></td><td>Габариты, отдельная температура групп и предсмачивание</td></tr></tbody></table></div><p>До демонтажа проверьте паспорт именно выбранного исполнения, проход, точки подачи воды, слива и электропитания. Сопоставьте цены, число смен простоя, ремонт и будущие эксплуатационные расходы в <a href="/guide/ekonomika-kofejni/#replacement-economics">расчёте экономики замены</a>.</p></section>
+    <SeoUpgradeBlock path={path} includeIntro={false} includeFaq={false}/>
+    <FaqBlock questions={[...entry.faq,...replacementQuestions]} />
    </article>
    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(article)}}/>
   </main><Footer/></>;

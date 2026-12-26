@@ -1,3 +1,4 @@
+import { ModelEconomics } from "@/app/components/ModelEconomics";
 import { ModelVisual } from "@/app/components/BusinessSelection";
 import { CoreModelDecision } from "@/app/components/CoreModelDecision";
 import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
@@ -219,6 +220,7 @@ export default async function ModelPage({ params }: Props) {
         </nav>}
         <CoreModelDecision slug={m.slug} />
         <ModelVisual slug={m.slug} />
+        <ModelEconomics slug={m.slug} />
         <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}

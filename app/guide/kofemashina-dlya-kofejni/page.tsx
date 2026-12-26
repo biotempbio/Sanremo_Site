@@ -58,6 +58,7 @@ export default function CafeGuide() {
         <p>Если две группы свободны, а заказ задерживается из-за молока или помола, сначала меняйте организацию стойки. Если обе группы заняты, а подготовленные рожки ждут пролива, проверьте третью группу. <a href="/cases/coffee-combo/">Посмотреть реальный проект Coffee Combo с D8 на три группы</a>.</p>
       </section>
       <CapacityScenarios />
+      <p>Когда известен прогноз продаж, <a href="/guide/ekonomika-kofejni/#business-economics">сравните себестоимость чашки, безубыточность и окупаемость оборудования</a> при одинаковом меню.</p>
       <CoreModelSelection />
       <PeakLoad />
       <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />

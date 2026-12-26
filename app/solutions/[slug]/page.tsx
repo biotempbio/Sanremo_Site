@@ -153,6 +153,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {stationBlock}
       {showModelsFirst && modelSection}
       {["kofejnya", "professionalnye-kofemashiny", "set-kofeen"].includes(entry.slug) && <BusinessFormats kind={entry.slug} />}
+      {commercial && <nav className="wrap solution-actions" aria-label="Экономика открытия кофейни"><a className="btn" href="/guide/ekonomika-kofejni/#business-economics">Рассчитать экономику кофейни</a><a className="btn" href="/guide/novaya-ili-bu-kofemashina/#model-replacement">Выбрать замену старой машины</a></nav>}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section" id="bar">
         <div className="solution-heading"><h2>Кофемашина для бара с общей стойкой</h2></div>
         <p>Проверьте два заказа одновременно. Пока бармен готовит коктейль со льдом, второй сотрудник должен успеть смолоть кофе, взбить молоко и поставить чашки на выдачу. Отметьте, где их руки и посуда пересекаются. Если оба тянутся к одному месту, сначала перенесите выдачу или кофемолку.</p>

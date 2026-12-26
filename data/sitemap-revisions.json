@@ -12,7 +12,7 @@
   {
     "path": "app/prices/page.tsx",
     "date": "2026-12-26",
-    "sha256": "912ed4005fe617768f14a2db5dea09414879844a73088accfb1c089b2bf259d1"
+    "sha256": "b0fa0a207112f27bc004268730a49626da2c185803aeb21f82ffae4756c54f46"
   },
   {
     "path": "app/service/page.tsx",
@@ -37,7 +37,7 @@
   {
     "path": "app/cases/[slug]/page.tsx",
     "date": "2026-12-26",
-    "sha256": "8fcace9e669a424c15943ba7cfffc4d4338fcaf17eac8250a0a1d1d672dc098e"
+    "sha256": "a906508a5c90950c020ef5c7fbdd614f534d55484ebb9e7b1935ed2777c5559b"
   },
   {
     "path": "app/cases/CaseCard.tsx",
@@ -76,8 +76,8 @@
   },
   {
     "path": "app/guide/kupit-lizing-ili-arenda-kofemashiny/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "8c52a9801773aa84d57b2ecb3c87bb1cf01e738e1be60d32f80dbf1d4a4a1a37"
+    "date": "2026-12-26",
+    "sha256": "8a0a9a017e31b07e5843ad0f9e111b6dea94d1dfdc16bafc46cd9e54984a66bf"
   },
   {
     "path": "app/leasing/LeasingRequest.tsx",
@@ -107,7 +107,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-26",
-    "sha256": "b7b5022360486ad34e2452242f1ea8f093e43dc727e7f62d36ffbd757e0ad28e"
+    "sha256": "9cf12986ac0828ff2f6af595361f79559107fb3780ac0920666a2446ebb02d30"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -247,12 +247,12 @@
   {
     "path": "app/products/[family]/[model]/page.tsx",
     "date": "2026-12-26",
-    "sha256": "68c05dd114d95832f1a95aa804be0892af33445161a276c8a8c603d71afdfe03"
+    "sha256": "afe0ae408af155b98af983754d8bde8bfad9c529e9e8a6a020101a376bc2240e"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
     "date": "2026-12-26",
-    "sha256": "07a2f9c9cec7df7c1e662c7cb361695bfacf8c6e92764226b3e928b9bbc0f362"
+    "sha256": "edbeb22cadd641a017cd6df338f7f6a92c133a793689eb34c5ef723783e221a7"
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
@@ -282,17 +282,17 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-26",
-    "sha256": "df00dddf7fa7438ef511bad41ce516aaedbb8bfaa0ee956560676ea009413099"
+    "sha256": "c9f3b3aac4c865bc9234218d7eaed17a15527e3da11c9f8da470db9c17e1a258"
   },
   {
     "path": "app/guide/page.tsx",
     "date": "2026-12-26",
-    "sha256": "9640003e5263627d45cb194d2c4841afac0721cadce1cc6b9345293e9e3eb591"
+    "sha256": "03aa2d4e51faa78b3de3ef866096e4bc0b88cac974ea0ecb376f3007a9652fd9"
   },
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-26",
-    "sha256": "69b917c5c65555160a4316c011055afdb7341b21add92b22847674807261a05a"
+    "sha256": "3993af471f53ff650758e665cf0923f8c88cc462e3890756670d902886985888"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
@@ -322,7 +322,7 @@
   {
     "path": "lib/model-faq.ts",
     "date": "2026-12-26",
-    "sha256": "ea704533bf6b251e32fb7423794223561f2ae51fc9234d2bbf338c4f520ac0d3"
+    "sha256": "6bd5eb9b8d9da932fefeaf624fbbefc83a1b06c4632b58bca4221e8ff6dfe483"
   },
   {
     "path": "app/components/CoreModelDecision.tsx",
@@ -353,5 +353,35 @@
     "path": "lib/core-model-visuals.ts",
     "date": "2026-12-26",
     "sha256": "9501bbaf13ea17fa950b25541086cba5fad98913fa73db14d25e55f1170c90e9"
+  },
+  {
+    "path": "app/guide/novaya-ili-bu-kofemashina/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "7574feffa26199b767d2785b1fbce55016ee0e3d1f9eebbc6637864877a64590"
+  },
+  {
+    "path": "app/components/ModelEconomics.tsx",
+    "date": "2026-12-26",
+    "sha256": "a980c0ac5b1daaa2b0be1448f7e3beba73051efb1c11f1d18d37fdcdd6c29ce4"
+  },
+  {
+    "path": "app/guide/ekonomika-kofejni/page.tsx",
+    "date": "2026-12-26",
+    "sha256": "6c833fbc7bb2bf938699650f44b946419b7a5f688ecb9f870a27ea018622d984"
+  },
+  {
+    "path": "app/guide/BusinessEconomics.tsx",
+    "date": "2026-12-26",
+    "sha256": "e1ca06c56414fa14f6f04662320d90593501e98c6b5ba963c6d410ef6e7c4ae0"
+  },
+  {
+    "path": "lib/business-economics.mjs",
+    "date": "2026-12-26",
+    "sha256": "ca1c2c675c000ac81b75698efcaee542594375d49c80d6c6cf10848973d22c17"
+  },
+  {
+    "path": "lib/business-buyer-questions.ts",
+    "date": "2026-12-26",
+    "sha256": "436645db8d3b6fdac13f1a652ac46cbbabc975ee0a6088d86d59eba812147a40"
   }
 ]
