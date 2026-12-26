@@ -1,3 +1,4 @@
+import { CapacityScenarios } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import { PeakLoad } from "../CafePlanning";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -56,6 +57,7 @@ export default function CafeGuide() {
         </tbody></table></div>
         <p>Если две группы свободны, а заказ задерживается из-за молока или помола, сначала меняйте организацию стойки. Если обе группы заняты, а подготовленные рожки ждут пролива, проверьте третью группу. <a href="/cases/coffee-combo/">Посмотреть реальный проект Coffee Combo с D8 на три группы</a>.</p>
       </section>
+      <CapacityScenarios />
       <CoreModelSelection />
       <PeakLoad />
       <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />

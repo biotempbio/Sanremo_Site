@@ -108,7 +108,7 @@ export default function ProductsPage() {
             </div>
           </div>
         </section>
-        <nav className="wrap section-tight dealer-city-shortcuts" aria-label="Выбор кофемашины"><a href="#group-choice">Сравнить 1, 2 и 3 группы</a><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины: сравнение</a><a href="/solutions/kofejnya/">Купить кофемашину для кофейни</a><a href="/prices/">Все цены и наличие</a></nav>
+        <nav className="wrap section-tight dealer-city-shortcuts" aria-label="Выбор кофемашины"><a href="#group-choice">Сравнить 1, 2 и 3 группы</a><a href="/solutions/professionalnye-kofemashiny/">Профессиональные кофемашины: сравнение</a><a href="/solutions/kofejnya/">Купить кофемашину для кофейни</a><a href="/prices/">Все цены и наличие</a><a href="/prices/#business-budget">Кофемашины по бюджету</a><a href="/guide/kofemashina-dlya-kofejni/#daily-capacity">Подбор на 50–500 чашек</a></nav>
         <section id="catalog" className="wrap section-tight" style={{scrollMarginTop: 110}}>
           <CatalogClient rows={rows} bands={VOLUME_BANDS.map((b) => ({ id: b.id, label: b.label }))} />
         </section>

@@ -1,3 +1,4 @@
+import { BusinessFormats } from "@/app/components/BusinessSelection";
 import { RequestLink } from "../../components/RequestLink";
 import { StationQuote } from "../StationQuote";
 import { shopProducts } from "@/lib/shop-catalog";
@@ -151,6 +152,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       </section>}
       {stationBlock}
       {showModelsFirst && modelSection}
+      {["kofejnya", "professionalnye-kofemashiny", "set-kofeen"].includes(entry.slug) && <BusinessFormats kind={entry.slug} />}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section" id="bar">
         <div className="solution-heading"><h2>Кофемашина для бара с общей стойкой</h2></div>
         <p>Проверьте два заказа одновременно. Пока бармен готовит коктейль со льдом, второй сотрудник должен успеть смолоть кофе, взбить молоко и поставить чашки на выдачу. Отметьте, где их руки и посуда пересекаются. Если оба тянутся к одному месту, сначала перенесите выдачу или кофемолку.</p>

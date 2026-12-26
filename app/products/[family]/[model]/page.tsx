@@ -1,3 +1,4 @@
+import { ModelVisual } from "@/app/components/BusinessSelection";
 import { CoreModelDecision } from "@/app/components/CoreModelDecision";
 import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
 import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
@@ -217,6 +218,7 @@ export default async function ModelPage({ params }: Props) {
           <a className="btn" href="/guide/dvuhgruppnaya-kofemashina/#counter-depth">Проверить место на стойке</a>
         </nav>}
         <CoreModelDecision slug={m.slug} />
+        <ModelVisual slug={m.slug} />
         <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}

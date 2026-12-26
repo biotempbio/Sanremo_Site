@@ -1,3 +1,4 @@
+import { BudgetSelection } from "@/app/components/BusinessSelection";
 import { RequestLink } from "../components/RequestLink";
 import { compareEditorialSkus } from "@/lib/editorial-offers";
 import DeliveryQuote from "./DeliveryQuote";
@@ -12,7 +13,7 @@ import { models, modelPath, skuByCode, skusOfModel } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
   title: "Купить кофемашину Sanremo — цены, наличие и доставка по России",
-  description: "Сравните цены на кофемашины Sanremo со склада и под заказ. Выберите модель и число групп по бюджету, запросите КП с кодом исполнения и расчёт доставки.",
+  description: "Сколько стоит профессиональная кофемашина для бизнеса: цены и наличие Sanremo Zoe, D8, D8 PRO, Café Racer. Сравнение двухгрупповых моделей по бюджету.",
 });
 
 export default function PricesPage() {
@@ -30,6 +31,7 @@ export default function PricesPage() {
       </nav>
       <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
         .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null,model:skuByCode(code)?.modelName ?? ""}))} />
+      <BudgetSelection />
       <h2 id="price-models">Все модели и исполнения</h2>
       <div className="table-scroll">
         <table className="data prices-table">

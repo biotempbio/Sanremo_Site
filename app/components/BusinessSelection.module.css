@@ -1,0 +1,21 @@
+.root {margin-block: clamp(24px, 4vw, 56px); min-width:0; scroll-margin-top:120px;}
+.root h2 {margin-bottom:14px;}
+.root p {line-height:1.55;}
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; margin-block:20px;}
+.card {padding:20px; border:1px solid #dedbd5; border-radius:4px; min-width:0; display:flex; flex-direction:column; gap:10px;}
+.card h3 {margin:0; font-size:clamp(18px,2vw,24px);}
+.card p {margin:0;}
+.offer {display:grid; gap:6px; border-top:1px solid #dedbd5; padding-top:12px; overflow-wrap:anywhere;}
+.offer a {line-height:1.35;}
+.offer strong {font-variant-numeric:tabular-nums;}
+.spec {font-size:14px; margin-top:5px!important;}
+.diagram {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:20px;}
+.diagram ol {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0; margin:0; list-style:none;}
+.diagram li {display:grid; place-items:center; text-align:center; min-height:72px; border:1px solid #b9b6ad; padding:8px; background:#f6f5f2; font-size:14px; line-height:1.3; overflow-wrap:anywhere;}
+.visual {display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:24px; padding:20px; border:1px solid #dedbd5; margin:0;}
+.visual img {width:100%; height:auto; max-height:400px; object-fit:contain;}
+.visual figcaption {line-height:1.6;}
+.visual figcaption a {display:inline-block;margin-top:12px;}
+@media (max-width:760px) {.diagram,.visual {grid-template-columns:1fr;} .card,.visual {padding:16px;} .diagram li {font-size:13px; padding:6px;} }
+:global(.wrap) .root {padding-inline:0;}
+@media (max-width:760px) {.diagram ol {grid-template-columns:1fr;} .diagram li {min-height:42px; overflow-wrap:normal;} }
