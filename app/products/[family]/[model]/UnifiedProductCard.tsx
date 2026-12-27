@@ -139,7 +139,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
     </section>
     <BomberContextLinks placement="product" />
     <nav className="unified-product-nav" aria-label="Разделы карточки"><a href="#product-overview">Обзор</a><a href="#product-benefits">Преимущества</a><a href="#product-specs">Характеристики</a><a href="#product-availability">Наличие</a><a href="#product-service">Сервис</a></nav>
-    {["zoe-competition", "cafe-racer", "d8-pro"].includes(modelSlug) && <BuyingTerms />}
+    {["zoe-competition", "cafe-racer", "d8", "d8-pro"].includes(modelSlug) && <BuyingTerms />}
     <section className="unified-product-benefits" id="product-benefits"><p className="eyebrow">Почему {modelName}</p><h2>Что важно в работе</h2><div className="unified-product-benefit-grid"><article><span>01</span><h3>{use}</h3><p>{advice}</p></article>
       <article><span>02</span><h3>Подключение</h3><p>{current.power || current.voltage
         ? `Для артикула ${article} — ${[current.power && String(current.power).replace(".", ",") + " кВт", current.voltage && current.voltage + " В"].filter(Boolean).join(", ")}. Сверьте эти параметры с электриком до монтажа.`

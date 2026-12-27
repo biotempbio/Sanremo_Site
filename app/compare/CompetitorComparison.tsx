@@ -44,7 +44,7 @@ function sanremoColumn(slug: string) {
     code: sku.code,
     href: offer.href,
     source: isStainlessZoe(sku) ? zoeBrochure : verified?.source,
-    rows: ["2", slug === "d8-pro" ? "Гибридная платформа" : architectureForModel(model), verified?.temperature ?? temperature, verified?.boiler ?? (sku.boilerTotal ? `${sku.boilerTotal} л суммарно` : null), control ? control.charAt(0).toLocaleUpperCase("ru-RU") + control.slice(1) : null, sku.groupHeight ?? null, verified?.electrical ?? ([sku.power ? `${String(sku.power).replace(".", ",")} кВт` : null, sku.voltage ? `${sku.voltage} В` : null].filter(Boolean).join(" · ") || null), verified?.dimensions ?? "Монтажные размеры — по чертежу исполнения", money(sku.rrp), stockSummary(sku.free)],
+    rows: ["2", architectureForModel(model), verified?.temperature ?? temperature, verified?.boiler ?? (sku.boilerTotal ? `${sku.boilerTotal} л суммарно` : null), control ? control.charAt(0).toLocaleUpperCase("ru-RU") + control.slice(1) : null, sku.groupHeight ?? null, verified?.electrical ?? ([sku.power ? `${String(sku.power).replace(".", ",")} кВт` : null, sku.voltage ? `${sku.voltage} В` : null].filter(Boolean).join(" · ") || null), verified?.dimensions ?? "Монтажные размеры — по чертежу исполнения", money(sku.rrp), stockSummary(sku.free)],
   };
 }
 

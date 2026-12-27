@@ -104,8 +104,27 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
     return offers.length ? [{ id: scenario.id, scenario: scenario.scenario, check: scenario.check, offers }] : [];
   }) : [];
   const showModelsFirst = commercial || ["restoran", "pekarnya", "set-kofeen", "odnogruppnye-kofemashiny"].includes(entry.slug);
+  // The navigation groups D8 with PRO. Buyers need a separate SKU and price for each.
+  const professionalSlugs = new Set(catalogModels.flatMap(({ slug }) => slug === "d8" ? [slug, "d8-pro"] : [slug]));
+  const twoGroupOffers = professional ? Array.from(professionalSlugs).flatMap(slug => {
+    const offer = editorialOffer(slug, 2);
+    return offer ? [offer] : [];
+  }) : [];
+  const budgetOffers = twoGroupOffers.filter(({ sku }) => sku.free > 0 && sku.rrp <= 700_000)
+    .sort((a, b) => a.sku.rrp - b.sku.rrp);
   const modelSection = (<section className="wrap section-tight solution-section" id="models"><div className="solution-heading"><p className="eyebrow">Линейки Sanremo</p><h2>{entry.slug === "professionalnye-kofemashiny" ? "Двухгруппные модели: цены и наличие" : entry.slug === "kofejnya" ? "Кофемашины для кофейни: цены и наличие" : entry.slug === "odnogruppnye-kofemashiny" ? "D8 и YOU с одной группой — цены и наличие" : "Модели для этой задачи"}</h2></div>
-      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{catalogModels.filter((model) => model.groupsAvailable.includes(2)).map((model) => { const offer = editorialOffer(model.slug); if (!offer) return null; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a><br/><small>{offer.sku.vendorCode || offer.sku.code}</small></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><BuyingTerms /><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason, groups }) => { const offer = editorialOffer(model.slug, groups ?? (model.groupsAvailable.includes(2) ? 2 : 1)); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
+      {budgetOffers.length > 0 && <div id="budget-2gr" className="guide-reading">
+        <h3>Какую двухгрупповую кофемашину купить до 700 000 ₽?</h3>
+        <p>Двухгрупповые модели в наличии</p>
+        <nav className="solution-anchors" aria-label="Исполнения до 700 000 рублей" style={{ gap: "4px 24px", marginBlock: "8px 16px" }}>
+          {budgetOffers.map(({ model, sku, href }) =>
+            <a key={sku.code} href={href} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "4px" }}>
+              {model.name} — {money(sku.rrp)}
+            </a>)}
+        </nav>
+        <p>Цены указаны за машину. Если из тех же денег нужно оплатить кофемолку, фильтр и монтаж, сначала <a style={{ textDecoration: "underline" }} href="/guide/oborudovanie-dlya-kofejni/#opening-budget">рассчитайте смету всей стойки</a>.</p>
+      </div>}
+      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{twoGroupOffers.map(offer => { const { model } = offer; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a><br/><small>{offer.sku.vendorCode || offer.sku.code}</small></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><BuyingTerms /><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason, groups }) => { const offer = editorialOffer(model.slug, groups ?? (model.groupsAvailable.includes(2) ? 2 : 1)); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
           src={offer.image}
           alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`}
           width={900}

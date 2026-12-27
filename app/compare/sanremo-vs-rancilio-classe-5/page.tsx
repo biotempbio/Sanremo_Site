@@ -10,9 +10,9 @@ export const metadata: Metadata = pageMetadata(path, {
 }, "/photo/official/zoe-competition.jpg");
 
 export default function Classe5ComparisonPage() {
-  return <CompetitorComparison path={path} published="2026-12-26" modified="2026-12-26" checkCounter
+  return <CompetitorComparison path={path} published="2026-12-26" modified="2026-12-27" checkCounter
     title="Sanremo Zoe и D8 или Rancilio Classe 5 USB"
-    lead="Для кофейни с бариста на две группы сравните Sanremo Zoe Competition, D8 и Rancilio Classe 5 USB Tall. Для двух сортов зерна с разной температурой рассмотрите также D8 PRO."
+    lead="При ширине места 800 мм сравните две высокие двухгрупповые машины для кофе с собой. Корпус Sanremo Zoe Competition Tall занимает 720 мм, Rancilio Classe 5 USB Tall — 771 мм. Для D8 нужны как минимум 808 мм по ширине корпуса. Отдельно оставьте место для подключения и обслуживания."
     sanremoSlugs={["zoe-competition", "d8"]}
     choice="Zoe Competition — теплообменная машина с электронным дозированием и таймером пролива, D8 — платформа с PID и общей температурной настройкой групп. Classe 5 USB Tall имеет автоматическое дозирование, один бойлер 11 л и высокие группы. У точной версии оценивайте мощность, высоту стакана, место для кофемолки и работу с паром."
     rivals={[{name: "Rancilio Classe 5 USB 2GR Tall", groups: "2", boiler: "Один бойлер", temperature: "Steady Brew", steam: "11 л", control: "Автоматическое дозирование", height: "До 145 мм", electrical: "4,75 кВт · 220–240 / 380–415 В", dimensions: "771 × 520 × 539 мм (Ш × В × Г)", compact: {name: "Classe 5 USB Compact 2GR Tall", width: 611, depth: 539}, price: "Уточнить у продавца", priceSources: [], specUrl: booklet}]}

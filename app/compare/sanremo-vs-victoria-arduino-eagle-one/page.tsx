@@ -9,9 +9,9 @@ export const metadata: Metadata = pageMetadata(path, {
 });
 
 export default function EagleOneComparisonPage() {
-  return <CompetitorComparison path={path} published="2026-11-23" modified="2026-12-23" checkCounter
+  return <CompetitorComparison path={path} published="2026-11-23" modified="2026-12-27" checkCounter
     title="Sanremo или Victoria Arduino Eagle One"
-    lead="Выбираете Eagle One для кофейни? Сравните её с Sanremo F18 MB и Café Racer по работе с рецептом, паром, подключению и месту на стойке. Ниже рассматриваем двухгруппную Eagle One; E1 Prima в эту таблицу не входит."
+    lead="Для открытой стойки specialty-кофейни сначала измерьте столешницу. У двухгрупповой Eagle One глубина корпуса 576 мм, у Sanremo Café Racer — 702 мм. Разница в 126 мм может изменить план стойки. Затем сравните приготовление эспрессо и работу с паром на одной серии заказов."
     sanremoSlugs={["f18-mb", "cafe-racer"]}
     choice="Eagle One стоит рассматривать, если вам подходит система нагрева NEO и организация работы этой машины. F18 MB и Café Racer — варианты Sanremo с мультибойлерной архитектурой. Они не повторяют устройство Eagle One: сопоставлять нужно функции конкретного исполнения, привычки команды и условия запуска."
     rivals={[{

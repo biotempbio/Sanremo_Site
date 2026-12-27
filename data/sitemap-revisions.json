@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "2fe5775c04b539b91fcc003a96f1bd5e8409f4a936bd50002b5cc71a0d4c86c2"
+    "sha256": "c8ede0d702cd62a4c378e81bf53baf9e542c783b7528f6648fdfb59bee1c9fa2"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -217,7 +217,7 @@
   {
     "path": "app/components/SeoPackageApprovedCopy.tsx",
     "date": "2026-12-27",
-    "sha256": "9a6e821bc700d03f38c8713e4d58c5b6dbf5714d8f1d6b756888a1330e1e7433"
+    "sha256": "dbd215fc225907a94ed5821e392127980e9810d6fc24b954d891e2ff20866ba0"
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
@@ -226,18 +226,18 @@
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "edbeb22cadd641a017cd6df338f7f6a92c133a793689eb34c5ef723783e221a7"
+    "date": "2026-12-27",
+    "sha256": "c5f0f88c226ef802d5e8b18d00add0e378bc1d82a812ed2c66ef589d17170f67"
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "c0f5cdbc7fce2599a5959311d1ee24eedf64e7e321a6cace17db3a10b4a6c09a"
+    "date": "2026-12-27",
+    "sha256": "b6428ab69028df08c6db28ffd699facf7308894e0d81bb64945e54af87c1c6db"
   },
   {
     "path": "app/compare/sanremo-vs-la-marzocco-linea/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "85d07cbfed041882a5fb809ab218792ce7b1e2edd058e69c35003f285610684c"
+    "date": "2026-12-27",
+    "sha256": "c552c6485fe980ee55dfff1a41157b3fa51bba78cfa919e1449f31c9ea033226"
   },
   {
     "path": "app/compare/sanremo-vs-nuova-simonelli-appia/page.tsx",
@@ -261,8 +261,8 @@
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "cc596b66f07057a9b80d49a70903d072c7bc7810d845b7ae595323a926e63829"
+    "date": "2026-12-27",
+    "sha256": "8a1a713d3ba5cacb788621de9dc21f54b826c45c196628e7a3122913fee389fa"
   },
   {
     "path": "app/products/x-one/page.tsx",
@@ -282,7 +282,7 @@
   {
     "path": "app/products/[family]/[model]/UnifiedProductCard.tsx",
     "date": "2026-12-27",
-    "sha256": "14f980d19084e88ee86d42bfc3335f25befc901da7daea6ff363644b0eac926e"
+    "sha256": "1737c1845bd93c4cb374a78a05b69fd593e4fe0d0518f25b1b622444ee63d9b5"
   },
   {
     "path": "lib/model-faq.ts",
@@ -291,8 +291,8 @@
   },
   {
     "path": "app/components/CoreModelDecision.tsx",
-    "date": "2026-12-26",
-    "sha256": "f7e68b352cc0f660914c304add0be99d7d3d3e065a333f44cba1f4b8f4a1c82b"
+    "date": "2026-12-27",
+    "sha256": "2cb63df23926d01f18e8b623896b4adf8c9420e33bf0ad9982635e00af439789"
   },
   {
     "path": "app/guide/CafePlanning.tsx",
@@ -372,7 +372,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-27",
-    "sha256": "3979a100d0b8eb854780a177f4aa8d9d5272bcdd3dd50d68ead8fc0594b1ba48"
+    "sha256": "04ee39bd1fa50331533d2e82a55f996d099466d5062ee5531066ab6d16ac5101"
   },
   {
     "path": "app/guide/ekonomika-kofejni/page.tsx",
@@ -382,7 +382,7 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "8b1d3c4d504428b24bb2496b66adee3419acec81971388d572b3d9271a541c29"
+    "sha256": "af2ab5de1bb623878266bd597cdc4e70eb403bad3e36f20b15148e47a714b51b"
   },
   {
     "path": "app/products/[family]/page.tsx",
@@ -412,7 +412,7 @@
   {
     "path": "app/compare/CompetitorComparison.tsx",
     "date": "2026-12-27",
-    "sha256": "25e80b38478ecde319a9fed9f39c593d27a0d4ec46785b8e97d7963b07b16ca3"
+    "sha256": "29e79f55e750a1aba0e8ba38d5d93d73c7ae9af563ae7b7927f89aac69d60b10"
   },
   {
     "path": "app/components/HorecaReference.tsx",
@@ -427,6 +427,6 @@
   {
     "path": "app/components/BuyingTerms.tsx",
     "date": "2026-12-27",
-    "sha256": "e33a7a941def0e62d3b808dd795e79c0fde3d219995448c6100aa20f2e417bae"
+    "sha256": "51a263877a414d108262d248d935fb8bfa5e52144372f89992b31d3352efb278"
   }
 ]

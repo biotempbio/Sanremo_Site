@@ -12,9 +12,9 @@ export default function LineaComparisonPage() {
   const racer = editorialOffer("cafe-racer", 2, cafeRacerLeadCode);
   return <CompetitorComparison
     path="/compare/sanremo-vs-la-marzocco-linea/"
-    published="2026-11-16" modified="2026-12-26"
+    published="2026-11-16" modified="2026-12-27"
     title="Sanremo или La Marzocco Linea"
-    lead="Что важнее для вашей кофейни — менять температуру на соседних группах или раздельно управлять нагревом воды для кофе и пара? Сравните Sanremo D8 PRO и F18 MB с La Marzocco Linea Classic S и Linea PB."
+    lead="У Sanremo D8 PRO один бойлер, при этом температуру каждой группы можно настроить отдельно. Если вам нужны отдельные бойлеры для кофе и пара, сравните Sanremo F18 MB, La Marzocco Linea Classic S и Linea PB. Для замены машины проверьте глубину корпуса и точки подключения."
     sanremoSlugs={["d8-pro", "f18-mb"]}
     choice="D8 PRO подойдёт команде, которой нужна раздельная настройка групп в гибридной платформе. F18 MB — мультибойлерная версия Sanremo. Linea Classic S и Linea PB используют отдельные кофейный и паровой бойлеры; выбор между ними зависит от исполнения и работы команды. Сопоставляйте предложения с одинаковым числом групп и набором опций."
     rivals={[

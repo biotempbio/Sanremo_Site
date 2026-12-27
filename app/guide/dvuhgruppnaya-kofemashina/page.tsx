@@ -50,13 +50,13 @@ export default function TwoGroupGuide() {
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · рабочие места</p>
       <h1>Двухгруппная кофемашина: кому подходит и как выбрать</h1>
-      <p className="lead">Если вам предложили профессиональную двухрожковую кофемашину, уточните число групп. Для двух одновременных проливов нужны две группы. Сравните цены, питание и высоту группы под ваш стакан.</p>
+      <p className="lead">Двухгрупповая кофемашина нужна, если в час пик бариста начинает второй пролив до окончания первого. Если выбираете двухрожковую машину, проверьте число групп в паспорте. Для кофейни с одним блендом сравните Zoe Competition и D8, для разных температур на двух группах — D8 PRO и Café Racer.</p>
       <nav className="guide-actions" aria-label="Выбор машины на две группы">
         <a className="btn btn-solid" href="#two-group-prices">Цены и наличие</a>
         <a className="btn" href="#power-choice">Подобрать по подключению</a>
       </nav>
       <section className="guide-reading" id="two-group-selection"><h2>Какую двухгруппную рожковую кофемашину купить для кофейни</h2>
-        <p>Если бариста готовят один основной эспрессо-бленд и молочные напитки, начните с <a href="/products/zoe/zoe-competition/">Zoe Competition</a>. Для стойки с одним температурным стандартом и PID рассмотрите <a href="/products/d8/d8/">D8</a>. Если два сорта требуют разных температур, сравните <a href="/products/d8/d8-pro/">D8 PRO</a>. Для открытой стойки с мультибойлерной системой и выразительным корпусом посмотрите <a href="/products/cafe-racer/">Café Racer</a>.</p>
+        <p>Если бариста готовят один основной эспрессо-бленд и молочные напитки, начните с <a href="/products/zoe/zoe-competition/">Zoe Competition</a>. Для стойки с одним температурным стандартом и PID рассмотрите <a href="/products/d8/d8/">D8</a>. Если два сорта требуют разных температур, сравните <a href="/products/d8/d8-pro/">D8 PRO</a>. Для открытой стойки с мультибойлерной системой и выразительным корпусом посмотрите <a href="/products/cafe-racer/cafe-racer/">Café Racer</a>.</p>
         <p>Сравните ниже цены двухгруппных исполнений, характеристики питания и реальные размеры. Отдельно предусмотрите кофемолку, водоподготовку и место выдачи.</p></section>
 
       <SeoUpgradeBlock path="/guide/dvuhgruppnaya-kofemashina/" includeFaq={false} />
@@ -110,6 +110,6 @@ export default function TwoGroupGuide() {
       <p className="guide-note"><a href="/compare/sanremo-vs-rancilio-classe-5/">Сравнить Zoe и D8 с Rancilio Classe 5 USB Tall</a>. Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
       <GuideRequest topic="two" />
     <FaqBlock questions={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-26" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-27" })) }} />
     </article></main><Footer /></>;
 }
