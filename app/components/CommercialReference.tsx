@@ -1,0 +1,39 @@
+import { compareEditorialSkus, editorialOffer } from "@/lib/editorial-offers";
+import { money, kw, skusOfModel, type Sku } from "@/lib/catalog";
+import { skuProductPath } from "@/lib/product-search";
+import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
+import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
+import { caseHref, sanremoCases } from "@/lib/cases";
+import { ResponsiveImage } from "./ResponsiveImage";
+import { Stock } from "./Bits";
+import styles from "./CommercialReference.module.css";
+
+const data = {
+  "zoe-competition": {name:"Zoe Competition",task:"Первая кофейня и стабильное меню",architecture:"Теплообменная система (HX), программируемые дозы",temperature:"Теплообменный контур",doc:"/documents/brochures/zoe-stainless-en.pdf#page=9"},
+  d8:{name:"D8",task:"Общий температурный стандарт для команды",architecture:"Один бойлер, гибридные группы, PID",temperature:"Общая настройка групп",doc:"/documents/d8/81017010-en-ru-r0.pdf#page=102"},
+  "d8-pro":{name:"D8 PRO",task:"Два сорта и разные температурные рецепты",architecture:"Один бойлер, гибридные группы, PID",temperature:"Раздельная настройка групп",doc:"/documents/d8-pro/d8-pro-manual-eng-ru.pdf#page=112"},
+  "cafe-racer":{name:"Café Racer",task:"Specialty, открытая стойка",architecture:"Мультибойлерная система, отдельный паровой бойлер",temperature:"PID по группам, электронное предсмачивание",doc:"/documents/brochures/cafe-racer.pdf#page=3"},
+} as const;
+const slugs=Object.keys(data) as (keyof typeof data)[];
+function connection(s:Sku){return [s.voltage&&`${s.voltage} В`,s.power?`${kw(s.power)} кВт`:null].filter(Boolean).join(" · ");}
+
+export function CommercialReference(){
+ return <section className={styles.root} id="commercial-reference"><h2>Сравнение двухгрупповых профессиональных кофемашин</h2><p>Четыре конкретных исполнения Sanremo. В таблице — устройство машины, проверенные габариты, параметры подключения и цена выбранного артикула. Выберите модель под меню и работу бариста.</p><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Модель и задача</th><th>Управление и бойлеры</th><th>Размер Ш × Г</th><th>Питание</th><th>Цена и наличие</th></tr></thead><tbody>{slugs.map(slug=>{const offer=editorialOffer(slug,2);if(!offer)return null;const item=data[slug];const s=offer.sku;const dims=verifiedCoreDimensions(slug,s.groups,s.groupHeight);return <tr key={slug} data-reference-sku={s.code}><td data-label="Модель и задача"><div><strong><a href={offer.href}>{item.name} 2GR</a></strong><br/>{item.task}<br/><small>{s.vendorCode||s.code}</small></div></td><td data-label="Управление и бойлеры"><div>{item.architecture}<br/>{item.temperature}{slug==="zoe-competition"&&s.boilerTotal&&<><br/>Бойлер {s.boilerTotal} л{isStainlessZoe(s)?" AISI 316L":""}</>}<br/><a href={item.doc}>Техническое руководство</a></div></td><td data-label="Размер Ш × Г"><div>{dims?`${dims.w} × ${dims.d} мм`:"В карточке исполнения"}</div></td><td data-label="Питание"><div>{connection(s)||"В карточке исполнения"}</div></td><td data-label="Цена и наличие"><div><strong>{money(s.rrp)}</strong><br/><Stock status={s.availability} free={s.free}/></div></td></tr>})}</tbody></table></div><p><a href="/guide/dvuhgruppnaya-kofemashina/#stocked-power-options">Подбор двух групп по питанию и высоте группы</a> · <a href="/guide/ekonomika-kofejni/#business-economics">Сопоставить затраты за 3 и 5 лет</a></p></section>;
+}
+
+export function TemperatureReference(){
+ const rows=[{name:"D8",link:"/products/d8/d8/",groups:["93 °C","93 °C"],label:"Одна настройка для всех групп",doc:"/documents/d8/81017010-en-ru-r0.pdf#page=102",details:"Регулировка 90–98 °C; в руководстве указана заводская настройка 93 °C."},{name:"D8 PRO",link:"/products/d8/d8-pro/",groups:["92 °C","94 °C"],label:"Можно задать свою температуру каждой группе",doc:"/documents/d8-pro/d8-pro-manual-eng-ru.pdf#page=112",details:"Регулировка 90–98 °C с шагом 1 °C. Настройки можно копировать между группами."}];
+ return <section className={`wrap section-tight ${styles.root}`} id="temperature-reference"><h2>Как отличается работа с двумя рецептами на D8 и D8 PRO</h2><p>Обе модели используют один бойлер и гибридные группы. Ниже показан пример настройки двух групп, если бариста выбрал разные температуры для двух сортов кофе.</p><div className={styles.grid}>{rows.map(row=><article className={styles.card} key={row.name}><h3><a href={row.link}>Sanremo {row.name}</a></h3><p>{row.label}</p><div className={styles.groups}>{row.groups.map((value,i)=><div key={i}><span>Группа {i+1}</span><strong>{value}</strong></div>)}</div><p>{row.details}</p><a href={row.doc}>Настройка температуры в инструкции</a></article>)}</div><p>Цифры 92 и 94 °C — пример двух разных рецептов; фактическое значение выбирают под зерно и вкус. <a href="/compare/#commercial-reference">Сравнить цены, габариты и подключение</a>.</p></section>;
+}
+
+export function CaseReference(){
+ const examples=[{slug:"utk-xsai",model:"Zoe",purpose:"Компактная кофейная зона и эспрессо",href:"/products/zoe/"},{slug:"coffee-combo",model:"D8 3GR",purpose:"Три бариста и параллельная работа",href:"/products/d8/d8/"},{slug:"litsey",model:"Café Racer",purpose:"Кафе с завтраками и выпечкой",href:"/products/cafe-racer/cafe-racer/"}];
+ return <section className={styles.root} id="core-projects"><h2>Как Sanremo работают в кофейнях разного формата</h2><div className={styles.projectGrid}>{examples.map(item=>{const entry=sanremoCases.find(e=>e.slug===item.slug);if(!entry)return null;return <article className={styles.project} key={item.slug}><a href={caseHref(entry)}><ResponsiveImage src={entry.cover} alt={entry.photos.find(p=>p.value===entry.cover)?.alt??`${entry.name.value} — кофейная стойка`} width={720} height={420} sizes="(max-width:760px) 100vw, 33vw"/></a><div><h3><a href={caseHref(entry)}>{entry.name.value} · {entry.city.value}</a></h3><p>{item.purpose}</p><p><a href={item.href}>Sanremo {item.model}</a></p><a href={caseHref(entry)}>Фотографии и история проекта</a></div></article>})}</div><p><a href="/guide/kofemashina-dlya-kofejni/#daily-capacity">Сопоставить формат проекта с потоком вашей кофейни</a></p></section>;
+}
+
+export function RacerFinishReference(){
+ const skus=skusOfModel("cafe-racer").filter(s=>s.rrp>0);
+ const editions=[...new Set(skus.map(s=>s.edition).filter(Boolean))] as string[];
+ const rows=editions.map(edition=>{const group=skus.filter(s=>s.edition===edition);return {edition,groups:[...new Set(group.map(s=>s.groups))].sort(),offer:group.sort(compareEditorialSkus)[0]};}).sort((a,b)=>compareEditorialSkus(a.offer,b.offer));
+ return <section className={`wrap section-tight ${styles.root}`} id="racer-finishes"><h2>Цены Café Racer Racing, Naked и других исполнений</h2><p>Выберите оформление и число групп. Для каждой отделки показано конкретное исполнение с приоритетом наличия и его цена. Все доступные цвета и артикулы открываются в карточке.</p><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Отделка</th><th>Группы в линейке</th><th>Выбранное исполнение</th><th>Цена и наличие</th></tr></thead><tbody>{rows.map(({edition,groups,offer:s})=><tr key={edition} data-finish-sku={s.code}><td data-label="Отделка"><div><strong>{edition}</strong></div></td><td data-label="Группы в линейке"><div>{groups.join(" / ")}</div></td><td data-label="Исполнение"><div><a href={skuProductPath(s)}>{s.groups} гр. · {s.color}</a><br/><small>{s.vendorCode||s.code}</small></div></td><td data-label="Цена и наличие"><div><strong>{money(s.rrp)}</strong><br/><Stock status={s.availability} free={s.free}/></div></td></tr>)}</tbody></table></div><p><a href="/prices/#business-budget">Сравнить бюджет с Zoe и D8</a> · <a href="/compare/sanremo-vs-victoria-arduino-eagle-one/">Сравнить с Eagle One</a> · <a href="/compare/sanremo-vs-la-marzocco-linea/#racer-linea-pb">Сравнить с Linea PB</a></p></section>;
+}

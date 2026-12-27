@@ -153,6 +153,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
       {stationBlock}
       {showModelsFirst && modelSection}
       {["kofejnya", "professionalnye-kofemashiny", "set-kofeen"].includes(entry.slug) && <BusinessFormats kind={entry.slug} />}
+      {commercial && <p className="wrap"><a href="/compare/#commercial-reference">Сравнить профессиональные двухгрупповые кофемашины с ценами и техническими параметрами</a> · <a href="/products/d8/#temperature-reference">Как выбрать D8 или D8 PRO для двух рецептов</a> · <a href="/guide/multiboylernaya-kofemashina/#boiler-architecture">Сравнение бойлерных систем</a> · <a href="/compare/sanremo-vs-rancilio-classe-5/">Zoe и Rancilio Classe 5</a></p>}
       {commercial && <nav className="wrap solution-actions" aria-label="Экономика открытия кофейни"><a className="btn" href="/guide/ekonomika-kofejni/#business-economics">Рассчитать экономику кофейни</a><a className="btn" href="/guide/novaya-ili-bu-kofemashina/#model-replacement">Выбрать замену старой машины</a></nav>}
       {entry.slug === "restoran" && <section className="wrap section-tight solution-section" id="bar">
         <div className="solution-heading"><h2>Кофемашина для бара с общей стойкой</h2></div>

@@ -1,3 +1,4 @@
+import { RacerFinishReference } from "@/app/components/CommercialReference";
 import { ModelEconomics } from "@/app/components/ModelEconomics";
 import { ModelVisual } from "@/app/components/BusinessSelection";
 import { CoreModelDecision } from "@/app/components/CoreModelDecision";
@@ -32,7 +33,7 @@ import { ResponsiveImage } from "../../../components/ResponsiveImage";
 import { modelQuestions } from "@/lib/model-faq";
 import { DocumentPages } from "@/app/documents/DocumentPages";
 import { documentsForModel, fileSizeMb } from "@/lib/documents";
-import { absoluteUrl, faqSchema, jsonLd } from "@/lib/seo";
+import { absoluteUrl, faqSchema, jsonLd, sanremoBrandSchema } from "@/lib/seo";
 import {
   models,
   modelBySlug,
@@ -65,18 +66,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const groups = m.groupsAvailable.length ? `, ${groupsLabel(m.groupsAvailable)}` : "";
   const title = m.slug === "d8" ? "Кофемашина Sanremo D8 — купить, цены на 1, 2 и 3 группы"
     : m.slug === "d8-pro" ? "Кофемашина Sanremo D8 PRO — купить, цены на 2 и 3 группы"
-    : m.slug === "zoe-competition" ? "Кофемашина Sanremo Zoe Competition 2GR — купить, цена и наличие"
-    : m.slug === "cafe-racer" ? "Кофемашина Sanremo Café Racer — купить, Racing, Naked, цены"
+    : m.slug === "zoe-competition" ? "Кофемашина Sanremo Zoe Competition — купить, цена, 2 группы"
+    : m.slug === "cafe-racer" ? "Кофемашина Sanremo Café Racer — купить, цены 2 и 3 группы"
     : `Sanremo ${m.name}${groups} — купить, цены и наличие`;
   const d8Description = m.slug === "d8"
     ? "Профессиональная рожковая кофемашина с общей настройкой температуры групп и цифровым таймером пролива."
     : m.slug === "d8-pro"
       ? "Профессиональная рожковая кофемашина с отдельной настройкой температуры каждой группы и цветными LCD-дисплеями."
       : undefined;
-  return pageMetadata(`/products/${m.family}/${m.slug}/`, {
+  const meta = pageMetadata(`/products/${m.family}/${m.slug}/`, {
     title,
     description: `Sanremo ${m.name}${groups}. ${m.slug === "you" ? "Одногруппная кофемашина с профилированием экстракции. Характеристики, инструкция в PDF и схемы." : d8Description ?? modelSearchDescription(m)} ${m.priceFrom ? `Цена от ${money(m.priceFrom)}.` : "Цена по запросу."} Наличие, дилеры и сервис в России.`,
   }, modelSearchImage(m) ?? undefined);
+  const commercialCopy: Record<string,string> = {
+    "zoe-competition": "Sanremo Zoe (Санремо Зое) Competition 2GR: электронные дозы, таймер, бойлер 7 л AISI 316L в новых артикулах.",
+    d8: "Профессиональная кофемашина Sanremo D8 (Санремо Д8): один бойлер, PID, общая температура групп.",
+    "d8-pro": "Sanremo D8 PRO: один бойлер, гибридные группы, раздельная температура и LCD.",
+    "cafe-racer": "Профессиональная кофемашина Sanremo Café Racer: Racing, Naked, Full White, мультибойлер и PID.",
+  };
+  if (!commercialCopy[m.slug]) return meta;
+  const stocked = skusOfModel(m.slug).filter(s=>s.groups===2&&s.free>0&&s.rrp>0).map(s=>s.rrp);
+  const description = commercialCopy[m.slug] + (stocked.length ? ` Две группы в наличии от ${money(Math.min(...stocked))}.` : " Цены и сроки по артикулам.");
+  return {...meta, description,openGraph:{...meta.openGraph,description},twitter:{...meta.twitter,description}};
 }
 
 export default async function ModelPage({ params }: Props) {
@@ -129,7 +140,7 @@ export default async function ModelPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "ProductGroup",
     name: `Sanremo ${m.name}`,
-    brand: { "@type": "Brand", name: "Sanremo" },
+    brand: sanremoBrandSchema(),
     category: "Профессиональные рожковые кофемашины",
     description: `Sanremo ${m.name}. ${modelSearchDescription(m)}`,
     image: modelSearchImage(m) ? absoluteUrl(modelSearchImage(m)!) : undefined,
@@ -138,18 +149,22 @@ export default async function ModelPage({ params }: Props) {
     productGroupID: m.slug,
     variesBy: ["https://schema.org/color", "https://schema.org/size"],
     hasVariant: sk.map((s) => ({
-      "@type": "Product", name: `Sanremo ${executionModelName(s.model,m.name,s.groups)} — ${s.title}`,
+      "@type": "Product", name: `Sanremo ${executionModelName(s.model,m.name,s.groups)} — ${s.title} · код ${s.code}`,
       description: skuSearchDescription(s),
       "@id": absoluteUrl(skuProductPath(s)) + "#product",
       sku: s.code,
       mpn: s.vendorCode && /^[A-Za-z0-9._-]+$/.test(s.vendorCode) ? s.vendorCode : undefined,
-      brand: { "@type": "Brand", name: "Sanremo" },
+      brand: sanremoBrandSchema(),
       image: skuHeroMedia(s).exact && skuHeroMedia(s).image ? absoluteUrl(skuHeroMedia(s).image!) : undefined,
       color: s.color ?? undefined,
       size: s.groups ? `${s.groups} ${pluralize(s.groups, "группа", "группы", "групп")}` : undefined,
-      additionalProperty: m.slug === "zoe-competition" && (isStainlessZoe(s) || s.groups === 2 && s.boilerTotal === "9") ? [
-        { "@type": "PropertyValue", name: "Объём бойлера", value: s.boilerTotal, unitText: "л" },
+      additionalProperty: ["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) ? [
+        ...(m.slug === "zoe-competition" && (isStainlessZoe(s) || s.groups === 2 && s.boilerTotal === "9") ? [{ "@type": "PropertyValue", name: "Объём бойлера", value: s.boilerTotal, unitText: "л" }] : []),
         ...(isStainlessZoe(s) ? [{ "@type": "PropertyValue", name: "Материал бойлера", value: "AISI 316L" }] : []),
+        ...(s.groupHeight ? [{ "@type": "PropertyValue", name: "Высота группы", value: s.groupHeight }] : []),
+        ...(s.voltage ? [{ "@type": "PropertyValue", name: "Напряжение", value: s.voltage, unitText: "В" }] : []),
+        ...(s.power ? [{ "@type": "PropertyValue", name: "Мощность", value: s.power, unitText: "кВт" }] : []),
+        ...(m.slug === "cafe-racer" && s.edition ? [{ "@type": "PropertyValue", name: "Отделка", value: s.edition }] : []),
       ] : undefined,
       url: absoluteUrl(skuProductPath(s)),
       offers: s.rrp > 0 ? { "@type": "Offer", price: s.rrp, priceCurrency: "RUB",
@@ -221,6 +236,7 @@ export default async function ModelPage({ params }: Props) {
         <CoreModelDecision slug={m.slug} />
         <ModelVisual slug={m.slug} />
         <ModelEconomics slug={m.slug} />
+        {m.slug === "cafe-racer" && <RacerFinishReference />}
         <ProjectShelf family={family} modelPage />
         {m.slug === "f18-sb" && <SeoUpgradeBlock path={`/products/${family}/${m.slug}/`} includeFaq={false} />}
         {m.slug === "d8" && <SeoPackageD8Model />}

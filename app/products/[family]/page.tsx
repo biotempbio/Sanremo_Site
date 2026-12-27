@@ -1,3 +1,4 @@
+import { TemperatureReference } from "@/app/components/CommercialReference";
 import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { byModel, partPath } from "@/app/parts/sections";
 import { variantsForImage } from "@/lib/responsive-images";
@@ -139,6 +140,9 @@ export default async function FamilyPage({ params }: Props) {
                   {coreOffers.length ? "Двухгрупповые на складе" : "Смотреть цены и исполнения"}
                 </a>
                 {coreOffers.length > 0 && <a className="btn" href="#family-models">Все версии линейки</a>}
+                {family === "zoe" && <a className="btn" href="/products/zoe/zoe-competition/">Zoe Competition — цены и характеристики</a>}
+                {family === "cafe-racer" && <a className="btn" href="/products/cafe-racer/cafe-racer/#racer-finishes">Racing, Naked и другие отделки — цены</a>}
+                {(["zoe","d8","cafe-racer"].includes(family)) && <a className="btn" href="/compare/#commercial-reference">Сравнить двухгрупповые модели</a>}
                 <RequestLink className="btn" origin="family" model={fmodels.length === 1 ? fmodels[0].name : undefined}
                   task={`Интересует Sanremo ${f.name}. Прошу предложить доступные исполнения, указать стоимость, требования к подключению и срок доставки.`}>Запросить предложение</RequestLink>
                 <a className="btn" href="/dealers/">Где купить</a>
@@ -152,6 +156,7 @@ export default async function FamilyPage({ params }: Props) {
 
         <StockedTwoGroup offers={coreOffers} title={coreTitle} />
         <FamilyChoice family={family} />
+        {family === "d8" && <TemperatureReference />}
         {d8Copy ? <SeoPackageD8Family /> : !["zoe", "f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
             <p>{f.scenarios.join(", ")}. Проверьте число групп, архитектуру и условия вашей площадки по выбранной версии.</p></div>

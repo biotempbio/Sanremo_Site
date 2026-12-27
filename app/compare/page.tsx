@@ -1,3 +1,4 @@
+import { CommercialReference } from "@/app/components/CommercialReference";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import SeoPackageComparison from "@/app/components/SeoPackageComparison";
 import { renderInline } from "@/app/components/SeoPackageCopyBody";
@@ -18,6 +19,7 @@ export default function ComparePage() {
     <main className="section wrap">
       <h1>Сравнение линеек</h1>
       <p className="lead" style={{ maxWidth: "74ch", marginTop: 14 }}>{renderInline(seoPackageApprovedCopy["/compare/"].intro, "compare-intro")}</p>
+      <CommercialReference />
       <CoreModelSelection />
       <CompareClient />
       <a className="btn" href="/guide/#comparisons">Сравнить с другими марками →</a>

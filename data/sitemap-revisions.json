@@ -6,8 +6,8 @@
   },
   {
     "path": "app/products/[family]/page.tsx",
-    "date": "2026-12-23",
-    "sha256": "bcea2f9c36720351b12fc7026d796b11039495bf472ff035fa75b3f4fe8821db"
+    "date": "2026-12-27",
+    "sha256": "28cf4033f776b210bb1c5a37066d2dc7e0da65b052160e8fbdf43b89503097e1"
   },
   {
     "path": "app/prices/page.tsx",
@@ -21,13 +21,13 @@
   },
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "913fa5bd9c249538fd98de0cd21ce699ff77d9c8ece3e9e7214a44c07df5a28c"
+    "date": "2026-12-27",
+    "sha256": "398cabc0a6ddd90621924727ef04b662fa0d3357ce4bf4087e215e016af8d6dc"
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "8a1a09c59315258079e3bfaa32be66d0b8a34abd63448cbe00d778d35e9cce5d"
+    "date": "2026-12-27",
+    "sha256": "489c39791f343d7700dbb7e1901c8b1503e8c6382e98d8151e3f4eaf0acba3c2"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -106,8 +106,8 @@
   },
   {
     "path": "app/solutions/[slug]/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "9cf12986ac0828ff2f6af595361f79559107fb3780ac0920666a2446ebb02d30"
+    "date": "2026-12-27",
+    "sha256": "2b123c3ef88ade4e72dcaa62d3924cf5f1aeeaff62f02ed0b465a5e3ffed3781"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -246,8 +246,8 @@
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "afe0ae408af155b98af983754d8bde8bfad9c529e9e8a6a020101a376bc2240e"
+    "date": "2026-12-27",
+    "sha256": "47c2c304e39c9531f4cc46989686a25156f81c9874b9ddd8163764174e41e954"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
@@ -281,8 +281,8 @@
   },
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "c9f3b3aac4c865bc9234218d7eaed17a15527e3da11c9f8da470db9c17e1a258"
+    "date": "2026-12-27",
+    "sha256": "def87f2bdb25c5b576f46b64cde8fa552d599376e133473baf8809d929b233cb"
   },
   {
     "path": "app/guide/page.tsx",
@@ -291,8 +291,8 @@
   },
   {
     "path": "app/sitemap.ts",
-    "date": "2026-12-26",
-    "sha256": "3993af471f53ff650758e665cf0923f8c88cc462e3890756670d902886985888"
+    "date": "2026-12-27",
+    "sha256": "39ad3dc6b7d4cf6395d5ba2a798e4e317e5b04701c501e9964ae2db3dd617be8"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
@@ -301,13 +301,13 @@
   },
   {
     "path": "app/products/x-one/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "5f1132c27b4c63900b92d07e2ddba06fe8ef261a3aac201e6d1f904d69d811e3"
+    "date": "2026-12-27",
+    "sha256": "c974e17f30d1b25377da7e3e7cf7c5cd4fc21e40b6be8eef6568e6733c56e650"
   },
   {
     "path": "app/compare/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "0b7ac8f2c397236dd63fc71f7b4d6fca730570f970d593c39b0ae3645d122dcc"
+    "date": "2026-12-27",
+    "sha256": "21c2054f24e812f55be43defc294ffa491e1b26b186a930dfc568f542dea5733"
   },
   {
     "path": "app/compare/sanremo-vs-la-cimbali/page.tsx",
@@ -336,8 +336,8 @@
   },
   {
     "path": "app/products/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "565e5e2cf832162276b3901bc2f5e3b7ae5683830c73c62b3bc7d2e7efed63e7"
+    "date": "2026-12-27",
+    "sha256": "80ebd6ed7985971d87db743b24dac8960f86344115068d1a9ca7f0a8904d29e6"
   },
   {
     "path": "lib/solution-landings.ts",
@@ -383,5 +383,20 @@
     "path": "lib/business-buyer-questions.ts",
     "date": "2026-12-26",
     "sha256": "436645db8d3b6fdac13f1a652ac46cbbabc975ee0a6088d86d59eba812147a40"
+  },
+  {
+    "path": "app/cases/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "44a58bcec74003e00db0d9f6902de99dab7492294383c179ca5e630a5f967039"
+  },
+  {
+    "path": "lib/seo.ts",
+    "date": "2026-12-27",
+    "sha256": "40984f14468a42429ab492ac0e9b5a7b84baedb5d4e781722476dd98a542b845"
+  },
+  {
+    "path": "app/components/CommercialReference.tsx",
+    "date": "2026-12-27",
+    "sha256": "7cb0b35a49a283faa082e02617a8e1838292d06463d1c01231739e5ad03a4c9b"
   }
 ]

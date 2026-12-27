@@ -1,3 +1,4 @@
+import { sanremoBrandSchema } from "@/lib/seo";
 import { rows } from "../../parts/sections";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -17,13 +18,13 @@ export default function XOnePage() {
   const spares = rows.filter(row => row.models.includes("X-One"));
   const product = {
     "@context": "https://schema.org", "@type": "ProductGroup", "@id": absoluteUrl("/products/x-one/#product-group"), productGroupID: "x-one", variesBy: ["https://schema.org/color"], name: "Кофемолка Sanremo X-One",
-    description: X_ONE_SEARCH_DESCRIPTION, brand: { "@type": "Brand", name: "Sanremo" },
+    description: X_ONE_SEARCH_DESCRIPTION, brand: sanremoBrandSchema(),
     image: absoluteUrl("/photo/official/x-one.webp"), url: absoluteUrl("/products/x-one/"),
     hasVariant: xOneEntries.filter((item) => item.rrp > 0).map((item) => ({
       "@type": "Product", name: `Sanremo X-One ${xOneEntryColor(item)}`,
       "@id": absoluteUrl(xOneProductPath(item)) + "#product",
       sku: item.code, color: xOneEntryColor(item), description: X_ONE_SEARCH_DESCRIPTION,
-      brand: { "@type": "Brand", name: "Sanremo" },
+      brand: sanremoBrandSchema(),
       image: xOneProductImage(item) ? absoluteUrl(xOneProductImage(item)!) : undefined,
       url: absoluteUrl(xOneProductPath(item)),
       offers: { "@type": "Offer", price: item.rrp, priceCurrency: "RUB",

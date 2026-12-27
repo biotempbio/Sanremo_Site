@@ -42,12 +42,16 @@ export function articleSchema(headline: string, description: string, path: strin
   };
 }
 
+export function sanremoBrandSchema() {
+  return { "@type": "Brand", "@id": absoluteUrl("/#brand"), name: "Sanremo", sameAs: ["https://www.sanremomachines.com/en/"] };
+}
+
 export function organizationSchema() {
   return {
     "@type": "Organization", "@id": absoluteUrl("/#organization"),
     name: "BIO — официальный дистрибьютор Sanremo в России",
     alternateName: ["BIO", "Sanremo Russia", "Sanremo Machines"],
-    brand: { "@type": "Brand", name: "Sanremo" },
+    brand: sanremoBrandSchema(),
     description: "Компания BIO — официальный дистрибьютор кофемашин Sanremo в России",
     url: absoluteUrl("/"), logo: absoluteUrl("/favicon-120.png"),
     telephone: "+7 495 363-38-01", email: SITE_EMAIL,

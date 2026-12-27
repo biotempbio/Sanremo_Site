@@ -1,3 +1,4 @@
+import { CaseReference } from "@/app/components/CommercialReference";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Header, Footer } from "../components/Chrome";
@@ -13,6 +14,7 @@ export default function CasesPage() {
   return <><Header active="/cases" /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Кейсы" }]} />
     <main><section className="wrap case-index">
       <div className="sec-head"><div><p className="eyebrow">Sanremo в России</p><h1>Где варят на Sanremo</h1></div><p className="lead">Реальные кофейные пространства: как машина вписана в стойку, какие модели стоят в заведениях и где их можно увидеть.</p></div>
+      <CaseReference />
       <CasesClient />
     </section></main><Footer /></>;
 }
