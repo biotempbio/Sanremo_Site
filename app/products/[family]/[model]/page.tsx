@@ -90,6 +90,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {...meta, description,openGraph:{...meta.openGraph,description},twitter:{...meta.twitter,description}};
 }
 
+const buyerIntro: Record<string, string> = {
+  "zoe-competition": "Sanremo Zoe Competition 2GR подходит для классического меню кофейни с эспрессо, капучино и латте. Электронное дозирование и таймер помогают повторять объём пролива. У новых артикулов ZRC414 — бойлер 7 л из AISI 316L, у ряда прежних — 9 л. Выбирайте высоту группы, питание и актуальную цену по конкретному артикулу.",
+  "cafe-racer": "Sanremo Café Racer — мультибойлерная профессиональная кофемашина для specialty-кофейни с двумя или тремя группами и PID-управлением. Двухгрупповый корпус занимает 877 × 702 мм по столешнице. Racing, Naked и Full White отличаются оформлением и конкретными артикулами. Сравните доступные исполнения по цене, подключению и цвету, а кофейную и паровую работу проверьте на собственном меню.",
+};
+
 export default async function ModelPage({ params }: Props) {
   const { family, model } = await params;
   const m = modelBySlug(model);
@@ -161,6 +166,7 @@ export default async function ModelPage({ params }: Props) {
       additionalProperty: ["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) ? [
         ...(m.slug === "zoe-competition" && (isStainlessZoe(s) || s.groups === 2 && s.boilerTotal === "9") ? [{ "@type": "PropertyValue", name: "Объём бойлера", value: s.boilerTotal, unitText: "л" }] : []),
         ...(isStainlessZoe(s) ? [{ "@type": "PropertyValue", name: "Материал бойлера", value: "AISI 316L" }] : []),
+        ...(["d8", "d8-pro"].includes(m.slug) ? [{ "@type": "PropertyValue", name: "Архитектура бойлеров", value: "Один бойлер, гибридные группы" }, { "@type": "PropertyValue", name: "Настройка температуры групп", value: m.slug === "d8-pro" ? "Отдельная для каждой группы" : "Общая" }] : []),
         ...(s.groupHeight ? [{ "@type": "PropertyValue", name: "Высота группы", value: s.groupHeight }] : []),
         ...(s.voltage ? [{ "@type": "PropertyValue", name: "Напряжение", value: s.voltage, unitText: "В" }] : []),
         ...(s.power ? [{ "@type": "PropertyValue", name: "Мощность", value: s.power, unitText: "кВт" }] : []),
@@ -188,7 +194,7 @@ export default async function ModelPage({ params }: Props) {
       />
       <main>
         <section className="wrap unified-product-shell">
-          <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
+          <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? buyerIntro[m.slug] ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
         {["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) &&
@@ -203,7 +209,7 @@ export default async function ModelPage({ params }: Props) {
         {m.slug === "d8-pro" && <GroupOffers slug={m.slug} name="Sanremo D8 PRO" groups={[2, 3]} />}
         {m.slug === "d8-pro" && <section className="wrap section-tight" id="d8-pro-recipes" style={{ scrollMarginTop: 120 }}>
           <h2>Зачем D8 PRO независимая настройка температуры групп</h2>
-          <p>В кофейне, где одновременно готовят эспрессо на основной смеси и другом зерне, каждый рецепт может требовать своей температуры. У D8 PRO бариста может задать температуру отдельно на каждой группе и видеть настройки на LCD-дисплеях. На обычной D8 температура групп задаётся вместе.</p>
+          <p>D8 PRO использует один общий бойлер и гибридные группы. В кофейне, где одновременно готовят эспрессо на основной смеси и другом зерне, каждый рецепт может требовать своей температуры. У D8 PRO бариста может задать температуру отдельно на каждой группе и видеть настройки на LCD-дисплеях. На обычной D8 температура групп задаётся вместе.</p>
           <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Исполнение</th><th>Рабочая задача</th><th>Размер корпуса</th></tr></thead><tbody><tr><td data-label="Исполнение"><a href="#group-offers">D8 PRO 2GR</a></td><td data-label="Задача">Два рецепта на соседних группах</td><td data-label="Размер">807 × 554 мм (Ш × Г)</td></tr><tr><td data-label="Исполнение"><a href="#group-offers">D8 PRO 3GR</a></td><td data-label="Задача">Дополнительное рабочее место при плотной очереди</td><td data-label="Размер">1037 × 554 мм (Ш × Г)</td></tr></tbody></table></div>
           <p>Перед покупкой подготовьте на своём зерне две серии заказов и проверьте, удобно ли менять настройки, ставить чашки и взбивать молоко. <a href="/documents/d8-pro/d8-pro-manual-eng-ru.pdf">Инструкция D8 PRO</a> · <a href="/products/d8/d8/">Сравнить с D8</a> · <a href="/guide/kofemashina-dlya-kofejni/#200-300-cups">Рассчитать пиковую нагрузку</a>.</p>
         </section>}

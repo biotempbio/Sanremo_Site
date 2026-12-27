@@ -1949,3 +1949,11 @@ main .price-quote { display: flex; width: fit-content; min-height: 44px; margin-
   main table.data.prices-table tbody tr td:first-child b { font-size:18px; }
   main .prices-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 }
+
+.sanremo-buying-terms { margin-block: 24px; padding: 18px 20px; border: 1px solid var(--line); background: var(--gray-bg); }
+.sanremo-buying-terms h3 { margin: 0 0 10px; font: 600 23px/1.2 var(--sans); }
+.sanremo-buying-terms p { margin: 0 0 10px; font: 400 15px/1.55 var(--text); }
+.sanremo-buying-terms nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.sanremo-buying-terms nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--forest); text-decoration: underline; }
+.core-offer-context { margin: 12px 0 0; font: 400 14px/1.5 var(--text); overflow-wrap: anywhere; }
+.core-offer-context a { text-decoration: underline; }

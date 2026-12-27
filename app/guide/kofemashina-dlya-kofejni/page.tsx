@@ -19,7 +19,7 @@ export default function CafeGuide() {
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: "Для кофейни" }]} />
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1>
-      <p className="lead">Опишите пиковую смену, меню, число бариста и технические условия бара. Затем выберите версии Sanremo под ваш формат.</p>
+      <p className="lead">Для кофейни на 100 чашек в день с постоянным эспрессо и молочным меню начните с Sanremo Zoe Competition 2GR. При более плотном потоке сравните D8 и D8 PRO, а при работе с несколькими температурными рецептами и открытой стойке — Café Racer. Окончательный выбор определяет контрольная серия заказов за 15 минут с вашим меню.</p>
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать модель для кофейни и кафе →</a></p>
       <p><a href="#peak-load">Рассчитать темп выдачи напитков →</a></p>
 
@@ -51,6 +51,7 @@ export default function CafeGuide() {
       </ul>
       <section id="200-300-cups" style={{ scrollMarginTop: 120 }}>
         <h3>Что проверить при росте до 200 и 300 чашек в день</h3>
+        <p>Для кофейни на 200 чашек сравните двухгрупповые <a href="/products/d8/d8/">Sanremo D8</a> и <a href="/products/d8/d8-pro/">D8 PRO</a>. Обе машины имеют один бойлер и гибридные группы. D8 подходит для общего температурного рецепта; D8 PRO позволяет настроить температуру каждой группы отдельно. При потоке 300 чашек проверьте трёхгрупповые исполнения и готовность команды работать параллельно.</p>
         <p>Для 200 чашек в день при 20% заказов в час пик нужно выдать 40 напитков за час. При 300 чашках — 60. Если половина пикового потока приходит за четверть часа, интервал сокращается до 45 и 30 секунд между напитками соответственно.</p>
         <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Задача</th><th>Модель для проверки</th><th>Контрольная серия</th></tr></thead><tbody>
           <tr><td data-label="Задача">200 чашек, два бариста</td><td data-label="Модель"><a href="/products/d8/d8/#group-offers">D8 2GR</a> · <a href="/products/d8/d8-pro/#group-offers">D8 PRO 2GR</a></td><td data-label="Серия">20 заказов за 15 минут, включая молочное меню</td></tr>
@@ -119,6 +120,6 @@ export default function CafeGuide() {
       <p>Для сети сохраните выбранные исполнения: внутри одной линейки они различаются числом групп, подключением, ценой и наличием.</p>
       <p>Если вы пока не знаете, с какой линейки начать, пройдите <a href="/choose/">подбор по шести вопросам</a>. Он покажет подходящие модели без передачи контактов. Результат поможет обсудить покупку с официальным дилером.</p>
       <RelatedReading />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(headline, description, "/guide/kofemashina-dlya-kofejni/", { modified: "2026-12-26" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(headline, description, "/guide/kofemashina-dlya-kofejni/", { modified: "2026-12-27" })) }} />
     </article></main><Footer /></>;
 }

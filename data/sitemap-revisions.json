@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "bc22b11984fc41cf5600280daa98ef696a8e69621bad46d756286e8140e33f18"
+    "sha256": "2fe5775c04b539b91fcc003a96f1bd5e8409f4a936bd50002b5cc71a0d4c86c2"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -191,8 +191,8 @@
   },
   {
     "path": "lib/catalog.ts",
-    "date": "2026-12-22",
-    "sha256": "70f0cdea797c2b58a9b37b2777011178850b0dd010a8678270787842eac8f91c"
+    "date": "2026-12-27",
+    "sha256": "5a7d028948bd9b97fc7f11f6451670ff61beb1d19cfcc59785dad1b2c05bac18"
   },
   {
     "path": "lib/verified-part-names.mjs",
@@ -216,13 +216,13 @@
   },
   {
     "path": "app/components/SeoPackageApprovedCopy.tsx",
-    "date": "2026-12-22",
-    "sha256": "b8d7c03662fe9c0c3f1bf990f60b9c17b0858ee6f07c58a68953d09fab1f53de"
+    "date": "2026-12-27",
+    "sha256": "9a6e821bc700d03f38c8713e4d58c5b6dbf5714d8f1d6b756888a1330e1e7433"
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "47c2c304e39c9531f4cc46989686a25156f81c9874b9ddd8163764174e41e954"
+    "sha256": "03a2eb7e71c219ddcbdb856be36df96c8643e2c04c62c19d76e117406f3e9db0"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
@@ -281,8 +281,8 @@
   },
   {
     "path": "app/products/[family]/[model]/UnifiedProductCard.tsx",
-    "date": "2026-12-26",
-    "sha256": "6abb86a10d75e69a7983c112463f84a5c48cf54415126550e38ed94f6395b974"
+    "date": "2026-12-27",
+    "sha256": "14f980d19084e88ee86d42bfc3335f25befc901da7daea6ff363644b0eac926e"
   },
   {
     "path": "lib/model-faq.ts",
@@ -382,17 +382,17 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "6bdd763024dc6c04bdde0021f654665cff8a9409030f57fde2d646d0196425a9"
+    "sha256": "8b1d3c4d504428b24bb2496b66adee3419acec81971388d572b3d9271a541c29"
   },
   {
     "path": "app/products/[family]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "67eab2b93b7d8d17d53f87741e736c0cf3334f2b963eb367cbb8b705a786a070"
+    "sha256": "169be9731c149e0c8f6043f1de3e9660e53d3d5147342b107e760007a741362d"
   },
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-27",
-    "sha256": "a636896a4a27448338181eedd991bde4a67d1f08581a81510b3ae1b9b380de4c"
+    "sha256": "cfa20ee1e75e30f501dd95b6de9905aad616260af24365110f8d50151eba3c6c"
   },
   {
     "path": "lib/cases.ts",
@@ -402,7 +402,7 @@
   {
     "path": "lib/product-search.ts",
     "date": "2026-12-27",
-    "sha256": "5f1acd5270d80b7f0524269d69b60852f475b7e099f5adb3cfbcef33ee2d190b"
+    "sha256": "1652eefe5cebfe0d69595087d1a6102efa7d9f46d76db1c0ebeb5ea4627ab86e"
   },
   {
     "path": "app/components/ShiftAcceptance.tsx",
@@ -418,5 +418,15 @@
     "path": "app/components/HorecaReference.tsx",
     "date": "2026-12-27",
     "sha256": "680ca3b04cc927aeca9a7b52b64f08f08f2fc724865a6e23f3e4e6243599b5ec"
+  },
+  {
+    "path": "app/globals.css",
+    "date": "2026-12-27",
+    "sha256": "2916e0676b30f953d0a304b601d1517445b3a7d5817ea03433cc56c33599695a"
+  },
+  {
+    "path": "app/components/BuyingTerms.tsx",
+    "date": "2026-12-27",
+    "sha256": "e33a7a941def0e62d3b808dd795e79c0fde3d219995448c6100aa20f2e417bae"
   }
 ]

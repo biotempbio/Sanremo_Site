@@ -6,6 +6,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { BomberContextLinks } from "@/app/components/BaristaAccessories";
 import { ArenzaLeasingButton } from "@/app/components/ArenzaLeasingButton";
 import { ProductPurchase } from "@/app/components/ProductPurchase";
+import { BuyingTerms } from "@/app/components/BuyingTerms";
 import { AddToCart } from "@/app/components/CartControls";
 import SkuPhoto from "@/app/components/SkuPhoto";
 import type { ImageVariants } from "@/lib/responsive-images";
@@ -101,6 +102,8 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   const leasingItems = [{ id: current.vendorCode ?? current.code, name: `Sanremo ${title}`, quantity: 1, price: current.rrp > 0 ? current.rrp : undefined }];
   const price = current.rrp > 0 ? formatPrice(current.rrp) : "Цена по запросу";
   const status = stock(current);
+  const earlyBuyerAnswer = ["zoe-competition", "d8-pro", "cafe-racer"].includes(modelSlug);
+  const stockedMinimum = ["zoe-competition", "cafe-racer"].includes(modelSlug) ? skus.filter(item => item.groups === 2 && item.free > 0 && item.rrp > 0).sort((a,b) => a.rrp - b.rrp || a.code.localeCompare(b.code))[0] : undefined;
   const change = (item: CardSku) => {
     setCode(item.code);
     const params = new URLSearchParams(location.search); params.set("sku", item.code); params.set("groups", String(item.groups ?? ""));
@@ -123,16 +126,20 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
       <div className="unified-product-gallery"><SkuPhoto entry={current.photo} src={current.image} alt={current.imageExact ? `Sanremo ${title} · ${article}` : `Sanremo ${modelName} — фото модели`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} eager priority label={current.imageCaption ?? (current.imageExact ? title : "Фото этого исполнения скоро добавим")} /></div>
       <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1>
         <ProductPurchase code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
+        {stockedMinimum && <p className="core-offer-context" id="core-stocked-minimum">Двухгрупповые исполнения в наличии от <strong>{formatPrice(stockedMinimum.rrp)}</strong> · {label(stockedMinimum)} · <a href={`?sku=${encodeURIComponent(stockedMinimum.code)}&groups=2`}>{stockedMinimum.vendorCode || stockedMinimum.code}</a>. Выше указана цена выбранного исполнения.</p>}
+        {modelSlug === "zoe-competition" && current.boilerTotal && <p className="core-offer-context" id="selected-boiler-volume">Бойлер выбранного артикула {article} — {current.boilerTotal} л. <a href="#zoe-boilers">Сравнить поколения 7 и 9 л</a>.</p>}
+        {earlyBuyerAnswer && <p className="unified-product-lead">{territory}</p>}
         {groupsAvailable.length > 1 && <div className="unified-product-choice"><h2>Количество групп</h2><div>{groupsAvailable.map((value) => <button type="button" key={value} aria-pressed={group === value} onClick={() => { const next = preferred(skus.filter((item) => item.groups === value), modelSlug); setGroup(value); if (next) change(next); }}>{value} {pluralize(value, "группа", "группы", "групп")}</button>)}</div></div>}
         <div className="unified-product-choice"><h2>Исполнение и цвет</h2><div>{labels.map((item) => <button type="button" key={item.code} aria-pressed={label(item) === label(current)} onClick={() => change(item)}>{item.colorHex && <i className="swatch" style={{ background: item.colorHex }} aria-hidden="true" />}{label(item)}</button>)}</div></div>
         {pool.length > labels.length && <label className="shop-sku-choice"><span>Точное исполнение по артикулу</span><select value={current.code} onChange={event => {const item = pool.find(entry => entry.code === event.target.value); if (item) change(item);}}>{pool.map(item => <option key={item.code} value={item.code}>{label(item)} · {item.vendorCode || item.code} · {formatPrice(item.rrp)}</option>)}</select></label>}
-        <p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>
+        {!earlyBuyerAnswer && <p className="unified-product-lead"><strong>{isD8One(modelSlug,current.groups) ? D8_ONE_INTRO : territory}</strong></p>}
         <div className="unified-product-facts"><span>{groupsAvailable.join("/")} {pluralize(groupsAvailable.at(-1) ?? 0, "группа", "группы", "групп")}</span><span>{architecture}</span><span>{skus.length} {pluralize(skus.length, "исполнение", "исполнения", "исполнений")}</span></div>
         <div className="unified-product-actions"><a className="btn" href="/compare/">Сравнить</a><ArenzaLeasingButton className="btn" href={leasingHref} items={leasingItems}>Купить в лизинг</ArenzaLeasingButton></div>
       </div>
     </section>
     <BomberContextLinks placement="product" />
     <nav className="unified-product-nav" aria-label="Разделы карточки"><a href="#product-overview">Обзор</a><a href="#product-benefits">Преимущества</a><a href="#product-specs">Характеристики</a><a href="#product-availability">Наличие</a><a href="#product-service">Сервис</a></nav>
+    {["zoe-competition", "cafe-racer", "d8-pro"].includes(modelSlug) && <BuyingTerms />}
     <section className="unified-product-benefits" id="product-benefits"><p className="eyebrow">Почему {modelName}</p><h2>Что важно в работе</h2><div className="unified-product-benefit-grid"><article><span>01</span><h3>{use}</h3><p>{advice}</p></article>
       <article><span>02</span><h3>Подключение</h3><p>{current.power || current.voltage
         ? `Для артикула ${article} — ${[current.power && String(current.power).replace(".", ",") + " кВт", current.voltage && current.voltage + " В"].filter(Boolean).join(", ")}. Сверьте эти параметры с электриком до монтажа.`

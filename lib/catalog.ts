@@ -315,6 +315,7 @@ export const familyBySlug = (slug: string) => families.find((f) => f.slug === sl
 export const modelBySlug = (slug: string) => models.find((m) => m.slug === slug);
 /** A family can contain different boiler systems; model pages must not reuse its generic label. */
 export const architectureForModel = (model: Pick<Model, "slug" | "family">) => {
+  if (model.family === "d8") return "Один бойлер, гибридные группы, PID";
   if (model.slug === "f18-sb") return "Один бойлер";
   if (model.slug === "f18-mb") return "Мультибойлер";
   return familyBySlug(model.family)?.architecture ?? "—";

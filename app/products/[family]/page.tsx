@@ -126,6 +126,7 @@ export default async function FamilyPage({ params }: Props) {
               <h1>Кофемашины Sanremo {f.name}{family === "d8" ? " и D8 PRO" : ""}</h1>
               <span className="plaque plaque-lg">{f.tagline}</span>
               <p className="lead">{d8Copy?.intro ?? searchCopy.intro}</p>
+              {family === "d8" && <p><a href="/products/d8/d8-pro/">D8 PRO — исполнения, цены и отдельная температура групп</a> · <a href="/products/d8/d8/">D8 — исполнения с общей настройкой температуры</a></p>}
               <div className="chips" style={{ margin: "6px 0 20px" }}>
                 {["d8", "f18", "you"].includes(family) ? fmodels.map(model =>
                   <a key={model.slug} className="btn btn-sm" style={{minHeight:44}} href={`/products/${family}/${model.slug}/`}>
