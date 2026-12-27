@@ -1,3 +1,4 @@
+import { TwoGroupShortlist } from "./TwoGroupShortlist";
 import { ElectricalSelection } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import { GuideRequest } from "../GuideRequest";
@@ -56,8 +57,9 @@ export default function TwoGroupGuide() {
         <a className="btn" href="#power-choice">Подобрать по подключению</a>
       </nav>
       <section className="guide-reading" id="two-group-selection"><h2>Какую двухгруппную рожковую кофемашину купить для кофейни</h2>
-        <p>Если бариста готовят один основной эспрессо-бленд и молочные напитки, начните с <a href="/products/zoe/zoe-competition/">Zoe Competition</a>. Для стойки с одним температурным стандартом и PID рассмотрите <a href="/products/d8/d8/">D8</a>. Если два сорта требуют разных температур, сравните <a href="/products/d8/d8-pro/">D8 PRO</a>. Для открытой стойки с мультибойлерной системой и выразительным корпусом посмотрите <a href="/products/cafe-racer/cafe-racer/">Café Racer</a>.</p>
-        <p>Сравните ниже цены двухгруппных исполнений, характеристики питания и реальные размеры. Отдельно предусмотрите кофемолку, водоподготовку и место выдачи.</p></section>
+        <p>Проверьте два заказа подряд. Если второй рожок уже готов, пока через первый ещё идёт пролив, вторая группа сократит ожидание. Если свободная группа ждёт помола или молока, сначала <a href="/guide/kofemashina-dlya-kofejni/#rush-test">замерьте нагрузку за 15 минут</a>.</p>
+        <TwoGroupShortlist />
+        <p>Если под «двухрожковой» вы имеете в виду две чашки из одного двойного эспрессо, для такой задачи хватит одной группы и рожка с двумя носиками.</p></section>
 
       <SeoUpgradeBlock path="/guide/dvuhgruppnaya-kofemashina/" includeFaq={false} />
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать кофемашину для кофейни →</a></p>

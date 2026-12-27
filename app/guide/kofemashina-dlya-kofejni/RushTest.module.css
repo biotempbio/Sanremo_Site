@@ -1,0 +1,20 @@
+.panel {scroll-margin-top:115px;background:var(--gray-bg);border-top:3px solid var(--forest);padding:clamp(15px,3vw,28px);margin-block:32px;overflow-wrap:anywhere}
+.panel h2 {margin:0 0 16px}
+.panel p {margin:12px 0;line-height:1.5}
+.panel p:last-child {margin-bottom:0}
+.samples {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.panel :is(input,select,button) {box-sizing:border-box;min-height:46px;padding:9px 12px;font:500 16px/1.35 var(--sans);background:white;border:1px solid #798983;color:var(--forest);min-width:0}
+.panel :is(button,select) {cursor:pointer}
+.panel button:hover {background:var(--forest);color:white}
+.panel :is(input,select,button):focus-visible {outline:2px solid var(--forest);outline-offset:2px}
+.grid {display:grid;grid-template-columns:0.7fr 1fr 1fr;gap:9px 12px;align-items:center;font:500 15px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.grid input {width:100%}
+.row {display:contents}
+.staff {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 22px;font:500 16px/1.35 var(--sans)}
+.staff select {width:88px}
+.result {border-block:1px solid #aeb9b5;padding:16px 0;margin-bottom:16px}
+.result strong {font:600 18px/1.4 var(--sans)}
+.metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;font:500 15px/1.35 var(--sans);color:var(--forest)}
+.metrics div {display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.metrics b {font:600 clamp(24px,3vw,32px)/1.1 var(--sans);font-variant-numeric:tabular-nums}
+@media(max-width:550px){.grid{gap:8px;font-size:14px}.samples button{width:100%}.panel input{padding:8px}}

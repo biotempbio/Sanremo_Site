@@ -1,6 +1,7 @@
 import { ShiftAcceptance } from "@/app/components/ShiftAcceptance";
 import { CapacityScenarios } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
+import { RushTest } from "./RushTest";
 import { PeakLoad } from "../CafePlanning";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SeoUpgradeBlock } from "@/app/components/SeoUpgrade";
@@ -21,7 +22,7 @@ export default function CafeGuide() {
       <p className="eyebrow">Гид по выбору · профессиональное оборудование</p><h1>{headline}</h1>
       <p className="lead">Для кофейни на 100 чашек в день с постоянным эспрессо и молочным меню начните с Sanremo Zoe Competition 2GR. При 200 чашках проверьте D8 с общей температурой групп или D8 PRO с раздельной настройкой. Если нужны отдельные контуры для кофе и пара, рассмотрите Café Racer. Проверьте выбор на самых загруженных 15 минутах смены.</p>
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать модель для кофейни и кафе →</a></p>
-      <p><a href="#peak-load">Рассчитать темп выдачи напитков</a> · <a href="#200-cups">200–300 чашек в день</a> · <a href="#core-machine-selection">Сравнить четыре модели</a></p>
+      <p><a href="#rush-test">Нагрузка за 15 минут</a> · <a href="#peak-load">Другой интервал</a> · <a href="#200-cups">200–300 чашек в день</a> · <a href="#core-machine-selection">Сравнить четыре модели</a></p>
 
       <section id="100-cups" style={{ scrollMarginTop: 120 }} aria-labelledby="100-cups-title">
         <h2 id="100-cups-title">Какую кофемашину выбрать для кофейни на 100 чашек в день?</h2>
@@ -71,6 +72,7 @@ export default function CafeGuide() {
         <p>Если в пиковые 15 минут из 20 чашек 14 готовят с молоком, стойке нужно выдавать напиток каждые 45 секунд в среднем. Попросите бариста приготовить именно эту серию. Отдельно запишите, когда он ждёт пар, свободную группу или порцию кофе.</p>
         <p>Для одного бленда сравните <a href="/products/zoe/zoe-competition/#first-counter">Zoe Competition</a> и <a href="/products/d8/d8/#queue-test">D8</a>. Если нужен одновременный контроль двух температур, сравните <a href="/products/d8/d8-pro/#recipe-premium">D8 PRO</a> и <a href="/products/cafe-racer/cafe-racer/#open-counter">Café Racer</a> на той же серии. При очереди за молоком проверьте доступ к холодильнику и паровым трубкам.</p>
       </section>
+      <RushTest />
       <ShiftAcceptance />
       <PeakLoad />
       <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />

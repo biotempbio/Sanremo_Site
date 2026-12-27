@@ -5,6 +5,7 @@ import { variantsForImage } from "@/lib/responsive-images";
 import { RequestLink } from "@/app/components/RequestLink";
 import { ProjectShelf } from "@/app/components/ProjectPath";
 import { FamilyCare } from "@/app/components/ModelCare";
+import FamilyTrials from "@/app/components/FamilyTrials";
 import FamilyChoice from "@/app/components/FamilyChoice";
 import SeoPackageD8Family from "@/app/components/SeoPackageD8Family";
 import { approvedQuestions } from "@/app/components/SeoPackageCopyBody";
@@ -160,6 +161,7 @@ export default async function FamilyPage({ params }: Props) {
 
         <StockedTwoGroup offers={coreOffers} title={coreTitle} />
         <FamilyChoice family={family} />
+        <FamilyTrials family={family} />
         {family === "d8" && <TemperatureReference />}
         {d8Copy ? <SeoPackageD8Family /> : !["zoe", "f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>

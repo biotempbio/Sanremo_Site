@@ -1,3 +1,4 @@
+import { PremisesCheck } from "../PremisesCheck";
 import type { Metadata } from "next";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { Header, Footer } from "@/app/components/Chrome";
@@ -22,7 +23,7 @@ export default function CoffeeWaterGuide() {
     ...articleSchema(title, description, path),
     image: absoluteUrl(optimizedImage(image)),
     datePublished: undefined,
-    dateModified: undefined,
+    dateModified: "2026-12-27",
   };
 
   return (
@@ -34,6 +35,7 @@ export default function CoffeeWaterGuide() {
           <p className="eyebrow">Подготовка к монтажу</p>
           <h1>{title}</h1>
           <p className="lead">До заказа фильтра проверьте воду именно там, где будет стоять кофемашина. Для подбора нужны три вещи: результаты анализа воды, требования выбранной версии машины и условия у барной стойки. Запишите их в одном месте, чтобы проектировщик и сервисный специалист работали по одним данным.</p>
+          <PremisesCheck />
           <figure>
             <ResponsiveImage src={image} alt="Кофемашина Sanremo YOU" width={1536} height={864} sizes="(max-width: 760px) calc(100vw - 32px), 720px" eager style={{ width: "100%", height: "auto" }} />
           </figure>

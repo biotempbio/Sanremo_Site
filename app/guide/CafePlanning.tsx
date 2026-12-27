@@ -2,9 +2,11 @@
 
 import { RequestLink } from "../components/RequestLink";
 import { useState } from "react";
-import { peakLoad, openingBudget, ownershipCost } from "@/lib/cafe-planning.mjs";
+import { peakLoad, ownershipCost } from "@/lib/cafe-planning.mjs";
 import { budgetLeasePath } from "../leasing/equipment-cost.mjs";
 import styles from "./CafePlanning.module.css";
+import { carryKey, openingList } from "@/lib/opening-list.mjs";
+import list from "./OpeningList.module.css";
 
 const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const rate = (n: number) => n > 0 && n < 0.01 ? "менее 0,01" : format.format(n);
@@ -60,17 +62,32 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
   const [grinderIndex, setGrinder] = useState(0);
   const [counts, setCounts] = useState(["1", "1"]);
   const [values, setValues] = useState(costs.map(() => ""));
+  const defaults = ["now","now",...costs.map(()=>"now")];
+  const [states,setStates] = useState(defaults);
+  const [blocked,setBlocked] = useState(false);
   const selection = machines[index];
   const grinder = grinders[grinderIndex];
   if (!selection || !grinder) return <p id="opening-budget"><a href="/dealers/">Запросить стоимость комплекта у дилера →</a></p>;
-  const [units, mills] = counts.map(Number);
-  const valid = counts.every(value => /^[1-9]\d?$/.test(value));
-  const result = openingBudget(selection.price * units, grinder.price * mills, values);
-  const equipment = selection.price * units + grinder.price * mills;
-  const lines = [kitLine(selection, units), kitLine(grinder, mills)];
+  const result = openingList([selection.price,grinder.price],counts,values,states);
+  const {valid, equipment, quantities:[units,mills]} = result;
+  const lines = [units ? kitLine(selection, units) : "", mills ? kitLine(grinder,mills) : ""];
+  const status = (i:number,name:string) =>
+    <select aria-label={name+" · план"} name={"plan-"+i} value={states[i]}
+      onChange={e=>setStates(states.map((v,j)=>j===i?e.target.value:v))}>
+      <option value="now">К открытию</option>
+      <option value="owned">Уже есть</option>
+      <option value="later">Позже</option>
+    </select>;
+  function transfer() {
+    if (!result.transfer) return;
+    try {
+      sessionStorage.setItem(carryKey,JSON.stringify({...result.transfer,code:selection.code}));
+      window.location.assign("/guide/ekonomika-kofejni/#business-economics");
+    } catch { setBlocked(true); }
+  }
   return <section className={styles.panel} id="opening-budget" aria-labelledby="opening-title">
     <h3 id="opening-title">Калькулятор затрат на открытие кофейни</h3>
-    <p>Выберите оснащение для одной или нескольких точек. Для двух сортов зерна можно предусмотреть отдельную кофемолку под каждый сорт.</p>
+    <p>Выберите оснащение для одной или нескольких точек. Отметьте, что уже есть и что купите позже. В стартовую сумму войдут только строки «К открытию». Для двух сортов зерна можно предусмотреть отдельную кофемолку под каждый сорт.</p>
     <div className={styles.fields}>
       <label>Двухгруппная кофемашина
         <select value={index} onChange={event => setIndex(Number(event.target.value))}>
@@ -83,34 +100,51 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
         </select>
       </label>
     </div>
-    <NumberFields labels={["Кофемашины, шт.", "Кофемолки, шт."]} values={counts} update={setCounts} />
+    {["Кофемашины","Кофемолки"].map((name,i)=><div key={name} className={list.row}>
+      <strong>{name}, шт.</strong>{status(i,name)}
+      <input type="text" aria-label={name+", шт."} inputMode="numeric" disabled={states[i]!=="now"}
+        value={states[i]==="now"?counts[i]:"0"} onChange={e=>setCounts(counts.map((v,j)=>i===j?e.target.value:v))}/>
+    </div>)}
     {valid ? <>
-      <p><a href={selection.href}>{lines[0]}</a></p>
-      <p><a href={grinder.href}>{lines[1]}</a></p>
+      {units>0 && <p><a href={selection.href}>{lines[0]}</a></p>}
+      {mills>0 && <p><a href={grinder.href}>{lines[1]}</a></p>}
       <div className={styles.equipment}>
         <strong>Оборудование — {rub(equipment)}</strong>
-        <a className="btn" href={budgetLeasePath(selection.code, counts[0], grinder.code, counts[1])}>Рассчитать комплект в лизинг</a>
-        <span>В расчёт перейдут кофемашины и кофемолки в выбранном количестве. Условия лизинга для ИП и компаний определяет Аренза.</span>
+        {units>0 && mills>0 && <>
+          <a className="btn" href={budgetLeasePath(selection.code, counts[0], grinder.code, counts[1])}>Рассчитать комплект в лизинг</a>
+          <span>В расчёт перейдут кофемашины и кофемолки в выбранном количестве. Условия лизинга для ИП и компаний определяет Аренза.</span>
+        </>}
       </div>
-    </> : <p role="alert">Укажите от 1 до 99 единиц каждого вида оборудования.</p>}
-    <p>Добавьте суммы из своих предложений в рублях на все точки. Если услуга уже включена в стоимость оборудования, поставьте 0. Пока цена неизвестна, оставьте поле пустым.</p>
-    <NumberFields currency labels={costs} values={values} update={setValues} />
-    <output aria-live="polite" aria-atomic="true">{valid && (result.error ?? <>
+    </> : <p role="alert">Укажите от 1 до 99 единиц закупаемого оборудования.</p>}
+    <p>Введите разовые расходы в рублях. Если услуга уже включена в цену, укажите 0. Для неизвестной суммы оставьте поле пустым.</p>
+    {costs.map((name,i)=><div key={name} className={list.row}>
+      <strong>{name}</strong>{status(i+2,name)}
+      <input aria-label={name+", ₽"} type="text" placeholder="Сумма, ₽" inputMode="numeric" disabled={states[i+2]!=="now"}
+        value={states[i+2]==="now"?values[i]:"0"} onChange={e=>setValues(values.map((v,j)=>i===j?e.target.value:v))}/>
+    </div>)}
+    <output aria-live="polite" aria-atomic="true">{valid && (result.error ? "Введите суммы от 0 до 999 999 999 ₽ в целых рублях." : <>
       По заполненным статьям — {rub(result.total!)}
       <span>Из них дополнительные расходы — {rub(result.subtotal!)}. Без оценки осталось статей — {result.missing}.</span>
     </>)}</output>
-    {valid && !result.error && <RequestLink origin="budget" className="btn btn-solid" format="Кофейня" model={selection.model}
-      task={[`Прошу коммерческое предложение на оборудование Sanremo и сроки поставки. Кофемашины на две группы.`,
-        ...lines,
+    {result.transfer ? <>
+      <p>В расчёт окупаемости перейдут выбранная кофемашина, монтаж и остальные стартовые вложения. Стоимость машины будет учтена один раз.</p>
+      <button type="button" className={`btn ${list.carry}`} onClick={transfer}>Перенести в расчёт окупаемости</button>
+      {blocked && <p role="alert">Браузер не сохранил смету. Выберите {selection.label} в <a href="/guide/ekonomika-kofejni/#business-economics">расчёте окупаемости</a>. Монтаж — {rub(Number(result.transfer.installation))}, остальные вложения — {rub(Number(result.transfer.otherInvestment))}.</p>}
+    </> : <p>{units!==1 ? "Расчёт окупаемости доступен для закупки одной кофемашины." :
+        result.missing || result.error || !valid ? "Чтобы перенести смету в расчёт окупаемости, заполните все расходы к открытию." :
+        "Сумма остальных вложений превышает лимит в 1 млрд ₽."}</p>}
+    {valid && !result.error && equipment>0 && <RequestLink origin="budget" className="btn btn-solid" format="Кофейня" model={units?selection.model:grinder.model}
+      task={[`Прошу коммерческое предложение на оборудование Sanremo и сроки поставки.`,
+        ...lines.filter(Boolean),
         "Оборудование — " + rub(equipment) + ".",
         "Дополнительные расходы по моей оценке:",
-        ...values.map((v,i) => costs[i] + " — " + (v ? rub(Number(v)) : "уточнить")),
+        ...result.values.flatMap((v,i) => states[i+2]==="now" ? [costs[i] + " — " + (v ? rub(Number(v)) : "уточнить")] : []),
         "Смета по заполненным статьям — " + rub(result.total!) + ".",
       ].join("\n")}>
       Запросить предложение по смете
     </RequestLink>}
     <div className={styles.actions}><a href="/dealers/">Обсудить смету с дилером →</a>
-      <button type="button" onClick={() => setValues(costs.map(() => ""))}>Очистить расходы</button>
+      <button type="button" onClick={() => { setValues(costs.map(() => "")); setCounts(["1","1"]); setStates(defaults); setBlocked(false); }}>Очистить расходы</button>
     </div>
   </section>;
 }

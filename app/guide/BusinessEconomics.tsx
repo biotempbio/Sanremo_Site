@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { carryKey, readOpeningList } from "@/lib/opening-list.mjs";
+import { useEffect, useState } from "react";
 import { businessEconomics, investmentScenarios, compareOwnership } from "@/lib/business-economics.mjs";
 import styles from "./BusinessEconomics.module.css";
 
@@ -56,6 +57,22 @@ export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }
   const [alternative,setAlternative]=useState(["",""]);
   const [format,setFormat]=useState(0);
   const [costs,setCosts]=useState(["","","",""]);
+  const [notice,setNotice]=useState("");
+  useEffect(()=>{
+    if (window.location.hash !== "#business-economics") return;
+    try {
+      const raw=sessionStorage.getItem(carryKey);
+      if(!raw) return;
+      sessionStorage.removeItem(carryKey);
+      const available=machines.filter(m=>Number.isFinite(m.price)&&m.price>0);
+      const carry=readOpeningList(raw,available.map(m=>m.code));
+      if(!carry) {setNotice("Не удалось перенести смету. Выберите доступное исполнение и проверьте затраты.");return;}
+      setSelected(carry.selected);
+      setFormat(Math.max(0,formats.findIndex(([,slug])=>slug===available[carry.selected].slug)));
+      setFields({...emptyValues,installation:carry.installation,otherInvestment:carry.otherInvestment});
+      setNotice("Из сметы перенесены машина, монтаж и остальные вложения. Проверьте цену и заполните параметры работы кофейни ниже. Повторно вносить оснащение не требуется.");
+    } catch { /* The calculator also works without browser storage. */ }
+  },[machines]);
   const kit=formats[format];
   const kitMachine=options.findIndex(o=>o.slug===kit[1]);
   const kitValid=costs.every(c=>/^\d{1,9}$/.test(c)) && costs.reduce((a,b)=>a+Number(b),0)<=1e9;
@@ -67,8 +84,9 @@ export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }
   return <section className={styles.panel} id="business-economics" aria-labelledby="business-economics-title">
     <h2 id="business-economics-title">Себестоимость чашки, окупаемость и стоимость владения кофемашиной</h2>
     <p>Выберите конкретную машину и введите показатели своей кофейни. Цена машины берётся из каталога, остальные суммы задаёте вы. Если конкретной статьи затрат нет, поставьте 0.</p>
+    {notice && <p role="status"><strong>{notice}</strong></p>}
     <label className={styles.model}>Кофемашина
-      <select value={selected} onChange={event => setSelected(Number(event.target.value))} disabled={!options.length}>
+      <select value={selected} onChange={event => {setNotice("");setSelected(Number(event.target.value));}} disabled={!options.length}>
         {!options.length && <option value={0}>Нет модели с опубликованной ценой</option>}
         {options.map((item, index) => <option key={`${item.code}-${index}`} value={index}>{item.label} · {money(item.price)} · {item.code}</option>)}
       </select>
@@ -80,20 +98,20 @@ export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }
       <label>Формат заведения<select name="launch-format" value={format} onChange={e=>{setFormat(Number(e.target.value));setCosts(old=>[old[0],old[1],"",old[3]])}}>
       {formats.map(([title],i)=><option value={i} key={title}>{title}</option>)}</select></label>
       <p>{kit[3]} {kitMachine>=0 && <>Для сравнения — {options[kitMachine].label} ({options[kitMachine].stocked?"в наличии":"под заказ"}).</>}</p>
-      {kitMachine>=0 && kitMachine!==selected && <div className={styles.actions}><button type="button" onClick={()=>setSelected(kitMachine)}>Выбрать предложенную машину</button></div>}
+      {kitMachine>=0 && kitMachine!==selected && <div className={styles.actions}><button type="button" onClick={()=>{setNotice("");setSelected(kitMachine)}}>Выбрать предложенную машину</button></div>}
       <div className={styles.fields}>{["Основная кофемолка","Водоподготовка и инвентарь",kit[2],"Прочие стартовые затраты"].map((name,i)=><label key={name}>{name}, ₽
       <input inputMode="numeric" name={"launch-"+i} value={costs[i]} onChange={e=>setCosts(costs.map((v,j)=>i===j?e.target.value.replace(/\s/g,""):v))}/></label>)}</div>
       <p role="status">{kitValid && machine ? <>Машина и оснащение без монтажа — <strong>{money(machine.price+kitAmount)}</strong>. Из них оснащение — {money(kitAmount)}.</>:"Укажите расходы по всем четырём статьям в целых рублях. Для уже купленного оборудования введите 0."}</p>
-      <div className={styles.actions}><button type="button" disabled={!kitValid} onClick={()=>setFields({...fields,otherInvestment:String(kitAmount)})}>Заменить остальные стартовые вложения этой суммой</button></div>
+      <div className={styles.actions}><button type="button" disabled={!kitValid} onClick={()=>{setNotice("");setFields({...fields,otherInvestment:String(kitAmount)})}}>Заменить остальные стартовые вложения этой суммой</button></div>
       {kitValid && fields.otherInvestment===String(kitAmount)&&<p>Сумма оснащения учтена в расчёте ниже.</p>}
       <p>При смене формата проверьте расходы и перенесите сумму заново. <a href="/choose/#counter-fit">Проверить место на стойке</a></p>
     </div>
-    <p>Учебный пример заменит поля основного расчёта. Если уже составили смету оснащения, перенесите её повторно.</p><div className={styles.actions}><button type="button" onClick={()=>{setFields(learningExample);setExtra(blankScenario);setExampleStarted(true);}}>Заполнить условный пример</button></div>
+    <p>Учебный пример заменит поля основного расчёта. Если уже составили смету оснащения, перенесите её повторно.</p><div className={styles.actions}><button type="button" onClick={()=>{setNotice("");setFields(learningExample);setExtra(blankScenario);setExampleStarted(true);}}>Заполнить условный пример</button></div>
     <div className={styles.fields}>{inputs.map(({ key, label, unit, placeholder }) => <label key={key}>
       <span>{label}, {unit}</span>
       <input type="text" inputMode="decimal" value={fields[key]} placeholder={placeholder} onChange={event => setFields(current => ({ ...current, [key]: event.target.value }))} autoComplete="off" />
     </label>)}</div>
-    <div className={styles.actions}><button type="button" onClick={() => {setCosts(["","","",""]);setFormat(0);setAlternative(["",""]);setFields(emptyValues);setExtra(blankScenario);setExampleStarted(false);}}>Очистить расчёт</button></div>
+    <div className={styles.actions}><button type="button" onClick={() => {setCosts(["","","",""]);setFormat(0);setAlternative(["",""]);setNotice("");setFields(emptyValues);setExtra(blankScenario);setExampleStarted(false);}}>Очистить расчёт</button></div>
     <output className={styles.results} aria-live="polite" aria-atomic="true">
       {"error" in result ? <p>{result.error}</p> : <>
         {exampleStarted && <p><strong>Условный пример.</strong> Замените учебные значения фактическими данными кофейни.</p>}

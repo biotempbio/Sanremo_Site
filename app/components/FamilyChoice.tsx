@@ -40,16 +40,16 @@ function PricedOptions({ options, family }: { options: Option[]; family: string 
     return offer ? [offer] : [];
   });
   if (!pair.length) return null;
-  const widths = family === "zoe" && options[0][0] === "zoe-compact"
-    ? pair.map(({ sku }) => sku.sizeNet?.w) : [];
-  const [compact, competition] = widths;
+  // X dimensions of the 2GR bodies in the Zoe manual, p. 19. Raw triples do not preserve axis order.
+  const compareZoe = family === "zoe" && pair.some(({sku}) => sku.model === "zoe-compact" && sku.groups === 2)
+    && pair.some(({sku}) => sku.model === "zoe-competition" && sku.groups === 2);
   const names = pair.map(({ sku }) => `${sku.modelName}, ${sku.groups} гр. (код ${sku.code})`).join(" и ");
   const task = pair.length > 1
     ? `Сравниваю исполнения Sanremo ${names}. Прошу прислать КП на оба варианта с габаритами, требованиями к подключению и сроками поставки.`
     : `Прошу прислать КП на Sanremo ${names}. Укажите габариты, требования к подключению и срок поставки.`;
   return <div className={styles.pair}>
-    {compact && competition && competition > compact ? (
-      <p>Под корпус Compact нужно {compact} мм, под Competition — {competition} мм. Разница в {competition - compact} мм может освободить место для кофемолки. Отдельно учтите зазоры для подключения и обслуживания.</p>
+    {compareZoe ? (
+      <p>Ширина корпуса Compact — 530 мм, Competition — 720 мм. На стойке с Compact останется на 190 мм больше места для помола. Оставьте зазоры для подключения и обслуживания.</p>
     ) : null}
     {pair.map(({ sku, href }) => (
       <a key={sku.code} href={href} data-quoted-sku={sku.code} data-zoe-option={family === "zoe" ? sku.code : undefined}>

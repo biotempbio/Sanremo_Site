@@ -48,7 +48,7 @@ export function HeatChoice(){
  <tbody>{[
  ["Теплообменник","Объём порции для постоянного меню","Zoe Competition","/products/zoe/zoe-competition/"],
  ["Гибридные группы, PID","Общую температуру для всех групп","D8","/products/d8/d8/"],
- ["Гибридные группы, PID","Температуру каждой группы отдельно при одном бойлере","D8 PRO","/products/d8/d8-pro/"],
+ ["Гибридные группы, PID","Температуру каждой группы отдельно при одном бойлере, от 90 до 98 °C","D8 PRO","/products/d8/d8-pro/#d8-pro-recipes"],
  ["Мультибойлер, PID","Контуры кофе и пара раздельно","Café Racer","/products/cafe-racer/cafe-racer/"]
  ].map(([system,action,label,url])=><tr key={label}><td data-label="Система">{system}</td><td data-label="Управление">{action}</td><td data-label="Модель"><a href={url}>{label}</a></td></tr>)}</tbody></table></div>
  <p><a href="/documents/d8-pro/d8-pro-manual-eng-ru.pdf#page=112">Настройка температуры D8 PRO в руководстве, с. 112</a></p></div>;

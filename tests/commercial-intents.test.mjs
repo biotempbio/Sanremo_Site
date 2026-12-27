@@ -18,8 +18,11 @@ test("Zoe renders the selected SKU's height and article, comparing the actual co
     if (sku.vendorCode) assert.ok(row.includes(sku.vendorCode));
     if (sku.groupHeight) assert.ok(row.includes(sku.groupHeight+" группа"));
   }
-  const [compact, competition] = skus.map(s=>s.sizeNet?.w);
-  if (compact && competition > compact) assert.ok(page.includes("Разница в "+(competition-compact)+" мм"));
+  // Zoe manual, p. 19, X. The first number of the raw size triple is not the Compact width.
+  assert.match(page, /Compact — 530 мм, Competition — 720 мм/);
+  assert.ok(page.includes("на "+(720-530)+" мм больше места"));
+  assert.ok(html("/products/zoe/zoe-compact/").includes("530 мм"));
+  assert.ok(!page.includes("Compact — 520 мм"));
 });
 
 test("Breakfast, restaurant and two-group decisions lead to the corresponding calculator", () => {

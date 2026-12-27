@@ -40,6 +40,7 @@ export default function EquipmentGuide() {
     related={[{ href: "/guide/kofemolka-dlya-kofejni/", label: "Как выбрать кофемолку" }, { href: "/guide/kupit-lizing-ili-arenda-kofemashiny/", label: "Покупка, лизинг или аренда" }, { href: "/products/", label: "Каталог Sanremo" }, { href: "/products/x-one/", label: "Кофемолка X-One" }, { href: "/leasing/", label: "Лизинг" }, { href: "/dealers/?filter=showroom", label: "Шоурумы" }]}>
     
     <section id="essentials"><h2>Список оборудования для кофейни на старте</h2>
+      <p><a href="#opening-budget">Собрать список покупок к открытию</a> · <a href="/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/#premises-check">Проверить помещение до аренды</a></p>
       <p>Сначала внесите в смету машину, помол и водоподготовку. К каждой позиции добавьте стоимость подготовки места: розетки, подачи воды, слива и монтажа. Для напитков с молоком предусмотрите холодильник в рабочей зоне. <a href="#budget">Сверить цены основных машин</a> · <a href="/guide/dvuhgruppnaya-kofemashina/#two-group-prices">Сравнить машины на две группы</a>.</p><p>Ниже — комплект для стойки с бариста. Если ещё выбираете формат обслуживания, сравните <a href="/guide/rozhkovaya-kofemashina-ili-superavtomat/">рожковую кофемашину и суперавтомат по работе, ценности для гостя и расходам</a>.</p><ol>
       <li><strong>Кофемашина.</strong> Число групп выбирайте по пиковому потоку и тому, сколько сотрудников готовят напитки одновременно. Для старта сравните <a href="/products/zoe/zoe-competition/#workplace-selection">исполнения Zoe Competition</a>. Если два сорта требуют разных температур, проверьте <a href="/products/d8/d8-pro/#workplace-selection">D8 PRO</a>. Для открытого бара с раздельными контурами кофе и пара посмотрите <a href="/products/cafe-racer/cafe-racer/#workplace-selection">габариты Café Racer</a>.</li>
       <li><strong>Кофемолка.</strong> Для эспрессо нужен стабильный помол под порцию. Если в меню несколько сортов, продумайте вторую кофемолку или станцию на несколько видов зерна. <a href="/guide/kofemolka-dlya-kofejni/">Как выбрать кофемолку</a>.</li>
@@ -58,7 +59,7 @@ export default function EquipmentGuide() {
         <li><strong>При запуске.</strong> Кто установит фильтр, настроит кофемолку на вашем зерне и покажет сотрудникам ежедневную чистку?</li>
         <li><strong>После открытия.</strong> К кому обращаться при остановке машины? Запишите контакты сервиса и сроки замены картриджей.</li>
       </ul>
-      <p>В <a href="#opening-budget">расчёте комплекта</a> укажите только те дополнительные расходы, которые ещё не вошли в цену оборудования. Смету можно передать менеджеру.</p>
+      <p>В <a href="#opening-budget">расчёте комплекта</a> отметьте, что уже купили и что отложите на потом. Включите только расходы к открытию. Готовую смету можно перенести в расчёт окупаемости одной машины или передать менеджеру.</p>
     </section>
     <section id="formats">
       <h2>Какое оборудование нужно для мини-кофейни и пекарни</h2>

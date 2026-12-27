@@ -953,7 +953,7 @@ export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
   },
   "/products/zoe/": {
     "title": "Кофемашины Sanremo Zoe — цены, Competition, Compact, SED и SAP",
-    "description": "Sanremo Zoe Competition, Compact, SED и SAP: цены, наличие, высота групп и дозирование. У Competition Tall ширина 720 мм, у Compact — 520 мм.",
+    "description": "Sanremo Zoe Competition, Compact, SED и SAP: цены, наличие, высота групп и дозирование. У Competition Tall ширина 720 мм, у Compact — 530 мм.",
     "h1": "Кофемашины Sanremo Zoe для кофейни",
     "intro": "Sanremo Zoe выбирают с учётом меню, работы бариста и места на стойке. Опишите сценарий кофейни, затем сравните исполнения.",
     "sections": [
