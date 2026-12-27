@@ -17,7 +17,7 @@
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
     "date": "2026-12-27",
-    "sha256": "398cabc0a6ddd90621924727ef04b662fa0d3357ce4bf4087e215e016af8d6dc"
+    "sha256": "d6788e98de92d6ffe3a30ebc17623ccea5a29e629d78f985641a57a0fb016a84"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "c8ede0d702cd62a4c378e81bf53baf9e542c783b7528f6648fdfb59bee1c9fa2"
+    "sha256": "c0946027477eb7ea0e13ba408b71982e7705d868ad870ad7b57130a31ab5d3ec"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -256,8 +256,8 @@
   },
   {
     "path": "app/guide/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "03aa2d4e51faa78b3de3ef866096e4bc0b88cac974ea0ecb376f3007a9652fd9"
+    "date": "2026-12-27",
+    "sha256": "da7bde9ae1ccb9f144a1678bcf42703b5306e13b498c2f722384a295243d4608"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
@@ -292,7 +292,7 @@
   {
     "path": "app/components/CoreModelDecision.tsx",
     "date": "2026-12-27",
-    "sha256": "2cb63df23926d01f18e8b623896b4adf8c9420e33bf0ad9982635e00af439789"
+    "sha256": "6fac079b3ec782e6f7d9b054292c5b4e20547c9074523eacc4496011748b64a7"
   },
   {
     "path": "app/guide/CafePlanning.tsx",
@@ -321,13 +321,13 @@
   },
   {
     "path": "app/guide/BusinessEconomics.tsx",
-    "date": "2026-12-26",
-    "sha256": "e1ca06c56414fa14f6f04662320d90593501e98c6b5ba963c6d410ef6e7c4ae0"
+    "date": "2026-12-27",
+    "sha256": "004f511d7a244e9745a8c54f2be9eb9b745681230d9295f1d9ce4805372c9105"
   },
   {
     "path": "lib/business-economics.mjs",
-    "date": "2026-12-26",
-    "sha256": "ca1c2c675c000ac81b75698efcaee542594375d49c80d6c6cf10848973d22c17"
+    "date": "2026-12-27",
+    "sha256": "ff8aa0070989cddcb254483296fe5fe71b04538bd9e442141ad7bb872f8cdfea"
   },
   {
     "path": "lib/business-buyer-questions.ts",
@@ -372,7 +372,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-27",
-    "sha256": "04ee39bd1fa50331533d2e82a55f996d099466d5062ee5531066ab6d16ac5101"
+    "sha256": "e8f6ec2a040edb5026f1df40170d8244c465840485c04cfae8dd154ee511161b"
   },
   {
     "path": "app/guide/ekonomika-kofejni/page.tsx",
@@ -382,7 +382,7 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "af2ab5de1bb623878266bd597cdc4e70eb403bad3e36f20b15148e47a714b51b"
+    "sha256": "69627feaf51b8dd395dfedaef040bd7741ad243c676bea42525e946d8a4c0f5d"
   },
   {
     "path": "app/products/[family]/page.tsx",
@@ -428,5 +428,10 @@
     "path": "app/components/BuyingTerms.tsx",
     "date": "2026-12-27",
     "sha256": "51a263877a414d108262d248d935fb8bfa5e52144372f89992b31d3352efb278"
+  },
+  {
+    "path": "app/components/BarDecisions.tsx",
+    "date": "2026-12-27",
+    "sha256": "e7575e37f17cdb14a4d7e2df32029181f3283bd20da110f8a493872a77bc51d3"
   }
 ]
