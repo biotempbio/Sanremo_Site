@@ -3,7 +3,8 @@
 import { RequestLink } from "../components/RequestLink";
 import { useState } from "react";
 import { peakLoad, ownershipCost } from "@/lib/cafe-planning.mjs";
-import { budgetLeasePath } from "../leasing/equipment-cost.mjs";
+import { OpeningPrint } from "./OpeningPrint";
+import { openingLease } from "../leasing/equipment-cost.mjs";
 import styles from "./CafePlanning.module.css";
 import { carryKey, openingList } from "@/lib/opening-list.mjs";
 import list from "./OpeningList.module.css";
@@ -65,12 +66,19 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
   const defaults = ["now","now",...costs.map(()=>"now")];
   const [states,setStates] = useState(defaults);
   const [blocked,setBlocked] = useState(false);
+  const [forLease,setForLease] = useState([true,true]);
   const selection = machines[index];
   const grinder = grinders[grinderIndex];
   if (!selection || !grinder) return <p id="opening-budget"><a href="/dealers/">Запросить стоимость комплекта у дилера →</a></p>;
   const result = openingList([selection.price,grinder.price],counts,values,states);
   const {valid, equipment, quantities:[units,mills]} = result;
   const lines = [units ? kitLine(selection, units) : "", mills ? kitLine(grinder,mills) : ""];
+  const purchases = [selection,grinder].map((item,i)=>({
+    code:item.code, price:item.price, quantity:result.quantities[i],
+    label:(i===0?"Кофемашина · ":"Кофемолка · ")+item.label, include:forLease[i]
+  }));
+  const lease = valid ? openingLease(purchases) : null;
+  const expensesNow = costs.flatMap((label,i)=>states[i+2]==="now" ? [{label,value:result.values[i]}] : []);
   const status = (i:number,name:string) =>
     <select aria-label={name+" · план"} name={"plan-"+i} value={states[i]}
       onChange={e=>setStates(states.map((v,j)=>j===i?e.target.value:v))}>
@@ -110,10 +118,21 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
       {mills>0 && <p><a href={grinder.href}>{lines[1]}</a></p>}
       <div className={styles.equipment}>
         <strong>Оборудование — {rub(equipment)}</strong>
-        {units>0 && mills>0 && <>
-          <a className="btn" href={budgetLeasePath(selection.code, counts[0], grinder.code, counts[1])}>Рассчитать комплект в лизинг</a>
-          <span>В расчёт перейдут кофемашины и кофемолки в выбранном количестве. Условия лизинга для ИП и компаний определяет Аренза.</span>
-        </>}
+        {equipment>0 && <fieldset className={list.lease}>
+          <legend>Что включить в расчёт лизинга?</legend>
+          {purchases.map((item,i)=>item.quantity>0 && <label key={item.code}>
+            <input type="checkbox" name={"include-lease-"+i} checked={item.include}
+              onChange={e=>setForLease(forLease.map((v,j)=>i===j?e.target.checked:v))}/>
+            {item.label} · {item.quantity} шт.
+          </label>)}
+          {lease ? <>
+            <p role="status">Из стоимости оборудования выбрано <b>{rub(lease.total)}</b>. Эта сумма уже входит в смету.</p>
+            <a className="btn" data-opening-lease="" href={lease.href}>
+              {purchases.every(item=>item.include && item.quantity>0) ? "Рассчитать комплект в лизинг" : "Рассчитать лизинг выбранной позиции"}
+            </a>
+          </> : <p role="status">Для расчёта лизинга отметьте оборудование. Общая смета от этого не изменится.</p>}
+          <p>Водоподготовка, монтаж и другие расходы остаются в смете. Условия для ИП и компаний определяет Аренза после рассмотрения заявки.</p>
+        </fieldset>}
       </div>
     </> : <p role="alert">Укажите от 1 до 99 единиц закупаемого оборудования.</p>}
     <p>Введите разовые расходы в рублях. Если услуга уже включена в цену, укажите 0. Для неизвестной суммы оставьте поле пустым.</p>
@@ -126,6 +145,9 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
       По заполненным статьям — {rub(result.total!)}
       <span>Из них дополнительные расходы — {rub(result.subtotal!)}. Без оценки осталось статей — {result.missing}.</span>
     </>)}</output>
+    {valid && !result.error && (equipment>0 || expensesNow.length>0) && <OpeningPrint
+      equipment={purchases.filter(item=>item.quantity>0)} expenses={expensesNow}
+      subtotal={equipment} lease={lease?.total ?? 0} total={result.total}/>}
     {result.transfer ? <>
       <p>В расчёт окупаемости перейдут выбранная кофемашина, монтаж и остальные стартовые вложения. Стоимость машины будет учтена один раз.</p>
       <button type="button" className={`btn ${list.carry}`} onClick={transfer}>Перенести в расчёт окупаемости</button>
@@ -144,7 +166,7 @@ export function OpeningBudget({ machines, grinders }: { machines: KitItem[]; gri
       Запросить предложение по смете
     </RequestLink>}
     <div className={styles.actions}><a href="/dealers/">Обсудить смету с дилером →</a>
-      <button type="button" onClick={() => { setValues(costs.map(() => "")); setCounts(["1","1"]); setStates(defaults); setBlocked(false); }}>Очистить расходы</button>
+      <button type="button" onClick={() => { setValues(costs.map(() => "")); setCounts(["1","1"]); setStates(defaults); setForLease([true,true]); setBlocked(false); }}>Очистить расходы</button>
     </div>
   </section>;
 }

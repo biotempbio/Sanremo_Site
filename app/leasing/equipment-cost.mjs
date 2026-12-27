@@ -44,3 +44,29 @@ export function leasePreferences(total, percent, months) {
   if (/^[1-9]\d{0,2}$/.test(months)) parts.push(`срок ${months} мес.`);
   return parts.length ? "Пожелания к расчёту — " + parts.join(", ") : "";
 }
+
+// Per-item choice for the start-up list. Service costs never enter the lease.
+export function openingLease(items) {
+  const chosen = items.filter(item => item.include && item.quantity > 0);
+  if (!chosen.length || chosen.length > 2 ||
+      chosen.some(({code,quantity})=>!code || !Number.isInteger(quantity) || quantity>99) ||
+      new Set(chosen.map(item=>item.code)).size !== chosen.length) return null;
+  const cost = packageCost(chosen.map(({price,quantity})=>({price,quantity:String(quantity)})));
+  if (cost.state !== "ready") return null;
+  const [one,two] = chosen;
+  const href = two ? budgetLeasePath(one.code, String(one.quantity), two.code, String(two.quantity))
+    : "/leasing/?" + new URLSearchParams({sku:one.code, quantity:String(one.quantity)}) + "#leasing-calculator";
+  return {href,total:cost.total};
+}
+
+// The legacy single-model links omit quantity and still use one unit.
+// Refuse stale or ambiguous handoffs rather than quoting a different item.
+export function singleBudgetQuantity(params,options) {
+  const code = params.get("sku");
+  const amount = params.get("quantity");
+  if (params.has("grinder") || params.has("mills") ||
+      params.getAll("sku").length !== 1 || params.getAll("quantity").length !== 1 ||
+      !/^[1-9]\d?$/.test(amount) ||
+      !options.some(option=>option.variants.some(v=>v.codes.includes(code)))) return null;
+  return amount;
+}

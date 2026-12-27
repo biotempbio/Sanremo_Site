@@ -125,16 +125,23 @@ export default async function FamilyPage({ params }: Props) {
             <div className="module-copy">
               <p className="eyebrow">Линейка · {f.architecture}</p>
               <h1>Кофемашины Sanremo {f.name}{family === "d8" ? " и D8 PRO" : ""}</h1>
-              <span className="plaque plaque-lg">{f.tagline}</span>
+              {family === "zoe" || family === "cafe-racer"
+                ? <a className="plaque plaque-lg" href={family === "zoe" ? "#zoe-grinder-space" : "#racer-or-pro"}>
+                    {family === "zoe" ? "Хватит ли места под кофемолку?" : "Когда выбрать Café Racer вместо D8 PRO?"}
+                  </a>
+                : <span className="plaque plaque-lg">{f.tagline}</span>}
               <p className="lead">{d8Copy?.intro ?? searchCopy.intro}</p>
-              {family === "d8" && <p><a href="/products/d8/d8-pro/">D8 PRO — исполнения, цены и отдельная температура групп</a> · <a href="/products/d8/d8/">D8 — исполнения с общей настройкой температуры</a></p>}
-              <div className="chips" style={{ margin: "6px 0 20px" }}>
-                {["d8", "f18", "you"].includes(family) ? fmodels.map(model =>
+              {family === "d8" ? <nav className="chips" aria-label="Выбор D8 по температуре" style={{margin: "6px 0 20px"}}>
+                <a className="btn btn-sm" style={{minHeight:44}} href="/products/d8/d8/">D8 · 1–3 группы · общая температура</a>
+                <a className="btn btn-sm" style={{minHeight:44}} href="/products/d8/d8-pro/">D8 PRO · 2–3 группы · раздельная температура</a>
+                <a className="btn btn-sm" style={{minHeight:44}} href="/compare/#d8-price-gap">Разница в цене D8 и D8 PRO →</a>
+              </nav> : <div className="chips" style={{ margin: "6px 0 20px" }}>
+                {["f18", "you"].includes(family) ? fmodels.map(model =>
                   <a key={model.slug} className="btn btn-sm" style={{minHeight:44}} href={`/products/${family}/${model.slug}/`}>
-                    {model.name} · {model.slug === "you" ? "1 группа" : model.slug === "d8" ? "1–3 группы" : "2–3 группы"}
+                    {model.name} · {model.slug === "you" ? "1 группа" : "2–3 группы"}
                   </a>
                 ) : f.scenarios.map((s) => <span className="tag tag-solid" key={s}>{s}</span>)}
-              </div>
+              </div>}
               <div className="grid g3" style={{ gap: 14, marginBottom: 24 }}>
                 <Fact k="Моделей" v={String(fmodels.length)} />
                 <Fact k="Исполнений" v={String(allSkus.length)} />

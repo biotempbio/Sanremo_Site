@@ -7,7 +7,7 @@ import type { LeasingModelOption } from "@/lib/leasing-options";
 import { ARENZA_CALCULATOR_URL } from "@/lib/arenza-config";
 import { formatPrice } from "@/lib/format";
 import { ArenzaCalculator } from "./ArenzaCalculator";
-import { budgetSelection, leasePreferences, packageCost } from "./equipment-cost.mjs";
+import { budgetSelection, singleBudgetQuantity, leasePreferences, packageCost } from "./equipment-cost.mjs";
 import styles from "./LeasingRequest.module.css";
 
 type Props = {
@@ -42,6 +42,13 @@ export function LeasingRequest({ options, prices, machineCodes, examples }: Prop
       setGrinderCode(kit.grinder);
       setGrinderCount(kit.mills);
       setQuantity(kit.quantity);
+    } else if (params.has("quantity")) {
+      const count = singleBudgetQuantity(params, options);
+      if (!count) {
+        setExpiredKit(true);
+        return;
+      }
+      setQuantity(count);
     }
     const requestedSku = params.get("sku") ?? "";
     const bySku = options.find((option) => option.variants.some((variant) => variant.codes.includes(requestedSku)));

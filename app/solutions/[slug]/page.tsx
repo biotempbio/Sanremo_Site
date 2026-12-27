@@ -115,6 +115,15 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
   const budgetOffers = twoGroupOffers.filter(({ sku }) => sku.free > 0 && sku.rrp <= 700_000)
     .sort((a, b) => a.sku.rrp - b.sku.rrp);
   const modelSection = (<section className="wrap section-tight solution-section" id="models"><div className="solution-heading"><p className="eyebrow">Линейки Sanremo</p><h2>{entry.slug === "professionalnye-kofemashiny" ? "Двухгруппные модели: цены и наличие" : entry.slug === "kofejnya" ? "Кофемашины для кофейни: цены и наличие" : entry.slug === "odnogruppnye-kofemashiny" ? "D8 и YOU с одной группой — цены и наличие" : "Модели для этой задачи"}</h2></div>
+      {professional && <div className="guide-reading" id="two-portafilters">
+        <h3>Как выбрать профессиональную двухрожковую кофемашину?</h3>
+        <p>Для двух одновременных проливов нужна машина с двумя рабочими группами. В каждую вставляют свой рожок. Два носика на одном рожке делят один пролив между чашками.</p>
+        <p>Сравнивайте машины на две группы при одинаковом подключении. Если в помещении доступно только 220 В, сначала сверьте напряжение и мощность конкретного исполнения, затем сравните цены.</p>
+        <nav className="solution-anchors" aria-label="Как выбрать две группы">
+          <a href="/guide/dvuhgruppnaya-kofemashina/#group-diagram">Посмотреть схему двух групп</a>
+          <a href="/compare/#d8-price-gap">Сравнить цены D8 и D8 PRO</a>
+        </nav>
+      </div>}
       {budgetOffers.length > 0 && <div id="budget-2gr" className="guide-reading">
         <h3>Какую двухгрупповую кофемашину купить до 700 000 ₽?</h3>
         <p>Двухгрупповые модели в наличии</p>

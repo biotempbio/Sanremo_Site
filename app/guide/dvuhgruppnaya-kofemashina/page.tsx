@@ -1,3 +1,4 @@
+import { GroupDiagram } from "./GroupDiagram";
 import { TwoGroupShortlist } from "./TwoGroupShortlist";
 import { ElectricalSelection } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
@@ -51,7 +52,7 @@ export default function TwoGroupGuide() {
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · рабочие места</p>
       <h1>Двухгруппная кофемашина: кому подходит и как выбрать</h1>
-      <p className="lead">Двухгрупповая кофемашина нужна, если в час пик бариста начинает второй пролив до окончания первого. Если выбираете двухрожковую машину, проверьте число групп в паспорте. Для кофейни с одним блендом сравните Zoe Competition и D8, для разных температур на двух группах — D8 PRO и Café Racer.</p>
+      <p className="lead">Двухгрупповая кофемашина нужна, если в час пик бариста начинает второй пролив до окончания первого. Если выбираете двухрожковую машину, <a href="#group-diagram">сравните два варианта на схеме</a>. Для кофейни с одним блендом сравните Zoe Competition и D8, для разных температур на двух группах — D8 PRO и Café Racer.</p>
       <nav className="guide-actions" aria-label="Выбор машины на две группы">
         <a className="btn btn-solid" href="#two-group-prices">Цены и наличие</a>
         <a className="btn" href="#power-choice">Подобрать по подключению</a>
@@ -59,14 +60,11 @@ export default function TwoGroupGuide() {
       <section className="guide-reading" id="two-group-selection"><h2>Какую двухгруппную рожковую кофемашину купить для кофейни</h2>
         <p>Проверьте два заказа подряд. Если второй рожок уже готов, пока через первый ещё идёт пролив, вторая группа сократит ожидание. Если свободная группа ждёт помола или молока, сначала <a href="/guide/kofemashina-dlya-kofejni/#rush-test">замерьте нагрузку за 15 минут</a>.</p>
         <TwoGroupShortlist />
-        <p>Если под «двухрожковой» вы имеете в виду две чашки из одного двойного эспрессо, для такой задачи хватит одной группы и рожка с двумя носиками.</p></section>
+      </section>
+      <GroupDiagram />
 
       <SeoUpgradeBlock path="/guide/dvuhgruppnaya-kofemashina/" includeFaq={false} />
       <p className="guide-primary-link"><a href="/solutions/kofejnya/">Подобрать кофемашину для кофейни →</a></p>
-      <h2>Двухрожковая и двухгруппная кофемашина — в чём разница?</h2>
-      <p>Рожок снимается, и второй в комплекте может быть запасным. Два носика у одного рожка делят порцию между чашками.</p>
-      <p>Группа — узел, в который бариста устанавливает рожок для приготовления эспрессо. Две группы дают два рабочих места у машины. Это удобно, когда на стойке одновременно работают два сотрудника или один бариста чередует несколько заказов. На скорость выдачи влияют и соседние процессы: помол, работа с молоком, выдача и очистка. Если второй сотрудник не помещается у стойки, сама по себе вторая группа не уберёт очередь.</p>
-      <p>Для небольшого кафе с одним сотрудником сравните также <a href="/solutions/odnogruppnye-kofemashiny/">одногруппные исполнения</a>. При большой команде и постоянном пике откройте <a href="/products/?groups=3">трёхгруппные версии</a>. Выбирайте число групп вместе с планом бара и количеством кофемолок.</p>
       <h2>Одна, две или три группы для кофейни?</h2>
       <p><a href="/products/#group-choice">Сравните ширину и глубину трёх исполнений</a>. Если число групп уже известно, откройте <a href="/products/?groups=2#catalog">модели на две группы</a> или <a href="/products/?groups=3#catalog">на три группы</a>.</p>
       <ul>

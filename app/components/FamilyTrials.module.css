@@ -30,3 +30,22 @@
   .sketch svg {max-height:146px}
   .inputs {gap:12px}
 }
+
+.measurements {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:22px 0;align-items:end}
+.measurements label {display:grid;gap:6px;font-size:15px}
+.measurements input {width:100%;min-width:0;min-height:46px;padding:8px 12px;border:1px solid var(--line-strong);font:inherit;font-size:16px;background:white;color:var(--ink)}
+.placement {display:grid;grid-template-columns: minmax(230px,27%) minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--line);padding:20px 0 12px}
+.measureBar {display:flex;height:26px;background:var(--gray-bg)}
+.measureBar span:first-child,.legend span:first-child::before {background:var(--ink)}
+.measureBar span:nth-child(2),.legend span:nth-child(2)::before {background:#849f94}
+.measureBar span:last-child,.legend span:last-child::before {background:repeating-linear-gradient(135deg,#fff 0 2px,#c8c8c8 2px 4px);margin-left:auto}
+.measureText,.legend {display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;line-height:1.45}
+.measureText {margin-top:8px;justify-content:space-between}
+.legend {margin:12px 0 22px;color:var(--ink-2)}
+.legend span {display:inline-flex;align-items:center;gap:8px}
+.legend span::before {content:"";width:14px;height:14px;flex:none}
+@media(max-width:740px){
+  .measurements label {grid-template-columns:minmax(0,1fr) 95px;align-items:center;gap:12px}
+  .measurements,.placement {grid-template-columns:minmax(0,1fr)}
+  .placement {padding:8px 0 14px;gap:4px}
+}

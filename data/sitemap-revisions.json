@@ -61,8 +61,8 @@
   },
   {
     "path": "app/leasing/LeasingRequest.tsx",
-    "date": "2026-12-21",
-    "sha256": "8de89c25d0866d636f567692bb4bc3321c34003231f07fbc05d76bac6fd883ba"
+    "date": "2026-12-27",
+    "sha256": "cb25162787b33058978e00ed892ef8cfc5cb2564f79d973bc897d436bc2fe1da"
   },
   {
     "path": "app/leasing/page.tsx",
@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "4b8880b108eea6789c2931292f9829f36db25f955fdf78b2a75d644ee76e438f"
+    "sha256": "2cf62c3e9a293e317274130cd0cebbae1d519e1337bbe06973a803bb0f6a8a4a"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -227,7 +227,7 @@
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "263dc4b7909509ec0fd184cd52e673da453c7217227d3d8915cb7684b0cddc51"
+    "sha256": "70a3cfb889561861df18a0b3d6e5bc918925ddc4fd9785959e4e541b6e87b4ed"
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
@@ -272,7 +272,7 @@
   {
     "path": "app/compare/page.tsx",
     "date": "2026-12-27",
-    "sha256": "21c2054f24e812f55be43defc294ffa491e1b26b186a930dfc568f542dea5733"
+    "sha256": "0d49b05f0ff8b25e19ed05cff6e7f221642fa833ce2325e5170c61ba5479ca26"
   },
   {
     "path": "app/compare/sanremo-vs-la-cimbali/page.tsx",
@@ -297,7 +297,7 @@
   {
     "path": "app/guide/CafePlanning.tsx",
     "date": "2026-12-27",
-    "sha256": "e4d3652822b83872bf7e2420bafc8a832b4eb0a39211559b9ba0fb2fecf9a2e4"
+    "sha256": "8f460f6b2c37c75be68abe9146c4a31112b5379abe35e2270a2d11be5b444631"
   },
   {
     "path": "app/products/page.tsx",
@@ -372,7 +372,7 @@
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
     "date": "2026-12-27",
-    "sha256": "f46b7945b9922a0dd98f97cf8762aa8b70742d0a4b2eaf4b81460c1213ad7342"
+    "sha256": "7059c3a92a2e831a3ff9e8930b3cb3f1ae338fd12f65ec75d0fe5ca36c3390a9"
   },
   {
     "path": "app/guide/ekonomika-kofejni/page.tsx",
@@ -382,17 +382,17 @@
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "aa3b0ef06c5066fc3a64a16549d1193f5f2eb1f3045cfb3bc2f0eeafcbe648dd"
+    "sha256": "a7a49faa8dde30b19571238a5b858587f1469efc314cbd5d17e04346a85e174d"
   },
   {
     "path": "app/products/[family]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "5a112a2735e7824dc6c2546a6f7b2e46474d1c532ad65def611d298d382fadd8"
+    "sha256": "aad0504df13e9c39fae15a5a44259c875cdccccf2a74bd4dc79e4c78c14ff1f7"
   },
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-27",
-    "sha256": "b3f16b5e0b4f24327bc55d54170850e62ba16b7c41d18a322b89c75e096b22ca"
+    "sha256": "a2f98e1339e1e3823143ef80f97ce3596135e4bdf457b643d759c7dbd5983b44"
   },
   {
     "path": "lib/cases.ts",
@@ -402,7 +402,7 @@
   {
     "path": "lib/product-search.ts",
     "date": "2026-12-27",
-    "sha256": "1652eefe5cebfe0d69595087d1a6102efa7d9f46d76db1c0ebeb5ea4627ab86e"
+    "sha256": "db8dbaf381a384640b2f970e72749282590efde8634944eec9194b9f3f89e418"
   },
   {
     "path": "app/components/ShiftAcceptance.tsx",
@@ -452,7 +452,7 @@
   {
     "path": "app/components/FamilyTrials.tsx",
     "date": "2026-12-27",
-    "sha256": "a7486be6090f703abda0108b2c5c1ec843e91831fe85685226feb737a6b63905"
+    "sha256": "e1f654b257152d276f19224a6bd642bb7b85b5df5f4b924a06d37cea54dc0940"
   },
   {
     "path": "app/components/GroupRecipes.tsx",
@@ -498,5 +498,40 @@
     "path": "lib/zoe-cup-fit.mjs",
     "date": "2026-12-27",
     "sha256": "a555bb06b3138d7bfbd50a1cdfd700f63df09e270a1db2859ca882aae12bfb0e"
+  },
+  {
+    "path": "app/compare/D8Pairs.tsx",
+    "date": "2026-12-27",
+    "sha256": "502a3bb3e0eeba51f70b1d991de451d39052a547038154056a561733983279c2"
+  },
+  {
+    "path": "app/components/ZoeGrinderSpace.tsx",
+    "date": "2026-12-27",
+    "sha256": "971e52ec6772ba402efd8eb1e2ba8859ce592a9b95f04b25154d902c92e52658"
+  },
+  {
+    "path": "app/guide/OpeningPrint.tsx",
+    "date": "2026-12-27",
+    "sha256": "6b69d623a03fb9cb38079a641e5f8f5846705079a54061e067e16221a9f04b7d"
+  },
+  {
+    "path": "app/guide/dvuhgruppnaya-kofemashina/GroupDiagram.tsx",
+    "date": "2026-12-27",
+    "sha256": "9f50e44071cef9807e88487d6522af2090e1b2be6f4bd530c4056b6f9254d905"
+  },
+  {
+    "path": "app/leasing/equipment-cost.mjs",
+    "date": "2026-12-27",
+    "sha256": "87a9bb2570f41b9d730ff3ad8507cab835390a70c2420846a9bcb3a2f7ec4b63"
+  },
+  {
+    "path": "lib/d8-pairs.mjs",
+    "date": "2026-12-27",
+    "sha256": "edf4e9f8e37533846ac180a63046a766594cae3911ebe47faddee401564af35f"
+  },
+  {
+    "path": "lib/zoe-grinder-space.mjs",
+    "date": "2026-12-27",
+    "sha256": "e11785e9cc9ff5f23242268fb28656d6cf584fb64084a9e644858d56c7c6c4a1"
   }
 ]

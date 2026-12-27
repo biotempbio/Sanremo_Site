@@ -1,7 +1,8 @@
 import { caseHref, casesForFamily } from "@/lib/cases";
-import { editorialOffer } from "@/lib/editorial-offers";
+import { cafeRacerLeadCode, editorialOffer } from "@/lib/editorial-offers";
 import { ResponsiveImage } from "./ResponsiveImage";
 import ZoeCupFit from "./ZoeCupFit";
+import ZoeGrinderSpace from "./ZoeGrinderSpace";
 import s from "./FamilyTrials.module.css";
 
 function ZoeTrial() {
@@ -53,6 +54,31 @@ const studies = [
   { slug: "notik", photo: "/notik/photo-2.webp", x: "20%", y: "51%", mark: "Обзор", note: "Из зала видна задняя панель машины. Примерьте выдачу справа от машины со стороны гостя. Проверьте, видит ли он бариста и удобно ли забрать напиток." },
 ];
 
+function RacerComparison() {
+  const pro = editorialOffer("d8-pro", 2);
+  const racer = editorialOffer("cafe-racer", 2, cafeRacerLeadCode);
+  return <section id="racer-or-pro" className={`wrap section-tight ${s.block}`}>
+    <h2>Когда для specialty-кофейни стоит выбрать Café Racer вместо D8 PRO?</h2>
+    <p>Для двух сортов с разными температурами достаточно D8 PRO. Рассмотрите Café Racer, если во время пролива бариста часто взбивает молоко и вам нужен отдельный бойлер для пара.</p>
+    <div className={s.pair}>
+      <div className={s.panel}>
+        <h3>D8 PRO · две группы</h3>
+        <p>Один бойлер, две гибридные группы с независимой настройкой температуры. Приготовьте эспрессо на гостевом зерне и капучино на основной смеси одновременно. Замерьте, когда готовы обе чашки.</p>
+        <p>Корпус шириной 807 мм и глубиной 554 мм. На стойке глубиной 600 мм останется 46 мм до учёта зазоров и подключения.</p>
+        <a href={pro?.href ?? "/products/d8/d8-pro/"}>Посмотреть D8 PRO 2GR</a>
+      </div>
+      <div className={s.panel}>
+        <h3>Café Racer · две группы</h3>
+        <p>У мультибойлерной Café Racer вода для эспрессо нагревается отдельно от парового бойлера. Повторите тот же заказ с теми же рецептами и объёмом молока. Проверьте, сократилась ли пауза между взбиваниями в серии заказов.</p>
+        <p>Корпус шириной 877 мм и глубиной 702 мм. Если машина должна целиком помещаться на столешнице глубиной 600 мм, не хватит 102 мм даже без зазоров.</p>
+        <a href={racer?.href ?? "/products/cafe-racer/cafe-racer/"}>Посмотреть Café Racer 2GR</a>
+      </div>
+    </div>
+    <p>Если напитки задерживаются на помоле или выдаче, переход на отдельный паровой бойлер эту задержку не устранит.</p>
+    <a href="/choose/#counter-fit">Проверить размеры и питание на своей стойке</a>
+  </section>;
+}
+
 function RacerTrial() {
   const cases = casesForFamily("cafe-racer");
   return <section id="racer-bar-tour" className={`wrap section-tight ${s.block}`}>
@@ -79,8 +105,16 @@ function RacerTrial() {
 }
 
 export default function FamilyTrials({ family }: { family: string }) {
-  if (family === "zoe") return <ZoeTrial />;
+  if (family === "zoe") {
+    const compact = editorialOffer("zoe-compact", 2);
+    const competition = editorialOffer("zoe-competition", 2);
+    return <>
+      <ZoeGrinderSpace compact={compact?.href ?? "/products/zoe/zoe-compact/"}
+        competition={competition?.sku.groupHeight === "Высокая" ? competition.href : "/products/zoe/zoe-competition/"} />
+      <ZoeTrial />
+    </>;
+  }
   if (family === "d8") return <D8Trial />;
-  if (family === "cafe-racer") return <RacerTrial />;
+  if (family === "cafe-racer") return <><RacerComparison /><RacerTrial /></>;
   return null;
 }

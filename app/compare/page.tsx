@@ -1,3 +1,4 @@
+import D8Pairs from "./D8Pairs";
 import { CommercialReference } from "@/app/components/CommercialReference";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import SeoPackageComparison from "@/app/components/SeoPackageComparison";
@@ -20,6 +21,7 @@ export default function ComparePage() {
       <h1>Сравнение линеек</h1>
       <p className="lead" style={{ maxWidth: "74ch", marginTop: 14 }}>{renderInline(seoPackageApprovedCopy["/compare/"].intro, "compare-intro")}</p>
       <CommercialReference />
+      <D8Pairs />
       <CoreModelSelection />
       <CompareClient />
       <a className="btn" href="/guide/#comparisons">Сравнить с другими марками →</a>

@@ -1,0 +1,21 @@
+.wrap {display:grid;gap:14px;justify-items:start;margin:10px 0 20px}
+.wrap details {width:100%;min-width:0}
+.wrap summary {min-height:44px;padding:12px 0;cursor:pointer;font:600 16px/1.35 var(--text);color:var(--forest)}
+.sheet {background:white;padding:clamp(12px,2vw,24px);color:#1b2b24;font:400 16px/1.45 var(--text);overflow-wrap:anywhere}
+.sheet h3 {margin:12px 0}
+.sheet h4 {margin:20px 0 10px}
+.line {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-top:1px solid #c3cdc7;padding:12px 0;font-variant-numeric:tabular-nums}
+.line small {display:block;color:var(--forest)}
+.printPage {display:none}
+@media(max-width:560px) {
+  .line {grid-template-columns:minmax(0,1fr);gap:3px}
+  .wrap button {width:100%}
+}
+@media print {
+  .printMode > :not(.printPage) {display:none!important}
+  .printMode {display:block!important;background:white!important;padding:0!important;margin:0!important}
+  .printMode > .printPage {display:block!important;padding:0;font:11pt/1.35 Arial,sans-serif;color:black}
+  .printPage h3 {font-size:17pt}
+  .printPage p {font:11pt/1.35 Arial,sans-serif;margin:9pt 0}
+  .printPage .line {grid-template-columns:minmax(0,1fr) auto;break-inside:avoid;padding:6pt 0}
+}
