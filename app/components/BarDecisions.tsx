@@ -1,3 +1,4 @@
+import { Starter, HeatChoice } from "./ShopDecisions";
 import { editorialOffer } from "@/lib/editorial-offers";
 import { money } from "@/lib/catalog";
 import { sanremoCases, caseHref } from "@/lib/cases";
@@ -73,10 +74,14 @@ export function ModelChoice({ slug }: { slug: string }) {
   if (slug === "zoe-competition") return <section className={s.block} id="first-counter">
     <h3>Сколько места оставить под первую кофемашину?</h3>
     <BarPlan />
+    <Starter />
     <p>Если помол или выдача занимают больше места, сравните <a href="/products/zoe/zoe-compact/">Zoe Compact</a>. Для кофе с собой примерьте свой стакан с весами под холдером.</p>
     {zoe && zoe.sku.free > 0 && zoe.sku.rrp <= 500000 && <p>При бюджете 500 000 ₽ после покупки <a href={zoe.href}>Zoe Competition 2GR за {money(zoe.sku.rrp)}</a> остаётся {money(500000-zoe.sku.rrp)}. <a href="/guide/oborudovanie-dlya-kofejni/#opening-budget">Проверить смету помола, воды и монтажа</a></p>}
   </section>;
   if (slug === "d8") return <section className={s.block} id="queue-test">
+    <h3>Как заменить старую кофемашину без переделки стойки?</h3>
+    <p>Запишите число групп, ширину и глубину корпуса прежней машины. На плане отметьте опоры, выводы воды и слива. Для D8 на две группы нужен корпус 808 × 555 мм по столешнице, для трёх групп — 1 036 × 555 мм. Отдельно оставьте монтажные зазоры.</p>
+    <div className={s.links}><a href="/choose/#counter-fit">Проверить место и питание</a><a href="/guide/#machine-replacement">Выбрать замену своей модели</a></div>
     <h3>Что изменится при переходе с D8 ONE на две или три группы?</h3>
     <p>На D8 ONE второй эспрессо ждёт окончания первого пролива. На D8 2GR два пролива могут идти одновременно. На D8 3GR появляется третье место, а корпус становится шире на 228 мм по сравнению с 2GR.</p>
     <p>Засеките ожидание на трёх этапах — помол, пролив, молоко. Если за 15 минут из 20 заказов шесть ждали помола и только один ждал группу, сначала проверьте работу кофемолки. <a href="/cases/coffee-combo/">Как три бариста работают на D8</a></p>
@@ -84,6 +89,7 @@ export function ModelChoice({ slug }: { slug: string }) {
   if (slug === "d8-pro") return <section className={s.block} id="recipe-premium">
     <h3>Когда стоит доплачивать за D8 PRO?</h3>
     <ThermalDiagram />
+    <HeatChoice />
     {base && pro && base.sku.free > 0 && pro.sku.free > 0 && pro.sku.rrp > base.sku.rrp &&
       <p>Среди доступных двухгрупповых исполнений разница между <a href={base.href}>D8 за {money(base.sku.rrp)}</a> и <a href={pro.href}>D8 PRO за {money(pro.sku.rrp)}</a> составляет {money(pro.sku.rrp-base.sku.rrp)}. Сравните комплектации по артикулу и <a href="/guide/ekonomika-kofejni/#investment-options">расходы на чашку</a>.</p>}
   </section>;
@@ -91,11 +97,12 @@ export function ModelChoice({ slug }: { slug: string }) {
   return <section className={s.block} id="open-counter">
     <h3>Как выглядит Café Racer в открытом баре?</h3>
     <p>Для specialty-кофейни проверьте обзор со стороны гостя и место для работы питчером. В премиальном ресторане проверьте ещё и маршрут официанта от стойки до зала.</p>
-    <div className={s.gallery}>{["litsey", "sedelice", "bistro-9-18"].map(key=>{
+    <div className={s.gallery}>{["litsey", "sedelice", "bistro-9-18", "zatsepi-krasnodar-1", "zatsepi-krasnodar-2", "notik"].map(key=>{
       const c=sanremoCases.find(item=>item.slug===key);
       if(!c) return null;
-      return <a key={key} href={caseHref(c)}><ResponsiveImage src={c.cover} width={480} height={320} sizes="(max-width:640px) 90vw, 25vw" alt={`Café Racer · ${c.name.value}`} />{c.name.value}</a>;
+      return <a key={key} href={caseHref(c)}><ResponsiveImage src={c.cover} width={480} height={320} sizes="(max-width:640px) 90vw, 25vw" alt={c.photos.find(p=>p.value===c.cover)?.alt||`Café Racer в интерьере ${c.name.value}`} /><strong>{c.name.value}</strong><span style={{display:"block",fontSize:15,lineHeight:1.5}}>{c.city.value} · {c.format.value} · {c.model?.value}{c.groups && " · "+c.groups.value+" гр."}</span></a>;
     })}</div>
+    <p>Для светлого зала посмотрите «Нотик», для бара с выпечкой — SeDelice. В двух кофейнях Краснодара можно сравнить отделку Renegade и прозрачные боковые панели.</p>
     <a href="#racer-finishes">Сравнить Racing, Naked и Full White</a>
   </section>;
 }

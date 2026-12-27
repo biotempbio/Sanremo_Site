@@ -29,14 +29,14 @@ export function BudgetSelection() {
   const available = stockedTwoGroups();
   const bands = [
     { label: "До 500 тыс. ₽", min: 0, max: 500000, task: "Первая кофейня, пекарня, кофе с собой" },
-    { label: "500–800 тыс. ₽", min: 500000, max: 800000, task: "Растущий поток, выбор управления температурой" },
-    { label: "От 800 тыс. ₽", min: 800000, max: Infinity, task: "Открытая стойка, specialty, расширенное управление рецептами" },
+    { label: "Свыше 500 до 800 тыс. ₽", min: 500000, max: 800000, task: "Растущий поток, выбор управления температурой" },
+    { label: "Свыше 800 тыс. ₽", min: 800000, max: Infinity, task: "Открытая стойка, specialty, расширенное управление рецептами" },
   ];
   return <section className={`wrap section-tight ${styles.root}`} id="business-budget" aria-labelledby="business-budget-title">
     <h2 id="business-budget-title">Профессиональные кофемашины по бюджету</h2>
     <p>Цены двухгрупповых исполнений на складе в Москве. Для каждой ценовой группы выбраны наиболее доступные по цене исполнения приоритетных моделей. К стоимости кофемашины отдельно добавьте кофемолку, водоподготовку и монтаж.</p>
     <div className={styles.grid}>{bands.map(band => {
-      const matches = available.filter(s => s.rrp >= band.min && s.rrp < band.max);
+      const matches = available.filter(s => s.rrp > band.min && s.rrp <= band.max);
       const unique = matches.filter((s, index) => matches.findIndex(item => item.model === s.model) === index);
       return <article className={styles.card} key={band.label}><h3>{band.label}</h3><p>{band.task}</p>{unique.length ? unique.map(sku => <Offer key={sku.code} sku={sku} />) : <p>Сейчас нет подходящего исполнения в наличии.</p>}</article>;
     })}</div>

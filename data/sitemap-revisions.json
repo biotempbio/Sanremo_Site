@@ -17,7 +17,7 @@
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
     "date": "2026-12-27",
-    "sha256": "d6788e98de92d6ffe3a30ebc17623ccea5a29e629d78f985641a57a0fb016a84"
+    "sha256": "949b0a70803f0a9f4f9061d8cb24c987f85cae6a67660a343d43ba783262780e"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "c0946027477eb7ea0e13ba408b71982e7705d868ad870ad7b57130a31ab5d3ec"
+    "sha256": "4b8880b108eea6789c2931292f9829f36db25f955fdf78b2a75d644ee76e438f"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -106,8 +106,8 @@
   },
   {
     "path": "app/choose/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "21d01f6f640bc857dee36c752edd172fbd15d25ce7595697dac615592a19661b"
+    "date": "2026-12-27",
+    "sha256": "5f173387ddad432e271d14a797e94a9187ef54b3dea00a26d9da789f91ffb8ab"
   },
   {
     "path": "app/compare/CompareClient.tsx",
@@ -136,8 +136,8 @@
   },
   {
     "path": "app/prices/PriceChooser.tsx",
-    "date": "2026-12-21",
-    "sha256": "ac7de5062e96200f0d027a4d84c4cfb4faafee321aad20f77f565dfd6ac52131"
+    "date": "2026-12-27",
+    "sha256": "14088b7cb58b8fd4d54b82c499e3a21ac2c3df605c4e6792fd719fab22509a34"
   },
   {
     "path": "lib/comparison-quote.ts",
@@ -257,7 +257,7 @@
   {
     "path": "app/guide/page.tsx",
     "date": "2026-12-27",
-    "sha256": "da7bde9ae1ccb9f144a1678bcf42703b5306e13b498c2f722384a295243d4608"
+    "sha256": "969c57fd6daa1789339d7e6c4b6ebeeccacce63e69c656e58e31b84e8b5f6f69"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
@@ -292,7 +292,7 @@
   {
     "path": "app/components/CoreModelDecision.tsx",
     "date": "2026-12-27",
-    "sha256": "6fac079b3ec782e6f7d9b054292c5b4e20547c9074523eacc4496011748b64a7"
+    "sha256": "c6a3670553a6b240acf39268a669ea5aaab28e87e6bfd47092791a693c3ca136"
   },
   {
     "path": "app/guide/CafePlanning.tsx",
@@ -322,12 +322,12 @@
   {
     "path": "app/guide/BusinessEconomics.tsx",
     "date": "2026-12-27",
-    "sha256": "004f511d7a244e9745a8c54f2be9eb9b745681230d9295f1d9ce4805372c9105"
+    "sha256": "abb228209a7ffb3c9400ccd0963a3f53c2932d51ac9724353de744007a24d974"
   },
   {
     "path": "lib/business-economics.mjs",
     "date": "2026-12-27",
-    "sha256": "ff8aa0070989cddcb254483296fe5fe71b04538bd9e442141ad7bb872f8cdfea"
+    "sha256": "7161a01231b141ce504adc63ddbc198f9a264fa1af96f22de56e2230f7474737"
   },
   {
     "path": "lib/business-buyer-questions.ts",
@@ -362,7 +362,7 @@
   {
     "path": "app/components/BusinessSelection.tsx",
     "date": "2026-12-27",
-    "sha256": "986b8b62500b11e743e29848a7df6b83386568586a2b15831a36c1dd9aa23ca7"
+    "sha256": "969c56605b730fa93f347c289fad8d5766064eb5d3ccf9892a288663f0a6fc46"
   },
   {
     "path": "app/components/ModelEconomics.tsx",
@@ -377,12 +377,12 @@
   {
     "path": "app/guide/ekonomika-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "d4d273629db89da357a8a0d828ec7ce4986c68e74e41abbe0efdde1fbc0fff9e"
+    "sha256": "b7ce457331ee4dd7867e071bb566a14d359333de04b938c3e5b0b3a226d1866e"
   },
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
     "date": "2026-12-27",
-    "sha256": "69627feaf51b8dd395dfedaef040bd7741ad243c676bea42525e946d8a4c0f5d"
+    "sha256": "e092bc6946cc7d9c768c2d8bb2bc2a9cac6da22b4723c05c3566122ec95fff4f"
   },
   {
     "path": "app/products/[family]/page.tsx",
@@ -392,7 +392,7 @@
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-27",
-    "sha256": "cfa20ee1e75e30f501dd95b6de9905aad616260af24365110f8d50151eba3c6c"
+    "sha256": "28bce26c37726fe1a2fb2d6326001fa39b3e5c2a2b0ba04dfe0131b42090342b"
   },
   {
     "path": "lib/cases.ts",
@@ -432,6 +432,21 @@
   {
     "path": "app/components/BarDecisions.tsx",
     "date": "2026-12-27",
-    "sha256": "e7575e37f17cdb14a4d7e2df32029181f3283bd20da110f8a493872a77bc51d3"
+    "sha256": "3ee9ac404749554f426ab2e19d05eba3bf122be7531de44ef6e31b2c5d9ae64d"
+  },
+  {
+    "path": "app/choose/CounterFit.tsx",
+    "date": "2026-12-27",
+    "sha256": "e6b1d7ec9496648d6002fe8325270ab612e2d8c85ab751c3ea4039fa3b178c49"
+  },
+  {
+    "path": "app/components/ShopDecisions.tsx",
+    "date": "2026-12-27",
+    "sha256": "11ae9abc6f72d17f7bec6211411736b507efccf91739dde1d9ddcb625159c258"
+  },
+  {
+    "path": "lib/counter-fit.mjs",
+    "date": "2026-12-27",
+    "sha256": "1340b7677cd10458422d98cc8f727f10a0605d70f094e41ed2c2a7f07fe1f0ec"
   }
 ]

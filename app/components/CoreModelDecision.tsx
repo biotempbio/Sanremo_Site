@@ -83,7 +83,7 @@ export function CoreModelDecision({ slug }: { slug: string }) {
   });
   // The existing table lists stocked 2GR SKUs. Show one concrete option per work layout here.
   return <section className={`wrap section-tight ${styles.root}`} id="workplace-selection">
-    <div className={styles.heading}><h2>{fact.label}: рабочая станция и выбор исполнения</h2><p>{fact.detail}</p></div>
+    <div className={styles.heading}><h2>{fact.label}: рабочая станция и выбор исполнения</h2><p>{fact.detail}</p><p style={{fontSize:15,lineHeight:1.55,marginTop:12}}>Технические характеристики проверены 27 декабря 2026 года. <a style={{textDecoration:"underline"}} href={fact.doc+"#page="+decision.drawing}>Чертёж {fact.label}, с. {decision.drawing}</a></p></div>
     <div className={styles.layout}>
       <div className={styles.check}><h3>{decision.question}</h3>
         <p>{decision.limit}</p>

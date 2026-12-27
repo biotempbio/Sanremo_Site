@@ -17,3 +17,8 @@
 .note { border-top:1px solid #aeb9b5; padding-top:14px; }
 .panel :is(button,input,select,a):focus-visible { outline:2px solid var(--forest); outline-offset:3px; }
 @media (max-width:680px) { .fields,.metrics { grid-template-columns:minmax(0,1fr); } .fields { gap:12px; } .metrics dd { font-size:19px; } }
+
+.fields input { box-sizing:border-box; width:100% }
+.actions button { white-space:normal;overflow-wrap:anywhere;line-height:1.35;max-width:100%;height:auto;min-height:44px }
+.actions button:disabled {opacity:.55;cursor:not-allowed}
+.panel label select { max-width:100%; min-width:0 }

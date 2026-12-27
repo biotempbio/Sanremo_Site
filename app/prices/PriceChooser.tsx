@@ -41,13 +41,13 @@ export function PriceChooser({ machines }: {machines: (Pick<ShopProduct, "name"|
     </label>
     </div>
     <div className="solution-actions">
-      {[500000,750000,1000000].map(sum=><button key={sum} className="btn" type="button" aria-pressed={limit===sum} onClick={()=>setValue(String(sum))}>До {formatPrice(sum)}</button>)}
+      {[400000,500000,600000,700000,1500000].map(sum=><button key={sum} className="btn" type="button" aria-pressed={limit===sum} onClick={()=>setValue(String(sum))}>До {formatPrice(sum)}</button>)}
       {(model || groups || value!=="500000") && <button className="btn" type="button" onClick={()=>{setValue("500000");setGroups("");setModel("");}}>Сбросить</button>}
     </div>
     <p role="status">{!valid ? "Введите сумму в целых рублях." : choices.length ? `Подходящих исполнений в наличии: ${choices.length}` : nearest ? `В этом бюджете машин в наличии нет. Ближайший вариант дороже на ${formatPrice(nearest.price-limit)}.` : "Сейчас нет доступных исполнений."}</p>
     {valid && <><div className="grid g3">{visible.map(item=><div key={item.code}>
       <a href={item.url}><b>{item.name}</b></a>
-      <p>{formatPrice(item.price)} · код {item.code}</p>
+      <p>{formatPrice(item.price)} · код {item.code} · {limit>=item.price?"остаток бюджета":"сверх бюджета"} {formatPrice(Math.abs(limit-item.price))}</p>
       <QuoteDownload source="prices" items={[{code:item.code,quantity:1,expectedPrice:item.price}]} />
       <RequestLink origin="budget" model={item.model} className="link-arrow" task={`Прошу предложение на ${item.name}, код ${item.code}. Цена ${formatPrice(item.price)}. Бюджет на машину ${formatPrice(limit)}.${preference}`}>Запросить предложение →</RequestLink>
     </div>)}</div>

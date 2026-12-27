@@ -1,3 +1,4 @@
+import { HeatChoice } from "@/app/components/ShopDecisions";
 import { ThermalDiagram } from "@/app/components/BarDecisions";
 import { BoilerArchitecture } from "@/app/components/BusinessSelection";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
@@ -37,6 +38,7 @@ export default function MultiboilerGuide() {
       <p className="eyebrow">Гид по выбору · бойлерная система</p><h1>Мультибойлерная кофемашина: что это и когда нужна</h1>
       <p className="lead">Мультибойлерная кофемашина нагревает воду для эспрессо и пара в отдельных бойлерах. Для specialty-кофейни с двумя сортами зерна и молочным меню рассмотрите <a href="/products/cafe-racer/cafe-racer/">Sanremo Café Racer</a>. Если нужны только разные температуры на двух группах, эту задачу решает и однобойлерная <a href="/products/d8/d8-pro/">D8 PRO</a>.</p>
       <ThermalDiagram />
+      <HeatChoice />
       <SeoUpgradeBlock path="/guide/multiboylernaya-kofemashina/" includeFaq={false} />
       <h2>Как устроены бойлеры профессиональной машины</h2>
       <p>В теплообменной системе вода для эспрессо идёт через отдельный контур внутри нагретой системы, а пар формируется в бойлере. Такой принцип используется в Zoe. В однобойлерной F18 SB приготовление и пар объединены одной платформой. Мультибойлерная схема выделяет температурный контур для каждой группы и отдельный паровой бойлер. Между ними есть гибридные решения: D8 использует PID, а D8 PRO позволяет отдельно задавать температуру групп.</p>

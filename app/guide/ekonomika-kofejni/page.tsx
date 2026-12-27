@@ -14,12 +14,12 @@ export const metadata: Metadata = pageMetadata(path, { title, description });
 export default function CoffeeBusinessEconomics() {
   const machines = ["zoe-competition","d8","d8-pro","cafe-racer"].flatMap(slug => {
     const offer=editorialOffer(slug,2); if (!offer) return [];
-    return [{code:offer.sku.code,label:`Sanremo ${offer.model.name} · 2 группы · ${offer.sku.vendorCode || offer.sku.code}`,price:offer.sku.rrp,href:offer.href}];
+    return [{slug,stocked:offer.sku.free>0,code:offer.sku.code,label:`Sanremo ${offer.model.name} · 2 группы · ${offer.sku.vendorCode || offer.sku.code}`,price:offer.sku.rrp,href:offer.href}];
   });
   return <EditorialGuide path={path} title={title} crumb="Экономика кофейни" description={description} eyebrow="Открытие и развитие бизнеса" modified="2026-12-27" published="2026-12-26"
     lead={<>Для выбора профессиональной кофемашины рассчитайте себестоимость проданной чашки, постоянные расходы и сумму, которая останется на возврат вложений. Сравните <strong>Zoe, D8, D8 PRO и Café Racer</strong> на одинаковом объёме продаж и меню.</>}
     quick={[{lead:"Себестоимость",text:"зерно, молоко, расходники и потери на проданную чашку"},{lead:"Безубыточность",text:"маржа чашки должна покрывать постоянные расходы"},{lead:"Окупаемость",text:"вложения делятся на положительный денежный остаток"},{lead:"Владение",text:"сравните покупку, энергию и обслуживание за три и пять лет"}]}
-    sections={[{id:"business-economics",label:"Калькулятор экономики"},{id:"cost-cup",label:"Себестоимость чашки"},{id:"payback",label:"Безубыточность и окупаемость"},{id:"model-investment",label:"Цены оборудования"},{id:"energy",label:"Энергия и владение"},{id:"upgrade-payback",label:"Окупаемость смены модели"},{id:"replacement-economics",label:"Замена кофемашины"}]}
+    sections={[{id:"business-economics",label:"Калькулятор экономики"},{id:"launch-format",label:"Смета открытия по формату"},{id:"cost-cup",label:"Себестоимость чашки"},{id:"payback",label:"Безубыточность и окупаемость"},{id:"model-investment",label:"Цены оборудования"},{id:"energy",label:"Энергия и владение"},{id:"upgrade-payback",label:"Окупаемость смены модели"},{id:"replacement-economics",label:"Замена кофемашины"}]}
     aside={{slug:"zoe-competition",heading:"Машина для первой кофейни",text:"Сравните двухгрупповые исполнения по цене и наличию. Расходы на комплектацию и подготовку стойки вводятся отдельно."}} faq={economicsQuestions}
     related={[{href:"/guide/oborudovanie-dlya-kofejni/#opening-budget",label:"Смета открытия кофейни"},{href:"/guide/kofemashina-dlya-kofejni/#daily-capacity",label:"Выбор машины по объёму продаж"},{href:"/guide/kupit-lizing-ili-arenda-kofemashiny/#ownership",label:"Покупка, лизинг или аренда"},{href:"/guide/novaya-ili-bu-kofemashina/#replacement",label:"Ремонт или замена кофемашины"}]}>
     <BusinessEconomics machines={machines} />

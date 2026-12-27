@@ -50,16 +50,21 @@ export default function GuidePage() {
         <div className="solution-table-scroll"><table className="data solution-table">
           <thead><tr><th>Текущая машина</th><th>С чем сравнить</th><th>Что проверить</th></tr></thead>
           <tbody>{[
-            ["Nuova Simonelli Appia Life XT", "Zoe Competition и D8", "Высота стакана и управление дозой", "/compare/sanremo-vs-nuova-simonelli-appia/"],
+            ["Nuova Simonelli Appia Life XT", "Zoe Competition и D8", "Для одного бленда сравните высоту стакана с Zoe. Если важна общая настройка температуры групп, проверьте D8.", "/compare/sanremo-vs-nuova-simonelli-appia/"],
             ["Nuova Simonelli Aurelia Wave VOL", "D8 PRO", "Глубина возрастёт с 537 до 554 мм. Проверьте запас 17 мм и подключения.", "/products/d8/d8-pro/#workplace-selection"],
-            ["Rancilio Classe 5 USB Tall", "Zoe Competition Tall и D8", "Ширина корпуса и место для кофемолки", "/compare/sanremo-vs-rancilio-classe-5/"],
-            ["La Cimbali M26 SE DT2", "Zoe Competition и D8", "Полноразмерное или компактное исполнение", "/compare/sanremo-vs-la-cimbali/"],
-            ["La Marzocco Linea Classic S и Linea PB", "D8 PRO и Café Racer", "Отдельные бойлеры или раздельная настройка групп", "/compare/sanremo-vs-la-marzocco-linea/"],
+            ["Rancilio Classe 5 USB Tall", "Zoe Competition Tall и D8", "Для смены с высокими стаканами сравните высоту под холдером и место под кофемолку.", "/compare/sanremo-vs-rancilio-classe-5/"],
+            ["La Cimbali M26 SE DT2", "Zoe Competition и D8", "Уточните, полноразмерная ли у вас машина. Для Compact проверьте чертёж отдельно до выбора замены.", "/compare/sanremo-vs-la-cimbali/"],
+            ["La Marzocco Linea Classic S", "D8 PRO", "Если достаточно раздельной температуры групп при одном бойлере, проверьте D8 PRO на двух рецептах.", "/compare/sanremo-vs-la-marzocco-linea/"],
+            ["La Marzocco Linea PB", "Café Racer", "Сравните независимый нагрев кофе и пара, доступ к узлам и положение слива.", "/compare/sanremo-vs-la-marzocco-linea/"],
             ["Victoria Arduino Eagle One", "Café Racer", "Для корпуса нужно дополнительно 126 мм глубины", "/compare/sanremo-vs-victoria-arduino-eagle-one/"],
             ["Faema E61 Legend 2GR", "Café Racer 2GR", "Корпус 715 × 540 мм сменит машина 877 × 702 мм. По ширине и глубине нужно ещё по 162 мм.", "/products/cafe-racer/cafe-racer/#workplace-selection"],
           ].map(([old, candidate, check, href])=><tr key={old}><td data-label="Текущая машина">{old}</td><td data-label="С чем сравнить"><a href={href}>{candidate}</a></td><td data-label="Что проверить">{check}</td></tr>)}</tbody>
         </table></div>
-        <p><a href="/guide/ekonomika-kofejni/#investment-options">Рассчитать стоимость замены и простоя</a></p>
+        <h3>Что сравнить до демонтажа старой машины?</h3>
+        <ol><li>Сопоставьте ширину и глубину по чертежам, затем проверьте расположение ножек, ввод воды, слив и зазоры.</li>
+        <li>Запишите напряжение и номинальную мощность с обеих табличек. Попросите монтажника подтвердить подключение на действующей линии.</li>
+        <li>Для каждой машины сложите стоимость покупки и монтажа с расходами на обслуживание и электроэнергию за три года. Введите фактическое потребление, стоимость сервиса и срок простоя для каждого варианта.</li></ol>
+        <p><a href="/choose/#counter-fit">Сравнить по месту, группам и питанию</a> · <a href="/guide/ekonomika-kofejni/#investment-options">Рассчитать стоимость замены и простоя</a> · <a href="/guide/ekonomika-kofejni/#ownership-comparison">Сравнить расходы на две машины за три года</a></p>
       </section>
       <section className="guide-articles"><div className="sec-head"><div><p className="eyebrow">Разобраться в деталях</p><h2>Статьи и гайды</h2></div></div><div className="guide-index-grid">{articles.map((a) => <a className="guide-index-card" href={a.path} key={a.path}>
         <span className="guide-index-visual"><Image src={a.image ?? ""} alt={a.alt} width={600} height={400} unoptimized /></span>

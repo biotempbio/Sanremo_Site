@@ -10,3 +10,12 @@
 .gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:16px}
 .gallery img {display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;margin-bottom:10px}
 @media(max-width:700px){.plan,.gallery {grid-template-columns:1fr;gap:14px}.plan figcaption {font-size:15px}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px;margin-block:16px}
+.steps>div{background:#f4f6f4;padding:18px;line-height:1.55}
+.steps p{margin-bottom:0}
+.heat{scroll-margin-top:115px;margin:20px auto}
+.block :is(td,th),.heat :is(td,th){overflow-wrap:anywhere;line-height:1.4}
+.block ol{padding-left:22px;list-style:decimal;line-height:1.6;max-width:83ch}
+.block li{margin-block:8px}
+.gallery a{text-decoration:none}
+.gallery a:hover strong{text-decoration:underline}

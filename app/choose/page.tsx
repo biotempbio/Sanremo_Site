@@ -1,3 +1,5 @@
+import CounterFit from "./CounterFit";
+import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
 import { shopProducts } from "@/lib/shop-catalog";
 import { skuProductPath } from "@/lib/product-search";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -15,6 +17,13 @@ export const metadata: Metadata = pageMetadata("/choose/", {
 });
 
 export default function ChoosePage() {
+  const fitRows = ["zoe-competition","d8","d8-pro","cafe-racer"].flatMap(slug =>
+    skusOfModel(slug).filter(s=>s.groups && s.rrp>0).map(s=>{
+      const size=verifiedCoreDimensions(slug,s.groups,s.groupHeight);
+      return {slug,name:s.modelName,code:s.code,sku:s.vendorCode||s.code,href:skuProductPath(s),
+        width:size?.w??null,depth:size?.d??null,height:s.groupHeight,volts:s.voltage,power:s.power,
+        price:s.rrp,stock:s.free>0,groups:s.groups!,finish:[s.edition!=="Base"&&s.edition,s.color].filter(Boolean).join(" · ")||s.code};
+    })).sort((a,b)=>a.price-b.price);
   const rows: ChooserModel[] = models.map((m) => {
     const f = familyBySlug(m.family)!;
     const sk = skusOfModel(m.slug);
@@ -58,7 +67,7 @@ export default function ChoosePage() {
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>
                 Шесть вопросов о формате, меню и планах вашей кофейни — чтобы последовательно
-                сузить выбор до подходящих моделей и получить обоснованные рекомендации.
+                сузить выбор до подходящих моделей и получить обоснованные рекомендации. Если размеры уже известны, <a href="#counter-fit" style={{textDecoration:"underline"}}>подберите машину по ширине, глубине и питанию</a>.
               </p>
             </div>
           </div>
@@ -67,6 +76,7 @@ export default function ChoosePage() {
         <section className="wrap section-tight">
           <ChooserClient models={rows} equipment={shopProducts().map(({code,name,price,free,url})=>({code,name,price,free,url}))} />
         </section>
+        <div className="wrap"><CounterFit rows={fitRows}/></div>
         <section className="wrap section-tight"><div className="callout"><h2 style={{ fontSize: 28 }}>Разобраться перед подбором</h2><p>Что меняют группы, архитектура бойлеров и электропитание? Ответы собраны в гиде.</p><a href="/guide/kofemashina-dlya-kofejni/">Гид для кофейни →</a> · <a href="/guide/linejki-sanremo/">Сравнить линейки →</a></div></section>
       <SeoUpgradeBlock path="/choose/" />
       </main>

@@ -1,3 +1,4 @@
+import { BudgetSteps } from "@/app/components/ShopDecisions";
 import { TrialOrder } from "@/app/components/BarDecisions";
 import { BuyingTerms } from "@/app/components/BuyingTerms";
 import { HorecaDecision, HorecaReference } from "@/app/components/HorecaReference";
@@ -173,6 +174,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         </div>
       </section>}
       {entry.slug === "professionalnye-kofemashiny" && <HorecaReference />}
+      {professional && <BudgetSteps />}
       <TrialOrder kind={entry.slug} />
       <HorecaDecision format={entry.slug} />
       {stationBlock}
