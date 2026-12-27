@@ -44,6 +44,23 @@ export default function GuidePage() {
       <p className="lead">Начните с формата заведения, числа групп или бойлерной системы. В каждой статье — ссылки на модели и доступные версии.</p></header>
       <a className="guide-choose-panel" href="/choose/"><span><small>Начните с вашей задачи</small><strong>Подобрать по задаче</strong><em>Ответьте на несколько вопросов о потоке, меню и рабочей зоне.</em></span><CardAction className="guide-choose-button">Начать подбор</CardAction></a>
       <section id="comparisons" className="guide-comparisons"><div className="sec-head"><div><p className="eyebrow">Выбор между моделями</p><h2>Сравнения моделей</h2></div></div><div className="guide-comparison-grid">{comparisons.map((item) => <a href={item.path} key={item.path}><strong>{item.name}</strong><span>{item.summary}</span><CardAction>Сравнить</CardAction></a>)}</div></section>
+      <section id="machine-replacement" className="section-tight">
+        <h2>Чем заменить профессиональную кофемашину на две группы?</h2>
+        <p>Запишите полное название вашей версии и измерьте свободную столешницу. Сравните число групп, ширину, глубину и точки подключения. До покупки проверьте расположение опор и сервисные зазоры по монтажному чертежу.</p>
+        <div className="solution-table-scroll"><table className="data solution-table">
+          <thead><tr><th>Текущая машина</th><th>С чем сравнить</th><th>Что проверить</th></tr></thead>
+          <tbody>{[
+            ["Nuova Simonelli Appia Life XT", "Zoe Competition и D8", "Высота стакана и управление дозой", "/compare/sanremo-vs-nuova-simonelli-appia/"],
+            ["Nuova Simonelli Aurelia Wave VOL", "D8 PRO", "Глубина возрастёт с 537 до 554 мм. Проверьте запас 17 мм и подключения.", "/products/d8/d8-pro/#workplace-selection"],
+            ["Rancilio Classe 5 USB Tall", "Zoe Competition Tall и D8", "Ширина корпуса и место для кофемолки", "/compare/sanremo-vs-rancilio-classe-5/"],
+            ["La Cimbali M26 SE DT2", "Zoe Competition и D8", "Полноразмерное или компактное исполнение", "/compare/sanremo-vs-la-cimbali/"],
+            ["La Marzocco Linea Classic S и Linea PB", "D8 PRO и Café Racer", "Отдельные бойлеры или раздельная настройка групп", "/compare/sanremo-vs-la-marzocco-linea/"],
+            ["Victoria Arduino Eagle One", "Café Racer", "Для корпуса нужно дополнительно 126 мм глубины", "/compare/sanremo-vs-victoria-arduino-eagle-one/"],
+            ["Faema E61 Legend 2GR", "Café Racer 2GR", "Корпус 715 × 540 мм сменит машина 877 × 702 мм. По ширине и глубине нужно ещё по 162 мм.", "/products/cafe-racer/cafe-racer/#workplace-selection"],
+          ].map(([old, candidate, check, href])=><tr key={old}><td data-label="Текущая машина">{old}</td><td data-label="С чем сравнить"><a href={href}>{candidate}</a></td><td data-label="Что проверить">{check}</td></tr>)}</tbody>
+        </table></div>
+        <p><a href="/guide/ekonomika-kofejni/#investment-options">Рассчитать стоимость замены и простоя</a></p>
+      </section>
       <section className="guide-articles"><div className="sec-head"><div><p className="eyebrow">Разобраться в деталях</p><h2>Статьи и гайды</h2></div></div><div className="guide-index-grid">{articles.map((a) => <a className="guide-index-card" href={a.path} key={a.path}>
         <span className="guide-index-visual"><Image src={a.image ?? ""} alt={a.alt} width={600} height={400} unoptimized /></span>
         <div className="guide-index-meta"><span>{a.number} / ГИД</span><span>{a.time} чтения</span></div>

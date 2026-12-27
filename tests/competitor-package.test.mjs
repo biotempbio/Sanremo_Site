@@ -65,3 +65,15 @@ test("counter comparison uses body width and depth, including fractional millime
     }
   }
 });
+
+test("Replacement guide, thermal diagram and eight trial orders can be read without JS",()=>{
+ const page=(slug)=>readFileSync("out/"+slug+"/index.html","utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+ const rows=page("guide").split('id="machine-replacement"')[1].split('</tbody>')[0];
+ for(const item of ["Appia Life","Aurelia Wave","Classe 5","M26","Linea Classic S","Linea PB","Eagle One","E61"]) assert.ok(rows.includes(item),item);
+ const heating=page("guide/multiboylernaya-kofemashina");
+ assert.ok(heating.includes('id="heat-map"') && heating.includes("одном бойлере"));
+ for(const slug of ["professionalnye-kofemashiny","kofe-s-soboj","kofejnya","pekarnya","restoran","otel","set-kofeen","odnogruppnye-kofemashiny"]){
+   const order=page("solutions/"+slug).split('id="trial-order"')[1].split("</section>")[0];
+   assert.match(order,/sku=\d+/,slug);
+ }
+});

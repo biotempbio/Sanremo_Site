@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { businessEconomics } from "@/lib/business-economics.mjs";
+import { businessEconomics, investmentScenarios } from "@/lib/business-economics.mjs";
 import styles from "./BusinessEconomics.module.css";
 
 export type EconomicsMachine = { code: string; label: string; price: number; href: string };
@@ -30,12 +30,23 @@ const learningExample: Record<string,string> = {cupsPerDay:"100",daysPerYear:"30
 const moneyFormatter = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const money = (value: number) => `${moneyFormatter.format(value)} ₽`;
 
+const scenarioLabels = {
+  downtime:"Рабочих дней без продаж при замене",
+  resale:"Выручка от продажи прежней машины, ₽",
+  workplace:"Вложения во второе рабочее место, ₽",
+  extraDaily:"Дополнительных чашек в рабочий день",
+  extraMonthly:"Дополнительные постоянные расходы в месяц, ₽",
+  leaseTotal:"Сумма всех платежей по договору лизинга, включая аванс и выкуп, ₽",
+};
+const blankScenario = Object.fromEntries(Object.keys(scenarioLabels).map(k=>[k,"0"]));
 export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }) {
   const options = machines.filter(machine => Number.isFinite(machine.price) && machine.price > 0);
   const [selected, setSelected] = useState(0);
   const [fields, setFields] = useState<Record<string, string>>(emptyValues);
   const [exampleStarted, setExampleStarted] = useState(false);
+  const [extra,setExtra] = useState<Record<string,string>>(blankScenario);
   const machine = options[selected] ?? options[0];
+  const scenarios = investmentScenarios(machine?.price ?? 0,fields,extra);
   const result = businessEconomics(machine?.price ?? 0, fields);
   return <section className={styles.panel} id="business-economics" aria-labelledby="business-economics-title">
     <h2 id="business-economics-title">Себестоимость чашки, окупаемость и стоимость владения кофемашиной</h2>
@@ -47,12 +58,12 @@ export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }
       </select>
     </label>
     {machine && <p className={styles.machinePrice}>Цена в расчёте: <strong>{money(machine.price)}</strong>{machine.href && <> · <a href={machine.href}>К выбранному исполнению</a></>}</p>}
-    <p>Можно заполнить поля учебным примером и заменить все значения своими.</p><div className={styles.actions}><button type="button" onClick={()=>{setFields(learningExample);setExampleStarted(true);}}>Заполнить условный пример</button></div>
+    <p>Можно заполнить поля учебным примером и заменить все значения своими.</p><div className={styles.actions}><button type="button" onClick={()=>{setFields(learningExample);setExtra(blankScenario);setExampleStarted(true);}}>Заполнить условный пример</button></div>
     <div className={styles.fields}>{inputs.map(({ key, label, unit, placeholder }) => <label key={key}>
       <span>{label}, {unit}</span>
       <input type="text" inputMode="decimal" value={fields[key]} placeholder={placeholder} onChange={event => setFields(current => ({ ...current, [key]: event.target.value }))} autoComplete="off" />
     </label>)}</div>
-    <div className={styles.actions}><button type="button" onClick={() => {setFields(emptyValues);setExampleStarted(false);}}>Очистить расчёт</button></div>
+    <div className={styles.actions}><button type="button" onClick={() => {setFields(emptyValues);setExtra(blankScenario);setExampleStarted(false);}}>Очистить расчёт</button></div>
     <output className={styles.results} aria-live="polite" aria-atomic="true">
       {"error" in result ? <p>{result.error}</p> : <>
         {exampleStarted && <p><strong>Условный пример.</strong> Замените учебные значения фактическими данными кофейни.</p>}
@@ -72,6 +83,34 @@ export function BusinessEconomics({ machines }: { machines: EconomicsMachine[] }
         </dl>
       </>}
     </output>
+    <section id="investment-options" style={{scrollMarginTop:120}}>
+      <h3>Сколько стоит кофемашина в расчёте на одну чашку?</h3>
+      <p>Сравните четыре машины на одном объёме продаж за три года. В стоимость владения входят цена, монтаж, электричество и обслуживание. Для всех моделей применены одинаковые расходы из полей выше. Для индивидуального расчёта замените их своими значениями.</p>
+      {"error" in result ? <a href="#business-economics">Заполнить параметры или выбрать пример</a> :
+        <dl className={styles.metrics} data-comparison="tco">{options.map(item=>{
+          const row = businessEconomics(item.price,fields);
+          if ("error" in row) return null;
+          return <div key={item.code}><dt><a href={item.href}>{item.label}</a></dt>
+            <dd>{money(row.tco3!/(3*row.cupsPerYear!))} / чашка</dd><dt>Владение за 3 года</dt><dd>{money(row.tco3!)}</dd></div>;
+        })}</dl>}
+      <h3>Что изменят простой, замена машины и второе место бариста?</h3>
+      <p>Расчёты независимы. Укажите только интересующие параметры. Для лизинга возьмите полную сумму из предложения на то же исполнение без дополнительных услуг. Сравнение номинальных сумм не учитывает налоги и стоимость денег во времени.</p>
+      <div className={styles.fields}>{Object.entries(scenarioLabels).map(([key,label])=><label key={key}>{label}
+        <input inputMode="decimal" autoComplete="off" name={key} value={extra[key]} onChange={event=>setExtra({...extra,[key]:event.target.value})}/>
+      </label>)}</div>
+      {scenarios ? <div aria-live="polite" data-scenario="investment"><dl className={styles.metrics}>
+        <div><dt>Потерянный маржинальный доход при полной остановке</dt><dd>{money(scenarios.lost)}</dd></div>
+        <div><dt>Замена с монтажом и простоем за вычетом продажи старой машины</dt><dd>{money(scenarios.replacement)}</dd></div>
+        <div><dt>Эффект второго рабочего места за месяц</dt><dd>{money(scenarios.monthly)}</dd></div>
+        <div><dt>Окупаемость второго места</dt><dd>{scenarios.months!=null ? moneyFormatter.format(scenarios.months)+" мес." : scenarios.monthly<=0 ? "Нет прироста дохода" : "Введите вложения"}</dd></div>
+        <div><dt>Платежи по лизингу минус цена покупки</dt><dd>{scenarios.leaseDelta==null ? "Введите сумму платежей" : money(scenarios.leaseDelta)}</dd></div>
+      </dl>
+      <h3>Если продажи изменятся на 20%</h3>
+      <p>При неизменных затратах на чашку и постоянных расходах сравните простой срок окупаемости всех стартовых вложений.</p>
+      <ul>{scenarios.sensitivity.map(({volume,months})=><li key={volume}>{moneyFormatter.format(volume)} чашек в год — {months==null?"не окупается":moneyFormatter.format(months)+" мес."}</li>)}</ul></div> :
+        <p>Заполните основной расчёт выше. Укажите целое число дополнительных чашек и простой в пределах рабочих дней за год.</p>}
+      <a href="/guide/kupit-lizing-ili-arenda-kofemashiny/">Сравнить покупку, лизинг и аренду</a>
+    </section>
     <p className={styles.note}>Расчёт предполагает постоянные цены, объём продаж и затраты. Тариф и расход электричества вводите по своим счетам и замерам. В модели отдельно не рассчитываются налоги, НДС, финансирование, амортизация, инфляция и остаточная стоимость. Результат служит ориентиром для сметы и зависит от введённых данных.</p>
   </section>;
 }

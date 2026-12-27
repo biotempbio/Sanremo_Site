@@ -1,3 +1,4 @@
+import { ModelChoice } from "@/app/components/BarDecisions";
 import { kw, money, modelBySlug, skuHeroMedia, PRICE_DATE, PRICE_DATE_ISO, STOCK_DATE_ISO, type Sku } from "@/lib/catalog";
 import { cafeRacerLeadCode, editorialOffer } from "@/lib/editorial-offers";
 import { skuProductPath } from "@/lib/product-search";
@@ -106,6 +107,7 @@ export function CoreModelDecision({ slug }: { slug: string }) {
         </article>;
       })}<OfferDates /></div>
     </div>
+    <ModelChoice slug={slug} />
   </section>;
 }
 

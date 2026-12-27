@@ -46,3 +46,22 @@ test("Losses and payment commission affect margin and break-even",()=>{
  assert.equal(result.ingredientPerCup,38);assert.equal(result.commissionPerCup,5);assert.equal(result.contributionPerCup,57);assert.equal(result.breakEvenDaily,37);
  assert.equal(businessEconomics(200000,{...fields,pricePerCup:"10"}).breakEvenDaily,null);
 });
+
+import { investmentScenarios } from "../lib/business-economics.mjs";
+const extra = {downtime:"2",resale:"30000",workplace:"75000",extraDaily:"20",extraMonthly:"20000",leaseTotal:"240000"};
+test("Separate replacement, lease, second station, sensitivity",()=>{
+  const result=investmentScenarios(200000,fields,extra);
+  assert.equal(result.lost,13000);
+  assert.equal(result.replacement,193000);
+  assert.equal(result.monthly,12500);
+  assert.equal(result.months,6);
+  assert.equal(result.leaseDelta,40000);
+  assert.deepEqual(result.sensitivity.map(row=>row.annual),[930000,1320000,1710000]);
+});
+test("Do not project a payback on losses or an empty lease",()=>{
+  assert.equal(investmentScenarios(200000,fields,{...extra,downtime:"301"}),null);
+  assert.equal(investmentScenarios(200000,fields,{...extra,extraDaily:"0.5"}),null);
+  const low=investmentScenarios(200000,{...fields,pricePerCup:"30"},{...extra,leaseTotal:"0"});
+  assert.equal(low.months,null); assert.equal(low.leaseDelta,null);
+  assert.ok(low.sensitivity.every(row=>row.months===null));
+});

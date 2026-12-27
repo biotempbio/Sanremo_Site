@@ -1,3 +1,4 @@
+import { ThermalDiagram } from "@/app/components/BarDecisions";
 import { BoilerArchitecture } from "@/app/components/BusinessSelection";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -15,7 +16,7 @@ const path = "/guide/multiboylernaya-kofemashina/";
 const title = "Мультибойлерная кофемашина — что это, плюсы и модели Sanremo";
 const description = "Что меняет мультибойлерная кофемашина в работе кофейни: раздельная температура групп, пар, управление и стоимость. Сравнение моделей Sanremo из каталога.";
 export const metadata: Metadata = pageMetadata("/guide/multiboylernaya-kofemashina/", { title, description });
-const slugs = ["d8-pro", "f18-mb", "cafe-racer", "opera", "you"];
+const slugs = ["cafe-racer", "f18-mb", "opera", "you"];
 const rows = slugs.flatMap((slug) => {
   const model = modelBySlug(slug);
   if (!model) return [];
@@ -24,7 +25,7 @@ const rows = slugs.flatMap((slug) => {
   return [{ model, offer, price: offer.sku.rrp, stock: offer.sku.free }];
 });
 const faq = [
-  { question: "Чем мультибойлер отличается от гибрида?", answer: "В мультибойлерной схеме у групп отдельные температурные контуры. Гибрид D8 сочетает общую платформу с электронным управлением; в D8 PRO температуру групп можно настраивать раздельно. Схему конкретной версии смотрите в технической карточке." },
+  { question: "Чем мультибойлер отличается от гибрида?", answer: "В мультибойлерной схеме у групп отдельные температурные контуры. У D8 и D8 PRO по одному бойлеру. У D8 PRO температуру каждой гибридной группы можно настроить отдельно. Схему конкретной версии смотрите в технической карточке." },
   { question: "Нужен ли мультибойлер для одной смеси?", answer: "Если команда работает с одним стабильным рецептом, сначала сравните требуемый поток, пар и бюджет. Раздельная настройка групп особенно полезна, когда одновременно готовят разные сорта." },
   { question: "Сложнее ли обслуживание?", answer: "У мультибойлерной машины больше управляемых узлов. Плановое обслуживание, водоподготовка и доступ к узлам при монтаже важны для любой профессиональной машины; порядок работ уточняют у сервисного партнёра." },
   { question: "Можно ли сравнить модели по цене и наличию?", answer: "Да. В таблице приведены цена и наличие выбранного исполнения, а карточки содержат исполнения и их характеристики.", actionHref: "/compare/", actionLabel: "Сравнить линейки" },
@@ -34,8 +35,9 @@ export default function MultiboilerGuide() {
   return <><Header active="/guide/" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/guide/", label: "Как выбрать" }, { label: "Мультибойлер" }]} />
     <main className="wrap section guide-page guide-long"><article className="prose">
       <p className="eyebrow">Гид по выбору · бойлерная система</p><h1>Мультибойлерная кофемашина: что это и когда нужна</h1>
+      <p className="lead">Мультибойлерная кофемашина нагревает воду для эспрессо и пара в отдельных бойлерах. Для specialty-кофейни с двумя сортами зерна и молочным меню рассмотрите <a href="/products/cafe-racer/cafe-racer/">Sanremo Café Racer</a>. Если нужны только разные температуры на двух группах, эту задачу решает и однобойлерная <a href="/products/d8/d8-pro/">D8 PRO</a>.</p>
+      <ThermalDiagram />
       <SeoUpgradeBlock path="/guide/multiboylernaya-kofemashina/" includeFaq={false} />
-      <p className="lead">У каждой группы свой температурный контур, а пар готовится отдельно. Это даёт возможность держать разные настройки эспрессо на одной стойке.</p>
       <h2>Как устроены бойлеры профессиональной машины</h2>
       <p>В теплообменной системе вода для эспрессо идёт через отдельный контур внутри нагретой системы, а пар формируется в бойлере. Такой принцип используется в Zoe. В однобойлерной F18 SB приготовление и пар объединены одной платформой. Мультибойлерная схема выделяет температурный контур для каждой группы и отдельный паровой бойлер. Между ними есть гибридные решения: D8 использует PID, а D8 PRO позволяет отдельно задавать температуру групп.</p>
       <p>Архитектура важна не сама по себе, а для ежедневной работы: сколько сортов кофе одновременно на баре, как часто меняются рецепты, сколько сотрудников работают у машины и сколько молочных напитков готовят подряд. По этим вопросам легче выбрать нужное управление, чем по одному названию бойлера.</p>
@@ -58,13 +60,13 @@ export default function MultiboilerGuide() {
       <p><a href="/products/d8/#temperature-reference">Как выглядят общая и раздельная настройки температуры D8 и D8 PRO</a> · <a href="/compare/#commercial-reference">Сравнить цены машин</a></p>
       <h2>Как выбрать D8 PRO или Café Racer</h2>
       <p>У <a href="/products/d8/d8-pro/">D8 PRO</a> один бойлер, а температуру гибридных групп можно задавать отдельно. У <a href="/products/cafe-racer/cafe-racer/">Café Racer</a> раздельные кофейные и паровой бойлеры с PID. Если бариста работает с одним температурным стандартом, сравните также <a href="/products/d8/d8/">D8</a>. Для выбора машины с двумя рецептами сопоставьте работу групп и пара на серии заказов.</p>
-      <h2>Модели Sanremo с раздельным управлением</h2>
-      <p>F18 MB, Café Racer, Opera и YOU представлены в мультибойлерном сегменте. D8 PRO включена для сравнения как гибридная платформа с отдельной настройкой температуры групп. У YOU одна группа; остальные модели предлагают два или три рабочих места в зависимости от исполнения.</p>
-      <div className="table-scroll solution-table-scroll"><table aria-label="Мультибойлерные и гибридные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Архитектура</th><th>Группы</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stock, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Архитектура">{architectureForModel(model)}</td><td data-label="Группы">{model.groupsAvailable.includes(2) ? "2" : "1 · отдельная задача"}</td><td data-label="Цена">{price ? money(price) : "По запросу"}</td><td data-label="Наличие">{stockSummary(stock)}</td></tr>)}</tbody></table></div>
+      <h2>Мультибойлерные кофемашины Sanremo</h2>
+      <p>Для одной рабочей группы рассмотрите YOU. Для двух параллельных проливов сравните Café Racer, F18 MB и Opera.</p>
+      <div className="table-scroll solution-table-scroll"><table aria-label="Мультибойлерные модели Sanremo" className="data guide-model-table solution-table"><thead><tr><th>Модель</th><th>Архитектура</th><th>Группы</th><th>Цена исполнения</th><th>Наличие в Москве</th></tr></thead><tbody>{rows.map(({ model, price, stock, offer }) => <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a></td><td data-label="Архитектура">{architectureForModel(model)}</td><td data-label="Группы">{model.groupsAvailable.includes(2) ? "2" : "1 · отдельная задача"}</td><td data-label="Цена">{price ? money(price) : "По запросу"}</td><td data-label="Наличие">{stockSummary(stock)}</td></tr>)}</tbody></table></div>
       <p className="guide-note">Характеристики подключения смотрите в карточке выбранной версии.</p>
       <div className="guide-model-cards">{rows.filter((row) => row.price).slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <ResponsiveImage src={offer.image} width={240} height={130} sizes="(max-width:760px) 45vw, 230px" alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`} />}<span>{model.name} · {offer?.sku.groups} гр.</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <FaqBlock questions={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Мультибойлерная кофемашина: что это и когда нужна", description, path, { modified: "2026-12-21" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Мультибойлерная кофемашина: что это и когда нужна", description, path, { modified: "2026-12-27" })) }} />
     </article></main><Footer /></>;
 }

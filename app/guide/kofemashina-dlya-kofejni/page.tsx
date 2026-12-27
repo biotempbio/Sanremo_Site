@@ -63,6 +63,10 @@ export default function CafeGuide() {
       <p><a href="/compare/#commercial-reference">Сравните Zoe, D8, D8 PRO и Café Racer по техническим параметрам и текущим ценам</a>.</p>
       <p>Когда известен прогноз продаж, <a href="/guide/ekonomika-kofejni/#business-economics">сравните себестоимость чашки, безубыточность и окупаемость оборудования</a> при одинаковом меню.</p>
       <CoreModelSelection />
+      <section id="milk-rush"><h2>Как выбрать кофемашину для кофейни, где чаще заказывают капучино?</h2>
+        <p>Если в пиковые 15 минут из 20 чашек 14 готовят с молоком, стойке нужно выдавать напиток каждые 45 секунд в среднем. Попросите бариста приготовить именно эту серию. Отдельно запишите, когда он ждёт пар, свободную группу или порцию кофе.</p>
+        <p>Для одного бленда сравните <a href="/products/zoe/zoe-competition/#first-counter">Zoe Competition</a> и <a href="/products/d8/d8/#queue-test">D8</a>. Если нужен одновременный контроль двух температур, сравните <a href="/products/d8/d8-pro/#recipe-premium">D8 PRO</a> и <a href="/products/cafe-racer/cafe-racer/#open-counter">Café Racer</a> на той же серии. При очереди за молоком проверьте доступ к холодильнику и паровым трубкам.</p>
+      </section>
       <ShiftAcceptance />
       <PeakLoad />
       <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />

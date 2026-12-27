@@ -1,3 +1,4 @@
+import { TrialOrder } from "@/app/components/BarDecisions";
 import { BuyingTerms } from "@/app/components/BuyingTerms";
 import { HorecaDecision, HorecaReference } from "@/app/components/HorecaReference";
 import { BusinessFormats } from "@/app/components/BusinessSelection";
@@ -124,7 +125,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         </nav>
         <p>Цены указаны за машину. Если из тех же денег нужно оплатить кофемолку, фильтр и монтаж, сначала <a style={{ textDecoration: "underline" }} href="/guide/oborudovanie-dlya-kofejni/#opening-budget">рассчитайте смету всей стойки</a>.</p>
       </div>}
-      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{twoGroupOffers.map(offer => { const { model } = offer; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a><br/><small>{offer.sku.vendorCode || offer.sku.code}</small></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><BuyingTerms /><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason, groups }) => { const offer = editorialOffer(model.slug, groups ?? (model.groupsAvailable.includes(2) ? 2 : 1)); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
+      {entry.slug === "professionalnye-kofemashiny" ? <><div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Линейка</th><th>Бойлер</th><th>Группы</th><th>РРЦ · 2 группы</th><th>Наличие</th></tr></thead><tbody>{twoGroupOffers.map(offer => { const { model } = offer; return <tr key={model.slug}><td data-label="Модель"><a href={offer.href}>{model.name}</a><br/><small>{offer.sku.vendorCode || offer.sku.code}</small></td><td data-label="Бойлер">{architectureForModel(model)}</td><td data-label="Группы">2</td><td data-label="РРЦ">{money(offer.sku.rrp)}</td><td data-label="Наличие"><Stock status={offer.sku.availability} free={offer.sku.free} /></td></tr>; })}</tbody></table></div><BuyingTerms /><p className="tiny">Одногруппная <a href="/products/you/you/">YOU</a> — отдельный выбор для индивидуальной работы с рецептом. Размеры и подключение — в карточках исполнений.</p><nav className="solution-anchors"><a href="/guide/dvuhgruppnaya-kofemashina/#stocked-power-options">Исполнения на 220 В и 380 В</a><a href="/guide/vodopodgotovka-dlya-professionalnoy-kofemashiny/">Подключение к водопроводу</a><a href="/guide/multiboylernaya-kofemashina/">Мультибойлерные машины</a><a href="/guide/dvuhgruppnaya-kofemashina/">Двухгруппные машины</a><a href="/guide/kofemashina-dlya-malenkoj-kofejni/">Выбор для маленькой кофейни</a><a href="/compare/">Сравнить линейки</a></nav></> : <div className="solution-models">{selected.map(({ model, reason, groups }) => { const offer = editorialOffer(model.slug, groups ?? (model.groupsAvailable.includes(2) ? 2 : 1)); if (!offer) return null; return <article key={model.slug}><a href={offer.href}>{offer.image && <ResponsiveImage
           src={offer.image}
           alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`}
           width={900}
@@ -172,6 +173,7 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
         </div>
       </section>}
       {entry.slug === "professionalnye-kofemashiny" && <HorecaReference />}
+      <TrialOrder kind={entry.slug} />
       <HorecaDecision format={entry.slug} />
       {stationBlock}
       {showModelsFirst && modelSection}
