@@ -6,8 +6,8 @@
   },
   {
     "path": "app/prices/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "b0fa0a207112f27bc004268730a49626da2c185803aeb21f82ffae4756c54f46"
+    "date": "2026-12-27",
+    "sha256": "1d7fba70dd4d1e248c86cac7dec52c650f5cbbc333b5374f08a0ba40ae5fa7d5"
   },
   {
     "path": "app/service/page.tsx",
@@ -87,7 +87,7 @@
   {
     "path": "app/solutions/[slug]/page.tsx",
     "date": "2026-12-27",
-    "sha256": "2b123c3ef88ade4e72dcaa62d3924cf5f1aeeaff62f02ed0b465a5e3ffed3781"
+    "sha256": "bc22b11984fc41cf5600280daa98ef696a8e69621bad46d756286e8140e33f18"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -157,7 +157,7 @@
   {
     "path": "lib/seo-upgrade-content.ts",
     "date": "2026-12-27",
-    "sha256": "4c66c059eeb97c635a637e0d7c15d706757f8a4575039986a9fa27e37d7e14ca"
+    "sha256": "0b94dd73d393e7ea25a089ed01295f3f7f77535559ae429a365ec0e671872a98"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -367,7 +367,7 @@
   {
     "path": "app/components/ModelEconomics.tsx",
     "date": "2026-12-27",
-    "sha256": "a94b6691954f61f7d9daca6e1cf58e791f58e452ae8393e393d6a61280dea24d"
+    "sha256": "5933489a584ea938c4396570504ad35bc334266dd1ffb759c9d7a1226d6ddb42"
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
@@ -392,7 +392,7 @@
   {
     "path": "app/sitemap.ts",
     "date": "2026-12-27",
-    "sha256": "62c46c1537f3dfe8b93aab37db859b7a1f5822bbf8faf32ec54cf4f3b58fc513"
+    "sha256": "a636896a4a27448338181eedd991bde4a67d1f08581a81510b3ae1b9b380de4c"
   },
   {
     "path": "lib/cases.ts",
@@ -408,5 +408,15 @@
     "path": "app/components/ShiftAcceptance.tsx",
     "date": "2026-12-27",
     "sha256": "068e96996d6c0a2bb5a287c1d9c24544c54664e4bce55050354588a96bd6c16d"
+  },
+  {
+    "path": "app/compare/CompetitorComparison.tsx",
+    "date": "2026-12-27",
+    "sha256": "25e80b38478ecde319a9fed9f39c593d27a0d4ec46785b8e97d7963b07b16ca3"
+  },
+  {
+    "path": "app/components/HorecaReference.tsx",
+    "date": "2026-12-27",
+    "sha256": "680ca3b04cc927aeca9a7b52b64f08f08f2fc724865a6e23f3e4e6243599b5ec"
   }
 ]

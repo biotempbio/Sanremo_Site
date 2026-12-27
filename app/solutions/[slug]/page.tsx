@@ -1,3 +1,4 @@
+import { HorecaDecision, HorecaReference } from "@/app/components/HorecaReference";
 import { BusinessFormats } from "@/app/components/BusinessSelection";
 import { RequestLink } from "../../components/RequestLink";
 import { StationQuote } from "../StationQuote";
@@ -150,6 +151,8 @@ export default async function SolutionLandingPage({ params }: { params: Promise<
           <article><h3>Кофе без бариста</h3><p>Если гости сами готовят напитки за шведским столом, <a href="/guide/rozhkovaya-kofemashina-ili-superavtomat/">сравните рожковую машину и суперавтомат</a>. Уточните, кто будет пополнять запас молока и промывать систему.</p></article>
         </div>
       </section>}
+      {entry.slug === "professionalnye-kofemashiny" && <HorecaReference />}
+      <HorecaDecision format={entry.slug} />
       {stationBlock}
       {showModelsFirst && modelSection}
       {["kofejnya", "professionalnye-kofemashiny", "set-kofeen"].includes(entry.slug) && <BusinessFormats kind={entry.slug} />}

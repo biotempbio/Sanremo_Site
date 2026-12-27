@@ -1,3 +1,4 @@
+import { InvestmentGaps } from "@/app/components/HorecaReference";
 import { BudgetSelection } from "@/app/components/BusinessSelection";
 import { RequestLink } from "../components/RequestLink";
 import { compareEditorialSkus } from "@/lib/editorial-offers";
@@ -32,6 +33,7 @@ export default function PricesPage() {
       <PriceChooser machines={shopProducts().filter(item => item.free > 0 && !item.url.startsWith("/products/x-one/"))
         .sort((a,b) => a.price - b.price).map(({name,price,code,url})=>({name,price,code,url,groups:skuByCode(code)?.groups ?? null,model:skuByCode(code)?.modelName ?? ""}))} />
       <BudgetSelection />
+      <InvestmentGaps />
       <p><a href="/guide/ekonomika-kofejni/#business-economics">Рассчитать себестоимость чашки и окупаемость кофемашины по выбранной цене</a></p>
       <h2 id="price-models">Все модели и исполнения</h2>
       <div className="table-scroll">
