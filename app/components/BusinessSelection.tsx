@@ -55,7 +55,7 @@ export function CapacityScenarios() {
   return <section id="daily-capacity" className={styles.root} aria-labelledby="daily-capacity-title"><h2 id="daily-capacity-title">Кофемашина для 50–500 чашек в день</h2>
     <p>Пример расчёта: 20% дневных заказов приходятся на пиковый час, половина из них — на 15 минут. Интервал означает необходимый темп всей стойки, а допустимую нагрузку машины определяют пробной серией с вашим меню.</p>
     <div className="solution-table-scroll"><table className="data solution-table"><thead><tr><th>Чашек в день</th><th>Чашек за 15 мин</th><th>Темп выдачи</th><th>Модели для проверки</th><th>Организация работы</th></tr></thead><tbody>{bands.map(b=> <tr key={b.cups}><td data-label="Чашек в день">{b.cups}</td><td data-label="За 15 мин">{b.cups/10}</td><td data-label="Темп выдачи">{900/(b.cups/10)} с/чашку</td><td data-label="Модели">{b.models.map(([name,href],i)=><span key={name}>{i>0?" · ":""}<a href={href}>{name}</a></span>)}</td><td data-label="Организация работы">{b.task}</td></tr>)}</tbody></table></div>
-    <p><a href="#peak-load">Рассчитать собственную нагрузку</a></p>
+    <p><a href="#peak-load">Рассчитать собственную нагрузку</a> · <a href="#shift-acceptance">Подготовить контрольную серию напитков</a></p>
   </section>;
 }
 

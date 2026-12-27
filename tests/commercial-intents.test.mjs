@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 require("tsx/cjs");
 const { editorialOffer } = require("../lib/editorial-offers.ts");
+const { familyBySlug, modelsOfFamily, skusOfModel } = require("../lib/catalog.ts");
+const { familyPriceDescription } = require("../lib/product-search.ts");
 const { pageMetadata } = require("../lib/page-metadata.ts");
 const html = path => readFileSync("out" + path + "index.html","utf8");
 
@@ -38,6 +40,10 @@ test("Commercial descriptions match the visible product and solution intent", ()
     const meta = pageMetadata(path,{});
     assert.ok(meta.description.includes(term));
     assert.equal(meta.openGraph.description, meta.description);
-    assert.ok(html(path).includes('name="description" content="'+meta.description+'"'));
+    const family = path.match(/^\/products\/(d8|zoe)\/$/)?.[1];
+    const expected = family ? familyPriceDescription(familyBySlug(family), modelsOfFamily(family).flatMap(model => skusOfModel(model.slug))) : meta.description;
+    assert.ok(expected.includes(term));
+    assert.ok(html(path).includes('name="description" content="'+expected+'"'));
+    assert.ok(html(path).includes('property="og:description" content="'+expected+'"'));
   }
 });

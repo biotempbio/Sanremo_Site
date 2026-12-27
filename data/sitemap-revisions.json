@@ -5,11 +5,6 @@
     "sha256": "c4a22ccee7c171ef12a53bf5db27968642de773c35d96b15b4616b3ad9c97062"
   },
   {
-    "path": "app/products/[family]/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "28cf4033f776b210bb1c5a37066d2dc7e0da65b052160e8fbdf43b89503097e1"
-  },
-  {
     "path": "app/prices/page.tsx",
     "date": "2026-12-26",
     "sha256": "b0fa0a207112f27bc004268730a49626da2c185803aeb21f82ffae4756c54f46"
@@ -25,24 +20,9 @@
     "sha256": "398cabc0a6ddd90621924727ef04b662fa0d3357ce4bf4087e215e016af8d6dc"
   },
   {
-    "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "489c39791f343d7700dbb7e1901c8b1503e8c6382e98d8151e3f4eaf0acba3c2"
-  },
-  {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
     "date": "2026-12-20",
     "sha256": "54fa6e87ec566e21daab829c3574613399c9897223cffb789b2cfbec545f29a7"
-  },
-  {
-    "path": "app/cases/[slug]/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "a906508a5c90950c020ef5c7fbdd614f534d55484ebb9e7b1935ed2777c5559b"
-  },
-  {
-    "path": "app/cases/CaseCard.tsx",
-    "date": "2026-12-22",
-    "sha256": "fb2cb06d4e1bec63ea93b1dd90adf85c3d214c2c92ced4dbaf314c21cff06d39"
   },
   {
     "path": "app/components/FamilyChoice.tsx",
@@ -176,8 +156,8 @@
   },
   {
     "path": "lib/seo-upgrade-content.ts",
-    "date": "2026-12-26",
-    "sha256": "2db0df647e21c118b950885363bebaf65d5b7375781a8907c658388b1bce92da"
+    "date": "2026-12-27",
+    "sha256": "4c66c059eeb97c635a637e0d7c15d706757f8a4575039986a9fa27e37d7e14ca"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -213,11 +193,6 @@
     "path": "lib/catalog.ts",
     "date": "2026-12-22",
     "sha256": "70f0cdea797c2b58a9b37b2777011178850b0dd010a8678270787842eac8f91c"
-  },
-  {
-    "path": "lib/product-search.ts",
-    "date": "2026-12-26",
-    "sha256": "d9da29991ec96c6292029f112d80b9ad1dd3f39f7f00cabed5b873c8cbb84742"
   },
   {
     "path": "lib/verified-part-names.mjs",
@@ -280,19 +255,9 @@
     "sha256": "ed68e05a597b58e427922fcd1ce58bc69c1eac5ac8806be64c54868a38f22849"
   },
   {
-    "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "def87f2bdb25c5b576f46b64cde8fa552d599376e133473baf8809d929b233cb"
-  },
-  {
     "path": "app/guide/page.tsx",
     "date": "2026-12-26",
     "sha256": "03aa2d4e51faa78b3de3ef866096e4bc0b88cac974ea0ecb376f3007a9652fd9"
-  },
-  {
-    "path": "app/sitemap.ts",
-    "date": "2026-12-27",
-    "sha256": "39ad3dc6b7d4cf6395d5ba2a798e4e317e5b04701c501e9964ae2db3dd617be8"
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
@@ -345,11 +310,6 @@
     "sha256": "43a552d58794f08ad186a46118bd631e2be6d323b2156428210b9978907cea7c"
   },
   {
-    "path": "app/components/BusinessSelection.tsx",
-    "date": "2026-12-26",
-    "sha256": "9eb7b5cc5ccdc8b82e6d2a13e1d942f0e99239482228c2e15efe839d9a23aa0a"
-  },
-  {
     "path": "lib/core-model-visuals.ts",
     "date": "2026-12-26",
     "sha256": "9501bbaf13ea17fa950b25541086cba5fad98913fa73db14d25e55f1170c90e9"
@@ -358,16 +318,6 @@
     "path": "app/guide/novaya-ili-bu-kofemashina/page.tsx",
     "date": "2026-12-26",
     "sha256": "7574feffa26199b767d2785b1fbce55016ee0e3d1f9eebbc6637864877a64590"
-  },
-  {
-    "path": "app/components/ModelEconomics.tsx",
-    "date": "2026-12-26",
-    "sha256": "a980c0ac5b1daaa2b0be1448f7e3beba73051efb1c11f1d18d37fdcdd6c29ce4"
-  },
-  {
-    "path": "app/guide/ekonomika-kofejni/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "6c833fbc7bb2bf938699650f44b946419b7a5f688ecb9f870a27ea018622d984"
   },
   {
     "path": "app/guide/BusinessEconomics.tsx",
@@ -398,5 +348,65 @@
     "path": "app/components/CommercialReference.tsx",
     "date": "2026-12-27",
     "sha256": "7cb0b35a49a283faa082e02617a8e1838292d06463d1c01231739e5ad03a4c9b"
+  },
+  {
+    "path": "app/cases/CaseCard.tsx",
+    "date": "2026-12-27",
+    "sha256": "86f2c6b6778ab8b63ea5c4304c2c9a0fb01d85e8e6dc2f1eac9b7db594b95bfc"
+  },
+  {
+    "path": "app/cases/[slug]/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "a90ef6bd12a5e755126e26e547a6a8c249d4dee031ebd194ffacb759def13d24"
+  },
+  {
+    "path": "app/components/BusinessSelection.tsx",
+    "date": "2026-12-27",
+    "sha256": "986b8b62500b11e743e29848a7df6b83386568586a2b15831a36c1dd9aa23ca7"
+  },
+  {
+    "path": "app/components/ModelEconomics.tsx",
+    "date": "2026-12-27",
+    "sha256": "a94b6691954f61f7d9daca6e1cf58e791f58e452ae8393e393d6a61280dea24d"
+  },
+  {
+    "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "3979a100d0b8eb854780a177f4aa8d9d5272bcdd3dd50d68ead8fc0594b1ba48"
+  },
+  {
+    "path": "app/guide/ekonomika-kofejni/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "d4d273629db89da357a8a0d828ec7ce4986c68e74e41abbe0efdde1fbc0fff9e"
+  },
+  {
+    "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "6bdd763024dc6c04bdde0021f654665cff8a9409030f57fde2d646d0196425a9"
+  },
+  {
+    "path": "app/products/[family]/page.tsx",
+    "date": "2026-12-27",
+    "sha256": "67eab2b93b7d8d17d53f87741e736c0cf3334f2b963eb367cbb8b705a786a070"
+  },
+  {
+    "path": "app/sitemap.ts",
+    "date": "2026-12-27",
+    "sha256": "62c46c1537f3dfe8b93aab37db859b7a1f5822bbf8faf32ec54cf4f3b58fc513"
+  },
+  {
+    "path": "lib/cases.ts",
+    "date": "2026-12-27",
+    "sha256": "ca1d7981cfe9dc457910fbd089bc92d63e0d9fac847f27352347509b28f2a2df"
+  },
+  {
+    "path": "lib/product-search.ts",
+    "date": "2026-12-27",
+    "sha256": "5f1acd5270d80b7f0524269d69b60852f475b7e099f5adb3cfbcef33ee2d190b"
+  },
+  {
+    "path": "app/components/ShiftAcceptance.tsx",
+    "date": "2026-12-27",
+    "sha256": "068e96996d6c0a2bb5a287c1d9c24544c54664e4bce55050354588a96bd6c16d"
   }
 ]

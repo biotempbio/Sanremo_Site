@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
-import { detailedCases } from "@/lib/cases";
+import { caseModelHref, detailedCases } from "@/lib/cases";
 import { absoluteUrl, articleSchema, jsonLd } from "@/lib/seo";
 
 const projectChoices: Record<string, { heading: string; href: string; label: string; task: string }> = {
@@ -45,7 +45,7 @@ export default async function CasePage({ params }: Props) {
   const entry = detailedCases.find((item) => item.slug === slug);
   if (!entry) notFound();
   const choice = projectChoices[slug];
-  const exactModelPath = slug === "coffee-combo" ? "/products/d8/d8/" : slug === "litsey" ? "/products/cafe-racer/cafe-racer/" : null;
+  const exactModelPath = caseModelHref(entry);
   const title = `${entry.name.value} — ${entry.city.value}`;
   const coverPhoto = entry.photos.find((photo) => photo.value === entry.cover);
   const gallery = entry.photos.filter((photo) => photo.value !== entry.cover);
@@ -71,7 +71,7 @@ export default async function CasePage({ params }: Props) {
           {slug === "litsey" && <section><h2>Открытая стойка с Café Racer</h2><p>При выборе машины для кафе с посадкой и выпечкой проверьте глубину рабочей поверхности, место для молочной станции и порядок выдачи. В <a href="/products/cafe-racer/">линейке Café Racer</a> можно сравнить число групп, а в <a href="/products/cafe-racer/cafe-racer/#product-availability">таблице исполнений</a> — отделки, цены и наличие.</p></section>}
           {["utk-xsai","coffee-combo","litsey"].includes(slug) && <section id="project-economics"><h2>Как оценить похожий проект по собственному меню</h2>{slug==="utk-xsai" ? <p>Кофейная зона XSAI использует Zoe для эспрессо, отдельно есть фильтр и холодные напитки. При расчёте подобной точки учитывайте только напитки, которые будут готовиться на рожковой машине. Состав комплекта и загрузку оцените по своему помещению.</p> : slug==="coffee-combo" ? <p>В Coffee Combo три бариста и D8 на три группы. Для сопоставления запишите фактическое количество заказов и ожидания готового рожка, затем сравните смету 2GR и 3GR. Отдельно учтите обслуживание и электроэнергию.</p> : <p>В кафе Лицей Café Racer используется в формате с выпечкой, завтраками и горячими блюдами. При планировании похожего проекта считайте кофейные напитки отдельно от выручки кухни и учитывайте одновременные заказы в зале и навынос.</p>}<p><a href="/guide/ekonomika-kofejni/#business-economics">Рассчитать себестоимость чашки и вложения для своего заведения</a> · <a href="/guide/kofemashina-dlya-kofejni/#daily-capacity">Проверить пиковую нагрузку</a></p></section>}
           {entry.quote && <blockquote>«{entry.quote.value}»</blockquote>}
-          {entry.model ? <p>Характеристики и доступные версии — на странице <a href={exactModelPath ?? `/products/${entry.model.family}/`}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
+          {entry.model ? <p>Характеристики и доступные версии — на странице <a href={exactModelPath}>Sanremo {entry.model.value}</a>.</p> : <p>Кофемашины и доступные исполнения — в <a href="/products/">каталоге Sanremo</a>. Адреса партнёров для знакомства с оборудованием — в разделе <a href="/dealers/?filter=showroom">«Шоурумы»</a>.</p>}
         </div>
         <div className={`case-gallery${hasPhotoDimensions ? " case-gallery-proportional" : ""}`} aria-label="Фотографии проекта">{gallery.map((photo, index) => <figure key={photo.value} className={photo.width && photo.height && photo.width > photo.height ? "case-photo-landscape" : undefined} style={hasPhotoDimensions && photo.width && photo.height ? { aspectRatio: `${photo.width}/${photo.height}` } : undefined}><ResponsiveImage src={photo.value} alt={photo.alt ?? `${entry.name.value} — фото ${index + 2}`} width={photo.width ?? 1536} height={photo.height ?? 1024} sizes={photo.width && photo.height && photo.width > photo.height && hasPhotoDimensions ? "90vw" : hasPhotoDimensions ? "(max-width: 620px) 100vw, (max-width: 980px) 50vw, 33vw" : "(max-width: 620px) 100vw, 50vw"} /></figure>)}</div>
         <aside className={styles.next}>

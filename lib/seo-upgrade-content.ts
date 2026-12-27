@@ -952,7 +952,7 @@ export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
     ]
   },
   "/products/zoe/": {
-    "title": "Кофемашины Sanremo Zoe — Competition, Compact, SED и SAP, цены",
+    "title": "Кофемашины Sanremo Zoe — цены, Competition, Compact, SED и SAP",
     "description": "Sanremo Zoe Competition, Compact, SED и SAP: цены, наличие, высота групп и дозирование. У Competition Tall ширина 720 мм, у Compact — 520 мм.",
     "h1": "Кофемашины Sanremo Zoe для кофейни",
     "intro": "Sanremo Zoe выбирают с учётом меню, работы бариста и места на стойке. Опишите сценарий кофейни, затем сравните исполнения.",
@@ -1560,7 +1560,7 @@ export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
   },
   "/guide/kofemashina-dlya-kofejni/": {
     "title": "Как выбрать кофемашину для кофейни на 50–500 чашек в день — Sanremo",
-    "description": "Расчёт пика для 50, 100, 200, 300 и 500 чашек в день. Выбор числа групп, моделей Zoe, D8, D8 PRO и Café Racer по меню и организации стойки.",
+    "description": "Профессиональная кофемашина для кофейни на 50–500 чашек: выбор групп, контрольная серия напитков, подключение, сравнение Zoe, D8, D8 PRO и Café Racer.",
     "h1": "Как выбрать кофемашину для кофейни",
     "intro": "Начните с пикового часа и меню: машина должна соответствовать темпу команды, доле молочных напитков и месту на стойке.",
     "sections": [
@@ -1685,8 +1685,8 @@ export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
     ]
   },
   "/guide/dvuhgruppnaya-kofemashina/": {
-    "title": "Двухгрупповые профессиональные кофемашины — цены, 220/380 В, Sanremo",
-    "description": "Как выбрать двухрожковую профессиональную кофемашину: цены, наличие, 220/380 В, высокая группа и габариты конкретных исполнений Zoe, D8 и Café Racer.",
+    "title": "Двухгруппная рожковая кофемашина для кофейни — выбор и цены",
+    "description": "Как выбрать профессиональную двухрожковую кофемашину: поток, бойлер, пар, питание. Сравнение Zoe Competition, D8, D8 PRO и Café Racer, цены и наличие.",
     "h1": "Двухгруппная кофемашина: когда она нужна",
     "intro": "Две группы полезны, когда двум бариста нужно работать рядом в один пик и не мешать друг другу на стойке.",
     "sections": [

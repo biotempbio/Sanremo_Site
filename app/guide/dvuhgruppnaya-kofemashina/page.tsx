@@ -16,7 +16,7 @@ import { articleSchema, jsonLd } from "@/lib/seo";
 import { stockSummary } from "@/lib/format";
 
 const path = "/guide/dvuhgruppnaya-kofemashina/";
-const title = "Двухгруппная кофемашина для кофейни — как выбрать, модели Sanremo";
+const title = "Двухгруппная рожковая кофемашина для кофейни — выбор и цены";
 const description = "Как выбрать двухгруппную кофемашину Sanremo: поток, тип бойлера, пар, питание и управление. Сравнение доступных моделей, цен и наличия в Москве.";
 export const metadata: Metadata = pageMetadata("/guide/dvuhgruppnaya-kofemashina/", { title, description });
 

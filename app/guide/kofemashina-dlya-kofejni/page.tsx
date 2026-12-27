@@ -1,3 +1,4 @@
+import { ShiftAcceptance } from "@/app/components/ShiftAcceptance";
 import { CapacityScenarios } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
 import { PeakLoad } from "../CafePlanning";
@@ -11,7 +12,7 @@ import { VOLUME_BANDS, modelBySlug } from "@/lib/catalog";
 import { articleSchema, jsonLd } from "@/lib/seo";
 
 const headline = "Как выбрать кофемашину для кофейни: 7 шагов";
-const description = "Пошаговый выбор кофемашины для кофейни: поток, группы, бойлеры, волюметрика, молочное меню, подключение, цены, сервис и линейки Sanremo.";
+const description = "Профессиональная кофемашина для кофейни на 50–500 чашек: выбор групп, контрольная серия напитков, подключение, сравнение Zoe, D8, D8 PRO и Café Racer.";
 export const metadata: Metadata = pageMetadata("/guide/kofemashina-dlya-kofejni/", { title: headline, description });
 
 export default function CafeGuide() {
@@ -61,6 +62,7 @@ export default function CafeGuide() {
       <p><a href="/compare/#commercial-reference">Сравните Zoe, D8, D8 PRO и Café Racer по техническим параметрам и текущим ценам</a>.</p>
       <p>Когда известен прогноз продаж, <a href="/guide/ekonomika-kofejni/#business-economics">сравните себестоимость чашки, безубыточность и окупаемость оборудования</a> при одинаковом меню.</p>
       <CoreModelSelection />
+      <ShiftAcceptance />
       <PeakLoad />
       <SeoUpgradeBlock path="/guide/kofemashina-dlya-kofejni/" />
       <h3>Как связать поток и число групп?</h3>

@@ -1,6 +1,6 @@
 import styles from "./CaseCard.module.css";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
-import { caseHref, type SanremoCase } from "@/lib/cases";
+import { caseHref, caseModelHref, type SanremoCase } from "@/lib/cases";
 import { CardAction } from "@/app/components/ActionArrow";
 
 export function CaseCard({ entry, compact = false, featured = false, onOpenGallery }: { entry: SanremoCase; compact?: boolean; featured?: boolean; onOpenGallery?: (entry: SanremoCase, index?: number) => void }) {
@@ -24,7 +24,7 @@ export function CaseCard({ entry, compact = false, featured = false, onOpenGalle
         {entry.address && <p className="case-card-location">{entry.address.value}</p>}
         <p className="case-card-description">{entry.summary.value}</p>
         <div className={previews ? `case-card-foot ${styles.foot}` : "case-card-foot"}>
-          {entry.model ? <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}{entry.groups ? ` · ${entry.groups.value} гр.` : ""}</a> : <span>Оборудование Sanremo</span>}
+          {entry.model ? <a href={caseModelHref(entry)}>Sanremo {entry.model.value}{entry.groups ? ` · ${entry.groups.value} гр.` : ""}</a> : <span>Оборудование Sanremo</span>}
           {previews ? <details className={styles.gallery}>
             <summary className="case-card-gallery-link">Все фото · {entry.photos.length}</summary>
             <div className={styles.frames}>
@@ -53,7 +53,7 @@ export function CaseCard({ entry, compact = false, featured = false, onOpenGalle
       {!compact && entry.address && <p className="case-card-location">{entry.address.value}</p>}
       {!compact && <p className="small">{entry.summary.value}</p>}
       {(entry.model || entry.page || compact || onOpenGallery) && <div className="case-card-foot">
-        {entry.model && <a href={`/products/${entry.model.family}/`}>Sanremo {entry.model.value}{entry.groups ? ` · ${entry.groups.value} гр.` : ""}</a>}
+        {entry.model && <a href={caseModelHref(entry)}>Sanremo {entry.model.value}{entry.groups ? ` · ${entry.groups.value} гр.` : ""}</a>}
         {onOpenGallery && <button type="button" className="case-card-gallery-link" onClick={() => onOpenGallery(entry)}>Смотреть фото · {entry.photos.length}</button>}
         {(entry.page || compact) && <a className="link-arrow" href={href}><CardAction>{entry.page ? "Смотреть историю" : "Все проекты"}</CardAction></a>}
       </div>}

@@ -109,10 +109,14 @@ export function machineOfferCatalog(name: string, entries: Sku[], family?: Famil
 
 export function familyPriceDescription(family: Family, entries: Sku[]) {
   const prices = entries.map((sku) => sku.rrp).filter((price) => price > 0);
-  const price = prices.length ? `Цена от ${money(Math.min(...prices))}.` : "Цена по запросу.";
+  const stockTwoGroups = entries.filter(sku => sku.groups === 2 && sku.free > 0 && sku.rrp > 0 && (family.slug !== "zoe" || sku.model === "zoe-competition"));
+  const coreFamily = ["zoe", "d8", "cafe-racer"].includes(family.slug);
+  const price = coreFamily && stockTwoGroups.length
+    ? `${family.slug === "zoe" ? "Competition, две группы" : "Две группы"} в наличии от ${money(Math.min(...stockTwoGroups.map(sku => sku.rrp)))}.`
+    : prices.length ? `Цена от ${money(Math.min(...prices))}.` : "Цена по запросу.";
   const purpose: Record<string, string> = {
-    zoe: "для первой кофейни, пекарни и ресторана. Competition, Compact, SED и SAP",
-    d8: "и D8 PRO для растущей кофейни: число групп, оснащение и управление температурой",
+    zoe: "Competition, Compact, SED и SAP: высота групп и дозирование",
+    d8: "(Санремо Д8) и D8 PRO: сравнение групп, температур и габаритов",
     f18: "для интенсивной смены: сравните Single Boiler и мультибойлерную F18 MB",
     "cafe-racer": "(Cafe Racer): мультибойлерная кофемашина с PID, две или три группы и выбор оформления",
     you: "с профилированием экстракции для кофейни, лаборатории и дома",

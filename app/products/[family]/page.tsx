@@ -70,10 +70,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = familyBySlug(family);
   if (!f) return {};
   const entries = modelsOfFamily(family).flatMap((model) => skusOfModel(model.slug));
-  return pageMetadata(`/products/${family}/`, {
+  const meta = pageMetadata(`/products/${family}/`, {
     title: family === "d8" ? "Sanremo D8 и D8 PRO — сравнение кофемашин и выбор модели" : family === "zoe" ? "Кофемашины Sanremo Zoe — Competition, Compact, SED, SAP" : family === "cafe-racer" ? "Кофемашина Sanremo Café Racer (Cafe Racer) — цены и наличие" : `Кофемашина Sanremo ${f.name} — цены и наличие в России`,
     description: familyPriceDescription(f, entries),
   }, officialImageForFamily(f.slug) ?? undefined);
+  if (!["zoe", "d8", "cafe-racer"].includes(family)) return meta;
+  const description = familyPriceDescription(f, entries);
+  return { ...meta, description, openGraph: { ...meta.openGraph, description }, twitter: { ...meta.twitter, description } };
 }
 
 export default async function FamilyPage({ params }: Props) {
