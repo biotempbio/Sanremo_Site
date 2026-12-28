@@ -1,0 +1,6 @@
+.block { margin-block: clamp(24px, 4vw, 48px); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px 30px; }
+.grid > div { display: flex; flex-direction: column; border-top: 1px solid #d5d4ce; padding-block-start: 18px; }
+.block .grid h3 { margin: 0; font-size: 1.24rem; line-height: 1.24; text-wrap: balance; }
+.block .grid p { margin: 10px 0; font-size: 1rem; line-height: 1.5; }
+.grid a { margin-top: auto; display: flex; align-items: center; min-height: 44px; line-height: 1.35; width: fit-content; }

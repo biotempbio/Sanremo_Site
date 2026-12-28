@@ -1,3 +1,4 @@
+import { BuyerDecisions } from "../BuyerDecisions";
 import { BusinessFormats } from "@/app/components/BusinessSelection";
 import { counterMachines } from "@/lib/counter-machines";
 import { ResponsiveImage } from "@/app/components/ResponsiveImage";
@@ -56,6 +57,7 @@ export default function SmallCoffeeShopGuide() {
           <a className="btn" href="/choose/">Подобрать по задаче</a>
         </aside>
       </div>
+      <BuyerDecisions topic="opening" />
       <BusinessFormats kind="small" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(article) }} />
     </main>

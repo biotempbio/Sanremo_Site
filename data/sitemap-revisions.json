@@ -16,8 +16,8 @@
   },
   {
     "path": "app/guide/multiboylernaya-kofemashina/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "0561d2ed1f3c642017b93e5ac583be23aa85822ccc4eb83170b2203d67a6c0fc"
+    "date": "2026-12-28",
+    "sha256": "50926187dc088edefa46df3cd9a4c7ff5a1ed149dc39ed51581a8069d9dcb410"
   },
   {
     "path": "app/guide/ezhednevnaya-chistka-sanremo-d8/page.tsx",
@@ -51,8 +51,8 @@
   },
   {
     "path": "app/guide/kofemashina-dlya-malenkoj-kofejni/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "004cb73f6475c543a68f56e9e6586cda26587700e5836a971d38bae1f429f5a5"
+    "date": "2026-12-28",
+    "sha256": "cecd1e650aa566715bdb0094b77ed2ad1ad639aaaee4ac511c27eea09772a688"
   },
   {
     "path": "app/guide/kupit-lizing-ili-arenda-kofemashiny/page.tsx",
@@ -86,8 +86,8 @@
   },
   {
     "path": "app/solutions/[slug]/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "2cf62c3e9a293e317274130cd0cebbae1d519e1337bbe06973a803bb0f6a8a4a"
+    "date": "2026-12-28",
+    "sha256": "9aada2c3dd0eeb491f6e26b68553a0ff08bbfe368633c32a79ae679a885ef7b8"
   },
   {
     "path": "app/cart/ProposalView.tsx",
@@ -191,8 +191,8 @@
   },
   {
     "path": "lib/catalog.ts",
-    "date": "2026-12-27",
-    "sha256": "5a7d028948bd9b97fc7f11f6451670ff61beb1d19cfcc59785dad1b2c05bac18"
+    "date": "2026-12-28",
+    "sha256": "3090da7a53cf088ff5048b959516242db0e090cd801703c5d58591bcc54f6aee"
   },
   {
     "path": "lib/verified-part-names.mjs",
@@ -221,8 +221,8 @@
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "ad4899a864cdc279ccbc8a49d03f1aea0433c1167c248488ef8ef2bba69a926f"
+    "date": "2026-12-28",
+    "sha256": "450505bb7d7fad4cae037d8cab5f29922b64f48d256a762fa6d22ebcb5b8f5fa"
   },
   {
     "path": "app/guide/oborudovanie-dlya-kofejni/page.tsx",
@@ -231,18 +231,18 @@
   },
   {
     "path": "app/compare/sanremo-vs-victoria-arduino-eagle-one/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "b6428ab69028df08c6db28ffd699facf7308894e0d81bb64945e54af87c1c6db"
+    "date": "2026-12-28",
+    "sha256": "b1a353698f0ce97b8a4c05e1981363e7cf3adc7b3200dcba2bfa16d7a606807f"
   },
   {
     "path": "app/compare/sanremo-vs-la-marzocco-linea/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "c552c6485fe980ee55dfff1a41157b3fa51bba78cfa919e1449f31c9ea033226"
+    "date": "2026-12-28",
+    "sha256": "3b1b4f23060ab4931310a7cdb3115250dce24c2920f2bf43b8f3bb49bb305174"
   },
   {
     "path": "app/compare/sanremo-vs-nuova-simonelli-appia/page.tsx",
-    "date": "2026-12-26",
-    "sha256": "18591f3ffb343aeddf7baf4a18f0346f1f2372fa042f94ff7a9f20c2e916ca4c"
+    "date": "2026-12-28",
+    "sha256": "d8b1161901fc9790bd59cbb167310aeb251de50a34c85e6d0e2e29145565379e"
   },
   {
     "path": "app/components/ModelCare.tsx",
@@ -261,8 +261,8 @@
   },
   {
     "path": "app/compare/sanremo-vs-rancilio-classe-5/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "8a1a713d3ba5cacb788621de9dc21f54b826c45c196628e7a3122913fee389fa"
+    "date": "2026-12-28",
+    "sha256": "7594c978d2eec27272f35b8c803285763beca76061c6b187285bc6d2ed22895e"
   },
   {
     "path": "app/products/x-one/page.tsx",
@@ -281,8 +281,8 @@
   },
   {
     "path": "app/products/[family]/[model]/UnifiedProductCard.tsx",
-    "date": "2026-12-27",
-    "sha256": "1737c1845bd93c4cb374a78a05b69fd593e4fe0d0518f25b1b622444ee63d9b5"
+    "date": "2026-12-28",
+    "sha256": "ae54c09201086c48c04ac0fd142c0ca7084e17e11723a2f6f5386ee4f726adf8"
   },
   {
     "path": "lib/model-faq.ts",
@@ -371,18 +371,18 @@
   },
   {
     "path": "app/guide/dvuhgruppnaya-kofemashina/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "7059c3a92a2e831a3ff9e8930b3cb3f1ae338fd12f65ec75d0fe5ca36c3390a9"
+    "date": "2026-12-28",
+    "sha256": "ef9b325d67dd6ea237c347f8d166c72b95c4c04afd33f8ac38c28dabed8ef2c8"
   },
   {
     "path": "app/guide/ekonomika-kofejni/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "b7ce457331ee4dd7867e071bb566a14d359333de04b938c3e5b0b3a226d1866e"
+    "date": "2026-12-28",
+    "sha256": "82f9fb433c7a86ccc4ad2738c733e2d507b2889fa805900ac43804a47c72843e"
   },
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "a7a49faa8dde30b19571238a5b858587f1469efc314cbd5d17e04346a85e174d"
+    "date": "2026-12-28",
+    "sha256": "3952719d6e149a89929d36267dfed1942acae45dee825143d960a872eeb5e808"
   },
   {
     "path": "app/products/[family]/page.tsx",
@@ -411,8 +411,8 @@
   },
   {
     "path": "app/compare/CompetitorComparison.tsx",
-    "date": "2026-12-27",
-    "sha256": "29e79f55e750a1aba0e8ba38d5d93d73c7ae9af563ae7b7927f89aac69d60b10"
+    "date": "2026-12-28",
+    "sha256": "6202ad1cf73709f1988b4fd3bc9793acd46934d68ebd7267f3b23f8992f40cf2"
   },
   {
     "path": "app/components/HorecaReference.tsx",
@@ -441,8 +441,8 @@
   },
   {
     "path": "app/components/ShopDecisions.tsx",
-    "date": "2026-12-27",
-    "sha256": "3da85c410130e1af24d10b73154ada7ea215f1f67bf72046f0246aeac15ef0d3"
+    "date": "2026-12-28",
+    "sha256": "0cb532a86626b986956581bea998d1b87d578da25af07f2cb941d9c8488d50e1"
   },
   {
     "path": "lib/counter-fit.mjs",

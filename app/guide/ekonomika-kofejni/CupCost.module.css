@@ -1,0 +1,31 @@
+.comparison { scroll-margin-top: 115px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--line);
+  font: 500 16px/1.35 var(--sans);
+}
+.card a { overflow-wrap: anywhere; font-weight: 600; }
+.card small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
+.card strong { display: block; margin: 10px 0 16px; font-size: 20px; }
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.card th, .card td { padding: 8px 4px; text-align: right; }
+.card th:first-child { text-align: left; }
+.card thead { background: var(--gray-bg); }
+.card th { font-weight: 500; }
+.card td { font-weight: 600; color: var(--forest); }
+.card tbody tr + tr { border-top: 1px solid var(--line); }

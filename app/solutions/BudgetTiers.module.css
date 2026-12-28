@@ -1,0 +1,26 @@
+.limit {
+  scroll-margin-top: 114px;
+  min-width: 0;
+}
+.offer {
+  display: grid;
+  gap: 6px 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: baseline;
+}
+.offer + .offer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.offer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  .offer {grid-template-columns: minmax(0, 1fr)}
+}

@@ -40,16 +40,26 @@ test("Comparisons distinguish a single D8 PRO boiler from independent group setp
   assert.ok(!page.includes("Гибридная платформа"));
 });
 
-test("Nonbrand budget answer lists only live two-group offers within the limit", () => {
-  const page = readFileSync("out/solutions/professionalnye-kofemashiny/index.html", "utf8");
-  const valid = products.filter(row => row.free > 0 && row.price > 0 && row.price <= 700000 && row.comparison?.groups === 2);
-  const section = page.split('id="budget-2gr"')[1]?.split("</div>")[0] ?? "";
-  const codes = [...section.matchAll(/sku=(\d+)/g)].map(match => match[1]);
-  assert.equal(!!section, valid.length > 0);
-  assert.equal(new Set(codes).size, codes.length);
-  for (const code of codes) assert.ok(valid.some(row => row.code === code), code);
-  for (const slug of ["zoe-competition", "d8", "d8-pro", "cafe-racer"]) {
-    const eligible = valid.filter(row => row.comparison.slug === slug);
-    if (eligible.length) assert.ok(eligible.some(row => codes.includes(row.code)), slug);
+test("Nonbrand budgets link exact stocked two-group executions once at their first eligible limit", () => {
+  const page = readFileSync("out/solutions/professionalnye-kofemashiny/index.html", "utf8").split("</main>")[0];
+  const section = page.split('id="budget-2gr"')[1]?.split("</table>")[0] ?? "";
+  const rows = [...section.matchAll(/data-budget-limit="(\d+)"([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(rows.map(row => Number(row[1])), [500000, 700000, 1000000, 1200000, 1500000]);
+  const valid = products.filter(row => row.free > 0 && row.price > 0 && row.comparison?.groups === 2);
+  const seen = new Set();
+  let previous = 0;
+  for (const [, value, html] of rows) {
+    const limit = Number(value);
+    for (const [, href, code] of html.matchAll(/href="([^"]*?sku=(\d+)[^"]*)"/g)) {
+      const row = valid.find(item => item.code === code);
+      assert.ok(row && row.price > previous && row.price <= limit, code);
+      assert.equal(href.replaceAll("&amp;", "&"), row.url);
+      assert.ok(!seen.has(row.comparison.slug), code);
+      seen.add(row.comparison.slug);
+    }
+    for (const slug of ["zoe-competition", "d8", "d8-pro", "f18-mb", "f18-sb", "cafe-racer", "opera"]) {
+      if (valid.some(row => row.comparison.slug === slug && row.price <= limit)) assert.ok(seen.has(slug), slug);
+    }
+    previous = limit;
   }
 });

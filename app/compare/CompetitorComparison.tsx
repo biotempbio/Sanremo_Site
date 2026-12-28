@@ -58,7 +58,7 @@ function footprint(name: string, dimensions: string) {
   return { name, width: Number(parts[1]), depth: Number(parts[2].replace(",", ".")) };
 }
 
-export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, rivals, choice, path, children, published, modified = "2026-11-23" }: { checkCounter?: boolean; title: string; lead: string; sanremoSlugs: string[]; rivals: Rival[]; choice: string; path: string; children?: ReactNode; published?: string; modified?: string }) {
+export function CompetitorComparison({ checkCounter, question, title, lead, sanremoSlugs, rivals, choice, path, children, published, modified = "2026-11-23" }: { checkCounter?: boolean; question?: string; title: string; lead: string; sanremoSlugs: string[]; rivals: Rival[]; choice: string; path: string; children?: ReactNode; published?: string; modified?: string }) {
   const ours = sanremoSlugs.map(sanremoColumn);
   const pair = [
     "Прошу сравнить два варианта для одной стойки и рассчитать каждый отдельно.",
@@ -67,7 +67,21 @@ export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, 
   ].join("\n");
   const columns = [...ours.map((item) => ({ name: item.name, href: item.href, rows: item.rows })), ...rivals.map((item) => ({ name: item.name, href: item.specUrl, rows: rivalRows(item) }))];
   return <><Header active="/compare" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/compare/", label: "Сравнение" }, { label: title }]} />
-    <main className="wrap section guide-page competitor-page"><header className="competitor-intro"><p className="eyebrow">Сравнение для кофейни</p><h1>{title}</h1><p className="lead">{lead}</p><p>Сравниваем двухгруппные исполнения. Откройте карточку, чтобы выбрать комплектацию.</p>{checkCounter && <a className="link-arrow" href="#counter-fit">Проверить размеры стойки <ActionArrow /></a>}</header>
+    <main className="wrap section guide-page competitor-page">
+      <header className="competitor-intro">
+        <p className="eyebrow">Сравнение для кофейни</p>
+        <h1>{title}</h1>
+        {question ? (
+          <section id="choice-answer" aria-labelledby="choice-question" style={{ marginTop: 24 }}>
+            <h2 id="choice-question" style={{ fontSize: "clamp(20px, 2vw, 26px)" }}>{question}</h2>
+            <p className="lead">{lead}</p>
+            <p>Цены двухгруппных Sanremo — {ours.map(item => (
+              <a key={item.code} href={item.href} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginRight: 16, textDecoration: "underline", textUnderlineOffset: "4px" }}>{item.name}</a>
+            ))}</p>
+          </section>
+        ) : <><p className="lead">{lead}</p><p>Сравниваем двухгруппные исполнения. Откройте карточку, чтобы выбрать комплектацию.</p></>}
+        {checkCounter && <a className="link-arrow" href="#counter-fit">Проверить размеры стойки <ActionArrow /></a>}
+      </header>
       <section className="competitor-wide">
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Let keyboard users scroll the wide comparison table horizontally. */}
         <div className="competitor-scroll" role="region" aria-label="Таблица сравнения моделей" tabIndex={0}><table className="data competitor-table"><thead><tr><th>Параметр</th>{columns.map((item) => <th key={item.name}><a href={item.href}>{item.name} <ActionArrow /></a></th>)}</tr></thead><tbody>{labels.map((label, index) => <tr key={label}><th>{label}</th>{columns.map((item) => <td key={item.name}>{item.rows[index] ?? "Нет данных"}</td>)}</tr>)}</tbody></table></div><div className="competitor-mobile">{columns.map((item) => <article key={item.name}><h2><a href={item.href}>{item.name} <ActionArrow /></a></h2><dl>{labels.map((label, index) => item.rows[index] ? <div key={label}><dt>{label}</dt><dd>{item.rows[index]}</dd></div> : null)}</dl></article>)}</div></section>
@@ -75,7 +89,11 @@ export function CompetitorComparison({ checkCounter, title, lead, sanremoSlugs, 
         ...rivals.map(item => footprint(item.name, item.dimensions)),
         ...ours.map((item, index) => footprint(item.name, comparisonSpecifications[sanremoSlugs[index]].dimensions)),
       ]} />}
-      <section className="competitor-reading"><h2>Как выбрать по задаче</h2><p>{choice}</p><p>Для проекта с несколькими сортами сравните управление температурой, для молочного меню — пар и работу бариста в пиковый час. До заказа проверьте питание, место на стойке и сервис в вашем городе. Для планировки используйте <a href="/documents/">монтажный чертёж нужной версии</a>; суммарный объём бойлеров не равен объёму парового бойлера.</p>{children}<h2>Сравнение на одинаковом рабочем цикле</h2><p>{sanremoSlugs.includes("cafe-racer") ? "Для оценки мультибойлерной машины задайте два рецепта и повторите серию эспрессо вместе с молочными напитками. Сравните управление температурой и доступ к пару." : sanremoSlugs.includes("d8-pro") ? "Задайте одинаковый температурный рецепт на обеих машинах, затем проверьте второй рецепт. Сопоставьте число перенастроек, доступ к группам и время ожидания." : "Проверьте воспроизводимость запрограммированной порции и серию напитков с молоком. Сравните время ожидания, высоту стакана и место под питчер."} На каждой машине используйте одинаковое зерно, помол и размер порций.</p><p><a href="/guide/kofemashina-dlya-kofejni/#shift-acceptance">План контрольной серии</a> · <a href="/prices/#investment-gaps">Разница в бюджете выбранных Sanremo</a></p><h2>Документы для подготовки стойки</h2>
+      <section className="competitor-reading"><h2>Как выбрать по задаче</h2><p>{choice}</p>
+        {question ? <p>Сверьте <a href="/documents/">монтажный чертёж выбранной версии</a> с планом стойки.</p> : (<p>Для проекта с несколькими сортами сравните управление температурой, для молочного меню — пар и работу бариста в пиковый час. До заказа проверьте питание, место на стойке и сервис в вашем городе. Для планировки используйте <a href="/documents/">монтажный чертёж нужной версии</a>; суммарный объём бойлеров не равен объёму парового бойлера.</p>)}
+        {children}
+        {!question && <><h2>Сравнение на одинаковом рабочем цикле</h2><p>{sanremoSlugs.includes("cafe-racer") ? "Для оценки мультибойлерной машины задайте два рецепта и повторите серию эспрессо вместе с молочными напитками. Сравните управление температурой и доступ к пару." : sanremoSlugs.includes("d8-pro") ? "Задайте одинаковый температурный рецепт на обеих машинах, затем проверьте второй рецепт. Сопоставьте число перенастроек, доступ к группам и время ожидания." : "Проверьте воспроизводимость запрограммированной порции и серию напитков с молоком. Сравните время ожидания, высоту стакана и место под питчер."} На каждой машине используйте одинаковое зерно, помол и размер порций.</p></>}
+        <p><a href="/guide/kofemashina-dlya-kofejni/#shift-acceptance">План контрольной серии</a> · <a href="/prices/#investment-gaps">Разница в бюджете выбранных Sanremo</a></p><h2>Документы для подготовки стойки</h2>
         <ul>{ours.filter(item => item.source).map(item =>
           <li key={item.name}><a href={item.source}>Sanremo {item.name} · документация</a></li>
         )}</ul>

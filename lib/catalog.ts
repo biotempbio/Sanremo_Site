@@ -147,6 +147,7 @@ interface Catalog {
 
 const catalog = raw as unknown as Catalog;
 type ApiProduct = {
+  priceDataAsOf?: string | null; stockDataAsOf?: string | null;
   code: string; name: string; kind: "machine" | "grinder" | "part"; tier: number;
   modelSlug: string | null; vendorCode: string | null; category: string; categoryGroup: string;
   model?: string | null;
@@ -442,4 +443,14 @@ export function partNodes(): { node: string; count: number }[] {
   return [...map.entries()]
     .map(([node, count]) => ({ node, count }))
     .sort((a, b) => b.count - a.count);
+}
+
+// A partial sync can retain the previous observation for individual codes.
+export function skuDates(code: string) {
+  const row = apiProducts.find(item => item.code === code);
+  if (!row) return null;
+  return {
+    price: (row.priceDataAsOf ?? PRICE_DATE_ISO).slice(0, 10),
+    stock: (row.stockDataAsOf ?? STOCK_DATE_ISO).slice(0, 10),
+  };
 }

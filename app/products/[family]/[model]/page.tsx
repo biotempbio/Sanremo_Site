@@ -5,7 +5,7 @@ import { ModelVisual } from "@/app/components/BusinessSelection";
 import { CoreModelDecision } from "@/app/components/CoreModelDecision";
 import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
 import { cardDimensions, cardGuide } from "@/lib/card-guide";
-import { CatalogStamp } from "@/app/components/CatalogStamp";
+import { CatalogStamp, skuObservation } from "@/app/components/CatalogStamp";
 import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { GroupOffers } from "@/app/components/GroupOffers";
 import { NodeLinks } from "@/app/parts/NodeLinks";
@@ -128,6 +128,7 @@ export default async function ModelPage({ params }: Props) {
       webp: entry.webp.map(source), avif: entry.avif?.map(source) });
   }
   const pickerSkus: CardSku[] = sk.map((s) => ({
+    stamp: skuObservation(s.code),
     code: s.code, vendorCode: s.vendorCode, groups: s.groups,
     groupHeight: s.groupHeight, color: s.color, colorHex: s.colorHex, edition: s.edition,
     options: shared(s.options), rrp: s.rrp, free: s.free,
@@ -201,7 +202,8 @@ export default async function ModelPage({ params }: Props) {
       />
       <main>
         <section className="wrap unified-product-shell">
-          <UnifiedProductCard venue={venue} band={band} stamp={<CatalogStamp url={productSchema.url} name={productSchema.name} />}
+          <CatalogStamp url={productSchema.url} name={productSchema.name} codes={sk.map(item => item.code)} />
+          <UnifiedProductCard venue={venue} band={band}
             skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? buyerIntro[m.slug] ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 

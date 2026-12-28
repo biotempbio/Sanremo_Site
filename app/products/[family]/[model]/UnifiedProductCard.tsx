@@ -14,7 +14,7 @@ import { LeadForm } from "@/app/components/LeadForm";
 import { formatPrice, pluralize } from "@/lib/format";
 import type { PickerSku } from "./ConfigPicker";
 
-export type CardSku = Omit<PickerSku, "title" | "availability" | "description"> & { photo?: ImageVariants };
+export type CardSku = Omit<PickerSku, "title" | "availability" | "description"> & { photo?: ImageVariants; stamp?: React.ReactNode };
 
 function stock(item: CardSku) {
   if (item.free >= 3) return `В наличии · на складе ${item.free} шт`;
@@ -94,8 +94,8 @@ const workflow: Record<string, [string, string]> = {
   opera: ["Сравнение рецептов", "Помпа в группе и профилирование помогают сравнивать экстракцию одного зерна при разных настройках. Для чистоты сравнения оставьте дозу и помол одинаковыми."],
 };
 
-export default function UnifiedProductCard({ skus, modelName, modelSlug, familyName, territory, architecture, venue, band, stamp }: {
-  venue?: string; band?: string; stamp: React.ReactNode;
+export default function UnifiedProductCard({ skus, modelName, modelSlug, familyName, territory, architecture, venue, band }: {
+  venue?: string; band?: string;
   skus: CardSku[]; modelName: string; modelSlug: string; familyName: string; territory: string; architecture: string;
 }) {
   const groupsAvailable = useMemo(() => [...new Set(skus.map((item) => item.groups).filter((value): value is number => Boolean(value)))].sort(), [skus]);
@@ -159,7 +159,7 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
     <section className="unified-product-hero" ref={heroRef} id="product-overview">
       <div className="unified-product-gallery"><SkuPhoto entry={current.photo} src={current.image} alt={current.imageExact ? `Sanremo ${title} · ${article}` : `Sanremo ${modelName} — фото модели`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} eager priority label={current.imageCaption ?? (current.imageExact ? title : "Фото этого исполнения скоро добавим")} /></div>
       <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1>
-        <ProductPurchase stamp={stamp} code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
+        <ProductPurchase stamp={current.stamp} code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
         {stockedMinimum && <p className="core-offer-context" id="core-stocked-minimum">Двухгрупповые исполнения в наличии от <strong>{formatPrice(stockedMinimum.rrp)}</strong> · {label(stockedMinimum)} · <a href={`?sku=${encodeURIComponent(stockedMinimum.code)}&groups=2`}>{stockedMinimum.vendorCode || stockedMinimum.code}</a>. Выше указана цена выбранного исполнения.</p>}
         {modelSlug === "zoe-competition" && current.boilerTotal && <p className="core-offer-context" id="selected-boiler-volume">Бойлер выбранного артикула {article} — {current.boilerTotal} л. <a href="#zoe-boilers">Сравнить поколения 7 и 9 л</a>.</p>}
         {earlyBuyerAnswer && <p className="unified-product-lead">{territory}</p>}

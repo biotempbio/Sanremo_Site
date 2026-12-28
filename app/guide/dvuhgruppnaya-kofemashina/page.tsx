@@ -1,3 +1,4 @@
+import { BuyerDecisions } from "../BuyerDecisions";
 import { GroupDiagram } from "./GroupDiagram";
 import { TwoGroupShortlist } from "./TwoGroupShortlist";
 import { ElectricalSelection } from "@/app/components/BusinessSelection";
@@ -57,7 +58,7 @@ export default function TwoGroupGuide() {
         <a className="btn btn-solid" href="#two-group-prices">Цены и наличие</a>
         <a className="btn" href="#power-choice">Подобрать по подключению</a>
       </nav>
-      <section className="guide-reading" id="two-group-selection"><h2>Какую двухгруппную рожковую кофемашину купить для кофейни</h2>
+      <section className="guide-reading" id="two-group-selection"><h2>Двухрожковая кофемашина для кофейни. Как выбрать две группы</h2>
         <p>Проверьте два заказа подряд. Если второй рожок уже готов, пока через первый ещё идёт пролив, вторая группа сократит ожидание. Если свободная группа ждёт помола или молока, сначала <a href="/guide/kofemashina-dlya-kofejni/#rush-test">замерьте нагрузку за 15 минут</a>.</p>
         <TwoGroupShortlist />
       </section>
@@ -111,6 +112,7 @@ export default function TwoGroupGuide() {
       <div className="guide-model-cards">{rows.slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <ResponsiveImage src={offer.image} width={240} height={130} sizes="(max-width:760px) 45vw, 230px" alt={`Sanremo ${model.name} · 2 группы`} />}<span>{model.name} · 2 группы</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
       <p className="guide-note"><a href="/compare/sanremo-vs-rancilio-classe-5/">Сравнить Zoe и D8 с Rancilio Classe 5 USB Tall</a>. Если на стойке уже стоит Appia Life, <a href="/compare/sanremo-vs-nuova-simonelli-appia/">сравните габариты и подключение с двухгруппной Sanremo</a> до заказа машины.</p>
+      <BuyerDecisions topic="groups" />
       <GuideRequest topic="two" />
     <FaqBlock questions={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Двухгруппная кофемашина: кому подходит и как выбрать", description, path, { modified: "2026-12-27" })) }} />

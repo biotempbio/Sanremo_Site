@@ -1,3 +1,4 @@
+import { BuyerDecisions } from "../BuyerDecisions";
 import { HeatChoice } from "@/app/components/ShopDecisions";
 import { ThermalDiagram } from "@/app/components/BarDecisions";
 import { BoilerArchitecture } from "@/app/components/BusinessSelection";
@@ -69,6 +70,7 @@ export default function MultiboilerGuide() {
       <p className="guide-note">Характеристики подключения смотрите в карточке выбранной версии.</p>
       <div className="guide-model-cards">{rows.filter((row) => row.price).slice(0, 4).map(({model, price, offer}) => <a className="guide-model-card" href={offer?.href ?? `/products/${model.family}/${model.slug}/`} key={model.slug}>{offer?.image && <ResponsiveImage src={offer.image} width={240} height={130} sizes="(max-width:760px) 45vw, 230px" alt={`Sanremo ${model.name} · ${offer.sku.groups} гр.`} />}<span>{model.name} · {offer?.sku.groups} гр.</span><small>{money(price)} →</small></a>)}</div>
       <div className="guide-actions"><a className="btn btn-solid" href="/choose/">Подобрать машину</a><a className="btn" href="/dealers/">Найти дилера</a></div>
+      <BuyerDecisions topic="heat" />
       <FaqBlock questions={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema("Мультибойлерная кофемашина: что это и когда нужна", description, path, { modified: "2026-12-27" })) }} />
     </article></main><Footer /></>;

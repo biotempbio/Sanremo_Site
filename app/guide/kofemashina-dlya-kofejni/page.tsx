@@ -1,3 +1,4 @@
+import { BuyerDecisions } from "../BuyerDecisions";
 import { ShiftAcceptance } from "@/app/components/ShiftAcceptance";
 import { CapacityScenarios } from "@/app/components/BusinessSelection";
 import { CoreModelSelection } from "@/app/components/CoreModelDecision";
@@ -133,6 +134,7 @@ export default function CafeGuide() {
       <p>Запишите поток по часам и структуру меню. Выберите число рабочих мест и проверьте габариты бара. Отметьте, нужен ли отдельный контроль рецептов. Сверьте напряжение, мощность, водоподвод и место для фильтрации. Сравните две-три версии по цене и наличию. Для окончательного выбора сверьте характеристики в карточке и передайте дилеру артикулы для обсуждения поставки и запуска.</p>
       <p>Для сети сохраните выбранные исполнения: внутри одной линейки они различаются числом групп, подключением, ценой и наличием.</p>
       <p>Если вы пока не знаете, с какой линейки начать, пройдите <a href="/choose/">подбор по шести вопросам</a>. Он покажет подходящие модели без передачи контактов. Результат поможет обсудить покупку с официальным дилером.</p>
+      <BuyerDecisions topic="peak" />
       <RelatedReading />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(headline, description, "/guide/kofemashina-dlya-kofejni/", { modified: "2026-12-27" })) }} />
     </article></main><Footer /></>;
