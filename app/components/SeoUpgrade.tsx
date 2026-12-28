@@ -7,6 +7,7 @@ type SeoUpgradeBlockProps = {
   path: string;
   includeIntro?: boolean;
   includeFaq?: boolean;
+  openFaqCount?: number;
 };
 
 function safeInternalPath(href: string) {
@@ -25,7 +26,7 @@ function sectionId(id: string) {
   return `seo-upgrade-${safe || "section"}`;
 }
 
-export function SeoUpgradeBlock({ path, includeIntro = true, includeFaq = true }: SeoUpgradeBlockProps) {
+export function SeoUpgradeBlock({ path, includeIntro = true, includeFaq = true, openFaqCount }: SeoUpgradeBlockProps) {
   if (!Object.prototype.hasOwnProperty.call(seoUpgradeContent, path)) return null;
 
   const content = seoUpgradeContent[path];
@@ -52,7 +53,7 @@ export function SeoUpgradeBlock({ path, includeIntro = true, includeFaq = true }
       </section>)}
     </div>
 
-    {includeFaq && content.faq.length ? <FaqBlock questions={content.faq} title="Частые вопросы" schema /> : null}
+    {includeFaq && content.faq.length ? <FaqBlock openCount={openFaqCount} questions={content.faq} title="Частые вопросы" schema /> : null}
 
     {links.length ? <nav className={styles.related} aria-label="Связанные материалы">
       <h2>Продолжить выбор</h2>

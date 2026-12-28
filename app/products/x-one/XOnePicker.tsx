@@ -27,7 +27,7 @@ const benefits = [
   { icon: "recipes", title: "До 12 рецептов", text: "Сенсорный экран 4,3 дюйма сохраняет настройки для разных сортов зерна." },
 ] as const;
 
-export default function XOnePicker({ variants, entries }: { variants: XOneVariant[]; entries: XOneEntry[] }) {
+export default function XOnePicker({ variants, entries, stamp }: { stamp: React.ReactNode; variants: XOneVariant[]; entries: XOneEntry[] }) {
   const defaultColor = preferredGrinder(variants).color;
   const [color, setColor] = useState<XOneColor>(defaultColor);
   const [heroVisible, setHeroVisible] = useState(true);
@@ -67,7 +67,7 @@ export default function XOnePicker({ variants, entries }: { variants: XOneVarian
       </div>
       <div className="xone-detail-summary">
         <p className="eyebrow">Профессиональная кофемолка Sanremo</p><h1>Кофемолка Sanremo <span style={{ whiteSpace: "nowrap" }}>X-One</span></h1>
-        <ProductPurchase code={current.price ? current.codes[0] : undefined} price={price} status={status} request="#xone-request" />
+        <ProductPurchase stamp={stamp} code={current.price ? current.codes[0] : undefined} price={price} status={status} request="#xone-request" />
         <div className="xone-detail-select"><h2>Цвет корпуса</h2><div className="xone-color-buttons" role="group" aria-label="Цвет кофемолки">{variants.map((variant) => <button key={variant.color} type="button" aria-pressed={color === variant.color} onClick={() => choose(variant.color)}><i className={variant.color === "Nero" ? "xone-swatch nero" : "xone-swatch white"} aria-hidden="true" />{variant.color}</button>)}</div></div>
         <p className="xone-detail-lead"><strong>Три бункера в одной кофемолке.</strong> Два основных по 1,2 кг для двух сортов эспрессо и фронтальный для третьего зерна — декафа, сезонного лота или фильтра.</p>
         <div className="xone-quick-facts" aria-label="Главные характеристики"><span><Icon kind="beans" />3 бункера</span><span><Icon kind="weight" />Взвешивание зерна</span><span><Icon kind="burr" />Жернова 98 мм</span><span><Icon kind="recipes" />12 рецептов</span></div>

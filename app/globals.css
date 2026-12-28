@@ -1957,3 +1957,22 @@ main .price-quote { display: flex; width: fit-content; min-height: 44px; margin-
 .sanremo-buying-terms nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--forest); text-decoration: underline; }
 .core-offer-context { margin: 12px 0 0; font: 400 14px/1.5 var(--text); overflow-wrap: anywhere; }
 .core-offer-context a { text-decoration: underline; }
+
+/* Product pages: keep the data dates next to the price and the FAQ readable without JS. */
+.catalog-stamp { display:block; margin-top:6px; color:var(--muted); font:400 13px/1.5 var(--text); }
+.catalog-stamp time, .catalog-stamp span { white-space:nowrap; }
+.catalog-stamp span:first-child { margin-right:8px; }
+.unified-product-availability .model-equipment { white-space:normal; line-height:1.4; }
+.unified-product-availability .data td:nth-child(2) { min-width:200px; max-width:28em; }
+.model-questions { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); }
+.model-questions details { border-top:1px solid var(--line-strong); }
+.model-questions summary { min-height:44px; padding:11px 0; cursor:pointer; font:600 15.5px/1.45 var(--sans); }
+.model-questions details .small { margin:0 0 14px; line-height:1.5; }
+@media(max-width:800px) {
+  .model-questions { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:620px) {
+  .unified-product-availability .data td:nth-child(2) { min-width:0; max-width:none; grid-column:1/-1; grid-row:2; }
+  .unified-product-availability .data td:first-child { grid-column:1; overflow-wrap:anywhere; }
+  .unified-product-availability .data td:nth-child(3) { grid-column:2; grid-row:1; text-align:right; }
+}

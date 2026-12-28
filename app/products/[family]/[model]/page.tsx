@@ -4,7 +4,8 @@ import { ModelEconomics } from "@/app/components/ModelEconomics";
 import { ModelVisual } from "@/app/components/BusinessSelection";
 import { CoreModelDecision } from "@/app/components/CoreModelDecision";
 import { isStainlessZoe } from "@/lib/verified-product-facts.mjs";
-import { verifiedCoreDimensions } from "@/lib/comparison-specifications";
+import { cardDimensions, cardGuide } from "@/lib/card-guide";
+import { CatalogStamp } from "@/app/components/CatalogStamp";
 import { StockedTwoGroup, stockedTwoGroup } from "@/app/components/StockedTwoGroup";
 import { GroupOffers } from "@/app/components/GroupOffers";
 import { NodeLinks } from "@/app/parts/NodeLinks";
@@ -108,7 +109,7 @@ export default async function ModelPage({ params }: Props) {
   const cities = dealerCities().slice(0, 8);
   const currentLineSlug = m.family === "d8" ? "d8" : m.family === "zoe" ? "zoe-competition" : m.slug;
   const d8Copy = family === "d8" ? seoPackageApprovedCopy[`/products/d8/${m.slug}/`] : undefined;
-  const questions = [...modelQuestions(m), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])];
+  const { questions, openCount, venue, band } = cardGuide(m, sk, [...modelQuestions(m), ...(d8Copy ? approvedQuestions(d8Copy.path) : [])]);
   const modelDocuments = documentsForModel(m.slug);
 
   // Flight reuses references; repeated specification blocks need only one payload.
@@ -131,8 +132,7 @@ export default async function ModelPage({ params }: Props) {
     groupHeight: s.groupHeight, color: s.color, colorHex: s.colorHex, edition: s.edition,
     options: shared(s.options), rrp: s.rrp, free: s.free,
     power: s.power, voltage: s.voltage, boilerTotal: s.boilerTotal,
-    sizeNet: shared(verifiedCoreDimensions(s.model, s.groups, s.groupHeight) ??
-      (s.model === "d8" || (s.model === "zoe-compact" && s.groups === 2) ? null : s.sizeNet)), weightNet: s.weightNet,
+    sizeNet: shared(cardDimensions(s)), weightNet: s.weightNet,
     secondaryProps: shared(s.model === "zoe-compact" && s.groups === 2
       ? [{ name: "Ширина корпуса", value: "530 мм" }, ...(s.secondaryProps ?? [])]
       : s.secondaryProps ?? []), descriptionBlocks: shared(showDescription(s.descriptionBlocks ?? [], s.description ?? "", m.name)),
@@ -201,7 +201,8 @@ export default async function ModelPage({ params }: Props) {
       />
       <main>
         <section className="wrap unified-product-shell">
-          <UnifiedProductCard skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? buyerIntro[m.slug] ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
+          <UnifiedProductCard venue={venue} band={band} stamp={<CatalogStamp url={productSchema.url} name={productSchema.name} />}
+            skus={pickerSkus} modelName={m.name} modelSlug={m.slug} familyName={f.name} territory={d8Copy?.intro ?? buyerIntro[m.slug] ?? modelSearchDescription(m)} architecture={architectureForModel(m)} />
         </section>
 
         {["zoe-competition", "d8", "d8-pro", "cafe-racer"].includes(m.slug) &&
@@ -386,14 +387,14 @@ export default async function ModelPage({ params }: Props) {
 
         {/* 7.2.11 — FAQ + дилеры */}
         <section className="section bg-petrol">
-          <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: "clamp(24px,4vw,64px)" }}>
+          <div className="wrap model-questions">
             <div>
               <p className="eyebrow">Частые вопросы</p>
               <h2 style={{ marginBottom: 24 }}>О покупке и эксплуатации {m.name}</h2>
-              {questions.map(({ question, answer }) => (
-                <details key={question} style={{ borderTop: "1px solid var(--line-strong)", padding: "14px 0" }}>
-                  <summary style={{ cursor: "pointer", fontFamily: "var(--sans)", fontWeight: 600, fontSize: 15.5 }}>{question}</summary>
-                  <p className="small" style={{ margin: "10px 0 0" }}>{answer}</p>
+              {questions.map(({ question, answer }, index) => (
+                <details key={question} open={index < openCount}>
+                  <summary>{question}</summary>
+                  <p className="small">{answer}</p>
                 </details>
               ))}
               <p style={{ marginTop: 20 }}><a href="/faq/">Все вопросы о покупке и сервисе →</a></p>

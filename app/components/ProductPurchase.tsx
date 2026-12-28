@@ -9,6 +9,7 @@ import { stockChoice } from "./ProductPurchaseChoice.mjs";
 import { AddToCart } from "./CartControls";
 
 type Props = {
+  stamp: React.ReactNode;
   code?: string;
   price: string;
   status: string;
@@ -35,13 +36,14 @@ function AvailableChoice({ code }: { code: string }) {
   </div>;
 }
 
-export function ProductPurchase({ code, price, status, article, request }: Props) {
+export function ProductPurchase({ stamp, code, price, status, article, request }: Props) {
   return <div className="product-purchase">
     <div className="product-offer" aria-live="polite" aria-atomic="true">
       <strong>{price}</strong>
       <span>{status}</span>
       {article && <small>Артикул {article}</small>}
     </div>
+    {stamp}
     <div className="product-options">
       {code ? <AddToCart key={code} code={code} /> : <a className="btn btn-solid" href={request}>Узнать цену</a>}
       <a className="btn" href={code ? `/dealers/?sku=${encodeURIComponent(code)}#partners` : "/dealers/"} data-analytics-action="dealer-buy">Где купить</a>

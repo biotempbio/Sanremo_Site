@@ -11,10 +11,10 @@ export function RelatedReading() {
   </section>;
 }
 
-export function FaqBlock({ questions, title = "Частые вопросы", schema = true }: { questions: (Question & { actionHref?: string; actionLabel?: string })[]; title?: string; schema?: boolean }) {
+export function FaqBlock({ questions, title = "Частые вопросы", schema = true, openCount = 0 }: { openCount?: number; questions: (Question & { actionHref?: string; actionLabel?: string })[]; title?: string; schema?: boolean }) {
   return <section className="guide-faq" aria-label={title || "Частые вопросы"}>
     {title ? <h2>{title}</h2> : null}
-    {questions.map(({ question, answer, actionHref, actionLabel }) => <details key={question}>
+    {questions.map(({ question, answer, actionHref, actionLabel }, index) => <details key={question} open={index < openCount}>
       <summary>{question}</summary><p>{answer}{actionHref ? <> <a href={actionHref}>{actionLabel ?? "Оставить заявку"} →</a></> : null}</p>
     </details>)}
     {schema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(questions)) }} /> : null}

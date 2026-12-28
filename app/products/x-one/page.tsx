@@ -6,6 +6,7 @@ import { Header, Footer } from "../../components/Chrome";
 import { Crumbs } from "../../components/Bits";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import { X_ONE_META_DESCRIPTION, X_ONE_SEARCH_DESCRIPTION, xOneEntries, xOneVariants, xOneEntryColor, xOneProductPath, xOneProductImage } from "@/lib/x-one";
+import { CatalogStamp } from "@/app/components/CatalogStamp";
 import XOnePicker from "./XOnePicker";
 import { SeoUpgradeBlock } from "../../components/SeoUpgrade";
 
@@ -33,11 +34,11 @@ export default function XOnePage() {
       },
     })),
   };
-  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker variants={xOneVariants} entries={xOneEntries} />{spares.length > 0 && <section className="wrap section-tight">
+  return <><Header active="/products" /><Crumbs items={[{ href: "/", label: "Главная" }, { href: "/products/", label: "Кофемашины" }, { href: "/products/grinders/", label: "Кофемолки" }, { label: "X-One" }]} /><main><XOnePicker stamp={<CatalogStamp url={product.url} name={product.name} />} variants={xOneVariants} entries={xOneEntries} />{spares.length > 0 && <section className="wrap section-tight">
     <h2>Запчасти для кофемолки Sanremo X-One</h2>
     <p>Выберите артикул и укажите серийный номер кофемолки для проверки исполнения.</p>
     <ul>{spares.map(part => <li key={part.code}>
       <a className="link-arrow" style={{display:"inline-flex",minHeight:44,alignItems:"center"}} href={"/parts/?q=" + encodeURIComponent(part.code)}>{part.name}</a>
     </li>)}</ul>
-  </section>}<SeoUpgradeBlock path="/products/x-one/" /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
+  </section>}<SeoUpgradeBlock path="/products/x-one/" openFaqCount={3} /></main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(product) }} /><Footer /></>;
 }
