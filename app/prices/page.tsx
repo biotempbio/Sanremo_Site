@@ -13,7 +13,7 @@ import { ModelCommercialSummary } from "../components/ModelCommercialSummary";
 import { models, modelPath, skuByCode, skusOfModel } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/prices/", {
-  title: "Купить кофемашину Sanremo — цены, наличие и доставка по России",
+  title: "Цены на кофемашины Sanremo в России — наличие и стоимость исполнений",
   description: "Сколько стоит профессиональная кофемашина для бизнеса: цены и наличие Sanremo Zoe, D8, D8 PRO, Café Racer. Сравнение двухгрупповых моделей по бюджету.",
 });
 
@@ -21,7 +21,7 @@ export default function PricesPage() {
   return <><Header /><Crumbs items={[{ href: "/", label: "Главная" }, { label: "Цены и наличие" }]} />
     <main><section className="section wrap">
       <div className="sec-head"><div><p className="eyebrow">Каталог Sanremo</p><h1>Цены на кофемашины Sanremo и наличие</h1></div>
-        <div><p className="lead">Если модель уже выбрана, <a href="#price-models">перейдите к ценам по моделям</a>. Для покупки по графику <a href="/leasing/">рассчитайте платёж по лизингу</a>. <a href="#delivery-quote">Скачайте КП на выбранное исполнение или запросите расчёт доставки</a>.</p></div></div>
+        <div><p className="lead"><a href="#price-models">Сравните цены по моделям</a> и откройте нужное исполнение, чтобы проверить наличие. Для покупки в лизинг <a href="/leasing/">соберите комплект и запросите график платежей</a>. <a href="#delivery-quote">Скачайте КП на выбранное исполнение или запросите расчёт доставки</a>.</p></div></div>
       <nav className="solution-actions" aria-label="Цены по моделям и числу групп">
         <a className="btn" href="/products/zoe/zoe-competition/#product-availability">Sanremo Zoe Competition</a>
         <a className="btn" href="/products/d8/d8/#group-offers">Sanremo D8 · 1–3 группы</a>

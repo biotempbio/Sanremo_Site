@@ -1,7 +1,7 @@
 [
   {
     "id": "zoe-82006001-zoe-compact-impaginato-322dd2",
-    "sha256": "322dd284e26ccc02d5298a8c6297d9f1ece4a70a50085ed7ab16bc2287c99d33",
+    "sha256": "9b2116740d11a82fffaec6b7d80801c47760b7ee240fc244da58e5e757d30a67",
     "pages": {
       "10052143": 17,
       "10092162B": 16,
@@ -80,7 +80,7 @@
   },
   {
     "id": "opera-83010001b-libretto-ricambi-opera-12-21-6bfd13",
-    "sha256": "6bfd133c657c02a9d9fae3b49db30e67d8b045681095e01649ea554298dbba12",
+    "sha256": "d7d4b89b7fc685ca1ac0c946ca565aebf087ba111e03ecf32d4cc4262ff3dae4",
     "pages": {
       "10052055": 37,
       "10060012": 37,
@@ -104,7 +104,7 @@
   },
   {
     "id": "cafe-racer-83012001c-libretto-ricambi-cafe-racer-12-2021-ebf0d7",
-    "sha256": "ebf0d7e177f125262bf09b4b1a331bdaa2297adb7c9e0a26151f59a552e2dfe4",
+    "sha256": "089e0f8a9a34733cbfa3a98d17ba39cfdae70e9a3d1592b12245fa891430a3e5",
     "pages": {
       "10003956": 42,
       "10004587": 30,
@@ -221,7 +221,7 @@
   },
   {
     "id": "f18-vzryv-shema-f18-mb-0751e8",
-    "sha256": "0751e88ba496e6e6c68920bda626324035e68f018636924ed8e8443a2b7631e0",
+    "sha256": "aebb125f8bbad0620fd17003edd558fe68f31c693c8e737fa0989f4a397eb061",
     "pages": {
       "10004910A": 37,
       "10005974": 25,
@@ -279,7 +279,7 @@
   },
   {
     "id": "f18-vzryv-shema-f18-sb-39319d",
-    "sha256": "39319d6619bc05413f5359cff11dde165f4980ef8b4d5e84b1783eb1f672ed74",
+    "sha256": "346c88075f90225bd273531771704a9e7d7a38737731d80de31ad8c7b155c2e2",
     "pages": {
       "10002021A": 23,
       "10002028A": 23,
@@ -310,7 +310,7 @@
   },
   {
     "id": "cafe-racer-katalog-zapchastei-cafe-racer-73cdcc",
-    "sha256": "73cdccf414d10b0c0e464c348d566fb50a0f128f86a1d4c5c546cb2d2033cf44",
+    "sha256": "869c992abb10887ecde542213138116c1ba72ca1cc3beadc0bee50b8173a0f17",
     "pages": {
       "10002699": 20,
       "10003956": 30,

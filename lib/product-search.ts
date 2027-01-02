@@ -10,7 +10,7 @@ import { verifiedCoreDimensions } from "./comparison-specifications";
 
 const familyCopy: Record<string, { intro: string; selection: string }> = {
   zoe: {
-    intro: "Какую Sanremo Zoe на две группы выбрать для небольшой кофейни? При ширине стойки 1200 мм и запасе 100 мм рядом с Zoe Compact останется 570 мм под кофемолку, а с Zoe Competition Tall — 380 мм. У Competition есть электронное дозирование и таймер пролива.",
+    intro: "Для узкой стойки начните с Zoe Compact. Если в меню много капучино, у Zoe Competition можно задать объём порции и следить за временем пролива по таймеру. В Zoe SAP бариста останавливает пролив вручную, а в SED задаёт объём заранее.",
     selection: "Для небольшой стойки начните со сравнения габаритов Zoe Compact и других версий Zoe. Затем выберите управление проливом, высоту групп и подключение по характеристикам конкретного исполнения.",
   },
   d8: {

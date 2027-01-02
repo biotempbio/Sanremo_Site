@@ -1,8 +1,8 @@
 export type SeoUpgradeContent={title:string;description:string;h1?:string;intro:string;sections:{id:string;title:string;paragraphs:string[];list?:string[];table?:{headers:string[];rows:string[][]}}[];faq:{question:string;answer:string}[];links:{href:string;label:string}[]};
 export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
   "/products/": {
-    "title": "Купить кофемашину Sanremo — каталог, цены и наличие в России",
-    "description": "Сравните цены и характеристики Sanremo Zoe, D8, F18, Café Racer, Opera и YOU. Выберите кофемашину по числу групп и формату заведения.",
+    "title": "Каталог кофемашин Sanremo — выбор модели для кофейни и ресторана",
+    "description": "Выберите профессиональную кофемашину Sanremo по числу групп и формату заведения. Сравните Zoe, D8, D8 PRO, F18 и Café Racer по устройству бойлеров, размерам и цене.",
     "h1": "Профессиональные кофемашины для заведений",
     "intro": "Профессиональную кофемашину выбирают от рабочего сценария: сколько напитков готовят в час пик, кто стоит за группой, какие способы приготовления нужны и готова ли площадка к подключению.",
     "sections": [
@@ -993,7 +993,7 @@ export const seoUpgradeContent:Record<string,SeoUpgradeContent>={
     ]
   },
   "/products/f18/": {
-    "title": "Sanremo F18 SB и F18 MB — сравнение, цены и характеристики",
+    "title": "Кофемашина Sanremo F18 — отличия SB и MB, цены на 2 и 3 группы",
     "description": "Чем отличаются Sanremo F18 SB и F18 MB. Сравните модели на 2 и 3 группы по устройству бойлеров, мощности и подключению. Цены и наличие по исполнениям.",
     "h1": "Sanremo F18: выберите версию под рецепты и меню",
     "intro": "Sanremo F18 выпускается в двух архитектурных версиях: F18 SB с одним бойлером и F18 MB с мультибойлерной системой.",

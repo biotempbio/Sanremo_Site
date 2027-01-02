@@ -25,7 +25,7 @@ import {
 } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata("/products/", {
-  title: "Купить кофемашину Sanremo — все модели, цены и наличие",
+  title: "Каталог кофемашин Sanremo — выбор модели для кофейни и ресторана",
   description:
     "Каталог рожковых кофемашин Sanremo: Zoe, D8, F18, Café Racer, YOU, Opera — от одной до трёх групп. Сравните цены, наличие и характеристики исполнений.",
 });
@@ -100,7 +100,7 @@ export default function ProductsPage() {
             </div>
             <div>
               <p className="lead" style={{ marginBottom: 12 }}>
-                {CATALOG_LINEUP.length} {pluralize(CATALOG_LINEUP.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} Sanremo (Сан Ремо). Цены на кофемашины — от {money(minPrice)} до {money(maxPrice)}.
+                {CATALOG_LINEUP.length} {pluralize(CATALOG_LINEUP.length, "профессиональная линейка", "профессиональные линейки", "профессиональных линеек")} Sanremo (Сан Ремо). Начните с числа групп и сравните модели по устройству бойлеров. <a href="/prices/">Цены на кофемашины — от {money(minPrice)} до {money(maxPrice)}</a>.
               </p>
               <p className="small" style={{ maxWidth: "62ch", margin: 0 }}>
                 На страницах моделей указаны группы, бойлеры, мощность и наличие каждого исполнения. Гарантия — 12 месяцев с даты продажи. Машины со склада в Москве доступны к отгрузке; поставка из Италии под заказ занимает 6–8 недель. Дилеры и сервисные партнёры работают по всей России.

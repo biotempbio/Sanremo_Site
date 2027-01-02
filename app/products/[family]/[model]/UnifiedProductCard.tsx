@@ -158,7 +158,12 @@ export default function UnifiedProductCard({ skus, modelName, modelSlug, familyN
   return <div className="unified-product">
     <section className="unified-product-hero" ref={heroRef} id="product-overview">
       <div className="unified-product-gallery"><SkuPhoto entry={current.photo} src={current.image} alt={current.imageExact ? `Sanremo ${title} · ${article}` : `Sanremo ${modelName} — фото модели`} groups={current.groups} color={current.colorHex} width={current.imageWidth} height={current.imageHeight} eager priority label={current.imageCaption ?? (current.imageExact ? title : "Фото этого исполнения скоро добавим")} /></div>
-      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p><h1>Sanremo {title}</h1>
+      <div className="unified-product-summary"><p className="eyebrow">{familyName} · {architecture}</p>{modelSlug === "d8" || modelSlug === "d8-pro" ? (
+        <>
+          <h1>Кофемашина Sanremo {executionModelName(modelSlug, modelName, current.groups)}</h1>
+          <p className="small" aria-live="polite">{current.groups} {pluralize(current.groups ?? 0, "группа", "группы", "групп")} · {label(current)}</p>
+        </>
+      ) : <h1>Sanremo {title}</h1>}
         <ProductPurchase stamp={current.stamp} code={current.rrp > 0 ? current.code : undefined} price={price} status={status} article={current.vendorCode ?? current.code} request="#product-request" />
         {stockedMinimum && <p className="core-offer-context" id="core-stocked-minimum">Двухгрупповые исполнения в наличии от <strong>{formatPrice(stockedMinimum.rrp)}</strong> · {label(stockedMinimum)} · <a href={`?sku=${encodeURIComponent(stockedMinimum.code)}&groups=2`}>{stockedMinimum.vendorCode || stockedMinimum.code}</a>. Выше указана цена выбранного исполнения.</p>}
         {modelSlug === "zoe-competition" && current.boilerTotal && <p className="core-offer-context" id="selected-boiler-volume">Бойлер выбранного артикула {article} — {current.boilerTotal} л. <a href="#zoe-boilers">Сравнить поколения 7 и 9 л</a>.</p>}

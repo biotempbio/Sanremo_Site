@@ -6,8 +6,8 @@
   },
   {
     "path": "app/prices/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "1d7fba70dd4d1e248c86cac7dec52c650f5cbbc333b5374f08a0ba40ae5fa7d5"
+    "date": "2027-01-02",
+    "sha256": "25a60a7dbfa9f59a89ff7535d4e2ef6d4d9f657246a1d83cd8784183b99527ad"
   },
   {
     "path": "app/service/page.tsx",
@@ -66,8 +66,8 @@
   },
   {
     "path": "app/leasing/page.tsx",
-    "date": "2026-12-21",
-    "sha256": "8ef18263d18a1de3c24c00b7a60b24ddf25f9ce2d3acc8949b8239e5ebc88797"
+    "date": "2027-01-02",
+    "sha256": "58c70a3b69eaba14e7393fd239e78367ee547fca3f4bc054d97cf41a00c7c322"
   },
   {
     "path": "app/parts/PartsClient.tsx",
@@ -156,8 +156,13 @@
   },
   {
     "path": "lib/seo-upgrade-content.ts",
-    "date": "2026-12-27",
-    "sha256": "8b0505a3c78306b28f486cabb1622c93ff4657a0fc1f1af48c24e5b81ba1bf0b"
+    "date": "2027-01-02",
+    "sha256": "a0e04d86a760544e0f2106a7c5c30dd17ae352e2ba37d654355ac503c720ab46",
+    "changedRoutes": [
+      "/products",
+      "/products/f18"
+    ],
+    "previousDate": "2026-12-27"
   },
   {
     "path": "app/cases/CaseCard.module.css",
@@ -216,8 +221,12 @@
   },
   {
     "path": "app/components/SeoPackageApprovedCopy.tsx",
-    "date": "2026-12-27",
-    "sha256": "ce2c9eac922b2048860cf03f4bbca9c476ef84532cfc13130bb057d5047c0537"
+    "date": "2027-01-02",
+    "sha256": "34e322573c81e8e3fde9345e1a02c4ffd70e8db4fdc4234c122432c380c259fc",
+    "changedRoutes": [
+      "/products/d8"
+    ],
+    "previousDate": "2026-12-27"
   },
   {
     "path": "app/products/[family]/[model]/page.tsx",
@@ -281,8 +290,13 @@
   },
   {
     "path": "app/products/[family]/[model]/UnifiedProductCard.tsx",
-    "date": "2026-12-28",
-    "sha256": "ae54c09201086c48c04ac0fd142c0ca7084e17e11723a2f6f5386ee4f726adf8"
+    "date": "2027-01-02",
+    "sha256": "afcdffa8190d296a5f5ba2e46a8cb4f2eebdcf60b0d390e197e0e612341531a1",
+    "changedRoutes": [
+      "/products/d8/d8",
+      "/products/d8/d8-pro"
+    ],
+    "previousDate": "2026-12-28"
   },
   {
     "path": "lib/model-faq.ts",
@@ -301,13 +315,17 @@
   },
   {
     "path": "app/products/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "80ebd6ed7985971d87db743b24dac8960f86344115068d1a9ca7f0a8904d29e6"
+    "date": "2027-01-02",
+    "sha256": "77d4fc3d490f6a12a102679057882517c0c35416019cf6b99e5df725a424ca43"
   },
   {
     "path": "lib/solution-landings.ts",
-    "date": "2026-12-26",
-    "sha256": "43a552d58794f08ad186a46118bd631e2be6d323b2156428210b9978907cea7c"
+    "date": "2027-01-02",
+    "sha256": "934d80c9e404120b0c0c5f2c71a653bbcfab3750f269a6338f442e1ec915e7ee",
+    "changedRoutes": [
+      "/solutions/pekarnya"
+    ],
+    "previousDate": "2026-12-26"
   },
   {
     "path": "lib/core-model-visuals.ts",
@@ -381,13 +399,19 @@
   },
   {
     "path": "app/guide/kofemashina-dlya-kofejni/page.tsx",
-    "date": "2026-12-28",
-    "sha256": "3952719d6e149a89929d36267dfed1942acae45dee825143d960a872eeb5e808"
+    "date": "2027-01-02",
+    "sha256": "c7bea6735639b6ef1c23e3407748f4d6660fd01dc9160a7ddd686a07f7e8a58e"
   },
   {
     "path": "app/products/[family]/page.tsx",
-    "date": "2026-12-27",
-    "sha256": "aad0504df13e9c39fae15a5a44259c875cdccccf2a74bd4dc79e4c78c14ff1f7"
+    "date": "2027-01-02",
+    "sha256": "bea24d958009a5772baeedc1f6ffd23f9f0e4852848746c389680370e5c4c881",
+    "changedRoutes": [
+      "/products/zoe",
+      "/products/d8",
+      "/products/f18"
+    ],
+    "previousDate": "2026-12-27"
   },
   {
     "path": "app/sitemap.ts",
@@ -401,8 +425,12 @@
   },
   {
     "path": "lib/product-search.ts",
-    "date": "2026-12-27",
-    "sha256": "db8dbaf381a384640b2f970e72749282590efde8634944eec9194b9f3f89e418"
+    "date": "2027-01-02",
+    "sha256": "85b37c2a9ab803c71880049c5559ce5a0551823ed20df3b6b9debd098a125ac6",
+    "changedRoutes": [
+      "/products/zoe"
+    ],
+    "previousDate": "2026-12-27"
   },
   {
     "path": "app/components/ShiftAcceptance.tsx",

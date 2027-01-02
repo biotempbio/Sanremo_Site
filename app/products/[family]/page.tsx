@@ -126,10 +126,10 @@ export default async function FamilyPage({ params }: Props) {
               <p className="eyebrow">Линейка · {f.architecture}</p>
               <h1>Кофемашины Sanremo {f.name}{family === "d8" ? " и D8 PRO" : ""}</h1>
               {family === "zoe" || family === "cafe-racer"
-                ? <a className="plaque plaque-lg" href={family === "zoe" ? "#zoe-grinder-space" : "#racer-or-pro"}>
-                    {family === "zoe" ? "Хватит ли места под кофемолку?" : "Когда выбрать Café Racer вместо D8 PRO?"}
+                ? <a className="plaque plaque-lg" href={family === "zoe" ? "#family-prices" : "#racer-or-pro"}>
+                    {family === "zoe" ? "Сравнить цены и подключение Zoe" : "Когда выбрать Café Racer вместо D8 PRO?"}
                   </a>
-                : <span className="plaque plaque-lg">{f.tagline}</span>}
+                : <span className="plaque plaque-lg">{family === "f18" ? "F18 SB или F18 MB?" : family === "d8" ? "Одна температура или две разные?" : f.tagline}</span>}
               <p className="lead">{d8Copy?.intro ?? searchCopy.intro}</p>
               {family === "d8" ? <nav className="chips" aria-label="Выбор D8 по температуре" style={{margin: "6px 0 20px"}}>
                 <a className="btn btn-sm" style={{minHeight:44}} href="/products/d8/d8/">D8 · 1–3 группы · общая температура</a>
@@ -153,6 +153,7 @@ export default async function FamilyPage({ params }: Props) {
                 </a>
                 {coreOffers.length > 0 && <a className="btn" href="#family-models">Все версии линейки</a>}
                 {family === "zoe" && <a className="btn" href="/products/zoe/zoe-competition/">Zoe Competition — цены и характеристики</a>}
+                {family === "zoe" && <a className="btn" href="#zoe-grinder-space">Рассчитать место под кофемолку</a>}
                 {family === "cafe-racer" && <a className="btn" href="/products/cafe-racer/cafe-racer/#racer-finishes">Racing, Naked и другие отделки — цены</a>}
                 {(["zoe","d8","cafe-racer"].includes(family)) && <a className="btn" href="/compare/#commercial-reference">Сравнить двухгрупповые модели</a>}
                 <RequestLink className="btn" origin="family" model={fmodels.length === 1 ? fmodels[0].name : undefined}
@@ -168,7 +169,7 @@ export default async function FamilyPage({ params }: Props) {
 
         <StockedTwoGroup offers={coreOffers} title={coreTitle} />
         <FamilyChoice family={family} />
-        <FamilyTrials family={family} />
+        {family !== "zoe" && <FamilyTrials family={family} />}
         {family === "d8" && <TemperatureReference />}
         {d8Copy ? <SeoPackageD8Family /> : !["zoe", "f18", "opera", "you", "cafe-racer"].includes(family) && <section className="wrap section-tight guide-decision">
           <div><p className="eyebrow">Для каких задач</p><h2>Кому подходит {f.name}</h2>
@@ -308,6 +309,7 @@ export default async function FamilyPage({ params }: Props) {
           </div>
         </section>
 
+        {family === "zoe" && <FamilyTrials family={family} />}
         <ProjectShelf family={family} />
         <FamilyCare name={f.name} models={fmodels} />
 
